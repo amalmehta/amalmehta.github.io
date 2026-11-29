@@ -815,6 +815,23 @@ class BooksTest(unittest.TestCase):
             self.assertRegex(css, rf"\.cover-{n} {{ --hue: \d+; }}")
 
 
+class TripPhotosTest(unittest.TestCase):
+    """Trip photos (tools/add-trip-photos.py): every listed photo is on disk, small, and belongs to a Travel card."""
+
+    def test_trip_photos_exist_and_match_cards(self):
+        import json
+        listing = json.loads((ROOT / "images/trips/trips.json").read_text(encoding="utf-8"))
+        page = re.sub(r"<!--.*?-->", "", (ROOT / "photos.html").read_text(encoding="utf-8"), flags=re.S)
+        for trip, photos in listing.items():
+            self.assertIn(f'id="place-{trip}"', page, f"trip photos for {trip} but no Travel card")
+            for p in photos:
+                for key in ("src", "thumb"):
+                    f = ROOT / p[key]
+                    self.assertTrue(f.exists(), p[key])
+                    self.assertLess(f.stat().st_size, 900_000, f"{p[key]} is too big; run the script, not a manual copy")
+                self.assertLessEqual(max(p["w"], p["h"]), 1600)
+
+
 class TravelMapTest(unittest.TestCase):
     """Travel's map, built by tools/make-map.py: a pin for every place, each card's pin linking to it."""
 

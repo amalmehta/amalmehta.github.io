@@ -1987,3 +1987,19 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 
 /* Thinking: the projects behind a question */
 .thought-work { font-size: 0.9rem; color: var(--muted); margin-top: 0.6rem; }
+
+/* Travel: a trip's own photos (trips.js) */
+.trip-photos { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 0.5rem; padding: 0.2rem 0.6rem 0.2rem 0.2rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font: 600 0.8rem/1 var(--sans); cursor: pointer; }
+.trip-photos:hover, .trip-photos:focus-visible { border-color: var(--warm); }
+.trip-photos img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+.trip-box { padding: 0; border: 0; background: transparent; max-width: min(92vw, 1100px); max-height: 92vh; overflow: visible; }
+.trip-box::backdrop { background: rgb(12 10 8 / 0.82); }
+.trip-box figure { margin: 0; }
+.trip-box img { display: block; max-width: min(92vw, 1100px); max-height: 82vh; width: auto; height: auto; border-radius: 8px; }
+.trip-box figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.6rem; color: #f3ede4; font-size: 0.92rem; }
+.trip-count { opacity: 0.7; font-variant-numeric: tabular-nums; }
+.trip-box button { position: fixed; top: 50%; transform: translateY(-50%); width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 0; background: rgb(255 255 255 / 0.14); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.trip-box button:hover, .trip-box button:focus-visible { background: rgb(255 255 255 / 0.28); }
+.trip-box .trip-prev { left: 1rem; } .trip-box .trip-next { right: 1rem; }
+.trip-box .trip-close { top: 1.4rem; right: 1rem; transform: none; font-size: 1.4rem; }
+@media print { .trip-photos { display: none; } }
