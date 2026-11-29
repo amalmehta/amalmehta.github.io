@@ -152,7 +152,7 @@
 // that place's pin pulse for a few seconds. Without JS the names are plain text.
 (() => {
   const map = document.querySelector(".travel-map svg");
-  const list = document.querySelector(".map-been-list");
+  const list = document.querySelector(".map-been");
   if (!map || !list) return;
   const NS = "http://www.w3.org/2000/svg";
   const pins = new Map([...map.querySelectorAll(".pin-been")].map(g => [g.querySelector("title")?.textContent.replace(/: been$/, ""), g]));

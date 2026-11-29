@@ -68,6 +68,25 @@ PINS = [
 ]
 # Countries tinted as visited (names as in the data)
 BEEN_COUNTRIES = {"United Kingdom", "Italy", "United States of America", "India", "Japan", "Thailand", "Pakistan", "Peru", "Tanzania", "Malaysia", "Canada", "Iraq"}
+def region(lat, lon):
+    """Which part of the world a place is in, for grouping the Been list."""
+    if lon < -30:
+        return "Americas"
+    if lon < 40:
+        return "Europe" if lat >= 35 else "Africa"
+    return "Asia and the Middle East"
+
+
+def been_by_region():
+    """The places I've been, grouped by region (in this order) and listed west to east inside each."""
+    groups = {}
+    for k, label, lat, lon, *_ in PINS:
+        if k == "been":
+            groups.setdefault(region(lat, lon), []).append((lon, label))
+    order = ("Americas", "Europe", "Africa", "Asia and the Middle East")
+    return [(r, [label for _, label in sorted(groups[r])]) for r in order if r in groups]
+
+
 KINDS = {"expedition": "Expeditions", "going": "Going", "want": "Want to go", "been": "Been"}
 # Long trips drawn as lines: class, title, legend key, and the (lat, lon) points it passes through.
 # Two points make a gentle arc, more make a smooth curve through them; neither follows the exact roads.
@@ -248,8 +267,10 @@ def build():
               + "".join(f' <span class="key key-{kind}">{html.escape(key)}</span>' for kind, _, key, _ in ROUTES) + "</figcaption>",
               # Pin names show on hover, which phones don't have, so the places I've been are listed too
               # (the trip and wishlist places have their cards just below)
-              '  <div class="map-been"><p class="key key-been">Been</p><ul class="map-been-list">'
-              + "".join(f"<li>{html.escape(label)}</li>" for k, label, *_ in PINS if k == "been") + "</ul></div>",
+              '  <div class="map-been"><p class="key key-been">Been</p>'
+              + "".join(f'<div class="been-region"><p class="been-region-name">{region}</p><ul class="map-been-list">'
+                        + "".join(f"<li>{html.escape(label)}</li>" for label in labels) + "</ul></div>"
+                        for region, labels in been_by_region()) + "</div>",
               "</figure>", END]
     return "\n".join(I + line for line in lines)
 

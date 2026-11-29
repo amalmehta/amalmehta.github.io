@@ -10,7 +10,8 @@ mentions a cover letter, recruiter or application, is a merge, or only touches t
 unpublished files is left out.
 
 Run from the repo root after committing, then fold the page into that commit before pushing:
-  python3 tools/make-changes.py && git add changes.html && git commit --amend --no-edit
+  python3 tools/make-changes.py && git add -u && git commit --amend --no-edit
+It also keeps the site's month labels (the Now chip, "Evolving site · <month>", "Updated <month>") current; see the end of this file.
 """
 import datetime, email.utils, html, pathlib, re, subprocess
 
@@ -113,3 +114,31 @@ FEED.write_text('<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0" xmln
                 "    <description>What changed on amalmehta.com, day by day.</description>\n"
                 "    <language>en</language>\n" + "".join(items) + "  </channel>\n</rss>\n", encoding="utf-8")
 print(f"wrote {len(changes)} changes across {sum(1 for l in out if 'change-day' in l)} days to changes.html")
+
+
+# Month labels that say how current the site is, kept true by this script (it runs after every commit): the
+# Now chip and every header's "Evolving site · <Mon YYYY>" take the month of the latest change to the site; the
+# "Updated <Month YYYY>" lines under Skills and on Live interests take the month that page last changed.
+def last_month(*path):
+    day = subprocess.run(["git", "log", "-1", "--format=%cs", "--", *path], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    return datetime.date.fromisoformat(day) if day else datetime.date.today()
+
+
+def set_month(text, before, when, short=False):
+    label = when.strftime("%b %Y" if short else "%B %Y")
+    return re.sub(rf'({re.escape(before)}<time datetime=")\d{{4}}-\d{{2}}(">)[^<]*(</time>)',
+                  lambda m: f"{m.group(1)}{when:%Y-%m}{m.group(2)}{label}{m.group(3)}", text)
+
+
+latest = last_month()
+for path in sorted(ROOT.glob("*.html")):
+    text = path.read_text(encoding="utf-8")
+    new = set_month(text, "Evolving site · ", latest, short=True)
+    if path.name == "index.html":
+        new = set_month(new, "Now, ", latest)
+        new = set_month(new, 'class="skills-updated">Updated ', last_month("index.html"))
+    if path.name == "interests.html":
+        new = set_month(new, 'class="page-updated">Updated ', last_month("interests.html"))
+    if new != text:
+        path.write_text(new, encoding="utf-8")
+        print(f"updated the month labels in {path.name}")
