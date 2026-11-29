@@ -2007,3 +2007,14 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 /* Travel: the Been list, grouped by region (tools/make-map.py) */
 .been-region + .been-region { margin-top: 0.7rem; }
 .been-region-name { margin: 0 0 0.3rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+
+/* Interests: Recently watched, from Letterboxd (letterboxd.js) */
+.watched { margin-top: 1.4rem; }
+.watched-title { margin: 0 0 0.5rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.watched ul { list-style: none; margin: 0 0 0.6rem; padding: 0; display: grid; gap: 0.35rem; }
+.watched li a { color: var(--text); text-decoration: none; }
+.watched li a:hover strong { text-decoration: underline; text-decoration-color: var(--warm); }
+.watched-year { color: var(--muted); font-size: 0.88rem; }
+.watched-stars { color: var(--warm); letter-spacing: 0.05em; }
+.watched-review { margin-left: 0.4rem; font-size: 0.82rem; color: var(--accent); }
+.watched-all { font-size: 0.88rem; }

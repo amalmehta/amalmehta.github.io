@@ -167,3 +167,7 @@ python3 tools/make-changes.py && git add changes.html && git commit --amend --no
 ## Trip photos
 
 Drop a trip's photos (JPEG, PNG or HEIC) into `_trip-photos/<trip>/`, where `<trip>` is the Travel card's id without `place-` (`chamonix`, `kathmandu`, …), then run `python3 tools/add-trip-photos.py`. Running it once makes an empty folder for every card. It turns each photo upright, shrinks it to 1600 px (plus a 480 px thumbnail), strips GPS and camera data, writes it to `images/trips/<trip>/` and lists it in `images/trips/trips.json`; `trips.js` then puts an "N photos" button on that card. Optional captions go in `_trip-photos/<trip>/captions.txt`, one `IMG_1234.jpg: caption` per line. `_trip-photos/` holds the originals and is never committed. To take a photo down, delete its two files in `images/trips/<trip>/` and run the script again.
+
+## Letterboxd
+
+Interests → Films I love ends with a "Recently watched" row: my last four Letterboxd diary entries, with stars and a link to each, then "All my reviews on Letterboxd →". `letterboxd.js` reads them from `data/letterboxd.json`. Letterboxd's RSS can't be read from a browser, so the Letterboxd workflow (`.github/workflows/letterboxd.yml`) runs `tools/fetch-letterboxd.py` every day and commits that file when it changes. The username is the `"user"` field in `data/letterboxd.json`; while it's empty, nothing shows. These commits are left off What changed, since `data/` isn't one of its published paths.
