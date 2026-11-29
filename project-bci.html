@@ -59,7 +59,7 @@
     <header class="page-head">
       <p class="card-when">2026 · offline decoding on public recordings; cursor control tested in simulation</p>
       <h1>BCI Projects</h1>
-      <p class="case-hook">Four brain–computer interface projects on public neural recordings; with no new labels, the cursor decoder holds R² 0.64 across 19 later days, against 0.35 for the classic linear decoder.</p><!-- Saved for later, until 2026-11-26: Four brain–computer interface projects on public neural recordings; with no new labels, the cursor decoder averages R² 0.64 over all 19 held-out days up to day 138, against 0.35 for a re-centred Wiener filter, and 0.72 against 0.66 for a plain GRU without the two electrode re-map days. -->
+      <p class="case-hook">Four brain–computer interface projects on public neural recordings; with no new labels, the cursor decoder holds R² 0.64 across 19 later days, against 0.35 for the classic linear decoder.</p><!-- Saved for later, until 2026-11-26: Four brain–computer interface projects on public neural recordings; with no new labels, the cursor decoder averages R² 0.64 over all 19 held-out days up to day 138, against 0.35 for a re-centered Wiener filter, and 0.72 against 0.66 for a plain GRU without the two electrode re-map days. -->
       <p class="case-behind">The question behind it: <a href="thinking.html#brains-and-robots">What can brains teach robots about learning to move? →</a></p>
       <p class="links"><a href="https://github.com/amalmehta/BCIProjects">Code and write-ups on GitHub →</a> <a href="https://github.com/amalmehta/BCIProjects/blob/main/papers/Telepathy.pdf">Cursor decoding write-up (PDF) →</a> <a href="https://github.com/amalmehta/NeuroFalcon">Neuro Falcon follow-up →</a></p>
     </header>
@@ -69,7 +69,7 @@
       <ol class="spine">
         <li><strong>Once upon a time,</strong> a cursor BCI was only as good as its worst day.</li>
         <li><strong>Every day,</strong> the neurons an implant records drift a little, and a decoder trained once slowly stops working.</li>
-        <li><strong>One day,</strong> I re-centred each channel on the new day’s unlabelled spikes.</li>
+        <li><strong>One day,</strong> I re-centered each channel on the new day’s unlabeled spikes.</li>
         <li><strong>Because of that,</strong> the decoder held R² 0.64 across all 19 later days, and 0.72 against 0.66 for a plain GRU without the two re-mapped days.</li>
         <li><strong>Until finally,</strong> it reached day 138 with no new labels.</li>
         <li><strong>And ever since,</strong> the weeks where it still fades are what I’m working on.</li>
@@ -92,34 +92,34 @@
       <h2 class="section-title">How it works</h2>
       <ol class="flow">
         <li>Count spikes per electrode, every 20 ms</li>
-        <li>Re-centre each channel on the new day</li>
+        <li>Re-center each channel on the new day</li>
         <li>Per-day adapter, starting as identity</li>
         <li>Shared causal GRU latent model</li>
         <li>Velocity head drives the cursor</li>
       </ol>
-      <p class="flow-note">“No new labels” means re-centring: each channel’s mean and spread are recomputed from the new day’s unlabelled spikes, which costs nothing.</p>
+      <p class="flow-note">“No new labels” means re-centering: each channel’s mean and spread are recomputed from the new day’s unlabeled spikes, which costs nothing.</p>
     </section>
 
     <section class="case-part">
       <h2 class="section-title">Results</h2>
       <div class="stats">
         <div class="stat"><strong>0.72</strong><span>R² with no new labels, over 17 held-out days</span></div>
-        <div class="stat"><strong>0.42</strong><span>a re-centred Wiener filter, the same days</span></div>
+        <div class="stat"><strong>0.42</strong><span>a re-centered Wiener filter, the same days</span></div>
         <div class="stat"><strong>138</strong><span>days after calibration, the furthest tested</span></div>
         <div class="stat"><strong>0.79</strong><span>R² within the calibration days</span></div>
       </div>
-      <p>Calibrated on 5 days (days 0–15) and tested on 19 held-out days from day 20 to day 138. On the 17 days without an electrode re-mapping, the re-centred decoder averages R² 0.718, against 0.662 for a plain GRU, 0.422 for a re-centred Wiener filter and −0.037 for a Wiener filter left as it was trained.</p>
+      <p>Calibrated on 5 days (days 0–15) and tested on 19 held-out days from day 20 to day 138. On the 17 days without an electrode re-mapping, the re-centered decoder averages R² 0.718, against 0.662 for a plain GRU, 0.422 for a re-centered Wiener filter and −0.037 for a Wiener filter left as it was trained.</p>
       <p>Counting all 19 days, it’s 0.636 against 0.353.</p>
       <figure class="case-figure">
-        <picture><source type="image/avif" srcset="images/case/bci.avif"><source type="image/webp" srcset="images/case/bci.webp"><img src="images/case/bci.webp" alt="R² on each held-out day with no new labels, for decoders left fixed, re-centred, and re-centred then aligned" loading="lazy" width="1200" height="591"></picture>
-        <figcaption>R² on each held-out day with no new labels, for decoders left fixed, re-centred, and re-centred then aligned.</figcaption>
+        <picture><source type="image/avif" srcset="images/case/bci.avif"><source type="image/webp" srcset="images/case/bci.webp"><img src="images/case/bci.webp" alt="R² on each held-out day with no new labels, for decoders left fixed, re-centered, and re-centered then aligned" loading="lazy" width="1200" height="591"></picture>
+        <figcaption>R² on each held-out day with no new labels, for decoders left fixed, re-centered, and re-centered then aligned.</figcaption>
       </figure>
     </section>
 
     <section class="case-part" id="related-work">
       <h2 class="section-title">Related work</h2>
       <p>Decoder drift is an old problem. Sussillo et al. (2016) train on many past days so a decoder survives future changes. Jarosiewicz et al. (2015) built a self-calibrating decoder that people with tetraplegia used to type. Farshchian et al. (2019) and Degenhart et al. (2020) align a new day’s activity to the original without labels, and Karpowicz et al. (2022) align latent dynamics. Wilson et al. (2023) find that distribution-matching recalibration fails over long timescales, while inferring the user’s targets holds up. The FALCON benchmark (Karpowicz et al., 2024) scores these methods on shared data.</p>
-      <p><strong>What’s new here:</strong> not the method, since re-centring each channel is a simple step. It’s how far that step goes on this data: R² 0.72 to day 138, with unsupervised alignment on top adding nothing (0.706 against 0.718).</p>
+      <p><strong>What’s new here:</strong> not the method, since re-centering each channel is a simple step. It’s how far that step goes on this data: R² 0.72 to day 138, with unsupervised alignment on top adding nothing (0.706 against 0.718).</p>
       <ol class="refs">
         <li>Jarosiewicz, B., et al. <a href="https://doi.org/10.1126/scitranslmed.aac7328">Virtual typing by people with tetraplegia using a self-calibrating intracortical brain-computer interface</a>. <i>Science Translational Medicine</i>, 2015.</li>
         <li>Sussillo, D., et al. <a href="https://doi.org/10.1038/ncomms13749">Making brain–machine interfaces robust to future neural variability</a>. <i>Nature Communications</i>, 2016.</li>
@@ -133,13 +133,13 @@
 
     <section class="case-part">
       <h2 class="section-title">What didn’t work</h2>
-      <p>Two held-out days (28 and 131), when the electrodes were re-mapped, break every re-centred decoder: R² near 0. Unsupervised alignment on top mostly didn’t help (0.706 against 0.718). Every bitrate is simulated, and it’s one animal, one arm, one array.</p>
+      <p>Two held-out days (28 and 131), when the electrodes were re-mapped, break every re-centered decoder: R² near 0. Unsupervised alignment on top mostly didn’t help (0.706 against 0.718). Every bitrate is simulated, and it’s one animal, one arm, one array.</p>
       <p>In the Neuro Falcon follow-up, even the best method reaches only 0.21 and 0.15 on the last two held-out days, against 0.42–0.45 on the earlier ones, and there are only 4 held-out days.</p>
     </section>
 
     <section class="case-part">
       <h2 class="section-title">What’s next</h2>
-      <p>Neuro Falcon: submit the re-normalising decoder to the FALCON leaderboard, test whether channel statistics alone explain the late-day gap, and try re-normalising continuously.</p>
+      <p>Neuro Falcon: submit the re-normalizing decoder to the FALCON leaderboard, test whether channel statistics alone explain the late-day gap, and try re-normalizing continuously.</p>
     </section>
 
     <nav class="case-nav" aria-label="Other projects">

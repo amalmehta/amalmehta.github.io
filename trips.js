@@ -1,5 +1,5 @@
 // Travel: a trip card with photos (images/trips/trips.json, written by tools/add-trip-photos.py) gets a small
-// "N photos" button under its caption. Pressing it opens the photos one at a time over the page: arrows or the
+// "N photos" button in the top-left corner of its drawing. Pressing it opens the photos one at a time over the page: arrows or the
 // ‹ › buttons step through them, Esc, the × or a click outside closes. Without JS, or with no photos, nothing shows.
 (() => {
   const cards = document.querySelectorAll('figure.photo[id^="place-"]');
@@ -42,8 +42,10 @@
       btn.type = "button";
       btn.className = "trip-photos";
       btn.innerHTML = `<img src="${photos[0].thumb}" alt="" width="28" height="28" loading="lazy"><span>${photos.length} photo${photos.length > 1 ? "s" : ""}</span>`;
-      cap.append(btn);
-      btn.addEventListener("click", () => {
+      const frame = card.querySelector(".place-frame");  // map.js's wrapper round the drawing: sit in its corner, so the button shows even on the sideways-scrolling Trip timeline
+      (frame || cap).append(btn);
+      btn.addEventListener("click", e => {
+        e.stopPropagation();  // not a click on the drawing, which would open the map patch
         if (!box) build();
         list = photos; name = cap.querySelector("strong")?.textContent || ""; opener = btn;
         show(0);

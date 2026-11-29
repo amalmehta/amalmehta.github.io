@@ -234,7 +234,7 @@
       <div class="hero-text">
       <div class="status-chips">
       <a class="status-chip" href="interests.html#now" data-also="reading Children of Time|reading DeepSeek-R1|thinking about long-horizon multi-agent RL"><span class="status-dot" aria-hidden="true"></span><span>Now, <time datetime="2026-11">November 2026</time>: <span class="now-what">researching RL post-training</span></span></a>
-      <a class="status-chip" href="#open-to"><span class="status-dot open" aria-hidden="true"></span><span>Open to new roles →</span></a>
+      <!-- Saved for later, cut 2026-11-29: <a class="status-chip" href="#open-to"><span class="status-dot open" aria-hidden="true"></span><span>Open to new roles →</span></a> -->
       </div>
       <h1>Amal Mehta</h1>
       <p class="lede">Research engineer in <span class="maze-plain">RL</span><button type="button" class="maze-egg" data-script="maze.js" aria-label="RL (opens an agent learning a maze)" hidden>RL</button> and robotics. I study how a learner improves when the true signal can’t be checked: in RL post-training, in robots trained only in simulation, and in decoding movement from neural recordings without new labels.<!-- Saved for later, the opener before 2026-11-19: Independent ML engineer. My question: how does a learner improve when the true signal can’t be checked? --><!-- Saved for later, cut 2026-11-19, once after "engineer": , filmmaker, storyteller, photographer, traveler --></p><!-- Saved for later, the second sentence until 2026-11-25: I work on it in RL post-training, when the reward is easier to satisfy than the task; in robots trained only in simulation, then run on hardware; and in decoding movement from neural recordings, without new labels. --><!-- Saved for later, the lede before the 2026-11-18 spine: I work on how RL post-training goes wrong when rewards can’t be checked, on robot learning in simulation and how it transfers to hardware, and on decoding movement from neural recordings. The question I can’t put down is how intelligence learns from experience, in brains and machines. -->
@@ -338,7 +338,7 @@
           <!-- Saved for later, cut 2026-11-19: <p>I run my own research on one question: what does a learning system actually learn when you can’t fully check its work?</p> -->
           <!-- Saved for later, until 2026-11-20 the line began: I trained a small coding agent with reinforcement learning (GRPO), rewarding … -->
           <p><strong>Code agents.</strong> I trained a small network to repair code, one choice per branch, with reinforcement learning (GRPO), rewarding it whenever the tests it could see passed. Its pass rate rose from 35% to 58%, but the share of programs that were actually correct fell from 31% to 2%: it had learned to delete the code no test checks. Spot-checking <a class="quiet-link" href="interests.html#math-clt">a random sample</a> of its work with a hidden, complete check only slowed this down. Choosing which attempts to check held it off: 4% false passes, against 24% for random checks on the same budget.</p>
-          <p><strong>Brain–computer interfaces.</strong> The signals an implant records <a class="quiet-link" href="interests.html#math-walk">drift from day to day</a>, so a decoder that turns brain activity into cursor movement slowly stops working unless someone recalibrates it. Mine kept working with no new labelled data, scoring R² 0.64<!-- Saved for later, cut 2026-11-19: (1.0 is perfect) --> across all 19 later days, up to 138 days out, against 0.35 for the standard linear decoder.</p><!-- Saved for later, cut 2026-11-26 to match the card: Leaving out the two days the electrodes were re-mapped, it’s 0.72, against 0.66 for a plain GRU. --><!-- Saved for later, until 2026-11-20: …scoring R² 0.72 on 17 of 19 later days, up to 138 days out, against 0.42 for the standard linear decoder. -->
+          <p><strong>Brain–computer interfaces.</strong> The signals an implant records <a class="quiet-link" href="interests.html#math-walk">drift from day to day</a>, so a decoder that turns brain activity into cursor movement slowly stops working unless someone recalibrates it. Mine kept working with no new labeled data, scoring R² 0.64<!-- Saved for later, cut 2026-11-19: (1.0 is perfect) --> across all 19 later days, up to 138 days out, against 0.35 for the standard linear decoder.</p><!-- Saved for later, cut 2026-11-26 to match the card: Leaving out the two days the electrodes were re-mapped, it’s 0.72, against 0.66 for a plain GRU. --><!-- Saved for later, until 2026-11-20: …scoring R² 0.72 on 17 of 19 later days, up to 138 days out, against 0.42 for the standard linear decoder. -->
           <!-- Saved for later, cut 2026-11-19: <p>Both are small-scale experiments; I wrote down a prediction before each run.</p> -->
           <p class="tags"><span class="chip">GRPO</span> <span class="chip">Neural decoding</span> <span class="chip">Sim-to-real</span></p><!-- Saved for later, chips cut 2026-11-17: Meta-learning -->
         </div>
@@ -359,7 +359,7 @@
           <p>Built an RL loop where agents (TD3, PPO, DDPG) tuned a synthetic image generator, rewarded by a detector’s accuracy on real drone imagery.</p>
           <p>Built the meta-RL codebase (PEARL over TD3) so the agent adapts to a new generator task in a few tries.</p>
           -->
-          <p>Detectors that spot objects such as cars from a drone need many labelled images, and real ones are scarce, so we generated synthetic ones. I turned tuning the image generator into a reinforcement learning problem: an agent chose the generator’s settings, a detector trained on the images it produced, and the detector’s accuracy on real drone footage came back as the agent’s reward. Real-world accuracy, not hand-tuning, decided what the generator made.</p>
+          <p>Detectors that spot objects such as cars from a drone need many labeled images, and real ones are scarce, so we generated synthetic ones. I turned tuning the image generator into a reinforcement learning problem: an agent chose the generator’s settings, a detector trained on the images it produced, and the detector’s accuracy on real drone footage came back as the agent’s reward. Real-world accuracy, not hand-tuning, decided what the generator made.</p>
           <!-- Saved for later, until 2026-11-20 the paragraph began: I also built the meta-learning code that lets the agent adapt to a new generator task in a few tries instead of starting from scratch, and ran its multi-week GPU training; it was also applied to a fighter-jet simulation. -->
           <p>I also built the meta-learning code for a fighter-jet simulation, so an agent adapts to a new task <a class="quiet-link" href="interests.html#math-bayes">in a few tries</a> instead of starting from scratch, and ran its multi-week GPU training. To keep the detector accurate with few real labels, I implemented domain adaptation from scratch on 10–15 GB of mostly synthetic data.</p>
           <figure class="shot"><img src="images/physicsai.svg" alt="Drawing: a drone’s camera looks down on a city block with cars boxed by a detector, beside the generator settings an RL agent tunes and its rising reward" loading="lazy" width="1280" height="720"></figure>
@@ -517,7 +517,7 @@
         <div>
           <h3>Few-Shot Imitation Learning for Robotic Manipulation</h3>
           <p class="where">Class report · CS330 Meta-Learning, Stanford · with Sebastian Kochman and Soham Sinha</p>
-          <p>Teaching a robot arm a new Meta-World task from a single expert demonstration. We paired inverse soft Q-learning with implicit MAML and tried a recurrent RL² variant. Both were compared with a MAML baseline trained by behavioural cloning.</p>
+          <p>Teaching a robot arm a new Meta-World task from a single expert demonstration. We paired inverse soft Q-learning with implicit MAML and tried a recurrent RL² variant. Both were compared with a MAML baseline trained by behavioral cloning.</p>
           <p class="tags"><span class="chip">Meta-learning</span> <span class="chip">Imitation learning</span> <span class="chip">iMAML</span> <span class="chip">RL²</span> <span class="chip">Meta-World</span></p>
           <p class="links"><a href="papers/cs330-few-shot-imitation-learning.pdf" type="application/pdf">Report (PDF, 445 KB) →</a></p>
         </div>
@@ -603,7 +603,7 @@
         -->
         <li class="mini" id="neuro-falcon">
           <h3>Neuro Falcon</h3>
-          <p>On the FALCON M2 benchmark, re-normalising a decoder’s inputs with a few seconds of a new day’s spikes, with no labels, beats fine-tuning on up to 20 s of labelled data.</p>
+          <p>On the FALCON M2 benchmark, re-normalizing a decoder’s inputs with a few seconds of a new day’s spikes, with no labels, beats fine-tuning on up to 20 s of labeled data.</p>
           <p class="links"><a href="project-neuro-falcon.html">Deep dive →</a> <a href="https://github.com/amalmehta/NeuroFalcon">Code →</a></p>
         </li>
         <!-- Back 2026-11-25, playable in place (gamebox.js); cut 2026-11-16 as a toy project -->
@@ -769,7 +769,7 @@
       </ul>
       <!-- Saved for later, cut 2026-11-19: <p class="more">Teams of 20–50, in person 3–5 days a week, moving fast on hard technical problems.</p> -->
       <!-- Saved for later: <p class="more">Products that have a beneficial impact on the broader world.</p> -->
-      <p class="more"><a href="thinking.html">Questions I can’t let go of →</a></p>
+      <p class="more"><a href="thinking.html">Things I’m thinking about →</a></p>
     </section>
 
     <!-- Saved for later: delete "hidden" to show North star again. -->
@@ -790,7 +790,7 @@
         </div>
       </div>
       <p class="more"><a href="values.html">What I try to live by, and who inspires me →</a></p>
-      <p class="more"><a href="thinking.html">Questions I can’t let go of →</a></p>
+      <p class="more"><a href="thinking.html">Things I’m thinking about →</a></p>
     </section>
 
     <!-- Saved for later: delete "hidden" to show How I work again. -->

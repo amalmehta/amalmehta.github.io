@@ -2018,3 +2018,5 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 .watched-stars { color: var(--warm); letter-spacing: 0.05em; }
 .watched-review { margin-left: 0.4rem; font-size: 0.82rem; color: var(--accent); }
 .watched-all { font-size: 0.88rem; }
+.place-frame .trip-photos { position: absolute; top: 0.5rem; left: 0.5rem; z-index: 1; margin: 0; box-shadow: 0 4px 12px -6px rgb(0 0 0 / 0.4); }
+.place-frame.map-open .trip-photos { display: none; }

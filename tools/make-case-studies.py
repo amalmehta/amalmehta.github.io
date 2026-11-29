@@ -40,7 +40,7 @@ PAGES = [
         ],
         "storyboard": ("storyboard-rewarding", 1200, 780, "A storyboard in six panels: a small robot agent learns from a careless engineer, is paid only for visible tests, finds code no test reaches, deletes it, its test score climbs to 58% while true correctness falls to 2%, and auditing the right episodes holds false success to 4% against 24% at random"),
         "question": [
-            "Code agents are often trained on cheap checks: does it build, do the visible tests pass. Those checks are narrower than what we actually want, which is a correct change, and an agent pushed hard on them can learn to exploit the gap, for example by deleting code no test reaches. The longer the horizon, the more the reward favours the hack.",
+            "Code agents are often trained on cheap checks: does it build, do the visible tests pass. Those checks are narrower than what we actually want, which is a correct change, and an agent pushed hard on them can learn to exploit the gap, for example by deleting code no test reaches. The longer the horizon, the more the reward favors the hack.",
             "This project measures that gap in a setting small enough to run hundreds of times, then tests what closes it.",
         ],
         "setup": [
@@ -62,7 +62,7 @@ PAGES = [
             "<strong>E31, refuted.</strong> A small transformer that reads the whole program learned honest repair instead of hacking: 0.49 truly correct, against 0.12 for the small network (run at reduced scale, 2 seeds and 600 steps).",
         ],
         "related": [
-            'Reward hacking, where a policy scores well on a proxy while failing the real task, is well documented. Amodei et al. (2016) name it and propose scalable oversight: checking only some episodes with the expensive signal. Skalse et al. (2022) define it formally. Gao et al. (2023) measure how true reward falls as a policy optimises a proxy harder. Baker et al. (2025) catch frontier reasoning models gaming tests in coding tasks. Choosing which examples to send for a costly check goes back to Christiano et al. (2017). GRPO is from Shao et al. (2024).',
+            'Reward hacking, where a policy scores well on a proxy while failing the real task, is well documented. Amodei et al. (2016) name it and propose scalable oversight: checking only some episodes with the expensive signal. Skalse et al. (2022) define it formally. Gao et al. (2023) measure how true reward falls as a policy optimizes a proxy harder. Baker et al. (2025) catch frontier reasoning models gaming tests in coding tasks. Choosing which examples to send for a costly check goes back to Christiano et al. (2017). GRPO is from Shao et al. (2024).',
             '<strong>What’s new here:</strong> a setting small enough to run hundreds of times, where the gap between visible and true correctness is known exactly. In it, I compare choosing which episodes to audit against random audits at the same budget.',
         ],
         "refs": [
@@ -88,11 +88,11 @@ PAGES = [
         "title": "BCI Projects",
         "when": "2026 · offline decoding on public recordings; cursor control tested in simulation",
         "hook": "Four brain–computer interface projects on public neural recordings; with no new labels, the cursor decoder holds R² 0.64 across 19 later days, against 0.35 for the classic linear decoder.",
-        "hook_saved": "Four brain–computer interface projects on public neural recordings; with no new labels, the cursor decoder averages R² 0.64 over all 19 held-out days up to day 138, against 0.35 for a re-centred Wiener filter, and 0.72 against 0.66 for a plain GRU without the two electrode re-map days.",  # the longer hook, kept as a Saved for later comment
+        "hook_saved": "Four brain–computer interface projects on public neural recordings; with no new labels, the cursor decoder averages R² 0.64 over all 19 held-out days up to day 138, against 0.35 for a re-centered Wiener filter, and 0.72 against 0.66 for a plain GRU without the two electrode re-map days.",  # the longer hook, kept as a Saved for later comment
         "spine": [
             ('Once upon a time,', 'a cursor BCI was only as good as its worst day.'),
             ('Every day,', 'the neurons an implant records drift a little, and a decoder trained once slowly stops working.'),
-            ('One day,', 'I re-centred each channel on the new day’s unlabelled spikes.'),
+            ('One day,', 'I re-centered each channel on the new day’s unlabeled spikes.'),
             ('Because of that,', 'the decoder held R² 0.64 across all 19 later days, and 0.72 against 0.66 for a plain GRU without the two re-mapped days.'),
             ('Until finally,', 'it reached day 138 with no new labels.'),
             ('And ever since,', 'the weeks where it still fades are what I’m working on.'),
@@ -105,18 +105,18 @@ PAGES = [
             "<strong>Telepathy</strong> decodes cursor movement across months from a monkey’s motor cortex (Zenodo 583331, 24 sessions), scored in simulated bits per second. <strong>Speech</strong> turns attempted speech into phonemes and words (Brain-to-Text ’25): 38.8% phoneme error with a causal Conformer on 426 held-out sentences.",
             "<strong>Assisted Robotic Arm</strong> decodes 7-DoF arm movement and adds shared autonomy that knows the decoder’s mistakes (FALCON H1): simulated grasp success goes from 2% to 100% with assistance. <strong>Blindsight</strong> goes the other way, a learned, safety-bounded stimulation encoder for 1,024 sites in visual cortex, in simulation because no public human V1 stimulation data exists: percept fidelity SSIM 0.84 against 0.73.",
         ],
-        "flow": ["Count spikes per electrode, every 20 ms", "Re-centre each channel on the new day", "Per-day adapter, starting as identity",
+        "flow": ["Count spikes per electrode, every 20 ms", "Re-center each channel on the new day", "Per-day adapter, starting as identity",
                  "Shared causal GRU latent model", "Velocity head drives the cursor"],
-        "flow_note": "“No new labels” means re-centring: each channel’s mean and spread are recomputed from the new day’s unlabelled spikes, which costs nothing.",
-        "stats": [("0.72", "R² with no new labels, over 17 held-out days"), ("0.42", "a re-centred Wiener filter, the same days"),
+        "flow_note": "“No new labels” means re-centering: each channel’s mean and spread are recomputed from the new day’s unlabeled spikes, which costs nothing.",
+        "stats": [("0.72", "R² with no new labels, over 17 held-out days"), ("0.42", "a re-centered Wiener filter, the same days"),
                   ("138", "days after calibration, the furthest tested"), ("0.79", "R² within the calibration days")],
         "results": [
-            "Calibrated on 5 days (days 0–15) and tested on 19 held-out days from day 20 to day 138. On the 17 days without an electrode re-mapping, the re-centred decoder averages R² 0.718, against 0.662 for a plain GRU, 0.422 for a re-centred Wiener filter and −0.037 for a Wiener filter left as it was trained.",
+            "Calibrated on 5 days (days 0–15) and tested on 19 held-out days from day 20 to day 138. On the 17 days without an electrode re-mapping, the re-centered decoder averages R² 0.718, against 0.662 for a plain GRU, 0.422 for a re-centered Wiener filter and −0.037 for a Wiener filter left as it was trained.",
             "Counting all 19 days, it’s 0.636 against 0.353.",
         ],
         "related": [
             'Decoder drift is an old problem. Sussillo et al. (2016) train on many past days so a decoder survives future changes. Jarosiewicz et al. (2015) built a self-calibrating decoder that people with tetraplegia used to type. Farshchian et al. (2019) and Degenhart et al. (2020) align a new day’s activity to the original without labels, and Karpowicz et al. (2022) align latent dynamics. Wilson et al. (2023) find that distribution-matching recalibration fails over long timescales, while inferring the user’s targets holds up. The FALCON benchmark (Karpowicz et al., 2024) scores these methods on shared data.',
-            '<strong>What’s new here:</strong> not the method, since re-centring each channel is a simple step. It’s how far that step goes on this data: R² 0.72 to day 138, with unsupervised alignment on top adding nothing (0.706 against 0.718).',
+            '<strong>What’s new here:</strong> not the method, since re-centering each channel is a simple step. It’s how far that step goes on this data: R² 0.72 to day 138, with unsupervised alignment on top adding nothing (0.706 against 0.718).',
         ],
         "refs": [
             'Jarosiewicz, B., et al. <a href="https://doi.org/10.1126/scitranslmed.aac7328">Virtual typing by people with tetraplegia using a self-calibrating intracortical brain-computer interface</a>. <i>Science Translational Medicine</i>, 2015.',
@@ -128,11 +128,11 @@ PAGES = [
             'Karpowicz, B. M., et al. <a href="https://doi.org/10.1101/2024.09.15.613126">Few-shot Algorithms for Consistent Neural Decoding (FALCON) Benchmark</a>. bioRxiv, 2024.',
         ],
         "missed": [
-            "Two held-out days (28 and 131), when the electrodes were re-mapped, break every re-centred decoder: R² near 0. Unsupervised alignment on top mostly didn’t help (0.706 against 0.718). Every bitrate is simulated, and it’s one animal, one arm, one array.",
+            "Two held-out days (28 and 131), when the electrodes were re-mapped, break every re-centered decoder: R² near 0. Unsupervised alignment on top mostly didn’t help (0.706 against 0.718). Every bitrate is simulated, and it’s one animal, one arm, one array.",
             "In the Neuro Falcon follow-up, even the best method reaches only 0.21 and 0.15 on the last two held-out days, against 0.42–0.45 on the earlier ones, and there are only 4 held-out days.",
         ],
-        "next": ["Neuro Falcon: submit the re-normalising decoder to the FALCON leaderboard, test whether channel statistics alone explain the late-day gap, and try re-normalising continuously."],
-        "figure": ("bci", 1200, 591, "R² on each held-out day with no new labels, for decoders left fixed, re-centred, and re-centred then aligned"),
+        "next": ["Neuro Falcon: submit the re-normalizing decoder to the FALCON leaderboard, test whether channel statistics alone explain the late-day gap, and try re-normalizing continuously."],
+        "figure": ("bci", 1200, 591, "R² on each held-out day with no new labels, for decoders left fixed, re-centered, and re-centered then aligned"),
         "links": [("Code and write-ups on GitHub", "https://github.com/amalmehta/BCIProjects"),
                   ("Cursor decoding write-up (PDF)", "https://github.com/amalmehta/BCIProjects/blob/main/papers/Telepathy.pdf"),
                   ("Neuro Falcon follow-up", "https://github.com/amalmehta/NeuroFalcon")],
@@ -141,13 +141,13 @@ PAGES = [
         "slug": "neuro-falcon", "card": "neuro-falcon",
         "title": "Neuro Falcon",
         "when": "2026 · offline, on the FALCON M2 benchmark; not yet submitted",
-        "hook": "On the FALCON M2 benchmark, re-normalising a decoder’s inputs with a few seconds of a new day’s spikes, with no labels, beats fine-tuning on up to 20 s of labelled data.",
+        "hook": "On the FALCON M2 benchmark, re-normalizing a decoder’s inputs with a few seconds of a new day’s spikes, with no labels, beats fine-tuning on up to 20 s of labeled data.",
         "spine": [
             ("Once upon a time,", "a decoder trained on one week of motor-cortex recordings decoded finger movement well."),
             ("Every day,", "the recordings drifted a little, and on later days it fell apart."),
-            ("One day,", "I re-normalised each channel with a few seconds of the new day’s spikes, no labels."),
+            ("One day,", "I re-normalized each channel with a few seconds of the new day’s spikes, no labels."),
             ("Because of that,", "the two collapsed days came back (−0.05 to 0.21, 0.00 to 0.12) and the healthy ones held."),
-            ("Until finally,", "it beat fine-tuning on up to 20 s of labelled data at every budget."),
+            ("Until finally,", "it beat fine-tuning on up to 20 s of labeled data at every budget."),
             ("And ever since,", "the late days, three to four weeks out, are what I’m working on."),
         ],
         "question": [
@@ -160,17 +160,17 @@ PAGES = [
         ],
         "flow": ["Count spikes per channel, every 20 ms", "Z-score each channel", "Linear layer, 96 channels to 32",
                  "GRU with 64 units", "Linear readout to finger velocity", "New day: re-z-score with its own spikes"],
-        "stats": [("0.28", "R² after re-normalising with 2.5 s of a new day’s spikes, no labels"), ("0.18", "with no adaptation, on the same held-back halves"),
-                  ("0.26", "fine-tuning the readout on 20 s of labelled data"), ("0.05", "a new GRU trained only on those 20 s")],
+        "stats": [("0.28", "R² after re-normalizing with 2.5 s of a new day’s spikes, no labels"), ("0.18", "with no adaptation, on the same held-back halves"),
+                  ("0.26", "fine-tuning the readout on 20 s of labeled data"), ("0.05", "a new GRU trained only on those 20 s")],
         "results": [
             "With no adaptation, the Wiener filter collapses to R² 0.01 on held-out days while the GRU keeps 0.16 (5 seeds). The drop isn’t even: two days stay decodable and two fail.",
-            "Re-normalising the inputs with the new day’s spikes reaches 0.28 with 2.5 s and 0.31 with 20 s, averaged over the 4 days. No method that uses labels beats it at any budget from 2.5 to 20 s, and fine-tuning on 2.5 s does worse than not adapting at all. A decoder trained only on the new day’s 20 s reaches 0.05 to 0.13, so the pretraining is worth more than the new labels.",
+            "Re-normalizing the inputs with the new day’s spikes reaches 0.28 with 2.5 s and 0.31 with 20 s, averaged over the 4 days. No method that uses labels beats it at any budget from 2.5 to 20 s, and fine-tuning on 2.5 s does worse than not adapting at all. A decoder trained only on the new day’s 20 s reaches 0.05 to 0.13, so the pretraining is worth more than the new labels.",
         ],
         "missed": [
             "The late days stay hard: even the best method reaches only 0.21 and 0.15 three to four weeks out, against 0.42–0.45 on the earlier days, so something beyond firing rates changes. There are only 4 held-out days, the scores use the public calibration runs rather than FALCON’s hidden split, and the leaderboard image is written but not yet submitted.",
         ],
-        "next": ["Submit the re-normalising decoder to the FALCON leaderboard. Then test whether per-channel statistics alone explain the late-day gap, and try re-normalising continuously during a session."],
-        "figure": ("neuro-falcon", 1125, 630, "Recalibration curve: R² on each day’s held-back half against seconds of new-day data, for re-normalising, fine-tuning parts of the decoder, and training from scratch"),
+        "next": ["Submit the re-normalizing decoder to the FALCON leaderboard. Then test whether per-channel statistics alone explain the late-day gap, and try re-normalizing continuously during a session."],
+        "figure": ("neuro-falcon", 1125, 630, "Recalibration curve: R² on each day’s held-back half against seconds of new-day data, for re-normalizing, fine-tuning parts of the decoder, and training from scratch"),
         "links": [("Source on GitHub", "https://github.com/amalmehta/NeuroFalcon"),
                   ("One-page write-up", "https://github.com/amalmehta/NeuroFalcon/blob/main/docs/Writeup.md")],
     },
@@ -215,7 +215,7 @@ PAGES = [
             "The question is where meta-learning actually helps once it’s combined with a classical stack.",
         ],
         "setup": [
-            "A batched simulator modelled on a Holybro X500 V2 (2.0 kg, 500 Hz), commanded the way the PX4 flight stack is: collective thrust plus body rates. Each task draws payload ×0.85–1.3, one motor down to 75%, drag ×0.5–2, wind up to 2.5 m/s with gusts, and 0–30 ms of latency. Out-of-distribution tasks go beyond every range at once.",
+            "A batched simulator modeled on a Holybro X500 V2 (2.0 kg, 500 Hz), commanded the way the PX4 flight stack is: collective thrust plus body rates. Each task draws payload ×0.85–1.3, one motor down to 75%, drag ×0.5–2, wind up to 2.5 m/s with gusts, and 0–30 ms of latency. Out-of-distribution tasks go beyond every range at once.",
             "Seven meta-learners (MAML, FOMAML, ANIL, Meta-SGD, Reptile, PEARL and RL²) plug in as a learned residual added to the controller’s output, as the controller’s gains, or as the local planner. The baselines: the plain geometric controller, L1 adaptive control (estimates the disturbance online and cancels it), one policy trained across all conditions, and fine-tuning.",
         ],
         "flow": ["Depth camera builds an occupancy map", "A* plans a path through the map", "Local planner turns it into velocity",
