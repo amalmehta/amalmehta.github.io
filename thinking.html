@@ -93,6 +93,7 @@
         <h2>Should a general intelligence stay unsure of its goal?</h2><!-- Saved for later, the heading until 2026-11-25: Theory of AGI -->
         <p>Most definitions of general intelligence take the goal as given. In practice goals arrive second-hand: a written reward, a typed instruction, a vague spec. My claim is that general intelligence is reliably reaching the intended goal across environments, and that the way there is a world model that <a class="quiet-link" href="interests.html#math-bayes">stays uncertain</a> about the goal itself. In three small tests, with predictions written down first, an agent that kept that uncertainty gamed a proxy reward less, recovered faster when the goal moved, and asked when an instruction was ambiguous. It only helped when its uncertainty was calibrated: when the stated reward was 90% right, the cautious agent lost to the literal one.</p>
         <p class="bet"><span>Where I’d bet right now</span> Reward hacking, goal drift and ambiguous instructions are one problem: an agent too sure of its goal.</p>
+        <p class="thought-work">Work on this: <a href="project-rewarding.html">Rewarding What You Can’t Verify</a> · <a href="project-post-training.html">Post Training Lab</a></p>
         <p class="when" hidden>Added <time datetime="2026-11-15">November 15, 2026</time></p>
       </li>
       <li class="thought" id="integrative-cancer-research">
@@ -125,6 +126,7 @@
         <h2>How do we train many agents to work together over long horizons?</h2>
         <p>Most reinforcement learning still rewards one agent for what happens in the next few steps. The problems I care about look different: <span class="nowrap"><span class="swarm-plain">many agents</span><button type="button" class="swarm-egg" data-script="swarm.js" aria-label="many agents (opens a swarm reaching a shared goal)" hidden>many agents</button>,</span> some cooperating and some competing, working toward something that only pays off hours or weeks later. That’s where credit assignment breaks down (whose choice, made when, actually mattered?) and where reward hacking gets easiest, because the checks you can run are much narrower than the outcome you want. <!-- once: My work on <a href="index.html#unverifiable-rewards">rewarding long-horizon code agents</a> is one corner of this, and <a href="index.html#defensive-retraining">training agents to resist adversarial policies</a> is another. -->I want to know what it takes for a group of agents to stay honest, keep learning from each other, and still get the long job done.</p>
         <p class="bet"><span>Where I’d bet right now</span> Intermediate checkpoints and well-chosen audits will matter more than better final rewards.</p>
+        <p class="thought-work">Work on this: <a href="project-alphago.html">AlphaGo Lite</a></p>
         <p class="when" hidden>Added <time datetime="2026-10-23">October 23, 2026</time></p>
       </li>
       <li class="thought" id="tools-for-anyone">
@@ -147,6 +149,7 @@
         <h2>What can brains teach robots about learning to move?</h2>
         <p>Animals pick up new movements from a handful of tries, keep perceiving while they act, and correct themselves mid-motion. Most robot learning still leans on huge amounts of data and separate stages for seeing, planning and moving. Sensorimotor AI asks what changes if perception and action are learned together, as one loop. It’s the thread running through the Sensorimotor AI journal club at Berkeley’s Redwood Center and through my own work <a href="index.html#bci-projects">building brain–computer interfaces</a>, such as decoding hand movement from motor-cortex spikes. I want to know which of the brain’s tricks (prediction, fast feedback, learning from little) actually carry over to agents, and which are just biology.</p>
         <p class="bet"><span>Where I’d bet right now</span> Prediction and fast feedback will carry over; most of the rest is biology.</p>
+        <p class="thought-work">Work on this: <a href="project-bci.html">BCI Projects</a> · <a href="project-neuro-falcon.html">Neuro Falcon</a></p>
         <p class="when" hidden>Added <time datetime="2026-10-11">October 11, 2026</time></p>
       </li>
       <li class="thought" id="vla-and-physical-intelligence">
@@ -154,6 +157,7 @@
         <p>VLAs bring internet-scale pretraining to robot control: one model that sees, reads an instruction and outputs actions. What I keep wondering is how much of the hard part that covers (contact, balance, recovering when the world doesn’t match the plan) and how much still needs reinforcement learning, simulation and real-world experience. <a href="index.html#hybrid-robotics">Training a robot dog in simulation</a> that then hit its target about 60% of the time on hardware made that gap concrete for me.</p>
         <!-- Saved for later, cut as a repeat of the bet below: I’m curious where the two approaches meet: VLAs for breadth, RL for the last stretch of skill. -->
         <p class="bet"><span>Where I’d bet right now</span> VLAs for breadth, then RL in simulation and the real world for the last stretch of skill.</p>
+        <p class="thought-work">Work on this: <a href="project-drone.html">Drone Autonomy</a> · <a href="project-robot-soccer.html">Robot Soccer</a></p>
         <p class="when" hidden>Added <time datetime="2026-10-11">October 11, 2026</time></p>
       </li>
     </ol>

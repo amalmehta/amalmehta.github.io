@@ -1983,3 +1983,6 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 .been-name:focus-visible { outline: 2px solid var(--been); outline-offset: 2px; border-radius: 2px; }
 .pin-lit .pin-halo { opacity: 0.5; }
 .pin-lit .pin-dot { stroke: var(--text); }
+
+/* Thinking: the projects behind a question */
+.thought-work { font-size: 0.9rem; color: var(--muted); margin-top: 0.6rem; }
