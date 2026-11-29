@@ -20,7 +20,6 @@ I = "    "
 # kind, label, latitude, longitude, card id. Soonest trips and favourites first.
 PINS = [
     ("expedition", "Climbing Cerro Torre, Argentina", -49.29, -73.10, "place-cerro-torre"),
-    ("going", "Philadelphia, Pennsylvania", 39.97, -75.19, "place-philadelphia"),  # Boathouse Row
     # Saved for later, archived 2026-11-18: ("going", "Lassen Volcanic, California", 40.54, -121.56, "place-lassen"),  # Manzanita Lake
     ("going", "Chamonix, France", 45.92, 6.87, "place-chamonix"),
     ("want", "Lofoten, Norway", 67.93, 13.09, "place-lofoten"),
@@ -48,6 +47,7 @@ PINS = [
     ("been", "Washington, DC", 38.91, -77.04, "place-seattle-to-dc"),
     ("been", "Boston, Massachusetts", 42.36, -71.06, "place-boston"),
     ("been", "Death Valley, California", 36.61, -117.11, "place-death-valley"),  # Mesquite Flat dunes, November 2026
+    ("been", "Philadelphia, Pennsylvania", 39.97, -75.19, "place-philadelphia"),  # Boathouse Row, Thanksgiving 2026
     ("been", "Yosemite", 37.75, -119.53, "place-yosemite"),
     ("been", "Channel Islands", 34.0, -119.8, None),
     ("been", "Lake Tahoe", 39.10, -120.03, None),

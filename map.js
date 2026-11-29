@@ -162,6 +162,7 @@
     if (!active) return;
     active.g.classList.remove("pin-lit");
     active.ring.remove();
+    active.label.remove();
     active.btn.setAttribute("aria-pressed", "false");
     active = null;
   };
@@ -185,10 +186,17 @@
       for (const a of ["cx", "cy", "r"]) ring.setAttribute(a, dot.getAttribute(a));
       g.insertBefore(ring, dot);
       g.classList.add("pin-lit");
+      const label = document.createElementNS(NS, "text");  // the name beside the pin, on whichever side has room
+      const cx = +dot.getAttribute("cx"), cy = +dot.getAttribute("cy"), right = cx < 900;
+      label.setAttribute("class", "pin-lit-label");
+      label.setAttribute("x", cx + (right ? 16 : -16)); label.setAttribute("y", cy + 6);
+      label.setAttribute("text-anchor", right ? "start" : "end");
+      label.textContent = name;
+      g.appendChild(label);
       const top = g.closest("a") || g;
       top.parentNode.appendChild(top);  // on top of its neighbours
       btn.setAttribute("aria-pressed", "true");
-      active = { g, ring, btn };
+      active = { g, ring, btn, label };
       const box = map.getBoundingClientRect();
       if (box.top < 0 || box.bottom > innerHeight) map.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
       timer = setTimeout(clear, 6000);

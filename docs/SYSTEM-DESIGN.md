@@ -55,7 +55,7 @@ All in the repo. Nothing is stored or collected on the site: no analytics, cooki
 ## Key decisions
 
 - **Plain HTML over a framework or site generator.** One page with eleven cards doesn't need one, and anyone can edit it. The cost is that repeated card markup is copied by hand.
-- **No code links for private projects.** Most projects are in private repos, so their cards have a write-up and screenshot only. Neural Signal ML and Post Training Lab link to their public repos, AlphaGo Lite to its in-browser demo and Sports Pred to its live site.
+- **No code links for private projects.** Most projects are in private repos, so their cards have a write-up and screenshot only. Neural Signal ML and Post-Training Lab link to their public repos, AlphaGo Lite to its in-browser demo and Sports Pred to its live site.
 - **Plain-language project descriptions.** Each card says what the project does and why it's interesting before naming techniques; the techniques go in the small tags line.
 - **Resume built from source.** The resume PDF is built from LaTeX in `resume/`, so it can be edited and rebuilt in one step. It lists email, LinkedIn and this site, and no phone number.
 - **Link preview.** Open Graph tags and a 1200×630 image per page: `images/og.png` for the profile (a render of the intro) and `og-interests.png`, `og-travel.png`, `og-thinking.png` and `og-values.png` for the other pages, each captured from the top of its page with headless Chrome in light mode with the sticky header hidden. They give a title, summary and image when a link is pasted into email, Slack or an applicant tracker. Recapture one when the top of its page changes.

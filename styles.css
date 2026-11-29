@@ -1981,8 +1981,9 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 .been-name { all: unset; cursor: pointer; border-bottom: 1px dotted color-mix(in srgb, var(--been) 70%, transparent); }
 .been-name:hover, .been-name[aria-pressed="true"] { color: var(--text); border-bottom-style: solid; }
 .been-name:focus-visible { outline: 2px solid var(--been); outline-offset: 2px; border-radius: 2px; }
-.pin-lit .pin-halo { opacity: 0.5; }
-.pin-lit .pin-dot { stroke: var(--text); }
+.pin-lit .pin-halo { opacity: 0.5; transform: scale(1.9); transform-box: fill-box; transform-origin: center; }
+.pin-lit .pin-dot { stroke: var(--text); transform: scale(1.4); transform-box: fill-box; transform-origin: center; }
+.pin-lit-label { font: 600 17px var(--sans); fill: var(--text); stroke: var(--surface); stroke-width: 5px; paint-order: stroke; stroke-linejoin: round; pointer-events: none; }
 
 /* Thinking: the projects behind a question */
 .thought-work { font-size: 0.9rem; color: var(--muted); margin-top: 0.6rem; }

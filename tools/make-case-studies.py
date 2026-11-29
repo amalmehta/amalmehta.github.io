@@ -271,7 +271,7 @@ PAGES = [
     },
     {
         "slug": "post-training", "card": "post-training-lab",
-        "title": "Post Training Lab",
+        "title": "Post-Training Lab",
         "when": "2026 · toy maze, 3 seeds",
         "hook": "A 59k-parameter transformer learns a maze by SFT, then GRPO and DPO lift held-out success from 70% to 80% and 81% over 3 seeds.",
         "question": [

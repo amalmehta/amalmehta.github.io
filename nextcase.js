@@ -11,7 +11,7 @@
     ["project-drone.html", "Drone Autonomy", "A simulated quadrotor that maps unknown rooms, plans with A* and adapts to wind and worn motors.", "images/case/drone.webp"],
     ["project-robot-soccer.html", "Robot Soccer", "One RL policy walks a Unitree Go1 to a ball and kicks it at a target, trained only in simulation.", "images/robot-soccer.svg"],
     ["project-alphago.html", "AlphaGo Lite", "A 9×9 Go engine that taught itself by self-play on one laptop.", "images/case/alphago.webp"],
-    ["project-post-training.html", "Post Training Lab", "A small transformer learns a maze by SFT, then GRPO and DPO lift held-out success.", "images/case/post-training.webp"],
+    ["project-post-training.html", "Post-Training Lab", "A small transformer learns a maze by SFT, then GRPO and DPO lift held-out success.", "images/case/post-training.webp"],
   ];
   // follow the page's own "next →" link, so the card and the links below the story agree
   const nextLink = [...document.querySelectorAll(".case-nav a")].find(a => a.textContent.trim().endsWith("→"));
