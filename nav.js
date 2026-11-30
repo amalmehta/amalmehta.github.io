@@ -214,6 +214,9 @@
     sky.style.setProperty("--sky-lift", (Math.sin(Math.PI * t)).toFixed(3));
     sky.dataset.phase = phase;
     sky.classList.toggle("moon", !day);
+    // Evening paper (2026-11-30): after sunset the page's paper warms and dims a shade, like lamplight
+    document.documentElement.toggleAttribute("data-evening", !day || phase === "dusk");
+    requestAnimationFrame(() => document.documentElement.classList.add("paper-live"));  // later changes fade slowly
     // The tab icon follows the same sky: a sun by day, a low orange sun at dawn and dusk, the moon at night.
     // (Browsers that only show the PNG icon keep the plain monogram.)
     if (icon) {
@@ -257,4 +260,52 @@
     credits.classList.replace("roll-wait", "roll-play");
   }, { threshold: 1 });
   io.observe(credits);
+})();
+
+// Every page's header: pointing at (or focusing) "Evolving site · updated …" shows a small card with the most
+// recent change, in its own words, from the What changed page. Fetched once, the first time it's wanted.
+(() => {
+  const status = document.querySelector(".nav-status");
+  const brand = status && status.closest(".nav-brand");
+  if (!brand) return;
+  const card = document.createElement("span");
+  card.className = "latest-change";
+  card.setAttribute("aria-hidden", "true");
+  brand.appendChild(card);
+  let loaded = null;
+  const load = () => loaded ||= fetch(new URL(status.getAttribute("href"), location.href))
+    .then(r => (r.ok ? r.text() : Promise.reject()))
+    .then(html => {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const day = doc.querySelector(".change-day");
+      const when = day?.querySelector("time")?.textContent.replace(/, \d{4}$/, "") || "";
+      const line = day?.querySelector("ul li")?.textContent.trim() || "";
+      if (!line) return Promise.reject();
+      card.innerHTML = '<span class="lc-when"></span><span class="lc-line"></span>';
+      card.querySelector(".lc-when").textContent = `Latest · ${when}`;
+      card.querySelector(".lc-line").textContent = line;
+    });
+  const show = () => load().then(() => card.classList.add("on"), () => {});
+  const hide = () => card.classList.remove("on");
+  status.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") show(); });
+  status.addEventListener("pointerleave", hide);
+  status.addEventListener("focus", show);
+  status.addEventListener("blur", hide);
+})();
+
+// Every page: a click lets a single faint ink ring spread and fade from where you pressed, like a drop in still
+// water. Nothing else happens; with reduced motion there's none.
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+    const ring = document.createElement("span");
+    ring.className = "ink-ripple";
+    ring.setAttribute("aria-hidden", "true");
+    ring.style.left = `${e.clientX}px`;
+    ring.style.top = `${e.clientY}px`;
+    document.body.appendChild(ring);
+    ring.addEventListener("animationend", () => ring.remove(), { once: true });
+    setTimeout(() => ring.remove(), 4000);  // a backstop
+  }, { passive: true });
 })();

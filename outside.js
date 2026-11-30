@@ -2,7 +2,8 @@
 //   Open to: a small light beside each line switches on, one after another, as the list scrolls into view,
 //     then glows softly.
 //   Outside work: "Kilimanjaro" and "past 130 feet" carry a small gauge that appears while you hover (or tap)
-//     them: a climb profile rising to the 5,895 m summit, and a depth gauge sinking past 40 m.
+//     them: a climb profile rising to the 5,895 m summit, and a depth gauge sinking past 40 m. "Cerro Torre"
+//     shows its needle while you point at it: a steep profile rising to 3,128 m, its ice mushroom on top.
 // Decoration only (hidden from screen readers). With reduced motion the lights are simply on and the gauges
 // appear finished.
 (() => {
@@ -62,6 +63,13 @@
     el("path", { class: "gauge-line", d: "M4,43 L16,39 L24,40 L34,31 L42,27 L48,28 L56,18 L62,12 L66,9 L70,5", pathLength: 1 }, svg);
     el("circle", { class: "gauge-dot", cx: 70, cy: 5, r: 2.2 }, svg);
     const t = el("text", { x: 4, y: 12, class: "gauge-text" }, svg); t.textContent = "5,895 m";
+  });
+  gauge(wrapText("Cerro Torre", "needle"), svg => {
+    el("path", { class: "gauge-ground", d: "M2,44 H78" }, svg);
+    el("path", { class: "gauge-rock", d: "M14,44 L26,38 L32,30 L35,18 L37,9 L39,6 L41,6 L43,10 L45,20 L49,31 L58,39 L70,44 Z" }, svg);
+    el("path", { class: "gauge-line", d: "M14,44 L26,38 L32,30 L35,18 L37,9 L39,6", pathLength: 1 }, svg);
+    el("ellipse", { class: "gauge-ice", cx: 40, cy: 5.2, rx: 3.6, ry: 2.2 }, svg);
+    const t = el("text", { x: 50, y: 12, class: "gauge-text" }, svg); t.textContent = "3,128 m";
   });
   gauge(wrapText("past 130 feet", "dive"), svg => {
     el("path", { class: "gauge-ground", d: "M2,6 H78" }, svg);

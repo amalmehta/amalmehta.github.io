@@ -26,6 +26,7 @@ BEHIND = {
 PAGES = [
     {
         "slug": "rewarding", "card": "unverifiable-rewards",
+        "ink": "2%",  # circled in ink in the opening line (case.js)
         "title": "Rewarding What You Can’t Verify",
         "when": "2026 · 50 experiments, each predicted first · toy scale, on a laptop",
         "hook": "A small network trained only on visible tests learns to delete untested code until real correctness falls to 2%.",
@@ -85,6 +86,7 @@ PAGES = [
     },
     {
         "slug": "bci", "card": "bci-projects",
+        "ink": "R² 0.64",  # circled in ink in the opening line (case.js)
         "title": "BCI Projects",
         "when": "2026 · offline decoding on public recordings; cursor control tested in simulation",
         "hook": "Four brain–computer interface projects on public neural recordings; with no new labels, the cursor decoder holds R² 0.64 across 19 later days, against 0.35 for the classic linear decoder.",
@@ -139,6 +141,7 @@ PAGES = [
     },
     {
         "slug": "neuro-falcon", "card": "neuro-falcon",
+        "ink": "a few seconds",  # circled in ink in the opening line (case.js)
         "title": "Neuro Falcon",
         "when": "2026 · offline, on the FALCON M2 benchmark; not yet submitted",
         "hook": "On the FALCON M2 benchmark, re-normalizing a decoder’s inputs with a few seconds of a new day’s spikes, with no labels, beats fine-tuning on up to 20 s of labeled data.",
@@ -176,6 +179,7 @@ PAGES = [
     },
     {
         "slug": "replicate-sota", "card": "replicate-sota",
+        "ink": "3.8×10⁻⁵",  # circled in ink in the opening line (case.js)
         "title": "Replicate SOTA",
         "when": "2026 · Qwen3.5-0.8B, CPU, 3 seeds",
         "hook": "Qwen3.5-0.8B rebuilt from scratch matches the official model at every position on 8 test prompts; the largest score gap is 3.8×10⁻⁵.",
@@ -205,6 +209,7 @@ PAGES = [
     },
     {
         "slug": "drone", "card": "drone-autonomy",
+        "ink": "roughly halves",  # circled in ink in the opening line (case.js)
         # The key figure opens the project's own flight simulator in place (simicon.js)
         "scripts": ["simicon.js"], "figure_attrs": ' data-embed="/DroneAutonomy/" data-icon="drone" data-label="Fly the drone simulator here"',
         "title": "Drone Autonomy",
@@ -238,6 +243,7 @@ PAGES = [
     },
     {
         "slug": "alphago", "card": "alphago-lite",
+        "ink": "32 wins in 40 games",  # circled in ink in the opening line (case.js)
         "title": "AlphaGo Lite",
         "when": "2026 · 9×9 Go, one laptop CPU",
         "hook": "A 9×9 Go engine that taught itself by self-play on one laptop CPU, going from 0 to 32 wins in 40 games against GNU Go’s weakest level.",
@@ -271,6 +277,7 @@ PAGES = [
     },
     {
         "slug": "post-training", "card": "post-training-lab",
+        "ink": "80% and 81%",  # circled in ink in the opening line (case.js)
         "title": "Post-Training Lab",
         "when": "2026 · toy maze, 3 seeds",
         "hook": "A 59k-parameter transformer learns a maze by SFT, then GRPO and DPO lift held-out success from 70% to 80% and 81% over 3 seeds.",
@@ -299,6 +306,7 @@ PAGES = [
     },
     {
         "slug": "robot-soccer", "card": "hybrid-robotics",
+        "ink": "about 60%",  # circled in ink in the opening line (case.js)
         # The key figure opens the 3D soccer world in place (simicon.js, soccer.js)
         "scripts": ["simicon.js", "soccer.js"], "figure_attrs": ' data-sim="soccer"',
         "title": "Robot Soccer",
@@ -343,6 +351,7 @@ def page(p, i):
     q = BEHIND.get(p["slug"])
     behind = f'\n      <p class="case-behind">The question behind it: <a href="thinking.html#{q[0]}">{e(q[1])} →</a></p>' if q else ""
     extra_scripts = "".join(f'  <script src="{js}" defer></script>\n' for js in p.get("scripts", []))
+    ink_attr = f' data-ink="{e(p["ink"])}"' if p.get("ink") and p["ink"] in p["hook"] else ""
     hook_saved = f'<!-- Saved for later, until 2026-11-26: {p["hook_saved"]} -->' if p.get("hook_saved") else ""
     name, w, h, alt = p["figure"]
     if name.endswith(".svg"):  # a drawing already on the site: no AVIF/WebP variants needed
@@ -400,6 +409,7 @@ def page(p, i):
   <meta name="twitter:image:alt" content="{e(p["title"])}: the deep dive, from the question to what didn’t work">
   <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="paper.js"></script>
   <link rel="stylesheet" href="styles.css">
   <script src="email.js" defer></script>
   <script src="updated.js" defer></script>
@@ -433,7 +443,7 @@ def page(p, i):
     <header class="page-head">
       <p class="card-when">{e(p["when"])}</p>
       <h1>{e(p["title"])}</h1>
-      <p class="case-hook">{e(p["hook"])}</p>{hook_saved}{behind}
+      <p class="case-hook"{ink_attr}>{e(p["hook"])}</p>{hook_saved}{behind}
       <p class="links">{links}</p>
     </header>
 {spine}

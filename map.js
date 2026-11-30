@@ -203,3 +203,16 @@
     });
   }
 })();
+
+// Travel: pointing at a place's drawing gently lights its pin on the map above (the pins already preview their
+// drawings; this is the other direction). Mouse and pen only; nothing moves on its own.
+(() => {
+  const map = document.querySelector(".travel-map svg");
+  if (!map) return;
+  for (const fig of document.querySelectorAll('figure.photo[id^="place-"]')) {
+    const pin = map.querySelector(`a[href="#${fig.id}"] .pin`);
+    if (!pin) continue;
+    fig.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") pin.classList.add("pin-lit"); });
+    fig.addEventListener("pointerleave", () => pin.classList.remove("pin-lit"));
+  }
+})();

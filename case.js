@@ -25,3 +25,32 @@
   addEventListener("resize", queue);
   update();
 })();
+
+// Case studies, the opening line: its key phrase (data-ink, set in tools/make-case-studies.py) is circled by
+// hand in ink once, shortly after the page opens, the same circle the Featured cards on the profile have.
+(() => {
+  const hook = document.querySelector(".case .case-hook[data-ink]");
+  const phrase = hook && hook.dataset.ink;
+  if (!phrase) return;
+  const walker = document.createTreeWalker(hook, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const at = node.data.indexOf(phrase);
+    if (at < 0) continue;
+    const range = document.createRange();
+    range.setStart(node, at); range.setEnd(node, at + phrase.length);
+    const mark = document.createElement("span");
+    mark.className = "ink-mark";
+    range.surroundContents(mark);
+    const NS = "http://www.w3.org/2000/svg";
+    const ring = document.createElementNS(NS, "svg");
+    ring.setAttribute("class", "ink-ring"); ring.setAttribute("viewBox", "0 0 100 40");
+    ring.setAttribute("preserveAspectRatio", "none"); ring.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(NS, "path");
+    path.setAttribute("d", "M62,5 C26,0 3,9 4,21 C5,35 64,40 92,27 C104,18 84,3 44,7");
+    path.setAttribute("pathLength", "1");
+    ring.appendChild(path);
+    mark.appendChild(ring);
+    setTimeout(() => hook.classList.add("inked"), 700);
+    break;
+  }
+})();
