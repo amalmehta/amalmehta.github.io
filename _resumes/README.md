@@ -11,6 +11,14 @@ sh _resumes/build.sh apple    # just one
 
 Each must stay one page; the build prints the page count.
 
+## Each resume improves on the last
+
+The loop, every time:
+
+1. **Read [`RULES.md`](RULES.md)** before tailoring. It holds every lesson so far, dated, with the newest in its log.
+2. **Build, then check:** `python3 _resumes/check.py companies/<company>` must pass. It checks one page, PhysicsAI second and fullest, a calm headline, every number sourced in [`facts.json`](facts.json), every skill on the site's Skills, no target company named inside, and the cover note's voice. `--all` shows how older resumes have drifted; `--downloads` checks the copies in `~/Downloads/resumes/`.
+3. **Learn:** after any feedback or fix, add the lesson to `RULES.md`. If a script can check it, add the check to `check.py`. If it applies to every resume, fix `general/` too.
+
 ## General
 
 For any applied scientist, research engineer or ML engineer role: [`general/`](general/)

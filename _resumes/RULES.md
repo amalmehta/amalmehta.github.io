@@ -1,0 +1,59 @@
+# Resume rules
+
+The living rulebook for every resume and cover note in `_resumes/` and `resume/`. It's how each resume gets better than the last:
+
+1. **Before** tailoring, read this file.
+2. **After** building, run `python3 _resumes/check.py <folder>`. It must pass.
+3. **After** any feedback or fix, add the lesson here, dated. If a script can check it, add the check to `check.py` too. If it applies to every resume, fix `general/` as well.
+
+`check.py --all` runs every check on every resume, so older ones show where they've drifted. Rules marked **[checked]** are enforced by `check.py`; the rest are for judgment.
+
+## Shape
+
+- **One page.** [checked] Trim in this order: the least relevant bullet, small publications folded into a bullet, then shorter wording. Never shrink the type below the readability pass (10.2 pt on 12.2 pt). *(2026-11-25, "this is tough to read")*
+- **PhysicsAI is the second role and the fullest.** [checked] Independent research comes first, PhysicsAI right after with 4 bullets, every other role 3 or fewer. Never move another role above it to tailor; reword and choose bullets instead. *(2026-11-24, Embo feedback)*
+- **A calm headline of one or two sentences.** [checked] No intense pitch. If the second line holds only a word or two, either cut words or use the line for something true and useful (e.g. the honest scale of the work). *(2026-11-24; widow fix 2026-11-30)*
+- **Short bullets.** About two lines at most, a few numbers each.
+
+## Truth
+
+- **Every number has a source.** [checked] Each number in a bullet must be in `facts.json` with where it comes from (a site page or the project's repo). A new number goes into `facts.json` before it goes into a resume. *(2026-11-30)*
+- **Every skill is real.** [checked] Each skill in Technical Skills must appear in the site's Skills (`index.html`), which was checked against the project code on 2026-11-26, or in `facts.json`'s `extra_skills` with a reason. *(2026-11-26: stable-baselines3 cut, no recent use)*
+- **No claims past the evidence.** Don't claim post-training, fine-tuning, agent systems or eval harnesses beyond what the projects show. Stanford is graduate coursework, with no degree or certificate implied. Name the work's scale honestly (small, controlled runs) instead of hiding it.
+
+## Fitting the role
+
+- **Read the posting on the company's own site.** Recruiters' titles map loosely (Tom's "Research / RL Environments" was Fleet's *Applied Research Scientist* and Halluminate's *Environment Engineer*). If a company has several matching roles, pick the one that fits the work, and flag a weak fit (Halluminate's *Applied AI Researcher* wanted 4+ years in finance). *(2026-11-30)*
+- **Flag what the posting says that you can't meet**, such as years required ("8+ years"), in the chat. Don't hide it, and don't apologize for it on the page. *(2026-11-30)*
+- **Don't open recruiters' file-sharing links** (SharePoint, Drive folders from outreach); use the company's public posting. *(2026-11-30)*
+- **Use the posting's words only where the work truly matches**: e.g. "graders" for Halluminate's grading, "supervision, preference and RL data" for Fleet. *(2026-11-30)*
+
+## One resume for several companies
+
+- **Name it plainly.** The downloaded file is `Amal_Mehta_Resume.pdf`, never a name with company names, so one company doesn't see the other in the attachment. [checked] *(2026-11-19 naming rule; 2026-11-30 two-company case)*
+- **No company names inside it** except where you worked. [checked: no target company names in the resume]
+
+## Cover notes and letters
+
+- **Your voice.** [checked] Short, plain sentences; numbers stated outright; events in order. Open with "Hi <team or name>,", never "Dear". End with "Thanks," and "Amal". No disclaimers about gaps, no polished phrases ("passionate", "What I'd bring", "a score that lied"). *(2026-11-25)*
+- **120–180 words** for a cover note to a company. [checked] A reply to a recruiter can be shorter.
+- **When a PDF is wanted,** build `cover-letter.tex` with tectonic and copy it as `Cover_Letter.pdf`.
+
+## Files
+
+- **Downloads:** `~/Downloads/resumes/<Company>_<Role_Title>/` holding `Amal_Mehta_Resume.pdf`, `Amal_Mehta_Resume.docx`, `Cover_Note.md` (and `Cover_Letter.pdf` if made). Underscores, no hyphens. [checked] *(2026-11-19)*
+- **Repo:** `_resumes/companies/<company>/` holding `amal-mehta-resume.tex/.pdf/.docx` and `cover-note.md`, plus a row in `README.md`.
+- **Cuts** go into `% Saved for later` comments, never deleted.
+
+## Lessons log
+
+Newest first. Each run that teaches something adds a line here.
+
+- 2026-11-30 · The loop's first run: the Downloads copies for Lute and Fleet had drifted to long, company-named files; renamed to `Amal_Mehta_Resume`, and `check.py --downloads` now catches it. `--all` showed older resumes still listing stable-baselines3 and invented skill phrases, older cover notes without the "Hi … Thanks, Amal" form, and four three-sentence headlines.
+- 2026-11-30 · Fleet + Halluminate: a recruiter's two roles needed one CV. The first version used a company-specific file name; switched to the plain name. The headline left a one-word second line; filled it with the honest scale of the work instead of squeezing.
+- 2026-11-30 · Fleet: trimming to one page took three passes. Cutting whole low-relevance bullets first (BCI, a publications line) was faster than rewording.
+- 2026-11-26 · Skills audited against the project code: stable-baselines3 removed everywhere; skills must stay a subset of the site's.
+- 2026-11-25 · Cover letters: "Hi", never "Dear"; no over-explaining.
+- 2026-11-25 · Readability pass on the general resume (10.2 pt type, shorter bullets).
+- 2026-11-24 · PhysicsAI always second and fullest; calm headline.
+- 2026-11-19 · Downloads naming: plain `Amal_Mehta_Resume` files in a folder per role.
