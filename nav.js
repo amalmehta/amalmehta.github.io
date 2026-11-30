@@ -227,6 +227,24 @@
   setInterval(place, 60000);
 })();
 
+// Every page, calm (2026-11-30): every longer CSS animation and transition (anything over 0.4 s: reveals,
+// drawings, glows) runs at 0.6x speed, so motion settles in rather than snaps. Quick hover feedback stays quick.
+(() => {
+  if (!document.getAnimations) return;
+  const soften = e => {
+    const el = e.target;
+    if (!el || !el.getAnimations) return;
+    if (el.closest && el.closest(".chaos-loader, .zoom-layer")) return;  // timed by their scripts, which remove them on schedule
+    for (const a of el.getAnimations({ subtree: true })) {
+      if (a.playbackRate !== 1 || !("animationName" in a || "transitionProperty" in a)) continue;
+      const d = a.effect && a.effect.getTiming().duration;
+      if (typeof d === "number" && d > 400) a.playbackRate = 0.6;
+    }
+  };
+  addEventListener("animationstart", soften, true);
+  addEventListener("transitionrun", soften, true);
+})();
+
 // Every page's footer: "Written and directed by · Amal Mehta" rises into place like a film's end credits, the
 // first time the footer comes into view. Without JavaScript, or with reduced motion, it's simply there.
 (() => {

@@ -2020,3 +2020,36 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 .watched-all { font-size: 0.88rem; }
 .place-frame .trip-photos { position: absolute; top: 0.5rem; left: 0.5rem; z-index: 1; margin: 0; box-shadow: 0 4px 12px -6px rgb(0 0 0 / 0.4); }
 .place-frame.map-open .trip-photos { display: none; }
+
+/* Calm (2026-11-30): nothing loops on its own. Each of these used to pulse, glow, drift or ski forever; now it
+   rests, and plays only while you point at it (or the part of the page it belongs to). */
+.pin-pulse { animation: none; opacity: 0; }
+a:hover > .pin .pin-pulse, .pin:hover .pin-pulse { opacity: 1; animation: pin-pulse 2.4s ease-out infinite; }
+.trip-countdown { animation: none; }
+.status-dot:not(.open)::after { animation: none; opacity: 0; }
+.status-chip:hover .status-dot:not(.open)::after { opacity: 1; animation: now-breathe 2.6s ease-out infinite; }
+.try-badge::before { animation: none; }
+.try-badge:hover::before, .project:hover .try-badge::before { animation: live-breathe 2.6s ease-in-out infinite; }
+.lights-on .open-light { animation: none; }
+#open-to .inspo-item:hover .open-light { animation: open-glow 3.2s ease-in-out infinite; }
+.next-case.risen .next-thumb img { animation: none; }
+.next-card:hover .next-thumb img { animation: next-drift 14s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: no-preference) {
+  #grateful-for:not(:hover) .g-star, #grateful-for:not(:hover) .g-fly,
+  #grateful-for:not(:hover) .inspo-item.lit::before, #grateful-for:not(:hover) .inspo-item.lit::after { animation-play-state: paused; }
+}
+.skier { animation-play-state: paused; }
+.slope:hover .skier { animation-play-state: running; }
+
+/* Calm (2026-11-30): slower, softer motion. Sections fade in without rising, and pages cross-fade slowly.
+   (nav.js also runs every longer animation and transition at 0.6x speed.) */
+.section.reveal { transform: none; transition: opacity 1.4s ease; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.7s; animation-timing-function: ease-in-out; }
+
+/* Calm (2026-11-30): more room to breathe. More space between sections and lines, prose kept to a comfortable
+   measure, and quieter tag chips, so each screen holds less at once. */
+body { line-height: 1.8; }
+.section { padding-top: 7rem; padding-bottom: 3.4rem; }
+.role p, .project-text p, .case-part p, .writing p { max-width: 66ch; }
+.role, .project { margin-bottom: 3.8rem; }
+.chip { background: color-mix(in srgb, var(--accent-soft) 70%, transparent); color: color-mix(in srgb, var(--accent) 80%, var(--muted)); }

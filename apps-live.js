@@ -1,5 +1,5 @@
-// Home, Apps you can use: a small live glimpse in the corner of three app screenshots, playing only while the
-// card is on screen.
+// Home, Apps you can use: a small live glimpse in the corner of the app screenshots. It rests on a still frame
+// and plays only while you point at the screenshot (until 2026-11-30 it played whenever the card was on screen).
 //   LLM Understander: a tiny model training, its loss curve falling step by step, then starting again.
 //   RamClean: a memory bar filling app by app, then one idle app is quit and the memory comes back.
 //   Messaging Graph: a little web of people; one drifts away from you, its line thinning, then reconnects.
@@ -133,9 +133,13 @@
   function lerp(a, b, t) { return a + (b - a) * t; }
 
   if (!players.length) return;
-  if (reduce || !("IntersectionObserver" in window)) { for (const p of players) p.frame(5.5); return; }
-  const io = new IntersectionObserver(es => { for (const e of es) { const p = players.find(q => q.svg.closest(".app-shot") === e.target); if (p) p.on = e.isIntersecting; } run(); }, { threshold: 0.3 });
-  for (const p of players) { io.observe(p.svg.closest(".app-shot")); p.frame(0.01); }
+  for (const p of players) p.frame(5.5);  // a still frame until someone points at it
+  if (reduce) return;
+  for (const p of players) {
+    const shot = p.svg.closest(".app-shot");
+    shot.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { p.on = true; run(); } });
+    shot.addEventListener("pointerleave", () => { p.on = false; });
+  }
   let raf = 0, last = 0;
   const tick = now => {
     raf = 0;

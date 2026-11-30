@@ -8,6 +8,8 @@
 //   4 De Jong attractor         one point, two equations, 160,000 steps
 //   5 Reward landscape          an agent climbing by gradient ascent
 //   6 Neural decoding           32 simulated neurons decoded into four reaches
+//   7 Ensō                       one brush stroke, a circle left open (the one that plays since 2026-11-30)
+// A scene may set its own draw, hold and fade times (ms); the ensō takes its time.
 (() => {
   const root = document.documentElement;
   const params = new URLSearchParams(location.search);
@@ -287,6 +289,44 @@
         }
       };
     } },
+    // 7. Ensō: one brush stroke, a circle left a little open. The brush lands heavy at the lower left, sweeps up
+    //    over the top and round, thinning as it goes, and lifts dry and broken just short of where it began.
+    { caption: "Ensō", draw: 2800, hold: 900, fade: 1000, make(g, W, H, ink) {
+      let seed = 7;
+      const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+      const R = Math.min(W, H) * 0.2, cx = W / 2, cy = H * 0.45;
+      const N = 520, a0 = Math.PI * 0.72, sweep = Math.PI * 1.86;
+      const stamps = [];
+      for (let i = 0; i < N; i++) {
+        const t = i / (N - 1), a = a0 + t * sweep;
+        const r = R * (1 + 0.018 * Math.sin(5.3 * t + 0.4) + 0.008 * Math.sin(17 * t));
+        const land = Math.min(1, t / 0.05);                       // the brush settling as it lands
+        const w = R * 0.15 * (0.5 + 0.55 * (1 - t) ** 0.8) * (0.55 + 0.45 * land) * (1 + 0.1 * Math.sin(29 * t));
+        const dry = t < 0.74 ? 0 : (t - 0.74) / 0.26;              // 0 wet → 1 bone dry
+        const bristles = Array.from({ length: 9 }, () => rnd());
+        stamps.push({ x: cx + r * Math.cos(a), y: cy + r * Math.sin(a), nx: Math.cos(a), ny: Math.sin(a), w, dry, bristles });
+      }
+      return (k) => {
+        g.clearRect(0, 0, W, H);
+        g.fillStyle = ink.text;
+        const upto = Math.floor(N * k);
+        for (let i = 0; i < upto; i++) {
+          const s = stamps[i];
+          if (s.dry === 0) {
+            g.globalAlpha = 0.86;
+            g.beginPath(); g.arc(s.x, s.y, s.w / 2, 0, 6.2832); g.fill();
+          } else {                                                  // dry brush: separate bristles, some skipping
+            g.globalAlpha = 0.8 - 0.35 * s.dry;
+            s.bristles.forEach((b, j) => {
+              if (b < s.dry * 0.85) return;
+              const o = (j / 8 - 0.5) * s.w;
+              g.beginPath(); g.arc(s.x + s.nx * o, s.y + s.ny * o, s.w * 0.07, 0, 6.2832); g.fill();
+            });
+          }
+        }
+        g.globalAlpha = 1;
+      };
+    } },
   ];
 
   const play = () => {
@@ -315,7 +355,8 @@
     const t = performance.now(), draw = scene.make(g, W, H, ink);
     if (still) { draw(1); root.dataset.chaosMs = String(Math.round(performance.now() - t)); return; }
 
-    const DRAW = 1900, HOLD = 300, FADE = 500, ease = (k) => 1 - (1 - k) ** 1.6;
+    const DRAW = scene.draw || 1900, HOLD = scene.hold || 300, FADE = scene.fade || 500, ease = (k) => 1 - (1 - k) ** 1.6;
+    if (scene.fade) veil.style.transitionDuration = `${FADE}ms`;
     let t0 = 0, finished = false;
     const events = ["pointerdown", "keydown", "wheel", "touchstart"];
     const finish = () => {
