@@ -549,6 +549,8 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .writing .when { margin: 0; font-size: 0.85rem; }
 .writing .when.written { color: var(--warm); }
 .writing .when.posted { color: var(--accent); }
+.writing-list { margin: 0 0 0.6rem; padding-left: 1.2rem; }
+.writing-list li { margin: 0 0 0.25rem; }
 .writing-photo { margin: 1rem 0 0.4rem; }
 /* ride.js: the Seattle-to-DC line that stays in view while you read A hard day, with a bike that rides along it */
 .ride-bar { position: sticky; top: 3.55rem; z-index: 2; display: flex; align-items: center; gap: 0.6rem; margin: 0.9rem 0 1.1rem; padding: 0.45rem 0.2rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em; color: var(--muted); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); }
