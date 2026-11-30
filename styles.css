@@ -1778,6 +1778,9 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 .gauge-text { font: 600 8px/1 var(--sans); fill: var(--text); }
 .gauge-text.small { font-size: 7px; fill: var(--muted); }
 .gauge-bubble { fill: none; stroke: var(--accent); stroke-width: 0.8; opacity: 0; }
+.gauge-rock { fill: color-mix(in srgb, var(--muted) 18%, transparent); }
+.gauge-ice { fill: #eef4fa; stroke: var(--muted); stroke-width: 0.6; opacity: 0; }
+.gauge-on .gauge-ice { opacity: 1; transition: opacity 0.4s ease 0.9s; }
 .gauge-on .gauge-bubble { animation: gauge-bubble 1.6s ease-out 0.4s infinite; }
 @keyframes gauge-bubble { 0% { opacity: 0.8; translate: 0 6px; } 100% { opacity: 0; translate: 0 -8px; } }
 @media (prefers-reduced-motion: reduce) { .gauge-on .gauge-line, .gauge-on .gauge-dot, .gauge-dive.gauge-on .gauge-dot.sink { transition: none; } .gauge-on .gauge-bubble { animation: none; } }
@@ -1983,6 +1986,7 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 .been-name:focus-visible { outline: 2px solid var(--been); outline-offset: 2px; border-radius: 2px; }
 .pin-lit .pin-halo { opacity: 0.5; transform: scale(1.9); transform-box: fill-box; transform-origin: center; }
 .pin-lit .pin-dot { stroke: var(--text); transform: scale(1.4); transform-box: fill-box; transform-origin: center; }
+.travel-map .pin .pin-halo, .travel-map .pin .pin-dot { transition: transform 0.6s ease, opacity 0.6s ease, stroke 0.6s ease; }  /* a place's drawing lights its pin slowly (map.js) */
 .pin-lit-label { font: 600 17px var(--sans); fill: var(--text); stroke: var(--surface); stroke-width: 5px; paint-order: stroke; stroke-linejoin: round; pointer-events: none; }
 
 /* Thinking: the projects behind a question */
@@ -2053,3 +2057,7 @@ body { line-height: 1.8; }
 .role p, .project-text p, .case-part p, .writing p { max-width: 66ch; }
 .role, .project { margin-bottom: 3.8rem; }
 .chip { background: color-mix(in srgb, var(--accent-soft) 70%, transparent); color: color-mix(in srgb, var(--accent) 80%, var(--muted)); }
+
+/* Home footer (enso.js): a small ensō above the credits, drawn once, closing the visit */
+.enso-close { display: block; width: 64px; height: 64px; margin: 1.6rem auto 0.2rem; }
+@media print { .enso-close { display: none; } }
