@@ -56,6 +56,13 @@
       <description>VLAs bring internet-scale pretraining to robot control: one model that sees, reads an instruction and outputs actions. What I keep wondering is how much of the hard part that covers (contact, balance, recovering when the world doesn’t match the plan) and how much still needs reinforcement learning, simulation and real-world experience. Training a robot dog in simulation that then hit its target about 60% of the time on hardware made that gap concrete for me.</description>
     </item>
     <item>
+      <title>How I decide</title>
+      <link>https://amalmehta.com/writings.html#how-i-decide</link>
+      <guid>https://amalmehta.com/writings.html#how-i-decide</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 +0000</pubDate>
+      <description>In 2025 I left PhysicsAI to do independent research: robots and RL full time, on bigger problems of my own choosing, with bigger models, on things that could reach a lot of people. No paycheck, no team, no structure, and a gap on the resume. It was the hardest possible option. I turned down roles to stay true to my beliefs.</description>
+    </item>
+    <item>
       <title>A hard day</title>
       <link>https://amalmehta.com/writings.html#a-hard-day</link>
       <guid>https://amalmehta.com/writings.html#a-hard-day</guid>
