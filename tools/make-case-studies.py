@@ -432,6 +432,7 @@ def page(p, i):
   <link rel="stylesheet" href="styles.css">
   <script src="email.js" defer></script>
   <script src="updated.js" defer></script>
+  <script src="localtime.js" defer></script>
   <script src="nav.js" defer></script>
 {extra_scripts}  <script src="case.js" defer></script>
   <script src="spine.js" defer></script>

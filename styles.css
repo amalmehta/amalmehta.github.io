@@ -333,6 +333,9 @@ h3 { font-family: var(--serif); font-weight: 600; font-size: 1.55rem; line-heigh
 /* The five-pass ridge, small and faint, as the footer's top edge */
 .footer::before { content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 20px; background: color-mix(in srgb, var(--warm) 35%, var(--line)); -webkit-mask: url("images/ridge.svg") center / 100% 100% no-repeat; mask: url("images/ridge.svg") center / 100% 100% no-repeat; }
 .footer p { margin: 0; }
+.footer .footer-time { margin-top: 0.35rem; font-size: 0.8rem; color: var(--faint); }
+.lt-icon { display: inline-block; width: 1em; height: 1em; margin-right: 0.35em; vertical-align: -0.15em; fill: var(--warm); opacity: 0.8; }
+.lt-icon .lt-rays { fill: none; stroke: var(--warm); stroke-width: 1.5; stroke-linecap: round; }
 .footer { text-align: center; }  /* the footer sits centered under the page */
 main.page:not(.photos-page) ~ .footer { max-width: 760px; }  /* line up with the narrower reading column above it */
 
@@ -551,6 +554,14 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .writing .when.posted { color: var(--accent); }
 .writing-list { margin: 0 0 0.6rem; padding-left: 1.2rem; }
 .writing-list li { margin: 0 0 0.25rem; }
+.fork { display: inline-block; width: 3.6em; height: 1.8em; margin-left: 0.5em; vertical-align: -0.45em; overflow: visible; }
+.fork path { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.6s cubic-bezier(0.45, 0, 0.25, 1); }
+.fork .fork-trunk, .fork .fork-hard { stroke: var(--text); }
+.fork .fork-easy { stroke: var(--faint); opacity: 0.55; transition-delay: 0.55s; }
+.fork .fork-hard { stroke-width: 1.8; transition-duration: 0.8s; transition-delay: 0.7s; }
+.fork .fork-top { fill: var(--warm); opacity: 0; transition: opacity 0.4s ease 1.45s; }
+.fork.drawn path { stroke-dashoffset: 0; }
+.fork.drawn .fork-top { opacity: 1; }
 .writing-photo { margin: 1rem 0 0.4rem; }
 /* ride.js: the Seattle-to-DC line that stays in view while you read A hard day, with a bike that rides along it */
 .ride-bar { position: sticky; top: 3.55rem; z-index: 2; display: flex; align-items: center; gap: 0.6rem; margin: 0.9rem 0 1.1rem; padding: 0.45rem 0.2rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em; color: var(--muted); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); }
@@ -2120,4 +2131,4 @@ html.paper-live body { transition: background-color 4s ease; }  /* only a page l
 .pred-track { flex: 1; height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .pred-fill { display: block; height: 100%; background: var(--warm); transform-origin: left; transform: scaleX(var(--frac, 0)); transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1); }
 .pred-label { font: 500 0.76rem/1 var(--sans); color: var(--faint); white-space: nowrap; }
-@media (prefers-reduced-motion: reduce) { .pred-fill, .rerun-caret.rest { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pred-fill, .rerun-caret.rest, .fork path, .fork .fork-top { transition: none; } }
