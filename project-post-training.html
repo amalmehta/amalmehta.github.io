@@ -104,6 +104,15 @@
       </figure>
     </section>
 
+    <section class="case-part rerun">
+      <h2 class="section-title">Rerun it</h2>
+      <pre><code>git clone https://github.com/amalmehta/PostTrainingLab &amp;&amp; cd PostTrainingLab
+uv venv --python 3.11 .venv &amp;&amp; uv pip install --python .venv/bin/python -r requirements.txt
+for s in 0 1 2; do .venv/bin/python train.py --seed $s --threads 2 &gt; runs/train_seed$s.log 2&gt;&amp;1 &amp; done; wait
+.venv/bin/python export.py</code></pre>
+      <p class="rerun-note">Trains SFT, GRPO and DPO on 3 seeds side by side, a few hours on a 2019 MacBook Pro, then gathers the held-out results into site/index.html. <code>train.py --quick --seed 0</code> is a quick check first. From <a href="https://github.com/amalmehta/PostTrainingLab/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.</p>
+    </section>
+
     <section class="case-part">
       <h2 class="section-title">What didn’t work</h2>
       <p>Three seeds, so the bands show best and worst seed, not a confidence interval. The eval sets are small (150 levels each), so one level is worth about 0.7 points of success. The harder split only varies wall density: a mild shift, not a new task.</p>

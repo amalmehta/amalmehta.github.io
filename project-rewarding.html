@@ -126,6 +126,15 @@
       </figure>
     </section>
 
+    <section class="case-part rerun">
+      <h2 class="section-title">Rerun it</h2>
+      <pre><code>git clone https://github.com/amalmehta/long_term_horizon_planning &amp;&amp; cd long_term_horizon_planning
+uv venv --python 3.11 .venv &amp;&amp; uv pip install --python .venv/bin/python &quot;numpy&lt;2&quot; pytest
+.venv/bin/python -m pilot.run_all --workers 8
+.venv/bin/python site/build.py</code></pre>
+      <p class="rerun-note">The full grid, 42 settings over 3 seeds, takes a few minutes on an 8-core laptop; the last line prints every number on the project’s site. From <a href="https://github.com/amalmehta/long_term_horizon_planning/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.</p>
+    </section>
+
     <section class="case-part" id="related-work">
       <h2 class="section-title">Related work</h2>
       <p>Reward hacking, where a policy scores well on a proxy while failing the real task, is well documented. Amodei et al. (2016) name it and propose scalable oversight: checking only some episodes with the expensive signal. Skalse et al. (2022) define it formally. Gao et al. (2023) measure how true reward falls as a policy optimizes a proxy harder. Baker et al. (2025) catch frontier reasoning models gaming tests in coding tasks. Choosing which examples to send for a costly check goes back to Christiano et al. (2017). GRPO is from Shao et al. (2024).</p>

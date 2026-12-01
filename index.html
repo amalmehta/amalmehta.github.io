@@ -240,8 +240,8 @@
       </div>
       <h1>Amal Mehta</h1>
       <p class="lede">Research engineer in <span class="maze-plain">RL</span><button type="button" class="maze-egg" data-script="maze.js" aria-label="RL (opens an agent learning a maze)" hidden>RL</button> and robotics. I study how a learner improves when the true signal can’t be checked: in RL post-training, in robots trained only in simulation, and in decoding movement from neural recordings without new labels.<!-- Saved for later, the opener before 2026-11-19: Independent ML engineer. My question: how does a learner improve when the true signal can’t be checked? --><!-- Saved for later, cut 2026-11-19, once after "engineer": , filmmaker, storyteller, photographer, traveler --></p><!-- Saved for later, the second sentence until 2026-11-25: I work on it in RL post-training, when the reward is easier to satisfy than the task; in robots trained only in simulation, then run on hardware; and in decoding movement from neural recordings, without new labels. --><!-- Saved for later, the lede before the 2026-11-18 spine: I work on how RL post-training goes wrong when rewards can’t be checked, on robot learning in simulation and how it transfers to hardware, and on decoding movement from neural recordings. The question I can’t put down is how intelligence learns from experience, in brains and machines. -->
-      <p class="hero-sub">Deep learning research since 2020 at Berkeley AI Research, Berkeley’s Hybrid Robotics Lab and a DARPA-funded RL team.<!-- Saved for later, cut 2026-11-16: UCSF was listed after Hybrid Robotics Lab. --> <!-- once: My focus now is RL post-training. Before that: My focus is learning from little data and adapting quickly to new settings. -->Based in the San Francisco Bay Area.<!-- Saved for later, cut 2026-11-19: I love making things from scratch. --><!-- Saved for later, cut 2026-11-18, once ended the line above: , and I’m a storyteller at heart --><!-- Saved for later, once ended the line above: , and in my spare time I build fictional worlds and write stories set in them. --></p>
-      <p class="hero-sub">Member of the Sensorimotor AI journal club at Berkeley’s <a href="https://redwood.berkeley.edu/">Redwood Center for Theoretical Neuroscience</a>.</p><!-- Saved for later, cut 2026-11-26 (no longer true), once ended the line above: , and mentor to undergraduate scholars from UC Berkeley --><!-- Saved for later, the lede's first sentence before 2026-11-18: Independent research engineer in reinforcement learning. -->
+      <p class="hero-sub">Deep learning research since 2020 at Berkeley AI Research, Berkeley’s Hybrid Robotics Lab and a DARPA-funded RL team.<!-- Saved for later, cut 2026-11-16: UCSF was listed after Hybrid Robotics Lab. --> <!-- once: My focus now is RL post-training. Before that: My focus is learning from little data and adapting quickly to new settings. -->Based in the San Francisco Bay Area, and part of the Sensorimotor AI journal club at Berkeley’s <a href="https://redwood.berkeley.edu/">Redwood Center</a>.<!-- Saved for later, until 2026-11-30 the line ended: Based in the San Francisco Bay Area. --><!-- Saved for later, cut 2026-11-19: I love making things from scratch. --><!-- Saved for later, cut 2026-11-18, once ended the line above: , and I’m a storyteller at heart --><!-- Saved for later, once ended the line above: , and in my spare time I build fictional worlds and write stories set in them. --></p>
+      <!-- Saved for later, until 2026-11-30 its own line: <p class="hero-sub">Member of the Sensorimotor AI journal club at Berkeley’s <a href="https://redwood.berkeley.edu/">Redwood Center for Theoretical Neuroscience</a>.</p> --><!-- Saved for later, cut 2026-11-26 (no longer true), once ended the line above: , and mentor to undergraduate scholars from UC Berkeley --><!-- Saved for later, the lede's first sentence before 2026-11-18: Independent research engineer in reinforcement learning. -->
       <p class="hello">If you’d like to talk, <a href="https://reachouts.me/?u=amal">get in touch →</a><!-- once: Hi! I’d love to hear from you. --></p>
       <!-- Saved for later: <p class="hello-more">If you’re getting into RL, robotics or brain–computer interfaces, student or not, I’m happy to chat. A line on what you’re working on, or stuck on, is plenty.</p> -->
       <!-- once: <p class="hello-more">If you need help, with anything at all, please reach out!</p> -->
@@ -288,7 +288,7 @@
         <div class="project-text">
           <p class="card-when">2026 · Qwen3.5-0.8B, CPU, 3 seeds</p>
           <h3>Replicate SOTA</h3>
-          <p>Qwen3.5-0.8B rebuilt from scratch matches the official model at every position on 8 test prompts; the largest score gap is 3.8×10⁻⁵.</p>
+          <p>Qwen3.5-0.8B rebuilt from scratch matches the official model at every position on 8 test prompts; the largest score gap is 5.3×10⁻⁵.</p>
           <p class="card-miss"><span>What didn’t work</span> Gated DeltaNet’s corrected memory tied plain linear attention at length 64, and at 128 runs of 1,500 steps were too all-or-nothing to tell.</p>
           <p class="tags"><span class="chip">PyTorch</span> <span class="chip">Gated DeltaNet</span> <span class="chip">Linear attention</span> <span class="chip">Hugging Face</span> <span class="chip">Associative recall</span></p>
           <p class="links"><a class="deep" href="project-replicate-sota.html">Deep dive →</a> <a href="https://amalmehta.com/ReplicateSOTA/">Live demo: the explainer →</a> <a href="https://github.com/amalmehta/ReplicateSOTA">Code and write-up on GitHub →</a></p>
@@ -592,7 +592,7 @@
         <!-- Saved for later, cut 2026-11-16 as a toy project:
         <li class="mini" id="replicate-sota">
           <h3>Replicate SOTA <a class="try-badge inline" href="https://amalmehta.com/ReplicateSOTA/">Try it</a></h3>
-          <p>Qwen3.5-0.8B rebuilt from scratch matches the official model at every position on 8 test prompts; the largest score gap is 3.8×10⁻⁵.</p>
+          <p>Qwen3.5-0.8B rebuilt from scratch matches the official model at every position on 8 test prompts; the largest score gap is 5.3×10⁻⁵.</p>
           <p class="links"><a href="project-replicate-sota.html">Deep dive →</a> <a href="https://amalmehta.com/ReplicateSOTA/">Demo →</a> <a href="https://github.com/amalmehta/ReplicateSOTA">Code →</a></p>
         </li>
         -->
@@ -613,6 +613,12 @@
           <h3>AlphaGo Lite <a class="try-badge inline" href="https://amalmehta.com/AlphaGoLite/" data-embed="/AlphaGoLite/">Play it</a></h3>
           <p>A 9×9 Go engine that taught itself by self-play on one laptop, beats GNU Go’s weakest level 4 games in 5, and shows which moves it’s weighing as you play.</p>
           <p class="links"><a href="project-alphago.html">Deep dive →</a> <a href="https://amalmehta.com/AlphaGoLite/">Demo →</a> <a href="https://github.com/amalmehta/AlphaGoLite">Code →</a></p>
+        </li>
+        <!-- Added 2026-11-30; the repo is private: link Code → and a demo when it opens -->
+        <li class="mini" id="path-finder">
+          <h3>Path Finder</h3>
+          <p>A travel planner that reads your taste in music, film and books and turns it into places to go and day-by-day itineraries, with a map and a trip log.</p>
+          <p class="links"><a href="photos.html">My travel map →</a> <span class="soon">Code coming soon</span></p>
         </li>
         <!-- Saved for later, cut 2026-11-16 as a toy project:
         <li class="mini" id="post-training-lab">
@@ -752,7 +758,7 @@
            Apps: Unzip one, drag it to Applications, and it’s yours.
            Independent research: Some of these projects are featured above, and the rest are below.
            Seattle to DC: The lesson I took from it: you don’t have to be perfectly ready to start. -->
-      <p>I’ve raced a full Ironman and a half Ironman, track, the Lake Tahoe Marathon, the San Francisco Ultra and the Death Ride, played in semi-professional <span class="messi-plain">soccer tournaments</span><button type="button" class="messi-egg" data-script="messi.js" aria-label="soccer tournaments (opens a replay of Messi’s goal)" hidden>soccer tournaments</button> and run a sub-5-minute mile.</p><!-- Saved for later, until 2026-11-26: I’ve raced a half Ironman, track, … soccer tournaments. Later, I ran a sub-5-minute mile and an Ironman. --><!-- Saved for later, until 2026-11-20: Later, I ran a sub-5-minute mile with no training and an Ironman with very little. --><!-- Saved for later, the order once: I later ran a sub-5-minute mile with no training and an Ironman with very little. Since then I’ve raced a half Ironman, track, … -->
+      <p>I’ve raced a full Ironman and a half Ironman, the Lake Tahoe Marathon, the San Francisco Ultra and the Death Ride. I’ve also run track and a sub-5-minute mile, and played in semi-professional <span class="messi-plain">soccer tournaments</span><button type="button" class="messi-egg" data-script="messi.js" aria-label="soccer tournaments (opens a replay of Messi’s goal)" hidden>soccer tournaments</button>.</p><!-- Saved for later, until 2026-11-30 one sentence: I’ve raced a full Ironman and a half Ironman, track, the Lake Tahoe Marathon, the San Francisco Ultra and the Death Ride, played in semi-professional soccer tournaments and run a sub-5-minute mile. --><!-- Saved for later, until 2026-11-26: I’ve raced a half Ironman, track, … soccer tournaments. Later, I ran a sub-5-minute mile and an Ironman. --><!-- Saved for later, until 2026-11-20: Later, I ran a sub-5-minute mile with no training and an Ironman with very little. --><!-- Saved for later, the order once: I later ran a sub-5-minute mile with no training and an Ironman with very little. Since then I’ve raced a half Ironman, track, … -->
       <p><!-- Saved for later, cut 2026-11-19: The same pull takes me up mountains and under water. -->I’ve summited <a href="photos.html#place-kilimanjaro">Kilimanjaro</a>, trekked the <a href="photos.html#place-machu-picchu">Salkantay trail to Machu Picchu</a>, and led trips to <a href="photos.html#place-yosemite">Half Dome</a>, Zion, the Channel Islands and the most intense rapids in California. I’ve dived caves, shipwrecks and past 130 feet in <a href="photos.html#place-scuba">Palau, Sipadan</a>, Monterey and off the coast of Africa. In winter I ski and climb frozen waterfalls. Someday, <a href="photos.html#place-cerro-torre">Cerro Torre</a>.</p>
       <p class="games-line">Games I made for fun: <a href="https://amalmehta.com/FunTypingTest/">Fun Typing Test</a> · <a href="https://amalmehta.com/goat-or-sheep/">Goat or Sheep</a> · <a href="https://amalmehta.com/WhatSoccerPlayerAreYa/">What Soccer Player Are Ya</a></p>
       <!-- Saved for later, cut 2026-11-19: <p>I travel for the history, art, architecture, food and people, so far across <a href="photos.html">Europe, Asia, Africa and the Americas</a>.</p> -->
@@ -772,6 +778,7 @@
       <!-- Saved for later, cut 2026-11-19: <p class="more">Teams of 20–50, in person 3–5 days a week, moving fast on hard technical problems.</p> -->
       <!-- Saved for later: <p class="more">Products that have a beneficial impact on the broader world.</p> -->
       <p class="more"><a href="thinking.html">Things I’m thinking about →</a></p>
+      <p class="more"><a href="writings.html#how-i-decide">How I decide →</a></p>
     </section>
 
     <!-- Saved for later: delete "hidden" to show North star again. -->

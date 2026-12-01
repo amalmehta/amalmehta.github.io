@@ -117,6 +117,16 @@
       </figure>
     </section>
 
+    <section class="case-part rerun">
+      <h2 class="section-title">Rerun it</h2>
+      <pre><code>git clone https://github.com/amalmehta/NeuroFalcon &amp;&amp; cd NeuroFalcon
+uv venv -p 3.11 .venv &amp;&amp; uv pip install -p .venv/bin/python -e &quot;.[dev]&quot;
+.venv/bin/python -m neurofalcon.download
+.venv/bin/python -m neurofalcon.gru
+.venv/bin/python -m neurofalcon.recalibration</code></pre>
+      <p class="rerun-note">Downloads the 21 MB FALCON M2 data, trains the GRU over 5 seeds (about 5 minutes), then compares re-normalizing with fine-tuning on 2.5 to 20 s of labels and writes results/recalibration.json. That last step takes about 3 hours on a laptop CPU and resumes if stopped. From <a href="https://github.com/amalmehta/NeuroFalcon/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.</p>
+    </section>
+
     <section class="case-part">
       <h2 class="section-title">What didn’t work</h2>
       <p>The late days stay hard: even the best method reaches only 0.21 and 0.15 three to four weeks out, against 0.42–0.45 on the earlier days, so something beyond firing rates changes. There are only 4 held-out days, the scores use the public calibration runs rather than FALCON’s hidden split, and the leaderboard image is written but not yet submitted.</p>

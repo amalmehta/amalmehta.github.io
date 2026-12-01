@@ -2097,3 +2097,8 @@ html.paper-live body { transition: background-color 4s ease; }  /* only a page l
 @media (prefers-color-scheme: dark) {
   :root { --lift: 0 0 0 1px rgb(255 255 255 / 0.04), 0 10px 24px -14px rgb(0 0 0 / 0.6); }
 }
+
+/* Case studies: "Rerun it", the commands from the repo that reproduce the main result */
+.rerun pre { margin: 0.4rem 0 0.8rem; padding: 0.9rem 1.1rem; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; box-shadow: var(--lift); }
+.rerun code { font: 0.86rem/1.65 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--text); white-space: pre; }
+.rerun .rerun-note { font-size: 0.92rem; color: var(--muted); }

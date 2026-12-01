@@ -106,6 +106,16 @@
       </figure>
     </section>
 
+    <section class="case-part rerun">
+      <h2 class="section-title">Rerun it</h2>
+      <pre><code>git clone https://github.com/amalmehta/DroneAutonomy &amp;&amp; cd DroneAutonomy
+uv venv --python 3.11 .venv &amp;&amp; uv pip install --python .venv/bin/python -e &quot;.[test]&quot;
+.venv/bin/drone-autonomy sweep --problems tracking_residual tracking_gains --seeds 0 1 --workers 12
+.venv/bin/drone-autonomy bench --problems tracking_residual tracking_gains navigation --seeds 0 1
+.venv/bin/drone-autonomy figures</code></pre>
+      <p class="rerun-note">CPU only. Trains each method, benchmarks it on held-out tasks and writes results/summary.json and the figures. From <a href="https://github.com/amalmehta/DroneAutonomy/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.</p>
+    </section>
+
     <section class="case-part">
       <h2 class="section-title">What didn’t work</h2>
       <p>Out of distribution, every method fails: tracking error of at least 63.1 cm and navigation success of at most 17%, and the learned residuals crash more often (43–49% of episodes) than the plain controller (34%). Gradient adaptation at the meta-trained step size makes learned planners worse.</p>

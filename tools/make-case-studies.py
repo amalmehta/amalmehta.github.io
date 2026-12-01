@@ -80,6 +80,8 @@ PAGES = [
         ],
         "next": ["An 18-month plan in five phases: measure false success, extend the verifier, budget audits inside RL, go to long horizons, and build evaluations that predict the hack before it happens."],
         "figure": ("rewarding", 928, 1024, "Figures 1 and 2 from the project site: during training the visible pass rate climbs while true correctness falls, and the share of untested branches deleted rises towards all of them"),
+        "rerun": (['git clone https://github.com/amalmehta/long_term_horizon_planning && cd long_term_horizon_planning', 'uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python "numpy<2" pytest', '.venv/bin/python -m pilot.run_all --workers 8', '.venv/bin/python site/build.py'],
+                  'The full grid, 42 settings over 3 seeds, takes a few minutes on an 8-core laptop; the last line prints every number on the project’s site. From <a href="https://github.com/amalmehta/long_term_horizon_planning/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.'),
         "links": [("Live demo: proposal and results", "https://amalmehta.com/long_term_horizon_planning/"),
                   ("Source on GitHub", "https://github.com/amalmehta/long_term_horizon_planning"),
                   ("Experiment log", "https://amalmehta.com/long_term_horizon_planning/#log")],
@@ -135,6 +137,8 @@ PAGES = [
         ],
         "next": ["Neuro Falcon: submit the re-normalizing decoder to the FALCON leaderboard, test whether channel statistics alone explain the late-day gap, and try re-normalizing continuously."],
         "figure": ("bci", 1200, 591, "R² on each held-out day with no new labels, for decoders left fixed, re-centered, and re-centered then aligned"),
+        "rerun": (['git clone https://github.com/amalmehta/BCIProjects && cd BCIProjects', '# set up the environment: the uv lines in docs/INSTRUCTIONS.md, step 1', 'cd projects/telepathy && scripts/run_cpu.sh'],
+                  'The cursor decoder’s full pipeline on CPU. It resumes if stopped and writes results/metrics.json; <code>CFG=configs/smoke.yaml scripts/run_cpu.sh</code> is a quick check first. From <a href="https://github.com/amalmehta/BCIProjects/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.'),
         "links": [("Code and write-ups on GitHub", "https://github.com/amalmehta/BCIProjects"),
                   ("Cursor decoding write-up (PDF)", "https://github.com/amalmehta/BCIProjects/blob/main/papers/Telepathy.pdf"),
                   ("Neuro Falcon follow-up", "https://github.com/amalmehta/NeuroFalcon")],
@@ -174,15 +178,17 @@ PAGES = [
         ],
         "next": ["Submit the re-normalizing decoder to the FALCON leaderboard. Then test whether per-channel statistics alone explain the late-day gap, and try re-normalizing continuously during a session."],
         "figure": ("neuro-falcon", 1125, 630, "Recalibration curve: R² on each day’s held-back half against seconds of new-day data, for re-normalizing, fine-tuning parts of the decoder, and training from scratch"),
+        "rerun": (['git clone https://github.com/amalmehta/NeuroFalcon && cd NeuroFalcon', 'uv venv -p 3.11 .venv && uv pip install -p .venv/bin/python -e ".[dev]"', '.venv/bin/python -m neurofalcon.download', '.venv/bin/python -m neurofalcon.gru', '.venv/bin/python -m neurofalcon.recalibration'],
+                  'Downloads the 21 MB FALCON M2 data, trains the GRU over 5 seeds (about 5 minutes), then compares re-normalizing with fine-tuning on 2.5 to 20 s of labels and writes results/recalibration.json. That last step takes about 3 hours on a laptop CPU and resumes if stopped. From <a href="https://github.com/amalmehta/NeuroFalcon/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.'),
         "links": [("Source on GitHub", "https://github.com/amalmehta/NeuroFalcon"),
                   ("One-page write-up", "https://github.com/amalmehta/NeuroFalcon/blob/main/docs/Writeup.md")],
     },
     {
         "slug": "replicate-sota", "card": "replicate-sota",
-        "ink": "3.8×10⁻⁵",  # circled in ink in the opening line (case.js)
+        "ink": "5.3×10⁻⁵",  # circled in ink in the opening line (case.js)
         "title": "Replicate SOTA",
         "when": "2026 · Qwen3.5-0.8B, CPU, 3 seeds",
-        "hook": "Qwen3.5-0.8B rebuilt from scratch matches the official model at every position on 8 test prompts; the largest score gap is 3.8×10⁻⁵.",
+        "hook": "Qwen3.5-0.8B rebuilt from scratch matches the official model at every position on 8 test prompts; the largest score gap is 5.3×10⁻⁵.",
         "question": [
             "Can a current open-weights model be rebuilt from its paper and config alone, and shown to match the official one exactly? And does its key new idea hold up in a small test of its own?",
             "Qwen3.5-0.8B (February 2026) uses ordinary attention in only 6 of its 24 layers. The other 18 are Gated DeltaNet, a linear-attention layer with a fixed-size memory that it corrects: it writes only the part of a new value the memory gets wrong, where plain linear attention adds every new value on top.",
@@ -193,10 +199,10 @@ PAGES = [
         ],
         "flow": ["Read the paper and config", "Rebuild in plain PyTorch", "Load the official weights",
                  "Compare every score on 8 prompts", "Recall test: three mixers, 3 seeds", "Report against the fixed hypothesis"],
-        "stats": [("8/8", "prompts match the official model"), ("3.8×10⁻⁵", "largest score gap at any position"),
+        "stats": [("8/8", "prompts match the official model"), ("5.3×10⁻⁵", "largest score gap at any position"),
                   ("97.8% / 97.9%", "Gated DeltaNet / linear attention recall at length 64"), ("1 of 3", "softmax seeds that learned length 128")],
         "results": [
-            "The rebuild matches on all 8 prompts. The largest gap in any next-token score is 3.8×10⁻⁵ (on the 4,534-token prompt), the top token agrees at every position, and 32 tokens of greedy decoding come out the same. The official model ran on a newer PyTorch than the rebuild, so the match holds across versions.",
+            "The rebuild matches on all 8 prompts. The largest gap in any next-token score is 5.3×10⁻⁵ (on the 4,534-token prompt), the top token agrees at every position, and 32 tokens of greedy decoding come out the same. The official model ran on a newer PyTorch than the rebuild, so the match holds across versions.",
             "At length 64, recall is a tie: Gated DeltaNet 97.8%, linear attention 97.9%, softmax 100%. Gated DeltaNet trails by 0.2 points, well inside the seed spread, so the hypothesis isn’t supported there.",
         ],
         "missed": [
@@ -205,6 +211,8 @@ PAGES = [
         ],
         "next": ["Rerun length 128 with about 4,000 steps, then length 256."],
         "figure": ("replicate-sota", 1200, 713, "Recall accuracy at lengths 64 and 128, one dot per seed: a tie at 64, and at 128 seeds that either learned the task or didn’t"),
+        "rerun": (['git clone https://github.com/amalmehta/ReplicateSOTA && cd ReplicateSOTA', 'pip install -e ".[dev,reference]"', 'python reference/make_reference.py'],
+                  'Runs the official model (about 1.7 GB of weights) on the 8 prompts and checks the rebuild against it; results/verify.json holds the largest gap. Needs a current PyTorch, so Linux, not an Intel Mac. From <a href="https://github.com/amalmehta/ReplicateSOTA/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.'),
         "links": [("Live demo: the explainer", "https://amalmehta.com/ReplicateSOTA/"), ("Code and write-up on GitHub", "https://github.com/amalmehta/ReplicateSOTA")],
     },
     {
@@ -237,6 +245,8 @@ PAGES = [
         ],
         "next": ["Flight tests on the recommended platform, an X500 V2 with a Jetson Orin Nano Super and a RealSense D435i, in five stages: system identification, hover, tracking, known obstacles, then an unknown room."],
         "figure": ("drone", 1200, 441, "Two recorded flights: the map built from depth, the final A* plan and the track flown"),
+        "rerun": (['git clone https://github.com/amalmehta/DroneAutonomy && cd DroneAutonomy', 'uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -e ".[test]"', '.venv/bin/drone-autonomy sweep --problems tracking_residual tracking_gains --seeds 0 1 --workers 12', '.venv/bin/drone-autonomy bench --problems tracking_residual tracking_gains navigation --seeds 0 1', '.venv/bin/drone-autonomy figures'],
+                  'CPU only. Trains each method, benchmarks it on held-out tasks and writes results/summary.json and the figures. From <a href="https://github.com/amalmehta/DroneAutonomy/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.'),
         "links": [("Live demo: replay the flights", "https://amalmehta.com/DroneAutonomy/"),
                   ("Source on GitHub", "https://github.com/amalmehta/DroneAutonomy"),
                   ("Paper draft (PDF)", "https://github.com/amalmehta/DroneAutonomy/blob/main/paper/Where%20Does%20Meta-Learning%20Help%20a%20Quadrotor.pdf")],
@@ -272,6 +282,8 @@ PAGES = [
         ],
         "next": ["Bring the Mac app up to generation 107, test which of the four changes mattered, and measure its strength against people."],
         "figure": ("alphago", 1200, 392, "Generation 107 head to head against generations 0, 44 and 51 and GNU Go level 1, and the policy and value losses over 107 generations of training"),
+        "rerun": (['git clone https://github.com/amalmehta/AlphaGoLite && cd AlphaGoLite/trainer', 'uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -r requirements.txt', '.venv/bin/python -m alphago_lite.train --run runs/main --hours 4', '.venv/bin/python -m alphago_lite.gnugo_match --run runs/main --gen 107 --games 40 --sims 400 --level 1'],
+                  'Training resumes where it stopped; the 107 generations here took about 23 hours on one 8-core CPU. The match needs the gnugo program and writes runs/main/gnugo.json. From <a href="https://github.com/amalmehta/AlphaGoLite/blob/HEAD/trainer/alphago_lite/gnugo_match.py">trainer/alphago_lite/gnugo_match.py</a>.'),
         "links": [("Play it in your browser", "https://amalmehta.com/AlphaGoLite/"),
                   ("Source on GitHub", "https://github.com/amalmehta/AlphaGoLite")],
     },
@@ -302,6 +314,8 @@ PAGES = [
         ],
         "next": ["Test whether GRPO’s lead over SFT holds on a real distribution shift, such as new layouts or a bigger grid, not just denser walls."],
         "figure": ("post-training", 1200, 635, "Training curves across 3 seeds: GRPO climbs from the SFT starting point while RL from scratch stays at zero"),
+        "rerun": (['git clone https://github.com/amalmehta/PostTrainingLab && cd PostTrainingLab', 'uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -r requirements.txt', 'for s in 0 1 2; do .venv/bin/python train.py --seed $s --threads 2 > runs/train_seed$s.log 2>&1 & done; wait', '.venv/bin/python export.py'],
+                  'Trains SFT, GRPO and DPO on 3 seeds side by side, a few hours on a 2019 MacBook Pro, then gathers the held-out results into site/index.html. <code>train.py --quick --seed 0</code> is a quick check first. From <a href="https://github.com/amalmehta/PostTrainingLab/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.'),
         "links": [("Live demo: race the checkpoints", "https://amalmehta.com/PostTrainingLab/"), ("Code and write-up on GitHub", "https://github.com/amalmehta/PostTrainingLab")],
     },
     {
@@ -364,6 +378,11 @@ def page(p, i):
     stats = "\n".join(f'        <div class="stat"><strong>{e(v)}</strong><span>{e(k)}</span></div>' for v, k in p["stats"])
     notes = ("\n      <ul class=\"case-notes\">\n" + "\n".join(f"        <li>{n}</li>" for n in p["notes"]) + "\n      </ul>") if p.get("notes") else ""
     flow_note = f'\n      <p class="flow-note">{e(p["flow_note"])}</p>' if p.get("flow_note") else ""
+    rerun = ""
+    if p.get("rerun"):  # the repo's own commands for the main result, and what they give
+        cmds, note = p["rerun"]
+        rerun = ('\n    <section class="case-part rerun">\n      <h2 class="section-title">Rerun it</h2>\n'
+                 f'      <pre><code>{e(chr(10).join(cmds))}</code></pre>\n      <p class="rerun-note">{note}</p>\n    </section>\n')
     pdf = lambda u: ' type="application/pdf"' if u.endswith(".pdf") and not u.startswith("http") else ""  # a PDF on this site
     links = " ".join(f'<a href="{u}"{pdf(u)}>{e(t)} →</a>' for t, u in p["links"])
     spine = ""
@@ -475,7 +494,7 @@ def page(p, i):
         <figcaption>{e(alt)}.</figcaption>
       </figure>
     </section>
-{related}
+{rerun}{related}
     <section class="case-part">
       <h2 class="section-title">What didn’t work</h2>
 {paras(p["missed"])}

@@ -11,13 +11,13 @@
   <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <meta name="description" content="Qwen3.5-0.8B rebuilt from scratch matches the official model at every position on 8 test prompts; the largest score gap is 3.8×10⁻⁵.">
+  <meta name="description" content="Qwen3.5-0.8B rebuilt from scratch matches the official model at every position on 8 test prompts; the largest score gap is 5.3×10⁻⁵.">
   <link rel="canonical" href="https://amalmehta.com/project-replicate-sota.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Amal Mehta">
   <meta property="og:url" content="https://amalmehta.com/project-replicate-sota.html">
   <meta property="og:title" content="Replicate SOTA · Amal Mehta">
-  <meta property="og:description" content="Qwen3.5-0.8B rebuilt from scratch matches the official model at every position on 8 test prompts; the largest score gap is 3.8×10⁻⁵.">
+  <meta property="og:description" content="Qwen3.5-0.8B rebuilt from scratch matches the official model at every position on 8 test prompts; the largest score gap is 5.3×10⁻⁵.">
   <meta property="og:image" content="https://amalmehta.com/images/og-project-replicate-sota.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -60,7 +60,7 @@
     <header class="page-head">
       <p class="card-when">2026 · Qwen3.5-0.8B, CPU, 3 seeds</p>
       <h1>Replicate SOTA</h1>
-      <p class="case-hook" data-ink="3.8×10⁻⁵">Qwen3.5-0.8B rebuilt from scratch matches the official model at every position on 8 test prompts; the largest score gap is 3.8×10⁻⁵.</p>
+      <p class="case-hook" data-ink="5.3×10⁻⁵">Qwen3.5-0.8B rebuilt from scratch matches the official model at every position on 8 test prompts; the largest score gap is 5.3×10⁻⁵.</p>
       <p class="links"><a href="https://amalmehta.com/ReplicateSOTA/">Live demo: the explainer →</a> <a href="https://github.com/amalmehta/ReplicateSOTA">Code and write-up on GitHub →</a></p>
     </header>
 
@@ -92,16 +92,24 @@
       <h2 class="section-title">Results</h2>
       <div class="stats">
         <div class="stat"><strong>8/8</strong><span>prompts match the official model</span></div>
-        <div class="stat"><strong>3.8×10⁻⁵</strong><span>largest score gap at any position</span></div>
+        <div class="stat"><strong>5.3×10⁻⁵</strong><span>largest score gap at any position</span></div>
         <div class="stat"><strong>97.8% / 97.9%</strong><span>Gated DeltaNet / linear attention recall at length 64</span></div>
         <div class="stat"><strong>1 of 3</strong><span>softmax seeds that learned length 128</span></div>
       </div>
-      <p>The rebuild matches on all 8 prompts. The largest gap in any next-token score is 3.8×10⁻⁵ (on the 4,534-token prompt), the top token agrees at every position, and 32 tokens of greedy decoding come out the same. The official model ran on a newer PyTorch than the rebuild, so the match holds across versions.</p>
+      <p>The rebuild matches on all 8 prompts. The largest gap in any next-token score is 5.3×10⁻⁵ (on the 4,534-token prompt), the top token agrees at every position, and 32 tokens of greedy decoding come out the same. The official model ran on a newer PyTorch than the rebuild, so the match holds across versions.</p>
       <p>At length 64, recall is a tie: Gated DeltaNet 97.8%, linear attention 97.9%, softmax 100%. Gated DeltaNet trails by 0.2 points, well inside the seed spread, so the hypothesis isn’t supported there.</p>
       <figure class="case-figure">
         <picture><source type="image/avif" srcset="images/case/replicate-sota.avif"><source type="image/webp" srcset="images/case/replicate-sota.webp"><img src="images/case/replicate-sota.webp" alt="Recall accuracy at lengths 64 and 128, one dot per seed: a tie at 64, and at 128 seeds that either learned the task or didn’t" loading="lazy" width="1200" height="713"></picture>
         <figcaption>Recall accuracy at lengths 64 and 128, one dot per seed: a tie at 64, and at 128 seeds that either learned the task or didn’t.</figcaption>
       </figure>
+    </section>
+
+    <section class="case-part rerun">
+      <h2 class="section-title">Rerun it</h2>
+      <pre><code>git clone https://github.com/amalmehta/ReplicateSOTA &amp;&amp; cd ReplicateSOTA
+pip install -e &quot;.[dev,reference]&quot;
+python reference/make_reference.py</code></pre>
+      <p class="rerun-note">Runs the official model (about 1.7 GB of weights) on the 8 prompts and checks the rebuild against it; results/verify.json holds the largest gap. Needs a current PyTorch, so Linux, not an Intel Mac. From <a href="https://github.com/amalmehta/ReplicateSOTA/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.</p>
     </section>
 
     <section class="case-part">

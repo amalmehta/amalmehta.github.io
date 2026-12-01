@@ -117,6 +117,14 @@
       </figure>
     </section>
 
+    <section class="case-part rerun">
+      <h2 class="section-title">Rerun it</h2>
+      <pre><code>git clone https://github.com/amalmehta/BCIProjects &amp;&amp; cd BCIProjects
+# set up the environment: the uv lines in docs/INSTRUCTIONS.md, step 1
+cd projects/telepathy &amp;&amp; scripts/run_cpu.sh</code></pre>
+      <p class="rerun-note">The cursor decoder’s full pipeline on CPU. It resumes if stopped and writes results/metrics.json; <code>CFG=configs/smoke.yaml scripts/run_cpu.sh</code> is a quick check first. From <a href="https://github.com/amalmehta/BCIProjects/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.</p>
+    </section>
+
     <section class="case-part" id="related-work">
       <h2 class="section-title">Related work</h2>
       <p>Decoder drift is an old problem. Sussillo et al. (2016) train on many past days so a decoder survives future changes. Jarosiewicz et al. (2015) built a self-calibrating decoder that people with tetraplegia used to type. Farshchian et al. (2019) and Degenhart et al. (2020) align a new day’s activity to the original without labels, and Karpowicz et al. (2022) align latent dynamics. Wilson et al. (2023) find that distribution-matching recalibration fails over long timescales, while inferring the user’s targets holds up. The FALCON benchmark (Karpowicz et al., 2024) scores these methods on shared data.</p>

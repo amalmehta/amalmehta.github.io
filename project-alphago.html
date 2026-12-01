@@ -107,6 +107,15 @@
       </figure>
     </section>
 
+    <section class="case-part rerun">
+      <h2 class="section-title">Rerun it</h2>
+      <pre><code>git clone https://github.com/amalmehta/AlphaGoLite &amp;&amp; cd AlphaGoLite/trainer
+uv venv --python 3.11 .venv &amp;&amp; uv pip install --python .venv/bin/python -r requirements.txt
+.venv/bin/python -m alphago_lite.train --run runs/main --hours 4
+.venv/bin/python -m alphago_lite.gnugo_match --run runs/main --gen 107 --games 40 --sims 400 --level 1</code></pre>
+      <p class="rerun-note">Training resumes where it stopped; the 107 generations here took about 23 hours on one 8-core CPU. The match needs the gnugo program and writes runs/main/gnugo.json. From <a href="https://github.com/amalmehta/AlphaGoLite/blob/HEAD/trainer/alphago_lite/gnugo_match.py">trainer/alphago_lite/gnugo_match.py</a>.</p>
+    </section>
+
     <section class="case-part">
       <h2 class="section-title">What didn’t work</h2>
       <p>In absolute terms it’s still weak: GNU Go level 1 is that program’s weakest setting, and the engine has never been measured against people. About half its wins are by 4.5 points or less, and two of its 8 losses were by 73.5 and 47.5.</p>
