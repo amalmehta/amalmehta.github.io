@@ -23,6 +23,11 @@ START, END = "<!-- changes:start (built by tools/make-changes.py; don't edit by 
 SHOW = 80
 DAYS = 56  # the activity strip's window
 PRIVATE = re.compile(r"cover (letter|note)|recruiter|application|^Merge ", re.I)
+# Pushed commit messages can't be reworded, so a line that should read differently on the page is swapped here
+REWORD = {
+    "Writings adds How I decide: going independent in 2025, the hardest possible option, and the five rules I keep coming back to":
+        "Writings adds How I decide: going independent in 2025, and the five rules I keep coming back to",
+}
 
 
 def git(*args):
@@ -48,7 +53,7 @@ for line in git("log", "--format=%H\x1f%ad\x1f%s", "--date=short").splitlines():
     if any(f.startswith("_resumes/companies/") for f in files) or not any(published(f) for f in files):
         continue
     if len(changes) < SHOW:
-        changes.append((day, subject.strip()))
+        changes.append((day, REWORD.get(subject.strip(), subject.strip())))
     per_day[day] = per_day.get(day, 0) + 1
 
 # The activity strip: one dot per day, its area growing with the number of changes
