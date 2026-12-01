@@ -1880,7 +1880,7 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 .bd-note { flex: 1 1 100%; font-size: 0.72rem; color: #9aa6b8; }
 
 /* Outside work, Games I made for fun (games.js): a tiny live glimpse above a game's name while you point at it */
-.games-line.has-peeks, .iphone-apps li.has-peeks { position: relative; }
+.games-line.has-peeks, .iphone-apps li.has-peeks, #outside p.has-peeks { position: relative; }
 .game-peek { position: absolute; left: var(--peek-x, 50%); top: var(--peek-y, 0); margin-top: -82px; z-index: 5; width: 160px; height: 72px; translate: -50% 4px; scale: 0.96; opacity: 0; pointer-events: none; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 12px 30px -16px rgb(0 0 0 / 0.45); transition: opacity 0.2s ease, translate 0.25s ease, scale 0.25s ease; }
 .game-peek.on { opacity: 1; translate: -50% 0; scale: 1; }
 .game-peek svg { display: block; width: 100%; height: 100%; }
@@ -2102,3 +2102,22 @@ html.paper-live body { transition: background-color 4s ease; }  /* only a page l
 .rerun pre { margin: 0.4rem 0 0.8rem; padding: 0.9rem 1.1rem; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; box-shadow: var(--lift); }
 .rerun code { font: 0.86rem/1.65 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--text); white-space: pre; }
 .rerun .rerun-note { font-size: 0.92rem; color: var(--muted); }
+.rerun-box { position: relative; }
+.rerun-copy { position: absolute; bottom: 100%; right: 0; margin-bottom: 0.1rem; padding: 0.15rem 0.6rem; font: 600 0.72rem/1.5 var(--sans); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; transition: color 0.2s, border-color 0.2s; }
+.rerun-copy:hover, .rerun-copy:focus-visible { color: var(--accent); border-color: var(--accent); }
+.rerun-caret { display: inline-block; width: 0.5ch; height: 1.05em; margin-left: 1px; vertical-align: -0.15em; background: var(--accent); }
+.rerun-rest { visibility: hidden; }
+.rerun-caret.rest { opacity: 0; transition: opacity 0.6s ease 0.8s; }
+
+/* Outside work: a peak's ridge line in a glimpse (peaks.js) */
+.pk-ground { stroke: var(--line); stroke-width: 1.5; stroke-linecap: round; }
+.pk-ridge { fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pk-dot { fill: var(--warm); }
+.pk-num { font: 700 12px/1 var(--sans); fill: var(--warm); }
+
+/* What I try to live by: how far through the year until the predictions are checked (predclock.js) */
+.pred-clock { display: flex; align-items: center; gap: 0.7rem; max-width: 22rem; margin: -0.2rem 0 1rem; }
+.pred-track { flex: 1; height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.pred-fill { display: block; height: 100%; background: var(--warm); transform-origin: left; transform: scaleX(var(--frac, 0)); transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.pred-label { font: 500 0.76rem/1 var(--sans); color: var(--faint); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .pred-fill, .rerun-caret.rest { transition: none; } }

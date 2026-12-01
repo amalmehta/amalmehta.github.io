@@ -436,6 +436,7 @@ def page(p, i):
 {extra_scripts}  <script src="case.js" defer></script>
   <script src="spine.js" defer></script>
   <script src="countup.js" defer></script>
+  <script src="rerun.js" defer></script>
   <script src="nextcase.js" defer></script>
   <script src="zoom.js" defer></script>
   <script src="anchors.js" defer></script>
@@ -446,7 +447,7 @@ def page(p, i):
   <a class="skip" href="#top">Skip to content</a>
   <header class="site-header">
     <nav class="wrap nav">
-      <span class="nav-brand"><a class="nav-name" href="index.html">Amal Mehta</a><a class="nav-status" href="changes.html" title="What changed lately">Evolving site · <time datetime="2026-11">Nov 2026</time></a></span>
+      <span class="nav-brand"><a class="nav-name" href="index.html">Amal Mehta</a><a class="nav-status" href="changes.html" title="What changed lately">Evolving site · <time datetime="2026-12">Dec 2026</time></a></span>
       <div class="nav-links">
         <a href="index.html">Profile</a>
         <a href="index.html#featured" aria-current="true">Projects</a>
