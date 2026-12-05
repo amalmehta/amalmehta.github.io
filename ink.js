@@ -84,7 +84,8 @@
       head.setAttribute("d", `M${ex + h * Math.cos(a1)},${ey + h * Math.sin(a1)} L${ex},${ey} L${ex + h * Math.cos(a2)},${ey + h * Math.sin(a2)}`);
     };
     place();
-    addEventListener("resize", place);
+    let placedAt = innerWidth;  // iPhone Safari fires resize as its address bar shrinks on scroll; only a new width moves the note
+    addEventListener("resize", () => { if (innerWidth !== placedAt) { placedAt = innerWidth; place(); } });
     document.fonts?.ready.then(place);
     onView(card, () => card.classList.add("inked"));
   }
@@ -162,7 +163,8 @@
   };
   let pending = 0;
   addEventListener("scroll", () => { if (!pending) pending = requestAnimationFrame(() => { pending = 0; draw(); }); }, { passive: true });
-  addEventListener("resize", () => { clearTimeout(build.t); build.t = setTimeout(build, 150); });
+  let builtAt = innerWidth;  // only a new width reshapes the thread (iPhone Safari fires resize as its address bar shrinks)
+  addEventListener("resize", () => { if (innerWidth === builtAt) return; builtAt = innerWidth; clearTimeout(build.t); build.t = setTimeout(build, 150); });
   addEventListener("load", build);
   document.fonts?.ready.then(build);
   build();

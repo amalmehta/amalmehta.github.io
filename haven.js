@@ -91,7 +91,8 @@
     }
   };
   string();
-  addEventListener("resize", string);
+  let strungAt = innerWidth;  // only a new width moves the lanterns (iPhone Safari fires resize as its address bar shrinks)
+  addEventListener("resize", () => { if (innerWidth !== strungAt) { strungAt = innerWidth; string(); } });
   if (document.fonts) document.fonts.ready.then(string);
 
   // ------------------------------------------------ each lantern lights in turn as it scrolls into view

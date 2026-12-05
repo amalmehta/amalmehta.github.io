@@ -171,7 +171,8 @@
     win.style.setProperty("--roll", `${(1.2 + titles.length * 0.45).toFixed(2)}s`);
   };
   place();
-  addEventListener("resize", place);
+  let placedAt = innerWidth;  // only a new width changes the credits (iPhone Safari fires resize as its address bar shrinks)
+  addEventListener("resize", () => { if (innerWidth !== placedAt) { placedAt = innerWidth; place(); } });
   const io = new IntersectionObserver(es => {
     if (!es.some(e => e.isIntersecting)) return;
     io.disconnect();

@@ -220,6 +220,7 @@ h3 { font-family: var(--serif); font-weight: 600; font-size: 1.55rem; line-heigh
 .mini .links.private { display: block; font-size: 0.82rem; color: var(--faint); }
 /* Apps you can use: an icon, a line, and a Buy button that goes to the Lemon Squeezy checkout */
 .apps-intro, .joys-intro { color: var(--muted); margin: 0 0 1.25rem; }
+.apps-intro a { white-space: nowrap; }  /* "All my apps →" stays one tap target on small phones */
 .apps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
 @media (min-width: 720px) { .apps { grid-template-columns: 1fr 1fr; } }
 /* An odd card out at the end takes the whole row: its screenshot on the left, the icon and text beside it */

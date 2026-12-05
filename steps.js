@@ -9,7 +9,8 @@
     if (steps.length < 2) continue;
     const markRows = () => steps.forEach((s, k) => s.classList.toggle("row-end", k === steps.length - 1 || steps[k + 1].offsetTop > s.offsetTop + 4));
     markRows();
-    addEventListener("resize", markRows);
+    let markedAt = innerWidth;  // only a new width can rewrap the rows (iPhone Safari fires resize as its address bar shrinks)
+    addEventListener("resize", () => { if (innerWidth !== markedAt) { markedAt = innerWidth; markRows(); } });
     list.classList.add("steps-ready");
     const io = new IntersectionObserver(es => {
       if (!es.some(e => e.isIntersecting)) return;
