@@ -29,14 +29,14 @@
     return `${DAYS[day.getUTCDay()]}, ${String(d).padStart(2, "0")} ${MONTHS[m - 1]} ${y} 12:00:00 +0000`;
   }
 
-  function item(page, id, body) {
+  function item(page, id, body, link) {
     const title = text(/<h2>([\s\S]*?)<\/h2>/.exec(body)[1]);
     const para = /<p>([\s\S]*?)<\/p>/.exec(body);
     const summary = para ? text(para[1]) : title;  // a question added before its paragraph is written
     const days = [...body.matchAll(/<time datetime="(\d{4}-\d{2}-\d{2})">/g)].map((m) => m[1]);
-    const link = `${SITE}${page}#${id}`;
-    return `    <item>\n      <title>${escape(title)}</title>\n      <link>${link}</link>\n`
-      + `      <guid>${link}</guid>\n      <pubDate>${rfc822(days[days.length - 1])}</pubDate>\n`
+    const guid = `${SITE}${page}#${id}`;  // a piece keeps the address it first had in readers, even with its own page now
+    return `    <item>\n      <title>${escape(title)}</title>\n      <link>${link || guid}</link>\n`
+      + `      <guid>${guid}</guid>\n      <pubDate>${rfc822(days[days.length - 1])}</pubDate>\n`
       + `      <description>${escape(summary)}</description>\n    </item>\n`;
   }
 
@@ -44,9 +44,10 @@
     const thinking = thinkingHtml.replace(/<!--[\s\S]*?-->/g, "");
     const writings = writingsHtml.replace(/<!--[\s\S]*?-->/g, "");
     const items = [...thinking.matchAll(/<li class="thought" id="([^"]+)">([\s\S]*?)<\/li>/g)].map((m) => item("thinking.html", m[1], m[2]));
-    // A piece's summary is its first paragraph after the dates
+    // A piece's summary is the line under its dates on the list, and its link is its own page
     for (const m of writings.matchAll(/<article class="writing" id="([^"]+)">([\s\S]*?)<\/article>/g)) {
-      items.push(item("writings.html", m[1], m[2].replace(/<p class="when[^"]*">[\s\S]*?<\/p>/g, "") + m[2]));
+      const own = /<h2><a href="([^":]+)">/.exec(m[2]);
+      items.push(item("writings.html", m[1], m[2].replace(/<p class="when[^"]*">[\s\S]*?<\/p>/g, "") + m[2], own ? SITE + own[1] : undefined));
     }
     return '<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n'
       + `    <atom:link href="${SITE}feed.xml" rel="self" type="application/rss+xml"/>\n`

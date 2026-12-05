@@ -890,7 +890,9 @@ class HeaderTest(unittest.TestCase):
                "writings.html": ("writings.html", "page")}
 
     def test_current_page_is_marked(self):
-        for name in ("index.html", "interests.html", "photos.html", "thinking.html", "values.html", "writings.html", "404.html"):
+        pieces = sorted(p.name for p in ROOT.glob("writing-*.html"))  # a piece belongs to Writings
+        self.CURRENT.update({name: ("writings.html", "true") for name in pieces})
+        for name in ("index.html", "interests.html", "photos.html", "thinking.html", "values.html", "writings.html", "404.html", *pieces):
             html = (ROOT / name).read_text(encoding="utf-8")
             start = html.index('<div class="nav-links">')
             nav = html[start:html.index("</div>", start)]
@@ -931,6 +933,51 @@ class WritingsPageTest(unittest.TestCase):
         missing = [v for _, _, v in page.links
                    if local_target(v) is not None and not local_target(v).is_file()]
         self.assertEqual(missing, [])
+
+
+class WritingPiecesTest(unittest.TestCase):
+    """Each piece has its own page, writing-<id>.html; writings.html lists them newest first and the profile's
+    "Latest writing" chip names the first. write/pieces.js builds all three for the editor, so the files must be
+    exactly what it builds: a page read and rebuilt comes back byte for byte."""
+
+    def listed(self):
+        html = re.sub(r"<!--.*?-->", "", (ROOT / "writings.html").read_text(encoding="utf-8"), flags=re.S)
+        return re.findall(r'<article class="writing" id="([^"]+)">', html)
+
+    def test_every_piece_is_listed_and_has_its_page(self):
+        listed = self.listed()
+        self.assertTrue(listed)
+        self.assertEqual(sorted(f"writing-{i}.html" for i in listed), sorted(p.name for p in ROOT.glob("writing-*.html")))
+
+    def test_list_is_newest_first(self):
+        html = re.sub(r"<!--.*?-->", "", (ROOT / "writings.html").read_text(encoding="utf-8"), flags=re.S)
+        posted = re.findall(r'<p class="when posted">Posted <time datetime="(\d{4}-\d{2}-\d{2})">', html)
+        self.assertEqual(posted, sorted(posted, reverse=True))
+
+    def test_pages_list_and_chip_are_what_the_editor_builds(self):
+        import shutil, subprocess
+        if not shutil.which("node"):
+            self.skipTest("node isn't installed")
+        js = ('const P=require("./write/pieces.js"),fs=require("fs");'
+              'const w=fs.readFileSync("writings.html","utf8"),idx=fs.readFileSync("index.html","utf8"),out=[];'
+              'for(const e of P.entries(w)){const page=fs.readFileSync(P.pageOf(e.id),"utf8"),post=P.readPiece(page,e.id);'
+              'out.push([e.id,P.piecePage(page,post)===page,w.includes(P.listEntry(post))]);}'
+              'out.push(["chip",P.withChip(idx,w)===idx,idx.includes(\'class="status-chip latest-writing"\')]);'
+              'process.stdout.write(JSON.stringify(out))')
+        import json
+        for name, same, listed in json.loads(subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True, check=True).stdout):
+            with self.subTest(piece=name):
+                self.assertTrue(same, "rebuilding it with write/pieces.js changes it: edit write/pieces.js and the page together")
+                self.assertTrue(listed, "its entry on writings.html isn't what write/pieces.js builds")
+
+    def test_pieces_end_with_a_reply_link(self):
+        for page in sorted(ROOT.glob("writing-*.html")):
+            with self.subTest(page=page.name):
+                html = page.read_text(encoding="utf-8")
+                title = re.search(r"<h1>(.*?)</h1>", html).group(1)
+                self.assertIn(f'data-subject="Re: {title}">Reply by email →</a></p>', html)
+                missing = [v for _, _, v in parse(page).links if local_target(v) is not None and not local_target(v).is_file()]
+                self.assertEqual(missing, [])
 
 
 class LinkingTest(unittest.TestCase):
@@ -1214,7 +1261,7 @@ class PolishTest(unittest.TestCase):
         items = ET.parse(ROOT / "feed.xml").findall(".//item")
         ids = re.findall(r'<li class="thought" id="([^"]+)">', re.sub(r"<!--.*?-->", "", THINKING.read_text(encoding="utf-8"), flags=re.S))
         ids += re.findall(r'<article class="writing" id="([^"]+)">', re.sub(r"<!--.*?-->", "", (ROOT / "writings.html").read_text(encoding="utf-8"), flags=re.S))
-        self.assertEqual([i.find("link").text.rsplit("#", 1)[1] for i in items], ids)
+        self.assertEqual([i.find("guid").text.rsplit("#", 1)[1] for i in items], ids)  # a piece's link is its own page
         self.assertIn('<link rel="alternate" type="application/rss+xml"', THINKING.read_text(encoding="utf-8"))
 
     def test_entry_links_are_offered(self):

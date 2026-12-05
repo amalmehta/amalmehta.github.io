@@ -1,6 +1,8 @@
-// The Writings editor: a light, private Medium for amalmehta.com. It reads writings.html from GitHub, lets you
-// write a post in place (it looks as it will on the site), and Publish commits writings.html and feed.xml to
-// main in one commit, as you. GitHub Pages then puts it live in about a minute.
+// The Writings editor: a light, private Medium for amalmehta.com. It reads writings.html and each piece's own
+// page (writing-<id>.html) from GitHub, lets you write a post in place (it looks as it will on the site), and
+// Publish commits the piece's page, its entry on writings.html, the profile's "Latest writing" chip (index.html)
+// and feed.xml to main in one commit, as you. GitHub Pages then puts it live in about a minute. The pages are
+// built by write/pieces.js, which the tests also use, so what it writes is what the site already looks like.
 //
 // Hardened for visitors: nothing works without a GitHub token that can write to the repo. The token stays
 // in this browser (sessionStorage, or localStorage if you tick Remember) and is only ever sent to
@@ -18,7 +20,7 @@
   if (window.top !== window.self) { document.body.textContent = ""; return; }  // no clickjacking
 
   const REPO = "amalmehta/amalmehta.github.io", BRANCH = "main", API = "https://api.github.com";
-  const FILE = "writings.html", FEED = "feed.xml", THINK = "thinking.html";
+  const FILE = "writings.html", FEED = "feed.xml", THINK = "thinking.html", INDEX = "index.html";
   const local = ["localhost", "127.0.0.1"].includes(location.hostname) && new URLSearchParams(location.search).has("local");
   const $ = (id) => document.getElementById(id);
   const status = (msg, kind = "", link) => {
@@ -44,62 +46,18 @@
   const headSha = async () => (await gh(`/repos/${REPO}/git/ref/heads/${BRANCH}`)).object.sha;
   const rawAt = (path, sha) => local ? fetch("../" + path, { cache: "no-store" }).then((r) => r.text()) : gh(`/repos/${REPO}/contents/${path}?ref=${sha}`, { raw: true });
 
-  // ------------------------------------------------------------------ reading writings.html
-  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const monthLabel = (ym) => { const [y, m] = ym.split("-").map(Number); return `${MONTHS[m - 1]} ${y}`; };
-  const dayLabel = (ymd) => { const [y, m, d] = ymd.split("-").map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
+  // ------------------------------------------------------------------ pieces (write/pieces.js builds the pages)
+  const P = window.Pieces, { esc, escAttr, curl, dayLabel } = P;
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
-
-  function articles(src) {
-    const comments = [];
-    for (let i = src.indexOf("<!--"); i >= 0; i = src.indexOf("<!--", i)) {
-      const e = src.indexOf("-->", i + 4), end = e < 0 ? src.length : e + 3;
-      comments.push([i, end]); i = end;
-    }
-    const inComment = (k) => comments.some(([a, b]) => k >= a && k < b);
-    const out = [];
-    for (const m of src.matchAll(/<article class="writing" id="([^"]+)">/g)) {
-      if (inComment(m.index)) continue;
-      const end = src.indexOf("</article>", m.index) + "</article>".length;
-      out.push({ id: m[1], start: src.lastIndexOf("\n", m.index) + 1, end, html: src.slice(m.index, end) });
-    }
-    return out;
-  }
-
-  function parsePost(a) {
-    const art = new DOMParser().parseFromString(a.html, "text/html").querySelector("article");
-    const h2 = art.querySelector("h2"), link = h2 && h2.querySelector("a");
-    const post = { id: a.id, title: h2 ? h2.textContent.trim() : "", titleHref: link ? link.getAttribute("href") : "", written: "", note: "", posted: "", blocks: [] };
-    for (const el of art.children) {
-      if (el === h2) continue;
-      if (el.tagName === "P" && el.classList.contains("when")) {
-        const t = el.querySelector("time"), dt = t ? t.getAttribute("datetime") : "";
-        if (el.classList.contains("written") || /^\d{4}-\d{2}$/.test(dt)) {
-          post.written = dt;
-          let after = "", seen = false;
-          for (const n of el.childNodes) { if (n === t) seen = true; else if (seen) after += n.textContent; }
-          post.note = after.replace(/^,\s*/, "").replace(/\.\s*$/, "").trim();
-        } else post.posted = dt;
-        continue;
-      }
-      if (el.tagName === "P" && !el.className) post.blocks.push({ type: "p", html: el.innerHTML });
-      else post.blocks.push({ type: "raw", html: el.outerHTML });
-    }
-    return post;
-  }
-
-  // ------------------------------------------------------------------ writing writings.html
-  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const escAttr = (s) => esc(s).replace(/"/g, "&quot;");
-  const curl = (s) => s
-    .replace(/(^|[\s([{“‘—–-])'/g, "$1‘").replace(/'/g, "’")
-    .replace(/(^|[\s([{‘—–-])"/g, "$1“").replace(/"/g, "”");
   const safeHref = (h) => {
     h = (h || "").trim();
     if (/^(https?:\/\/|mailto:|#)/i.test(h)) return h;
     if (h && !/^[a-z][a-z0-9+.-]*:/i.test(h) && !h.startsWith("//")) return h;  // a path on this site
     return "";
   };
+  // A list entry from before pieces had their own pages carries its whole text, one level deeper
+  const legacy = (html) => html.split("\n").map((l, i) => i ? l.replace(/^  /, "") : l).join("\n");
+  const blank = () => ({ id: "", title: "", written: "", note: "", posted: today(), updated: "", comments: [], blocks: [] });
 
   function cleanInline(node) {
     let out = "";
@@ -116,32 +74,7 @@
     return out.replace(/\s+/g, " ");
   }
 
-  function serialize(post) {
-    const title = esc(curl(post.title));
-    const lines = [`      <article class="writing" id="${post.id}">`,
-      `        <h2>${post.titleHref ? `<a href="${escAttr(post.titleHref)}">${title}</a>` : title}</h2>`];
-    if (post.written) lines.push(`        <p class="when written">Written in <time datetime="${post.written}">${monthLabel(post.written)}</time>${post.note ? ", " + esc(curl(post.note)) : ""}.</p>`);
-    lines.push(`        <p class="when posted">Posted <time datetime="${post.posted}">${dayLabel(post.posted)}</time></p>`);
-    for (const b of post.blocks) lines.push("        " + (b.type === "p" ? `<p>${b.html}</p>` : b.html));
-    lines.push("      </article>");
-    return lines.join("\n");
-  }
-
-  function applyEdit(src, post, mode) {
-    const found = articles(src).find((a) => a.id === post.id);
-    if (mode === "archive") {
-      const body = src.slice(found.start, found.end).replace(/<!--/g, "<!~~").replace(/-->/g, "~~>");
-      return src.slice(0, found.start) + `      <!-- Saved for later, taken down ${today()}:\n${body}\n      -->` + src.slice(found.end);
-    }
-    if (found) return src.slice(0, found.start) + serialize(post) + src.slice(found.end);
-    // A new post goes first: after the template comment that opens the list
-    const open = src.indexOf('<div class="writings">');
-    const firstComment = src.indexOf("<!--", open), commentEnd = src.indexOf("-->", open);
-    const nextArticle = src.indexOf("<article", open);
-    let at = src.indexOf("\n", open) + 1;
-    if (firstComment >= 0 && commentEnd > 0 && (nextArticle < 0 || firstComment < nextArticle)) at = src.indexOf("\n", commentEnd) + 1;
-    return src.slice(0, at) + serialize(post) + "\n" + src.slice(at);
-  }
+  const serialize = (post) => P.article(post);
 
   function slug(title, taken) {
     let s = title.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/, "") || "post";
@@ -213,9 +146,9 @@
     }
     flush();
     const w = $("written").value;
-    return { id: current.id, title: $("title").textContent.replace(/\s+/g, " ").trim(), titleHref: current.titleHref || "",
+    return { id: current.id, title: $("title").textContent.replace(/\s+/g, " ").trim(),
       written: w ? (current.written && current.written.startsWith(w) ? current.written : w) : "", note: w ? $("written-note").value.trim().replace(/\.$/, "") : "",
-      posted: $("posted").value || today(), blocks };
+      posted: $("posted").value || today(), updated: current.updated || "", comments: current.comments || [], blocks };
   }
 
   const dirty = () => current && serialize(collect()) !== saved;
@@ -254,48 +187,72 @@
     }
   }
 
+  // Each entry on the list, read from its own page (writing-<id>.html), or from the list for an older one
+  async function readAll(head, writings) {
+    const pages = {}, out = [];
+    for (const e of P.entries(writings)) {
+      const own = new RegExp(`<h2><a href="${P.pageOf(e.id)}">`).test(e.html);
+      if (own) { pages[e.id] = await rawAt(P.pageOf(e.id), head); out.push(P.readPiece(pages[e.id], e.id)); }
+      else out.push(P.readPiece(legacy(e.html)));
+    }
+    return { pages, posts: out };
+  }
+
   async function load() {
     status("Loading…");
     const head = local ? "local" : await headSha();
-    const [writings, thinking] = await Promise.all([rawAt(FILE, head), rawAt(THINK, head)]);
-    loaded = { head, writings, thinking };
-    posts = articles(writings).map(parsePost);
+    const [writings, thinking, index] = await Promise.all([rawAt(FILE, head), rawAt(THINK, head), rawAt(INDEX, head)]);
+    const read = await readAll(head, writings);
+    loaded = { head, writings, thinking, index, pages: read.pages };
+    posts = read.posts;
     listPosts();
-    fill(structuredClone(posts[0] || { id: "", title: "", titleHref: "", written: "", note: "", posted: today(), blocks: [] }));
+    fill(structuredClone(posts[0] || blank()));
     status(local ? "Local test: editing your working copy; nothing is sent anywhere" : `Up to date with ${BRANCH} · ${head.slice(0, 7)}`);
   }
 
   async function publish(mode) {
-    const post = collect();
+    const changed = dirty(), post = collect();
     if (mode !== "archive") {
       if (!post.title) return status("Give it a title first.", "bad");
       if (!post.blocks.some((b) => b.type === "p")) return status("Write at least one paragraph first.", "bad");
     }
     const isNew = !post.id;
     if (isNew) post.id = slug(post.title, posts.map((p) => p.id));
+    else if (mode !== "archive" && changed && today() !== post.posted) post.updated = today();  // an edited piece says when
+    const page = P.pageOf(post.id);
     $("publish").disabled = $("archive").disabled = true;
     status(mode === "archive" ? "Taking it down…" : "Publishing…");
     try {
-      let { head, writings, thinking } = loaded;
+      let { head, writings, thinking, index, pages } = loaded;
       if (!local) {
         const now = await headSha();
         if (now !== head) {  // someone (you, elsewhere) changed the site since this page loaded
-          const fresh = await rawAt(FILE, now);
-          if (fresh !== writings) { saveDraft(); return status("Writings changed on GitHub since this page loaded. Reload to get the latest; your text is kept as a draft.", "bad"); }
-          head = now; thinking = await rawAt(THINK, now);
+          const fresh = await rawAt(FILE, now), freshPage = pages[post.id] ? await rawAt(page, now) : undefined;
+          if (fresh !== writings || freshPage !== pages[post.id]) { saveDraft(); return status("Writings changed on GitHub since this page loaded. Reload to get the latest; your text is kept as a draft.", "bad"); }
+          head = now; [thinking, index] = await Promise.all([rawAt(THINK, now), rawAt(INDEX, now)]);
         }
       }
-      const next = applyEdit(writings, post, mode);
+      const next = P.withList(writings, post, mode, today());
+      // The page: rebuilt from itself, or for a new piece from another piece's page (writings.html if there's none)
+      const shell = pages[post.id] || Object.values(pages)[0] || writings;
+      const nextPage = mode === "archive" ? null : P.piecePage(shell, post);
+      const nextIndex = P.withChip(index, next);
       const feed = window.buildFeed(thinking, next);
       const name = curl(post.title), message = mode === "archive" ? `Writings: “${name}” saved for later` : isNew ? `Writings: “${name}”` : `Writings: edit “${name}”`;
+      const photos = nextPage ? photosIn(nextPage) : [];
+      const nextPages = { ...pages };
+      if (nextPage) nextPages[post.id] = nextPage; else delete nextPages[post.id];
       if (local) {
-        window.__writeOut = { writings: next, feed, message, photos: [...photosIn(next)].map(([path, p]) => ({ path, bytes: Math.round(p.b64.length * 3 / 4), webp: !!p.webpB64, width: p.width, height: p.height })) };
-        loaded.writings = next;
+        window.__writeOut = { writings: next, page: { path: page, html: nextPage }, index: nextIndex, feed, message,
+          photos: photos.map(([path, p]) => ({ path, bytes: Math.round(p.b64.length * 3 / 4), webp: !!p.webpB64, width: p.width, height: p.height })) };
+        loaded = { ...loaded, writings: next, index: nextIndex, pages: nextPages };
         status(`Local test: built “${name}” (see window.__writeOut); nothing was published`, "ok");
       } else {
         const base = await gh(`/repos/${REPO}/git/commits/${head}`);
-        const entries = [{ path: FILE, mode: "100644", type: "blob", content: next }, { path: FEED, mode: "100644", type: "blob", content: feed }];
-        for (const [path, p] of photosIn(next)) {
+        const entries = [{ path: FILE, mode: "100644", type: "blob", content: next }, { path: FEED, mode: "100644", type: "blob", content: feed },
+          nextPage ? { path: page, mode: "100644", type: "blob", content: nextPage } : { path: page, mode: "100644", type: "blob", sha: null }];
+        if (nextIndex !== index) entries.push({ path: INDEX, mode: "100644", type: "blob", content: nextIndex });
+        for (const [path, p] of photos) {
           status(`Uploading ${path.split("/").pop()}…`);
           for (const [file, b64] of [[path, p.b64], [path.replace(/\.jpg$/, ".webp"), p.webpB64]]) {
             if (!b64) continue;
@@ -307,15 +264,15 @@
         const tree = await gh(`/repos/${REPO}/git/trees`, { method: "POST", body: { base_tree: base.tree.sha, tree: entries } });
         const commit = await gh(`/repos/${REPO}/git/commits`, { method: "POST", body: { message, tree: tree.sha, parents: [head] } });
         await gh(`/repos/${REPO}/git/refs/heads/${BRANCH}`, { method: "PATCH", body: { sha: commit.sha, force: false } });
-        loaded = { head: commit.sha, writings: next, thinking };
+        loaded = { head: commit.sha, writings: next, thinking, index: nextIndex, pages: nextPages };
         status(mode === "archive" ? `Taken down · live in about a minute ·` : `Published · live in about a minute ·`, "ok", { href: commit.html_url, text: commit.sha.slice(0, 7) });
       }
-      for (const [path, p] of photosIn(loaded.writings)) { shown.set(path, p); pending.delete(path); }  // published: from now on they come from the site
+      for (const [path, p] of photos) { shown.set(path, p); pending.delete(path); }  // published: from now on they come from the site
       try { localStorage.removeItem("write-draft:" + (isNew ? "new" : post.id)); } catch (e) { /* fine */ }
-      posts = articles(loaded.writings).map(parsePost);
+      posts = P.entries(loaded.writings).map((e) => loaded.pages[e.id] ? P.readPiece(loaded.pages[e.id], e.id) : P.readPiece(legacy(e.html)));
       listPosts();
       const again = posts.find((p) => p.id === post.id);
-      fill(structuredClone(again || posts[0] || { id: "", title: "", titleHref: "", written: "", note: "", posted: today(), blocks: [] }));
+      fill(structuredClone(again || posts[0] || blank()));
     } catch (e) {
       saveDraft();
       status(e.status === 409 || e.status === 422 ? "The site changed while publishing. Reload and try again; your text is kept as a draft." : `Couldn’t publish: ${e.message}. Your text is kept as a draft.`, "bad");
@@ -399,13 +356,13 @@
   $("new-post").addEventListener("click", () => {
     if (dirty() && !confirm("Start a new post? Your changes here stay saved as a draft.")) return;
     saveDraft();
-    fill({ id: "", title: "", titleHref: "", written: "", note: "", posted: today(), blocks: [] });
+    fill(blank());
     $("title").focus();
   });
   $("publish").addEventListener("click", () => publish("publish"));
   $("archive").addEventListener("click", () => { if (confirm("Take this post off the site? It’s kept in writings.html as a “Saved for later” comment, so it can come back.")) publish("archive"); });
   $("draft-restore").addEventListener("click", () => {
-    try { const d = JSON.parse(localStorage.getItem(draftKey())); const keep = saved; fill({ ...d, id: current.id, titleHref: current.titleHref }); saved = keep; } catch (e) { /* nothing to restore */ }
+    try { const d = JSON.parse(localStorage.getItem(draftKey())); const keep = saved; fill({ ...d, id: current.id, updated: current.updated, comments: current.comments }); saved = keep; } catch (e) { /* nothing to restore */ }
     $("draft-note").hidden = true;
   });
   $("draft-discard").addEventListener("click", () => { try { localStorage.removeItem(draftKey()); } catch (e) { /* fine */ } $("draft-note").hidden = true; });

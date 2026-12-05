@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Every public page; pages marked noindex (Writings until its first piece, 404) stay out. Built by tools/make-sitemap.py; the tests check this list. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://amalmehta.com/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://amalmehta.com/changes.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://amalmehta.com/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://amalmehta.com/changes.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://amalmehta.com/interests.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://amalmehta.com/photos.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://amalmehta.com/photos.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://amalmehta.com/project-alphago.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://amalmehta.com/project-bci.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://amalmehta.com/project-drone.html</loc><lastmod>2026-12-01</lastmod></url>
@@ -13,7 +13,9 @@
   <url><loc>https://amalmehta.com/project-replicate-sota.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://amalmehta.com/project-rewarding.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://amalmehta.com/project-robot-soccer.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://amalmehta.com/thinking.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://amalmehta.com/values.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://amalmehta.com/writings.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://amalmehta.com/thinking.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://amalmehta.com/values.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://amalmehta.com/writing-a-hard-day.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://amalmehta.com/writing-how-i-decide.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://amalmehta.com/writings.html</loc><lastmod>2026-12-05</lastmod></url>
 </urlset>

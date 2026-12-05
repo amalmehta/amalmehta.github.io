@@ -6,7 +6,8 @@ Back to the [README](../README.md) · [Instructions](INSTRUCTIONS.md) · [System
 index.html                    The profile: intro, featured projects, research & work, more projects, writeups, skills, musings (hidden for now), outside work
 thinking.html                 "Things I'm thinking about": linked from Live interests and every footer
 photos.html                   Travel: places I'm going, places I'd like to go, then photos; linked from Live interests and every footer
-writings.html                 Writings: its own page, unlinked and noindex until the first piece is in
+writings.html                 Writings: the list of pieces, newest first
+writing-<id>.html             One page per piece (built by write/pieces.js)
 values.html                   What I try to live by: values, beliefs, how to lead a life, inspiration; linked from the profile footer
 interests.html                Live interests: hobby and curiosity tiles, Books (built from books.json), hidden My art; in every header
 books.json                    Books: reading now, read (stars and reviews) and want to read; run tools/make-books.py after editing
@@ -34,7 +35,8 @@ images/                       Project screenshots (and their WebP copies the car
   portrait.jpg                Pencil-sketch portrait in the intro (served as portrait-240/-480 AVIF and WebP)
   og.png                      Link-preview image for the profile (1200×630)
   og-interests.png, og-travel.png, og-thinking.png, og-values.png   Link previews for the other pages
-  og-default.png              Fallback link preview (name and tagline) for pages without their own: writings.html, 404.html
+  og-writings.png, og-writing-<id>.png   Link previews for Writings and each piece
+  og-default.png              Fallback link preview (name and tagline) for pages without their own: 404.html, a new piece
   apple-touch-icon.png        Home-screen icon (180×180)
   favicon-32.png              PNG copy of the tab icon, for browsers without SVG icons
   <project>.jpg               Full-size screenshot per project (the source for its poster)

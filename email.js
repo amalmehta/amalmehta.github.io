@@ -4,6 +4,8 @@
 // the link goes to the contact form instead.
 document.querySelectorAll("a.email").forEach(a => {
   const address = a.dataset.u + "@" + a.dataset.d;
+  // A "Reply by email" link under a piece keeps its words and fills in the subject ("Re: <the piece>")
+  if (a.dataset.subject) { a.href = "mailto:" + address + "?subject=" + encodeURIComponent(a.dataset.subject); return; }
   a.href = "mailto:" + address;
   a.textContent = address;
 

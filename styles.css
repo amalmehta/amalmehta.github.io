@@ -570,6 +570,11 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .ride-bike { position: absolute; top: -17px; left: calc(var(--ride, 0) * 100%); width: 26px; height: 17px; transform: translateX(-50%); fill: none; stroke: var(--warm); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .writing-photo img { display: block; width: 100%; height: auto; border-radius: 10px; }
 .writing-photo figcaption { margin-top: 0.5rem; font-size: 0.85rem; color: var(--muted); font-style: italic; }
+/* A piece on its own page (writing-<id>.html): no rule under it, and a quiet reply link at the end */
+.writing.piece { padding-top: 0; border-bottom: 0; }
+.writing.piece .reply { margin: 1.6rem 0 0; font-size: 0.92rem; }
+.writing.piece .reply a { color: var(--accent); }
+.writing .more { margin: 0; font-size: 0.92rem; }
 .writings-empty { margin: 0; padding: 0 0 1rem; border-bottom: 1px dashed var(--line); color: var(--muted); font-style: italic; }
 
 /* Values & inspiration: its own page (values.html), linked from the footer */
@@ -1022,6 +1027,8 @@ body { hanging-punctuation: first last; }
 .status-chips { display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem; margin: 0 0 1.1rem; }
 .status-chips .status-chip { margin: 0; }
 .status-dot.open { box-sizing: border-box; background: transparent; border: 1.5px solid var(--warm); }
+.status-dot.pen { background: var(--accent); }
+.status-dot.pen::after { display: none !important; }
 @media print { .status-chip { display: none; } }
 
 /* Portrait: on hover the sketch warms and the rings swap colours */
@@ -1701,7 +1708,7 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 .read-fill::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--accent); transform-origin: top; transform: scaleY(var(--read, 0)); }
 @media (max-width: 719px) { .read-fill { left: -0.6rem; } }
 .writing.has-read p:not(.when) { transition: opacity 0.5s ease; }
-.writing.reading p:not(.when):not(.now) { opacity: 0.6; }
+.writing.reading p:not(.when):not(.now):not(.reply) { opacity: 0.6; }
 @media (prefers-reduced-motion: reduce) { .writing.reading p:not(.when):not(.now) { opacity: 1; } .writing.has-read p:not(.when) { transition: none; } }
 
 /* Publications & reports: a tiny sketch beside each title (sketches.js) */
