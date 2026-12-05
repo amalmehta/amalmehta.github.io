@@ -50,6 +50,7 @@ PINS = [
     ("been", "Philadelphia, Pennsylvania", 39.97, -75.19, "place-philadelphia"),  # Boathouse Row, Thanksgiving 2026
     ("been", "Yosemite", 37.75, -119.53, "place-yosemite"),
     ("been", "Channel Islands", 34.0, -119.8, None),
+    ("been", "Moab, Utah", 38.57, -109.55, None),  # mountain biking
     ("been", "Lake Tahoe", 39.10, -120.03, None),
     ("been", "Japan", 36.2, 138.3, "place-japan"),
     ("been", "Niseko, Japan", 42.86, 140.70, "place-niseko"),
