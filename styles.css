@@ -2139,3 +2139,30 @@ html.paper-live body { transition: background-color 4s ease; }  /* only a page l
 .pred-fill { display: block; height: 100%; background: var(--warm); transform-origin: left; transform: scaleX(var(--frac, 0)); transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1); }
 .pred-label { font: 500 0.76rem/1 var(--sans); color: var(--faint); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .pred-fill, .rerun-caret.rest, .fork path, .fork .fork-top { transition: none; } }
+
+/* Travel posts (tools/make-trip-posts.py): the list under the map, and each post's page */
+.trip-posts { margin: 2.5rem 0 3rem; }
+.trip-list { display: grid; gap: 1.4rem; max-width: 46rem; }
+.trip-entry h3 { margin: 0; font-family: var(--serif); font-size: 1.3rem; }
+.trip-entry h3 a { color: var(--text); text-decoration: none; }
+.trip-entry h3 a:hover { color: var(--accent); }
+.trip-entry .when { margin: 0.1rem 0 0; font-size: 0.85rem; }
+.trip-entry .when.written { color: var(--warm); }
+.trip-entry p { margin: 0.3rem 0 0; }
+.trip-read { display: inline-block; margin-left: 0.4rem; font-size: 0.85rem; }
+.trip-post .trip-hero { margin: 1rem 0 1.4rem; }
+.trip-post .trip-hero img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.trip-post h2 { margin: 2rem 0 0.4rem; font-family: var(--serif); font-size: 1.35rem; }
+.trip-post .photo img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.trip-post .photo figcaption { margin-top: 0.4rem; font-size: 0.85rem; color: var(--muted); }
+.laps-figure { margin: 1rem 0 1.4rem; }
+.laps { display: block; width: 100%; height: auto; }
+.laps-grid { stroke: var(--line); stroke-width: 1; }
+.laps-axis { font: 500 11px/1 var(--sans); fill: var(--faint); }
+.laps-run { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.laps-run-0 { stroke: var(--faint); fill: var(--faint); }
+.laps-run-1 { stroke: var(--warm); fill: var(--warm); }
+polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
+.laps-dot { stroke: none; }
+.laps-label, .laps-best { font: 600 12px/1 var(--sans); stroke: none; }
+.laps-figure figcaption { margin-top: 0.4rem; font-size: 0.85rem; color: var(--muted); }
