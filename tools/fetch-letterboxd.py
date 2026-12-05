@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Copies my latest Letterboxd diary entries into data/letterboxd.json, for the "Recently watched" row under
-Interests → Films I love (letterboxd.js). Letterboxd's public RSS feed can't be read from the browser, so the
+Interests → Movies and shows (letterboxd.js). Letterboxd's public RSS feed can't be read from the browser, so the
 Letterboxd workflow runs this once a day and commits the file when it changes. Standard library only.
 
 The username lives in data/letterboxd.json ("user"); with none set it does nothing.

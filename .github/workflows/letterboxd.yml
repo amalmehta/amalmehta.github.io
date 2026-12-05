@@ -1,5 +1,5 @@
 # Once a day, copies my latest Letterboxd diary entries into data/letterboxd.json (tools/fetch-letterboxd.py)
-# and commits it when it changed, so Interests → Films I love shows what I watched recently. Standard library only.
+# and commits it when it changed, so Interests → Movies and shows shows what I watched recently. Standard library only.
 name: Letterboxd
 on:
   schedule:

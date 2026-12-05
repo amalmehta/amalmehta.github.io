@@ -86,7 +86,7 @@ Eight easter eggs, all wired up by the tests, and the footer's "There are eight 
 - "many agents" in the first question on Things I'm thinking about opens a swarm reaching a shared goal (`swarm.js`);
 - the first-principles line on What I try to live by opens a branching tree (`tree.js`);
 - the star icon by "North star" on the profile opens a supernova (`nova.js`);
-- the ring on The Lord of the Rings tile (Interests, Films I love) opens a dragon breathing fire over the mountains (`dragon.js`).
+- the ring on The Lord of the Rings tile (Interests, Movies and shows) opens a dragon breathing fire over the mountains (`dragon.js`).
 
 `eggs.js` shows each button, swaps out the plain words, and fetches the egg's script on its first click. Without JavaScript they all stay invisible: the skier is hidden and the words are plain text. To add one, put its words in a `<span class="name-plain">` followed by a hidden `<button class="name-egg" data-script="name.js">`, add it to the list in `eggs.js`, and update the footer's count on every page.
 
@@ -170,4 +170,4 @@ Drop a trip's photos (JPEG, PNG or HEIC) into `_trip-photos/<trip>/`, where `<tr
 
 ## Letterboxd
 
-Interests → Films I love ends with a "Recently watched" row: my last four Letterboxd diary entries, with stars and a link to each, then "All my reviews on Letterboxd →". `letterboxd.js` reads them from `data/letterboxd.json`. Letterboxd's RSS can't be read from a browser, so the Letterboxd workflow (`.github/workflows/letterboxd.yml`) runs `tools/fetch-letterboxd.py` every day and commits that file when it changes. The username is the `"user"` field in `data/letterboxd.json`; while it's empty, nothing shows. These commits are left off What changed, since `data/` isn't one of its published paths.
+Interests → Movies and shows ends with a "Recently watched" row: my last four Letterboxd diary entries, with stars and a link to each, then "All my reviews on Letterboxd →". `letterboxd.js` reads them from `data/letterboxd.json`. Letterboxd's RSS can't be read from a browser, so the Letterboxd workflow (`.github/workflows/letterboxd.yml`) runs `tools/fetch-letterboxd.py` every day and commits that file when it changes. The username is the `"user"` field in `data/letterboxd.json`; while it's empty, nothing shows. These commits are left off What changed, since `data/` isn't one of its published paths.

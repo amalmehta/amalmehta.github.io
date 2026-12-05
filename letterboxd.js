@@ -1,4 +1,4 @@
-// Interests → Films I love: a "Recently watched" row with my last few Letterboxd diary entries and their stars,
+// Interests → Movies and shows: a "Recently watched" row with my last few Letterboxd diary entries and their stars,
 // each linking to its entry, plus a link to all my reviews. The entries come from data/letterboxd.json, which the
 // Letterboxd workflow refreshes daily (tools/fetch-letterboxd.py). With no username or no entries, nothing shows.
 (() => {
