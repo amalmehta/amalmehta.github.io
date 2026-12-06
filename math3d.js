@@ -1,4 +1,4 @@
-// Interests, Math I love: one 3D scene with five tabs, in the deep blue-and-yellow style of 3Blue1Brown.
+// Interests, Math I love: one 3D scene with six tabs, in the deep blue-and-yellow style of 3Blue1Brown.
 // Drag to turn it; left alone it turns slowly. Each scene frames itself to fit, glides between steps, and
 // has level curves (or cross-section lines) on the surface with their shadow on the floor. Each can be played with:
 //   Gradient descent: a narrow valley; plain steps zigzag across it, momentum glides down it. Click the valley
@@ -9,9 +9,11 @@
 //     lopsided shape at the front becomes a bell at the back. A slider sets n.
 //   Bayesian updating: the belief about a coin's bias after each flip, sharpening around 0.7; or flip it yourself.
 //   Random walks: coin-flip walks on the floor, and the bell they spread into, wider like √t. New walks on request.
+//   Navier–Stokes: a 2D fluid, simulated live; two sliding layers curl into vortices, with dye carried along.
+//     The height is the fluid's spin. Click the fluid to stir in a vortex.
 // Every scene can be paused and replayed. Drawn on a plain canvas: a perspective projection and depth-sorted,
 // lit quads, no library. With reduced motion nothing turns or moves on its own, and each scene shows its
-// finished state. Without JS the section is a plain list of the five ideas.
+// finished state. Without JS the section is a plain list of the six ideas.
 (() => {
   const root = document.querySelector(".math3d");
   const list = document.querySelector(".math-list");
@@ -174,7 +176,7 @@
     glowLine(pts, colour, 3.2);
   };
 
-  // ---------------------------------------------------------------- the five scenes
+  // ---------------------------------------------------------------- the six scenes
   // draw(state, t): t runs 0 → 1 between one step and the next, so everything glides instead of ticking
   const scenes = {
     descent: (() => {
@@ -369,6 +371,78 @@
         controls(ui) { ui.button("New walks", () => { newWalks(); ui.replay(); }); },
         legend: [["coin-flip walks", C.blue], ["the bell they spread into", C.yellow]],
         view: [2.55, 0.72],  // the narrow bell at the back, spreading toward you
+      };
+    })(),
+
+    // Navier–Stokes in 2D, in its vorticity form: ∂ω/∂t + u·∇ω = ν∇²ω, with u found from ω through a stream
+    // function (∇²ψ = −ω, u = ∂ψ/∂y, v = −∂ψ/∂x) on a periodic square. A band of fluid moves right through fluid
+    // moving left; each edge is a thin sheet of spin, and a slight wobble grows until the sheets curl into
+    // vortices (Kelvin–Helmholtz). The surface's height is the spin: up turns one way, down the other.
+    navier: (() => {
+      const N = 64, h = 2 / N, U = 1, DEL = 0.07, NU_ = 0.0004, DT = 0.018, WMAX = U / DEL, NM = 65;  // NM: one surface point per grid point (65 closes the loop), so the two never beat against each other
+      const idx = (i, j) => ((j & 63) << 6) | (i & 63);  // wraps round the periodic square (N = 64: a mask, not %)
+      const at = (f, x, y) => {  // bilinear, periodic, x and y in [-1, 1)
+        const fx = (x + 1) / h, fy = (y + 1) / h, i = Math.floor(fx), j = Math.floor(fy), a = fx - i, b = fy - j;
+        return (1 - b) * ((1 - a) * f[idx(i, j)] + a * f[idx(i + 1, j)]) + b * ((1 - a) * f[idx(i, j + 1)] + a * f[idx(i + 1, j + 1)]);
+      };
+      const sech2 = s => { const c = Math.cosh(s); return 1 / (c * c); };
+      const NN = N * N, RT = new Int32Array(NN), LT = new Int32Array(NN), UP = new Int32Array(NN), DN = new Int32Array(NN);
+      for (let k = 0; k < NN; k++) { const i = k & 63, j = k >> 6; RT[k] = idx(i + 1, j); LT[k] = idx(i - 1, j); UP[k] = idx(i, j + 1); DN[k] = idx(i, j - 1); }
+      const grid = () => new Float64Array(NN);
+      const solve = (st, iters) => {  // ∇²ψ = −ω by over-relaxation, warm-started from the last step's ψ
+        const w = st.w, psi = st.psi, u = st.u, v = st.v, hh = h * h, h2 = 2 * h;
+        let mean = 0; for (let k = 0; k < NN; k++) mean += w[k]; mean /= NN;
+        for (let it = 0; it < iters; it++) for (let k = 0; k < NN; k++) {
+          psi[k] += 1.85 * ((psi[RT[k]] + psi[LT[k]] + psi[UP[k]] + psi[DN[k]] + hh * (w[k] - mean)) / 4 - psi[k]);
+        }
+        for (let k = 0; k < NN; k++) { u[k] = (psi[UP[k]] - psi[DN[k]]) / h2; v[k] = -(psi[RT[k]] - psi[LT[k]]) / h2; }
+      };
+      const wrap = s => ((s + 1) % 2 + 2) % 2 - 1;
+      const soft = f => { const o = grid(); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) o[idx(i, j)] = (4 * f[idx(i, j)] + 2 * (f[idx(i + 1, j)] + f[idx(i - 1, j)] + f[idx(i, j + 1)] + f[idx(i, j - 1)]) + f[idx(i + 1, j + 1)] + f[idx(i - 1, j + 1)] + f[idx(i + 1, j - 1)] + f[idx(i - 1, j - 1)]) / 16; return o; };  // drawn smoothed: grid-scale ripples would show as a sawtooth
+      let live = null;
+      const stir = (st, x, y, s) => { for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const dx = wrap(-1 + i * h - x), dy = wrap(-1 + j * h - y); st.w[idx(i, j)] += s * 0.8 * WMAX * Math.exp(-(dx * dx + dy * dy) / 0.012); } solve(st, 60); };
+      let sign = 1;
+      return {
+        steps: 420, every: 40, zTop: LIFT + 0.1,
+        hint: "Drag to turn it. Click the fluid to stir it.",
+        surface: (x, y) => (live ? Math.min(1, Math.max(0, 0.5 + 0.5 * at(live.show, x, y) / (live.peak * 1.15))) : 0.5) * LIFT,
+        click(x, y) { if (live) { stir(live, x, y, sign); sign = -sign; live.show = soft(live.w); let mx = 0; for (const q of live.w) mx = Math.max(mx, Math.abs(q)); live.peak = mx; } return false; },
+        reset() { sign = 1; },
+        init() {
+          const st = { w: grid(), psi: grid(), u: grid(), v: grid(), show: null, peak: WMAX, mesh: null, meshOf: null, dye: [] };
+          for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+            const x = -1 + i * h, y = -1 + j * h, wob = 0.035 * Math.sin(2 * Math.PI * x) + 0.012 * Math.sin(Math.PI * x);
+            // the band −0.5 < y < 0.5 moves right, the rest left: ω = −∂u/∂y is a sheet of spin at each edge
+            st.w[idx(i, j)] = WMAX * (sech2((y - 0.5 - wob) / DEL) - sech2((y + 0.5 + wob) / DEL));
+          }
+          solve(st, 500);
+          for (const y0 of [-0.5, 0.5]) for (let k = 0; k < 120; k++) st.dye.push([-1 + 2 * k / 120, y0]);
+          st.show = soft(st.w); live = st; return st;
+        },
+        step(st) {
+          const w = st.w, u = st.u, v = st.v, fwd = grid(), back = grid(), next = grid(), hh = h * h;
+          const carry = (f, out, dir) => { for (let k = 0; k < NN; k++) out[k] = at(f, wrap(-1 + (k & 63) * h - dir * DT * u[k]), wrap(-1 + (k >> 6) * h - dir * DT * v[k])); };
+          carry(w, fwd, 1); carry(fwd, back, -1);  // carried by the flow, then back again: the round trip's error is taken off
+          for (let k = 0; k < NN; k++) {
+            const fi = Math.floor((wrap(-1 + (k & 63) * h - DT * u[k]) + 1) / h), fj = Math.floor((wrap(-1 + (k >> 6) * h - DT * v[k]) + 1) / h);
+            const n0 = w[idx(fi, fj)], n1 = w[idx(fi + 1, fj)], n2 = w[idx(fi, fj + 1)], n3 = w[idx(fi + 1, fj + 1)];
+            const sharp = Math.min(Math.max(fwd[k] + (w[k] - back[k]) / 2, Math.min(n0, n1, n2, n3)), Math.max(n0, n1, n2, n3));
+            next[k] = sharp + DT * NU_ * (w[RT[k]] + w[LT[k]] + w[UP[k]] + w[DN[k]] - 4 * w[k]) / hh;  // then spread a little by viscosity
+          }
+          st.w = next; solve(st, 14); st.show = soft(next);
+          let mx = 0; for (const q of next) mx = Math.max(mx, Math.abs(q));
+          st.peak = mx;
+          for (const d of st.dye) { d[0] = wrap(d[0] + DT * at(u, d[0], d[1])); d[1] = wrap(d[1] + DT * at(v, d[0], d[1])); }
+        },
+        draw(st) {
+          // the surface is rebuilt only when the fluid moves on (25 times a second), not every frame
+          const top = st.peak * 1.15;  // heights scale to the strongest spin now, so merging vortices stay lively
+          const zAt = (x, y) => Math.min(1, Math.max(0, 0.5 + 0.5 * at(st.show, x, y) / top));
+          if (st.meshOf !== st.show) { st.mesh = mesh(NM, NM, zAt, [0.18, 0.32, 0.68, 0.82]); st.meshOf = st.show; }
+          floor(); floorContours(st.mesh, 0.45); drawMesh(st.mesh);
+          for (const [x, y] of st.dye) dot(x, y, zAt(x, y) * LIFT + 0.02, 1.9, C.ink, false);
+        },
+        legend: [["spinning one way", C.yellow], ["the other way", C.blue], ["dye carried by the flow", C.ink]],
       };
     })(),
   };
