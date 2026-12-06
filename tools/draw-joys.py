@@ -125,7 +125,92 @@ def long_ride():
     return svg("ride", "".join(b), "#8ec3ee", "#f6efd8")
 
 
-JOYS = (("first-run", first_run), ("summit-sunrise", summit_sunrise), ("long-ride", long_ride))
+def hot_shower():
+    """A hot shower after a cold day out: steam rolling off the water, snow still falling past the frosted window,
+    and the day's jacket, hat and boots dripping by the door."""
+    rng = random.Random(31)
+    b = ['<defs><radialGradient id="shower-steam"><stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/>'
+         '<stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>'
+         '<radialGradient id="shower-glow"><stop offset="0" stop-color="#ffcf8a" stop-opacity="0.75"/>'
+         '<stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>'
+         '<linearGradient id="shower-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27365a"/>'
+         '<stop offset="1" stop-color="#7486b3"/></linearGradient></defs>']
+    # the floor
+    b.append('<rect x="0" y="690" width="1200" height="110" fill="#c9b49c"/>')
+    for x in range(-40, 1240, 90):
+        b.append(f'<path d="M{x},690 L{x - 50},800" stroke="#b9a38a" stroke-width="2"/>')
+    # the window: dusk, snowy hills and snow still falling, frost in the corners
+    b.append('<rect x="60" y="110" width="320" height="320" rx="6" fill="#8a6a52"/>')
+    b.append('<rect x="78" y="128" width="284" height="284" fill="url(#shower-dusk)"/>')
+    b.append(poly([(78, 330), (150, 290), (220, 318), (300, 270), (362, 300), (362, 412), (78, 412)], "#dfe7f3"))
+    b.append(poly([(78, 372), (190, 340), (290, 360), (362, 346), (362, 412), (78, 412)], "#f4f7fb"))
+    for x in (120, 175, 240, 320):  # a few dark pines on the far hill
+        y = 300 + (x % 37) * 0.4
+        b.append(poly([(x, y - 46), (x - 14, y), (x + 14, y)], "#33405e"))
+    for _ in range(70):
+        x, y = rng.uniform(84, 356), rng.uniform(134, 406)
+        b.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rng.uniform(1.2, 3):.1f}" fill="#ffffff" opacity="0.9"/>')
+    b.append('<rect x="216" y="128" width="8" height="284" fill="#8a6a52"/><rect x="78" y="266" width="284" height="8" fill="#8a6a52"/>')
+    b.append('<clipPath id="shower-glass"><rect x="78" y="128" width="284" height="284"/></clipPath><g clip-path="url(#shower-glass)">')
+    for cx, cy in ((78, 128), (362, 128), (78, 412), (362, 412)):  # frost creeping in from the corners
+        b.append(f'<circle cx="{cx}" cy="{cy}" r="58" fill="#ffffff" opacity="0.35"/><circle cx="{cx}" cy="{cy}" r="30" fill="#ffffff" opacity="0.35"/>')
+    b.append('</g>')
+    b.append('<rect x="48" y="426" width="344" height="16" rx="3" fill="#7a5c46"/>')
+    # the day's gear on a hook, dripping onto a mat
+    b.append('<rect x="438" y="250" width="44" height="10" rx="4" fill="#6b5546"/><circle cx="460" cy="268" r="7" fill="none" stroke="#6b5546" stroke-width="4"/>')
+    b.append('<path d="M424,280 L496,280 L522,470 L398,470 Z" fill="#c8402f"/>')  # the jacket
+    b.append('<path d="M424,280 L398,300 L380,420 L402,424 L414,330 Z M496,280 L522,300 L540,420 L518,424 L506,330 Z" fill="#a83426"/>')  # sleeves
+    b.append('<path d="M460,282 L460,470" stroke="#7d261c" stroke-width="3"/>')
+    for x, y in ((412, 292), (506, 292), (392, 330), (528, 330)):  # snow still on the shoulders and sleeves
+        for _ in range(5):
+            b.append(f'<circle cx="{x + rng.uniform(-10, 10):.0f}" cy="{y + rng.uniform(-3, 5):.0f}" r="{rng.uniform(2.5, 5):.1f}" fill="#ffffff" opacity="0.92"/>')
+    b.append('<path d="M436,262 a24,22 0 0 1 48,0 Z" fill="#2c5d8f"/><circle cx="460" cy="236" r="8" fill="#e9b84a"/>')  # the hat
+    b.append('<ellipse cx="460" cy="712" rx="120" ry="22" fill="#5f7d8f"/>')  # the mat
+    b.append('<ellipse cx="456" cy="712" rx="70" ry="10" fill="#9cc3dc" opacity="0.7"/>')  # the puddle
+    for x in (410, 470, 515):
+        b.append(f'<path d="M{x},486 q-5,10 0,14 q5,-4 0,-14 Z" fill="#9cc3dc"/>')
+    for x in (400, 470):  # the boots
+        b.append(f'<path d="M{x},630 L{x + 40},630 L{x + 40},690 L{x + 66},690 Q{x + 74},700 {x + 66},708 L{x},708 Z" fill="#3a3330"/>')
+        b.append(f'<rect x="{x - 2}" y="626" width="44" height="12" rx="4" fill="#e7dccd"/>')
+    # the shower: warm light on the tiles, water falling, steam rolling up and out
+    b.append('<rect x="600" y="60" width="560" height="640" fill="#e4eef0"/>')
+    b.append('<circle cx="880" cy="380" r="420" fill="url(#shower-glow)"/>')
+    for y in range(60, 700, 64):
+        b.append(f'<path d="M600,{y} H1160" stroke="#cfdde1" stroke-width="3"/>')
+    for x in range(600, 1161, 80):
+        b.append(f'<path d="M{x},60 V700" stroke="#cfdde1" stroke-width="3"/>')
+    b.append('<rect x="590" y="690" width="580" height="22" rx="4" fill="#d6e2e5"/>')
+    b.append('<path d="M1100,60 V140 H930" stroke="#9aa3a8" stroke-width="10" fill="none" stroke-linecap="round"/>')
+    b.append('<path d="M880,150 h80 l-10,22 h-60 Z" fill="#9aa3a8"/>')
+    for _ in range(46):  # the water
+        x0 = rng.uniform(890, 950); x1 = x0 + (x0 - 920) * rng.uniform(3, 4.5)
+        y0 = 176 + rng.uniform(0, 30); y1 = rng.uniform(560, 690)
+        dash = f'{rng.uniform(20, 60):.0f} {rng.uniform(10, 30):.0f}'
+        b.append(f'<path d="M{x0:.0f},{y0:.0f} L{x1:.0f},{y1:.0f}" stroke="#a9d8f0" stroke-width="{rng.uniform(1.5, 3):.1f}" stroke-dasharray="{dash}" opacity="0.8"/>')
+    for _ in range(18):  # splashes on the floor
+        x = rng.uniform(800, 1060)
+        b.append(f'<circle cx="{x:.0f}" cy="{rng.uniform(678, 692):.0f}" r="{rng.uniform(2, 4):.1f}" fill="#d3ecf8"/>')
+    for _ in range(16):  # steam
+        x, y, r = rng.uniform(640, 1180), rng.uniform(40, 460), rng.uniform(70, 150)
+        b.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.0f}" fill="url(#shower-steam)"/>')
+    for x, y, r in ((560, 120, 120), (440, 70, 90), (700, 30, 110)):  # drifting out of the shower
+        b.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="url(#shower-steam)" opacity="0.7"/>')
+    # the glass door, fogged, with drops running down
+    b.append('<rect x="606" y="66" width="200" height="630" fill="#ffffff" opacity="0.32"/>')
+    b.append('<rect x="602" y="62" width="6" height="636" fill="#b8c2c6"/>')
+    for _ in range(40):
+        x, y = rng.uniform(616, 798), rng.uniform(90, 680)
+        b.append(f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="2.2" ry="3.4" fill="#ffffff" opacity="0.85"/>')
+    for x in (650, 712, 770):
+        y = rng.uniform(200, 420)
+        b.append(f'<path d="M{x},{y:.0f} q3,60 -2,{rng.uniform(120, 200):.0f}" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.7"/>')
+    # a towel waiting on the rail
+    b.append('<rect x="520" y="430" width="70" height="8" rx="4" fill="#9aa3a8"/>')
+    b.append('<path d="M528,434 h54 v150 q-27,10 -54,0 Z" fill="#e9b84a"/><path d="M528,560 h54" stroke="#d69c2e" stroke-width="4"/>')
+    return svg("shower", "".join(b), "#f2dfca", "#e8c9ab")
+
+
+JOYS = (("first-run", first_run), ("summit-sunrise", summit_sunrise), ("long-ride", long_ride), ("hot-shower", hot_shower))
 os.makedirs(OUT, exist_ok=True)
 for name, fn in JOYS:
     with open(os.path.join(OUT, f"{name}.svg"), "w") as f:
