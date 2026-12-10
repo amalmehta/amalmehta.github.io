@@ -44,3 +44,15 @@
   if (target && target.matches(".case-part")) target.scrollIntoView();
   addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => { d.open = true; }));
 })();
+
+// Profile: a link to something folded under "More" opens the fold first, so it lands on it.
+(() => {
+  const open = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    for (let d = el?.closest("details"); d; d = d.parentElement?.closest("details")) d.open = true;
+    if (el && el.closest("details")) el.scrollIntoView();
+  };
+  addEventListener("hashchange", open);
+  open();
+})();
