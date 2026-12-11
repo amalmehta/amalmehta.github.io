@@ -45,11 +45,11 @@
   addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => { d.open = true; }));
 })();
 
-// Profile: a link to something folded under "More" opens the fold first, so it lands on it.
+// Profile: a link to something folded under a toggle (the Apps cards, Coming to iPhone) opens it first, so it lands on it.
 (() => {
   const open = () => {
     const id = decodeURIComponent(location.hash.slice(1));
-    const el = id && document.getElementById(id);
+    const el = id ? document.getElementById(id) : null;
     for (let d = el?.closest("details"); d; d = d.parentElement?.closest("details")) d.open = true;
     if (el && el.closest("details")) el.scrollIntoView();
   };
