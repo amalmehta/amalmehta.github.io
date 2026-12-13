@@ -1,5 +1,5 @@
 // Home: an ensō closes the visit the way the opening one began it. The first time the footer comes into view, a
-// small brush circle draws itself once above the credits (heavy where the brush lands, dry where it lifts, left a
+// small brush circle draws itself once above the credits (and above the little-things line when it's there) (heavy where the brush lands, dry where it lifts, left a
 // little open), then rests. With reduced motion it's simply there, already drawn. Decoration only.
 (() => {
   const credits = document.querySelector(".footer .credits");
@@ -7,7 +7,7 @@
   const canvas = document.createElement("canvas");
   canvas.className = "enso-close";
   canvas.setAttribute("aria-hidden", "true");
-  credits.before(canvas);
+  (document.querySelector(".footer .little-things") || credits).before(canvas);
   const SIZE = 64, dpr = Math.min(devicePixelRatio || 1, 2);
   canvas.width = canvas.height = SIZE * dpr;
   const g = canvas.getContext("2d");

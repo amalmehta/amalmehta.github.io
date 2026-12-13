@@ -2090,6 +2090,8 @@ body { line-height: 1.8; }
 
 /* Home footer (enso.js): a small ensō above the credits, drawn once, closing the visit */
 .enso-close { display: block; width: 64px; height: 64px; margin: 1.6rem auto 0.2rem; }
+/* Home footer: a handwritten line under the closing ensō */
+.footer .little-things { margin: 0.5rem 0 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--warm); transform: rotate(-2deg); }
 @media print { .enso-close { display: none; } }
 
 /* Evening paper (nav.js): after sunset by the visitor's clock, the paper warms and dims a shade, like lamplight */
