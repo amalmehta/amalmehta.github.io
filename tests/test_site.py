@@ -1228,17 +1228,41 @@ class PolishTest(unittest.TestCase):
     PAGES = ("index.html", "interests.html", "photos.html", "thinking.html", "values.html", "writings.html", "404.html")
 
     def test_pages_only_run_their_own_files(self):
-        # A content security policy: no outside or inline scripts, plugins or forms.
+        # A content security policy: no inline scripts, plugins or forms, and no outside scripts but GoatCounter's
+        # visit counter (visits.js loads it from gc.zgo.at and it reports to amalmehta.goatcounter.com).
         # The 404 page loads its files by full address (it's served at any depth), so it names the site too.
         for name in self.PAGES:
             html = (ROOT / name).read_text(encoding="utf-8")
             source = "'self' https://amalmehta.com" if name == "404.html" else "'self'"
-            policy = f'<meta http-equiv="Content-Security-Policy" content="default-src {source}; object-src \'none\'; base-uri \'self\'; form-action \'none\'">'
+            policy = (f'<meta http-equiv="Content-Security-Policy" content="default-src {source}; '
+                      f'script-src {source} https://gc.zgo.at; connect-src {source} https://amalmehta.goatcounter.com; '
+                      f'object-src \'none\'; base-uri \'self\'; form-action \'none\'">')
             with self.subTest(page=name):
                 self.assertIn(policy, html)
                 body = re.sub(r"<!--.*?-->", "", html, flags=re.S)
                 self.assertNotRegex(body, r'<script(?![^>]*\bsrc=)(?![^>]*application/ld\+json)')
                 self.assertNotRegex(body, r'\sstyle="|<style\b|\son[a-z]+="')
+
+    def test_every_public_page_counts_visits(self):
+        # Every public page with a policy loads visits.js (GoatCounter, cookieless) and allows exactly its two
+        # addresses; the private editor (/write/) does neither.
+        pages = [p for p in sorted(ROOT.glob("*.html")) if 'http-equiv="Content-Security-Policy"' in p.read_text(encoding="utf-8")]
+        self.assertGreater(len(pages), 15)
+        for path in pages:
+            html = path.read_text(encoding="utf-8")
+            src = "https://amalmehta.com/visits.js" if path.name == "404.html" else "visits.js"
+            with self.subTest(page=path.name):
+                self.assertIn(f'<script src="{src}" defer></script>', html)
+                self.assertIn("script-src 'self'", html)
+                self.assertIn("https://gc.zgo.at; connect-src 'self'", html)
+                self.assertIn("https://amalmehta.goatcounter.com;", html)
+        editor = (ROOT / "write/index.html").read_text(encoding="utf-8")
+        self.assertNotIn("visits.js", editor)
+        self.assertNotIn("goatcounter", editor)
+        js = (ROOT / "visits.js").read_text(encoding="utf-8")
+        self.assertIn('navigator.doNotTrack === "1"', js)
+        self.assertIn('"https://amalmehta.goatcounter.com/count"', js)
+        self.assertIn('"https://gc.zgo.at/count.js"', js)
 
     def test_apostrophes_are_curly(self):
         # Visible text, titles, descriptions and labels use ’, not '.

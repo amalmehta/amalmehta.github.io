@@ -50,7 +50,7 @@ flowchart LR
 
 ## Where data lives
 
-All in the repo. Nothing is stored or collected on the site: no analytics, cookies or forms.
+All in the repo. The site sets no cookies and has no forms. The one thing collected is a visit count: every public page loads `visits.js`, which loads GoatCounter's script (`gc.zgo.at/count.js`) and reports the page, the referrer, the screen size and the browser to amalmehta.goatcounter.com. GoatCounter keeps no cookies and never stores the IP address or user agent; it holds them in memory for up to 8 hours, only to tell one visit from the next. Browsers that send Do Not Track aren't counted, and the private editor (`/write/`) isn't counted. The counts live in GoatCounter's dashboard, which only Amal signs in to, and can be exported there or through its API.
 
 ## Key decisions
 

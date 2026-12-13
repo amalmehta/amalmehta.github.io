@@ -1,0 +1,13 @@
+// Every public page: counts the visit with GoatCounter (amalmehta.goatcounter.com), which keeps no cookies and stores
+// no IP address or anything personal. A browser that asks not to be tracked (Do Not Track) isn't counted.
+// Visits from localhost and private networks are ignored by GoatCounter itself. To stop counting your own browser,
+// open https://amalmehta.com/#toggle-goatcounter once in it. The page's Content-Security-Policy allows exactly
+// these two addresses: the script (gc.zgo.at) and where it sends the count (amalmehta.goatcounter.com).
+(() => {
+  if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
+  window.goatcounter = { endpoint: "https://amalmehta.goatcounter.com/count" };
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = "https://gc.zgo.at/count.js";
+  document.head.append(script);
+})();

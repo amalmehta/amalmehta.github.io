@@ -21,6 +21,7 @@ favicon.svg                   Browser-tab icon (AM monogram)
 styles.css                    Layout, typography, light and dark colours, @font-face rules
 media.js                      Lazy-loads and plays looping clips; on the page only once a card has one
 messi.js                      Hidden replay of Messi's 2011 solo goal at the Bernabéu, behind "soccer tournaments" on the profile
+visits.js                     Counts each visit with GoatCounter (cookieless; skips Do Not Track) on every public page
 email.js                      Turns the bot-proofed "name [at] domain" email links back into real ones
 anchors.js                    Adds the "#" link beside each entry's heading on the profile and Thinking
 reel.js                       Rolls Travel's Trip timeline past on its own, looping, and marks past trips

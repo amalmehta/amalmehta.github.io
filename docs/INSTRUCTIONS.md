@@ -67,9 +67,13 @@ Each Featured project has its own page, `project-<slug>.html` (rewarding, bci, p
 
 `hero.js` draws a faint five-pass ridge along the bottom of the profile's intro, with a few dots learning to cross it by the cross-entropy method: each dot is a plan of how hard to push on each stretch, and each round the best plans seed the next. The physics was tuned offline so crossing takes about 40–70 rounds; once most dots cross three rounds running, they rest across the ridge and it stops for good. It pauses off screen, and reduced motion shows only the ridge.
 
+## Visits
+
+Every public page counts its visits with GoatCounter, cookieless, through `visits.js`; see them over time at https://amalmehta.goatcounter.com (sign in with your GoatCounter account). Visits from localhost and private networks aren't counted, and neither are browsers that send Do Not Track. To stop counting your own visits, open https://amalmehta.com/#toggle-goatcounter once in each browser you use (it asks to confirm), or add your IP under Settings › Tracking › Ignore IPs. A new page needs `<script src="visits.js" defer></script>` after `paper.js` and the same policy as the others (the tests check every page).
+
 ## Security policy
 
-Every page has a content security policy (`<meta http-equiv="Content-Security-Policy">`) that lets it load and run only the site's own files: no outside scripts, no inline scripts or styles, no `onclick` attributes. Keep scripts in their own `.js` files and styles in `styles.css`; the tests check every page. When capturing a link-preview image from a copy of a page, delete the policy from the copy first, since the capture adds an inline style.
+Every page has a content security policy (`<meta http-equiv="Content-Security-Policy">`) that lets it load and run only the site's own files, plus GoatCounter's visit counter (its script from `gc.zgo.at`, and sending to `amalmehta.goatcounter.com`): no other outside scripts, no inline scripts or styles, no `onclick` attributes. Keep scripts in their own `.js` files and styles in `styles.css`; the tests check every page. When capturing a link-preview image from a copy of a page, delete the policy from the copy first, since the capture adds an inline style.
 
 ## Email address
 
