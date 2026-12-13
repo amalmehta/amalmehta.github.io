@@ -1,4 +1,4 @@
-// Interests, Math I love: one 3D scene with six tabs, in the deep blue-and-yellow style of 3Blue1Brown.
+// Interests, Math I love: one 3D scene with nine tabs, in the deep blue-and-yellow style of 3Blue1Brown.
 // Drag to turn it; left alone it turns slowly. Each scene frames itself to fit, glides between steps, and
 // has level curves (or cross-section lines) on the surface with their shadow on the floor. Each can be played with:
 //   Gradient descent: a narrow valley; plain steps zigzag across it, momentum glides down it. Click the valley
@@ -8,12 +8,18 @@
 //   Central limit theorem: the spread of the average of n rolls of a lopsided die, for n = 1 to 12; the
 //     lopsided shape at the front becomes a bell at the back. A slider sets n.
 //   Bayesian updating: the belief about a coin's bias after each flip, sharpening around 0.7; or flip it yourself.
+//   Kalman filter: the belief about a hidden point's position, from wide to a narrow bell that follows it,
+//     one noisy measurement per row. A new run on request.
+//   KL divergence: KL(q ‖ p) over q's centre and width, a bowl that is zero only where q = p; a ball rolls q
+//     down to p, and an inset draws the two bells. Click the bowl to start q somewhere else.
 //   Random walks: coin-flip walks on the floor, and the bell they spread into, wider like √t. New walks on request.
+//   Fourier transform: a square wave built from spinning circles, one more per row; an inset spins them.
+//     A slider sets how many.
 //   Navier–Stokes: a 2D fluid, simulated live; two sliding layers curl into vortices, with dye carried along.
 //     The height is the fluid's spin. Click the fluid to stir in a vortex.
 // Every scene can be paused and replayed. Drawn on a plain canvas: a perspective projection and depth-sorted,
 // lit quads, no library. With reduced motion nothing turns or moves on its own, and each scene shows its
-// finished state. Without JS the section is a plain list of the six ideas.
+// finished state. Without JS the section is a plain list of the nine ideas.
 (() => {
   const root = document.querySelector(".math3d");
   const list = document.querySelector(".math-list");
@@ -61,9 +67,13 @@
     for (const x of [-1.1, 1.1]) for (const y of [-1.1, 1.1]) for (const z of [0, zTop]) {
       const [a, b] = view(x, y, z); x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, b); y1 = Math.max(y1, b);
     }
-    const sc = Math.min((W - 2 * PAD) / (x1 - x0), (H - TOP - PAD) / (y1 - y0));
-    return [sc, W / 2 - sc * (x0 + x1) / 2, TOP + (H - TOP - PAD) / 2 - sc * (y0 + y1) / 2];
+    const top = scene?.inset && W >= INSET_W ? INSET_TOP : TOP;  // a scene with an inset keeps a taller band clear for it
+    const sc = Math.min((W - 2 * PAD) / (x1 - x0), (H - top - PAD) / (y1 - y0));
+    return [sc, W / 2 - sc * (x0 + x1) / 2, top + (H - top - PAD) / 2 - sc * (y0 + y1) / 2];
   };
+  // A small flat drawing at the top right (two bells, spinning circles), only where there's room beside the legend
+  const INSET_W = 560, INSET_TOP = 118;
+  const inset = fn => { if (W >= INSET_W) fn(W - 250, 48, 232, 58); };
   const fit = (k = 1) => {
     if (!W) return;
     target = fitTarget();
@@ -336,6 +346,102 @@
       };
     })(),
 
+    // Kalman filter: a hidden point drifts along a line (x ← 0.97x + noise) and is measured with a lot of noise.
+    // Each row is one step: the model moves the belief and widens it, then the measurement pulls it in by the
+    // Kalman gain K = P / (P + R) and narrows it. The first row is the belief before any measurement.
+    kalman: (() => {
+      const NV = 40, NU = 64, A = 0.97, Q = 0.006, R = 0.09, P0 = 0.25;
+      const pdf = (x, mean, v) => Math.exp(-((x - mean) ** 2) / (2 * v)) / Math.sqrt(v);
+      const cl = x => Math.max(-1, Math.min(1, x));
+      let truth, meas, mu, Pv, gain, m, top;
+      const run = () => {
+        truth = [gauss() * 0.3]; meas = [null]; mu = [0]; Pv = [P0]; gain = [0];
+        for (let j = 1; j < NV; j++) {
+          truth.push(A * truth.at(-1) + gauss() * Math.sqrt(Q));
+          const z = truth[j] + gauss() * Math.sqrt(R), mp = A * mu.at(-1), pp = A * A * Pv.at(-1) + Q, K = pp / (pp + R);
+          meas.push(z); mu.push(mp + K * (z - mp)); Pv.push((1 - K) * pp); gain.push(K);
+        }
+        top = Math.max(...Pv.map(v => pdf(0, 0, v)));
+        m = mesh(NU, NV, (u, v, i, j) => pdf(u, mu[j], Pv[j]) / top, levels(6));
+      };
+      run();
+      return {
+        steps: NV - 1, every: 240, zTop: LIFT + 0.08,
+        hint: "Drag to turn it. Ask for a new run to watch the bell settle again.",
+        init: () => ({ row: 0 }),
+        step(st) { st.row = Math.min(st.row + 1, NV - 1); },
+        row: (st, t) => Math.min(st.row + t, NV - 1),
+        draw(st, t) {
+          const r = this.row(st, t), j0 = Math.floor(r), j1 = Math.min(j0 + 1, NV - 1), f = r - j0, y = lerp(gx(NV, j0), gx(NV, j1), f);
+          floor();
+          line(truth.slice(0, j0 + 1).map((x, j) => [cl(x), gx(NV, j), 0.004]), C.green, 1.8, 0.9);
+          for (let j = 1; j <= j0; j++) if (Math.abs(meas[j]) <= 1) dot(meas[j], gx(NV, j), 0.004, j === j0 ? 4 : 2.6, C.red, j === j0);
+          drawMesh(m, { glow: r, upTo: Math.max(r, 0.02), alpha: 0.82, rows: 4, contours: false }); rowSlice(m, r, C.yellow);
+          line(mu.slice(0, j0 + 1).map((x, j) => [cl(x), gx(NV, j), pdf(x, x, Pv[j]) / top * LIFT + 0.01]), C.blue, 2, 0.9);  // the estimate, along the top of the bell
+          const mx = cl(lerp(mu[j0], mu[j1], f)), pk = lerp(pdf(0, 0, Pv[j0]), pdf(0, 0, Pv[j1]), f) / top * LIFT;
+          dot(cl(lerp(truth[j0], truth[j1], f)), y, 0.008, 4, C.green, false);
+          dot(mx, y, pk + 0.03, 6.5, C.blue);
+          text("position", 0, -1.2, 0); text("time", 1.12, 0, 0, C.faint, "left");
+        },
+        controls(ui) { ui.button("New run", () => { run(); ui.replay(); }); },
+        status(st, t) { const j = Math.round(this.row(st, t)); return j ? `trusting the measurement ${Math.round(gain[j] * 100)}%` : "before any measurement"; },
+        legend: [["noisy measurements", C.red], ["where it really is", C.green], ["the estimate", C.blue]],
+      };
+    })(),
+
+    // KL divergence: how far a model q has drifted from a reference p, both bells on the same line. The surface
+    // is KL(q ‖ p) = ln(σp/σq) + (σq² + (μq − μp)²) / 2σp² − ½ over q's centre (across) and width (deep, on a log
+    // scale); it is zero only where q = p. A ball rolls q down to p by Adam, and the inset draws both bells.
+    kl: (() => {
+      const MP = 0.3, SP = 0.3, S0 = 0.1, S1 = 0.7;
+      const sig = y => S0 * (S1 / S0) ** ((y + 1) / 2);
+      const kl = (x, y) => { const s = sig(y); return Math.log(SP / s) + (s * s + (x - MP) ** 2) / (2 * SP * SP) - 0.5; };
+      const grad = (x, y) => { const e = 1e-4; return [(kl(x + e, y) - kl(x - e, y)) / (2 * e), (kl(x, y + e) - kl(x, y - e)) / (2 * e)]; };
+      const YP = 2 * Math.log(SP / S0) / Math.log(S1 / S0) - 1;  // the depth where q is as wide as p
+      let top = 0; for (let i = 0; i <= 20; i++) for (let j = 0; j <= 20; j++) top = Math.max(top, kl(-1 + i / 10, -1 + j / 10));
+      const zf = (x, y) => Math.sqrt(Math.max(kl(x, y), 0) / top) * LIFT;  // √ keeps the bottom of the bowl visible
+      const m = mesh(40, 40, (x, y) => zf(x, y) / LIFT, levels(10));
+      const home = [-0.75, 0.8];
+      let start = home;
+      const bell = (x, mu, s) => Math.exp(-((x - mu) ** 2) / (2 * s * s)) / s;
+      return {
+        steps: 80, every: 70, zTop: LIFT + 0.1, inset: true,
+        hint: "Drag to turn it. Click the bowl to start q somewhere else.",
+        surface: zf,
+        click(x, y) { start = [x, y]; return true; },
+        reset() { start = home; },
+        init: () => ({ path: [start], m: [0, 0], v: [0, 0], k: 0 }),
+        step(st) {
+          const p = [...st.path.at(-1)], gr = grad(...p);
+          st.k++;
+          for (let d = 0; d < 2; d++) {
+            st.m[d] = 0.85 * st.m[d] + 0.15 * gr[d]; st.v[d] = 0.99 * st.v[d] + 0.01 * gr[d] ** 2;
+            p[d] = Math.max(-1, Math.min(1, p[d] - 0.03 * (st.m[d] / (1 - 0.85 ** st.k)) / (Math.sqrt(st.v[d] / (1 - 0.99 ** st.k)) + 1e-8)));
+          }
+          st.path.push(p);
+        },
+        now(st, t) { const p = st.path; return p.length < 2 ? p[0] : [lerp(p.at(-2)[0], p.at(-1)[0], t), lerp(p.at(-2)[1], p.at(-1)[1], t)]; },
+        draw(st, t) {
+          floor(); floorContours(m, 0.4); drawMesh(m);
+          const [qx, qy] = this.now(st, t);
+          glowLine([...st.path.slice(0, -1), [qx, qy]].map(([x, y]) => [x, y, zf(x, y) + 0.012]), C.blue, 2.6);
+          dot(MP, YP, 0.012, 4, C.yellow, false);
+          dot(qx, qy, zf(qx, qy) + 0.04, 7, C.blue);
+          text("centre of q", 0, -1.2, 0); text("narrow", 1.12, -1, 0, C.faint, "left"); text("wide", 1.12, 1, 0, C.faint, "left");
+          inset((x0, y0, w, h) => {
+            const sq = sig(qy), peak = Math.max(bell(0, 0, sq), bell(0, 0, SP)), sx = x => x0 + (x + 1) / 2 * w, sy = v => y0 + h - v / peak * h;
+            const curve = (mu, s) => { g.beginPath(); for (let i = 0; i <= 120; i++) { const x = -1 + i / 60; g[i ? "lineTo" : "moveTo"](sx(x), sy(bell(x, mu, s))); } };
+            g.strokeStyle = C.grid; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, y0 + h); g.lineTo(x0 + w, y0 + h); g.stroke();
+            curve(qx, sq); g.lineTo(sx(1), y0 + h); g.lineTo(sx(-1), y0 + h); g.closePath(); g.fillStyle = C.blue + "33"; g.fill();
+            curve(qx, sq); g.strokeStyle = C.blue; g.lineWidth = 2; g.stroke();
+            curve(MP, SP); g.strokeStyle = C.yellow; g.lineWidth = 2; g.stroke();
+          });
+        },
+        status(st, t) { return `KL(q ‖ p) = ${Math.max(0, kl(...this.now(st, t))).toFixed(2)}`; },
+        legend: [["q, the model", C.blue], ["p, the reference", C.yellow]],
+      };
+    })(),
+
     walk: (() => {
       const NV = 40, NU = 56, T0 = 0.1, sig = t => 0.42 * Math.sqrt(t);
       const tAt = j => T0 + (1 - T0) * j / (NV - 1);
@@ -371,6 +477,60 @@
         controls(ui) { ui.button("New walks", () => { newWalks(); ui.replay(); }); },
         legend: [["coin-flip walks", C.blue], ["the bell they spread into", C.yellow]],
         view: [2.55, 0.72],  // the narrow bell at the back, spreading toward you
+      };
+    })(),
+
+    // Fourier: a square wave as a stack of spinning circles. Row n adds the nth circle, (4/π) sin(kθ)/k for
+    // k = 1, 3, 5, …; the bumps flatten and the edges sharpen, with a small overshoot at each jump that never
+    // goes away (Gibbs). The inset spins the circles for the row in front, and their tip draws the wave.
+    fourier: (() => {
+      const N = 10, NU = 161, SPIN = 48;  // SPIN steps per turn; each row gets one turn
+      const sum = (n, th) => { let s = 0; for (let q = 0; q < n; q++) { const k = 2 * q + 1; s += Math.sin(k * th) / k; } return s * 4 / Math.PI; };
+      const hOf = s => 0.5 + 0.38 * s;
+      const m = mesh(NU, N, (u, v, i, j) => hOf(sum(j + 1, Math.PI * u)));
+      const wrap = s => ((s + 1) % 2 + 2) % 2 - 1;
+      const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+      let slider = null;
+      return {
+        steps: (N + 1) * SPIN, every: 30, zTop: LIFT + 0.08, inset: true,
+        hint: "Drag to turn it. Slide to choose how many circles are added.",
+        init: () => ({ s: 0, row: 0 }),
+        step(st) { st.s++; },
+        row(st, t) {  // holds each row for most of its turn, then glides to the next
+          if (st.manual) return st.row;
+          const s = (st.s + t) / SPIN, k = Math.floor(s);
+          return Math.min(N - 1, k + ease((s - k - 0.8) / 0.2));
+        },
+        angle: (st, t) => (st.manual ? (reduce ? 0.6 : performance.now() / 30) : st.s + t) / SPIN * TAU,
+        draw(st, t) {
+          const r = this.row(st, t), n = Math.round(r) + 1, th = this.angle(st, t), y = lerp(gx(N, Math.floor(r)), gx(N, Math.min(Math.floor(r) + 1, N - 1)), r - Math.floor(r));
+          floor(); drawMesh(m, { glow: r, rows: 1, contours: false }); rowSlice(m, r, C.yellow);
+          const lo = hOf(-1) * LIFT, hi = hOf(1) * LIFT;
+          line([[-1, y, lo], [0, y, lo], [0, y, hi], [1, y, hi]], C.ink, 1.4, 0.55, [5, 5]);  // the square wave it's heading for
+          const x = wrap(th / Math.PI);
+          dot(x, y, hOf(sum(n, th)) * LIFT + 0.03, 6, C.yellow);
+          text("1 circle", 1.1, -1, 0, C.faint, "left"); text(`${N} circles`, 1.1, 1, 0, C.faint, "left");
+          if (slider && !st.manual) slider.value = n;
+          inset((x0, y0, w, h) => {
+            const a = h / 2 / 1.25, cy = y0 + h / 2, wx = x0 + 84;
+            let px = x0 + 34, py = cy;
+            g.lineWidth = 1;
+            for (let q = 0; q < n; q++) {
+              const k = 2 * q + 1, rr = a * 4 / Math.PI / k, nx = px + rr * Math.cos(k * th), ny = py - rr * Math.sin(k * th);
+              g.strokeStyle = "rgba(243,237,225,0.28)"; g.beginPath(); g.arc(px, py, rr, 0, TAU); g.stroke();
+              g.strokeStyle = C.blue; g.beginPath(); g.moveTo(px, py); g.lineTo(nx, ny); g.stroke();
+              px = nx; py = ny;
+            }
+            g.setLineDash([3, 4]); g.strokeStyle = C.faint; g.beginPath(); g.moveTo(px, py); g.lineTo(wx, py); g.stroke(); g.setLineDash([]);
+            g.strokeStyle = C.yellow; g.lineWidth = 2; g.beginPath();
+            for (let i = 0; i <= 140; i++) { const u = i / 140; g[i ? "lineTo" : "moveTo"](wx + u * (x0 + w - wx), cy - a * sum(n, th - u * TAU)); }
+            g.stroke();
+            g.fillStyle = C.yellow; g.beginPath(); g.arc(px, py, 3, 0, TAU); g.fill();
+          });
+        },
+        controls(ui) { slider = ui.slider("circles", 1, N, 1, v => ui.hold(st => { st.row = v - 1; })); },
+        status(st, t) { const n = Math.round(this.row(st, t)) + 1; return `${n} circle${n > 1 ? "s" : ""}`; },
+        legend: [["the circles added so far", C.yellow], ["the square wave they build", C.ink]],
       };
     })(),
 

@@ -280,11 +280,16 @@
       <ul class="inspo">
         <li class="inspo-item"><strong><a href="https://doi.org/10.1038/nature24270">Mastering the game of Go without human knowledge</a></strong> Silver et al., 2017 <a class="quiet-link paper-work" href="project-alphago.html">AlphaGo Lite →</a></li>
         <li class="inspo-item"><strong><a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms</a></strong> Schulman et al., 2017 <a class="quiet-link paper-math" href="#math-lagrange">Lagrange multipliers →</a> <a class="quiet-link paper-work" href="project-robot-soccer.html">Robot Soccer →</a></li>
+        <li class="inspo-item"><strong><a href="https://arxiv.org/abs/2109.11978">Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning</a></strong> Rudin et al., 2021 <a class="quiet-link paper-work" href="project-robot-soccer.html">Robot Soccer →</a></li>
         <li class="inspo-item"><strong><a href="https://arxiv.org/abs/1703.03400">Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks</a></strong> Finn et al., 2017 <a class="quiet-link paper-math" href="#math-descent">Gradient descent →</a> <a class="quiet-link paper-work" href="project-drone.html">Drone Autonomy →</a></li>
         <li class="inspo-item"><strong><a href="https://arxiv.org/abs/1903.08254">Efficient Off-Policy Meta-Reinforcement Learning via Probabilistic Context Variables</a></strong> Rakelly et al., 2019 <a class="quiet-link paper-math" href="#math-bayes">Bayesian updating →</a> <a class="quiet-link paper-work" href="index.html#physicsai">PhysicsAI →</a></li>
+        <li class="inspo-item"><strong><a href="https://doi.org/10.1038/s41593-019-0555-4">Long-term stability of cortical population dynamics underlying consistent behavior</a></strong> Gallego et al., 2020 <a class="quiet-link paper-work" href="project-bci.html">BCI Projects →</a> <a class="quiet-link paper-work" href="project-neuro-falcon.html">Neuro Falcon →</a></li>
         <li class="inspo-item"><strong><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a></strong> Vaswani et al., 2017</li>
+        <li class="inspo-item"><strong><a href="https://arxiv.org/abs/2203.02155">Training language models to follow instructions with human feedback</a></strong> Ouyang et al., 2022 <a class="quiet-link paper-math" href="#math-kl">KL divergence →</a> <a class="quiet-link paper-work" href="project-post-training.html">Post-Training Lab →</a></li>
+        <li class="inspo-item"><strong><a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a></strong> Rafailov et al., 2023 <a class="quiet-link paper-math" href="#math-kl">KL divergence →</a> <a class="quiet-link paper-work" href="project-post-training.html">Post-Training Lab →</a></li>
         <li class="inspo-item"><strong><a href="https://arxiv.org/abs/2402.03300">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a></strong> Shao et al., 2024 <a class="quiet-link paper-work" href="project-rewarding.html">Rewarding What You Can’t Verify →</a></li>
         <li class="inspo-item"><strong><a href="https://arxiv.org/abs/1606.06565">Concrete Problems in AI Safety</a></strong> Amodei et al., 2016 <a class="quiet-link paper-work" href="project-rewarding.html">Rewarding What You Can’t Verify →</a></li>
+        <li class="inspo-item"><strong><a href="https://arxiv.org/abs/2209.13085">Defining and Characterizing Reward Hacking</a></strong> Skalse et al., 2022 <a class="quiet-link paper-work" href="project-rewarding.html">Rewarding What You Can’t Verify →</a></li>
       </ul>
     </section>
 
@@ -299,7 +304,10 @@
           <button type="button" role="tab" data-scene="lagrange" aria-selected="false" tabindex="-1">Lagrange multipliers</button>
           <button type="button" role="tab" data-scene="clt" aria-selected="false" tabindex="-1">Central limit theorem</button>
           <button type="button" role="tab" data-scene="bayes" aria-selected="false" tabindex="-1">Bayesian updating</button>
+          <button type="button" role="tab" data-scene="kalman" aria-selected="false" tabindex="-1">Kalman filter</button>
+          <button type="button" role="tab" data-scene="kl" aria-selected="false" tabindex="-1">KL divergence</button>
           <button type="button" role="tab" data-scene="walk" aria-selected="false" tabindex="-1">Random walks</button>
+          <button type="button" role="tab" data-scene="fourier" aria-selected="false" tabindex="-1">Fourier transform</button>
           <button type="button" role="tab" data-scene="navier" aria-selected="false" tabindex="-1">Navier–Stokes</button>
         </div>
         <canvas class="math3d-canvas" role="img" aria-label="A 3D math scene"></canvas>
@@ -311,7 +319,10 @@
         <li id="math-lagrange" data-scene="lagrange" data-alt="3D: a hill over a floor with a circle drawn on it; a point travels round the circle on the hill and settles at its highest point, where a level curve just touches the circle"><strong>Lagrange multipliers</strong> The best point on a constraint is where a level curve just touches it, and the gradients line up.</li>
         <li id="math-clt" data-scene="clt" data-alt="3D: the spread of the average of n rolls of a lopsided die, for n from 1 to 12; the two-humped shape at the front becomes a bell at the back"><strong>Central limit theorem</strong> Average enough rolls of a lopsided die and the spread still turns into a bell.</li>
         <li id="math-bayes" data-scene="bayes" data-alt="3D: the belief about a coin’s bias after each of 40 flips; a flat curve at the front sharpens into a peak near 0.7 at the back"><strong>Bayesian updating</strong> Each flip of a coin reshapes the belief about its bias, from flat to a sharp peak.</li>
+        <li id="math-kalman" data-scene="kalman" data-alt="3D: the belief about a hidden point’s position over 40 noisy measurements; a wide, flat bell at the front narrows into a ridge at the back that follows the point’s true path, with the measurements scattered on the floor"><strong>Kalman filter</strong> Blend a noisy guess with a noisy measurement, and the estimate tightens step by step.</li>
+        <li id="math-kl" data-scene="kl" data-alt="3D: a bowl showing how far a bell q is from a bell p, by q’s centre and width; a ball rolls q down to the bottom, where q matches p, while a small drawing shows the two bells coming together"><strong>KL divergence</strong> How far one distribution has drifted from another; PPO, DPO and GRPO all keep it small.</li>
         <li id="math-walk" data-scene="walk" data-alt="3D: coin-flip walks wander across the floor while above them a bell curve spreads wider and lower over time"><strong>Random walks</strong> Coin-flip walks spread out like √t, and where they end piles into a bell.</li>
+        <li id="math-fourier" data-scene="fourier" data-alt="3D: a sine wave at the front gains one spinning circle per row until a square wave forms at the back, with a small overshoot at each jump; beside it the circles spin and their tip traces the wave"><strong>Fourier transform</strong> Any signal is a stack of spinning circles.</li>
         <li id="math-navier" data-scene="navier" data-alt="3D: a fluid simulated live on a square; two layers sliding past each other ripple and curl into a row of vortices, the surface rising where the fluid spins one way and dipping where it spins the other, with dots of dye swept into spirals"><strong>Navier–Stokes</strong> The equations behind every flowing fluid, and still open: no one knows if smooth flows always stay smooth.</li>
       </ul>
     </section>
