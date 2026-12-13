@@ -532,13 +532,17 @@
           const back = []; for (let i = 0; i <= 120; i++) { const a = -1 + i / 60; back.push([a, 1.06, reward(a) * LIFT * 0.9]); }
           glowLine(back, C.green, 2);  // the reward, standing behind the last round
           const q = rounds[j];
-          q.tries.forEach((a, k) => dot(a, y, 0.006, 2.6, q.r[k] > q.b ? C.yellow : C.red, false));
           drawMesh(m, { glow: r, upTo: Math.max(r, 0.02), alpha: 0.85, rows: 4, contours: false }); rowSlice(m, r, C.blue);
+          q.tries.forEach((a, k) => {  // this round's tries, standing on the reward each one got
+            const z = reward(a) * LIFT * 0.9, col = q.r[k] > q.b ? C.yellow : C.red;
+            line([[a, 1.06, 0], [a, 1.06, z]], col, 1, 0.3); dot(a, 1.06, z, 3.2, col, false);
+          });
+          const avg = q.b * LIFT * 0.9; line([[-1, 1.06, avg], [1, 1.06, avg]], C.ink, 1.2, 0.5, [4, 5]);  // the round's average: the line between pull and push
           text("action", 0, -1.2, 0); text("round", 1.12, 0, 0, C.faint, "left"); text("reward", -1.05, 1.06, 0.6, C.green, "right");
         },
         controls(ui) { ui.button("New run", () => { run(); ui.replay(); }); },
         status(st, t) { return `average reward ${rounds[Math.round(this.row(st, t))].b.toFixed(2)}`; },
-        legend: [["tries that beat the average", C.yellow], ["tries that fell short", C.red], ["the reward", C.green]],
+        legend: [["tries that beat the average", C.yellow], ["tries that fell short", C.red], ["the reward", C.green], ["this round's average", C.ink]],
       };
     })(),
 
@@ -629,13 +633,12 @@
     // Control barrier functions: a robot heads for a goal past a round obstacle. h(x) = |x − c|² − r² is the safety
     // margin, positive outside. The nominal controller drives straight at the goal; the safety filter changes it as
     // little as it can so that dh/dt ≥ −γh, which lets the robot near the edge only as fast as the margin shrinks,
-    // so h never goes below 0. The surface is √h (flat inside the obstacle); the red ball has no filter.
+    // so h never goes below 0. The surface is level ground that drops in a cliff to the edge (flat inside the obstacle); the red ball has no filter.
     cbf: (() => {
       const C0 = [0.08, -0.02], RO = 0.34, GOAL = [0.72, 0.58], DT = 0.03, home = [-0.78, -0.62];
       const h = ([x, y]) => (x - C0[0]) ** 2 + (y - C0[1]) ** 2 - RO * RO;
-      let hmax = 0; for (const x of [-1, 1]) for (const y of [-1, 1]) hmax = Math.max(hmax, h([x, y]));
-      const zf = (x, y) => Math.sqrt(Math.max(h([x, y]), 0) / hmax) * LIFT;
-      const m = mesh(48, 48, (x, y) => zf(x, y) / LIFT, levels(8));
+      const zf = (x, y) => { const v = h([x, y]); return v > 0 ? (1 - Math.exp(-v / 0.12)) * 0.75 * LIFT : 0; };  // level ground, then a cliff down to the edge
+      const m = mesh(60, 60, (x, y) => zf(x, y) / LIFT, levels(7));
       let start = home, gamma = 3;
       const nominal = p => { let u = [2.2 * (GOAL[0] - p[0]), 2.2 * (GOAL[1] - p[1])]; const n = Math.hypot(...u); return n > 1 ? u.map(v => v / n) : u; };
       const safe = p => {  // the smallest change to the nominal command that keeps dh/dt ≥ −γh (one constraint, so in closed form)
@@ -663,7 +666,7 @@
           const a = glide(st.blue), b = glide(st.red);
           glowLine(b.map(([x, y]) => [x, y, zf(x, y) + 0.012]), C.red, 2.2);
           glowLine(a.map(([x, y]) => [x, y, zf(x, y) + 0.012]), C.blue, 2.6);
-          dot(GOAL[0], GOAL[1], zf(...GOAL) + 0.02, 5, C.green);
+          const zg = zf(...GOAL); line([[GOAL[0], GOAL[1], zg], [GOAL[0], GOAL[1], zg + 0.28]], C.green, 1.6, 0.9); dot(GOAL[0], GOAL[1], zg + 0.28, 4.5, C.green);
           const [rx, ry] = b.at(-1), [bx, by] = a.at(-1);
           dot(rx, ry, zf(rx, ry) + 0.04, 6.5, C.red); dot(bx, by, zf(bx, by) + 0.04, 7, C.blue);
         },
@@ -671,7 +674,7 @@
           ui.slider("rushing the edge", 1, 10, gamma, v => { gamma = v; ui.replay(); });
         },
         status(st, t) { const p = st.blue.at(-1); return `safety margin h = ${Math.max(0, h(p)).toFixed(2)}`; },
-        legend: [["with the safety filter", C.blue], ["without it", C.red], ["the edge, h = 0", C.yellow]],
+        legend: [["with the safety filter", C.blue], ["without it", C.red], ["the edge, h = 0", C.yellow], ["the goal", C.green]],
       };
     })(),
 
@@ -710,6 +713,7 @@
         draw(st, t) {
           const r = this.row(st, t), y = lerp(gx(NV, Math.floor(r)), gx(NV, Math.min(Math.floor(r) + 1, NV - 1)), r - Math.floor(r));
           floor(); drawMesh(m, { glow: r, upTo: Math.max(r, 0.02), rows: 1, contours: false }); rowSlice(m, r, C.yellow);
+          rows[Math.round(r)].forEach((p, k) => { if (p > 0.004) dot(-1 + (2 * k + 1) / K, y, Math.sqrt(p) * LIFT + 0.03, 2.5 + 9 * p, C.yellow); });
           const steps = []; pi.forEach((q, k) => { const z = Math.sqrt(q) * LIFT + 0.01; steps.push([-1 + 2 * k / K, y, z], [-1 + 2 * (k + 1) / K, y, z]); });
           line(steps, C.ink, 1.6, 0.8, [5, 5]);
           for (let k = 0; k < K; k++) text(String(k + 1), -1 + (2 * k + 1) / K, -1.12, 0, k === from ? C.yellow : C.faint);
@@ -775,7 +779,7 @@
     })(),
 
     // The Mandelbrot set: the points c for which z ← z² + c, from z = 0, never runs off to infinity. Outside it the
-    // height is how long z takes to escape (smoothed, √ of its share of the slowest), so the set is a still,
+    // height is how long z takes to escape (smoothed, blurred lightly and on a log scale), so the set is a still,
     // flat lake and its edge a ridge of slow escapes. The view dives toward the seahorse valley; the surface is
     // rebuilt each step, with more iterations the deeper it goes.
     mandel: (() => {
@@ -791,7 +795,13 @@
           const v = n >= it ? -1 : n + 1 - Math.log2(Math.log2(x * x + y * y) / 2);
           raw[j].push(v); if (v > mx) mx = v;
         } }
-        return mesh(NM, NM, (u, v, i, j) => raw[j][i] < 0 ? 0 : Math.sqrt(Math.max(raw[j][i], 0) / mx));
+        const at = (i, j) => raw[Math.min(NM - 1, Math.max(0, j))][Math.min(NM - 1, Math.max(0, i))];
+        const soft = (i, j) => {  // a light 3×3 blur over the escaping points only; the lake stays flat
+          let s = 0, w = 0;
+          for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { const v = at(i + di, j + dj), k = (di ? 1 : 2) * (dj ? 1 : 2); if (v >= 0) { s += k * v; w += k; } }
+          return s / w;
+        };
+        return mesh(NM, NM, (u, v, i, j) => raw[j][i] < 0 ? 0 : 0.9 * Math.log1p(soft(i, j)) / Math.log1p(mx));
       };
       const viewAt = k => { const hw = HW0 * SHRINK ** k, f = hw / HW0; return [target[0] + (C0[0] - target[0]) * f, target[1] + (C0[1] - target[1]) * f, hw]; };
       let cache = null;
