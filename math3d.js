@@ -1,4 +1,4 @@
-// Interests, Math I love: one 3D scene with ten tabs, in the deep blue-and-yellow style of 3Blue1Brown.
+// Interests, Math I love: one 3D scene with fifteen tabs, in the deep blue-and-yellow style of 3Blue1Brown.
 // Drag to turn it; left alone it turns slowly. Each scene frames itself to fit, glides between steps, and
 // has level curves (or cross-section lines) on the surface with their shadow on the floor. Each can be played with:
 //   Gradient descent: a narrow valley; plain steps zigzag across it, momentum glides down it. Click the valley
@@ -12,16 +12,24 @@
 //     one noisy measurement per row. A new run on request.
 //   KL divergence: KL(q ‖ p) over q's centre and width, a bowl that is zero only where q = p; a ball rolls q
 //     down to p, and an inset draws the two bells. Click the bowl to start q somewhere else.
+//   Policy gradient: a Gaussian policy over one action, round by round, pulled toward tries that beat the average.
+//     A new run on request.
 //   Softmax attention: one attention head's map for a short sentence, from even to sharp as the softmax sharpens.
 //     Click a row to choose the word asking; a slider sets the sharpness.
+//   Diffusion: noise run backwards into data (three bumps) along the probability-flow ODE. New noise on request.
+//   Control barrier functions: a robot reaches a goal past an obstacle, its safety margin h never below 0; a robot
+//     without the filter drives through. Click to move the start; a slider sets how fast it may near the edge.
 //   Random walks: coin-flip walks on the floor, and the bell they spread into, wider like √t. New walks on request.
+//   Markov chains: a six-state chain settling into the same shape from any start. Click a column to start there.
 //   Fourier transform: a square wave built from spinning circles, one more per row; an inset spins them.
 //     A slider sets how many.
+//   Mandelbrot set: escape time as a landscape, the set a flat lake, diving toward the seahorse valley. Click to
+//     dive somewhere else.
 //   Navier–Stokes: a 2D fluid, simulated live; two sliding layers curl into vortices, with dye carried along.
 //     The height is the fluid's spin. Click the fluid to stir in a vortex.
 // Every scene can be paused and replayed. Drawn on a plain canvas: a perspective projection and depth-sorted,
 // lit quads, no library. With reduced motion nothing turns or moves on its own, and each scene shows its
-// finished state. Without JS the section is a plain list of the ten ideas.
+// finished state. Without JS the section is a plain list of the fifteen ideas.
 (() => {
   const root = document.querySelector(".math3d");
   const list = document.querySelector(".math-list");
@@ -488,6 +496,52 @@
       };
     })(),
 
+    // Policy gradient (REINFORCE with a baseline): a Gaussian policy picks an action a in [−1, 1]; the reward has
+    // a small hill at −0.5 and a taller one at 0.55. Each row is one round: 32 tries, each try's advantage
+    // (its reward minus the round's average, over their spread) times ∇ log π(a) moves the policy's centre and
+    // width. Tries that beat the average pull the policy toward them; the rest push it away. Heights are √ of
+    // the policy's density, so the wide first rounds stay visible.
+    pg: (() => {
+      const NV = 40, NU = 64, BATCH = 32, LR = 0.25;
+      const reward = a => 0.55 * Math.exp(-((a + 0.5) ** 2) / 0.04) + Math.exp(-((a - 0.55) ** 2) / 0.025);
+      const dens = (a, mu, s) => Math.exp(-((a - mu) ** 2) / (2 * s * s)) / s;
+      let rounds, m, top;
+      const run = () => {
+        rounds = []; let mu = -0.15, ls = Math.log(0.42);
+        for (let j = 0; j < NV; j++) {
+          const s = Math.exp(ls), tries = Array.from({ length: BATCH }, () => Math.max(-1, Math.min(1, mu + s * gauss())));
+          const r = tries.map(reward), b = r.reduce((x, y) => x + y, 0) / BATCH, sd = Math.sqrt(r.reduce((x, y) => x + (y - b) ** 2, 0) / BATCH) + 1e-6;
+          rounds.push({ mu, s, tries, r, b });
+          let gm = 0, gs = 0;
+          tries.forEach((a, k) => { const z = (a - mu) / s, adv = (r[k] - b) / sd; gm += adv * z; gs += adv * (z * z - 1); });
+          mu = Math.max(-1, Math.min(1, mu + LR * s * gm / BATCH * 2)); ls = Math.max(Math.log(0.06), ls + LR * gs / BATCH);
+        }
+        top = Math.max(...rounds.map(q => dens(0, 0, q.s)));
+        m = mesh(NU, NV, (u, v, i, j) => Math.sqrt(dens(u, rounds[j].mu, rounds[j].s) / top), levels(6));
+      };
+      run();
+      return {
+        steps: NV - 1, every: 220, zTop: LIFT + 0.1,
+        hint: "Drag to turn it. Ask for a new run to train it again from scratch.",
+        init: () => ({ row: 0 }),
+        step(st) { st.row = Math.min(st.row + 1, NV - 1); },
+        row: (st, t) => Math.min(st.row + t, NV - 1),
+        draw(st, t) {
+          const r = this.row(st, t), j = Math.round(r), y = lerp(gx(NV, Math.floor(r)), gx(NV, Math.min(Math.floor(r) + 1, NV - 1)), r - Math.floor(r));
+          floor();
+          const back = []; for (let i = 0; i <= 120; i++) { const a = -1 + i / 60; back.push([a, 1.06, reward(a) * LIFT * 0.9]); }
+          glowLine(back, C.green, 2);  // the reward, standing behind the last round
+          const q = rounds[j];
+          q.tries.forEach((a, k) => dot(a, y, 0.006, 2.6, q.r[k] > q.b ? C.yellow : C.red, false));
+          drawMesh(m, { glow: r, upTo: Math.max(r, 0.02), alpha: 0.85, rows: 4, contours: false }); rowSlice(m, r, C.blue);
+          text("action", 0, -1.2, 0); text("round", 1.12, 0, 0, C.faint, "left"); text("reward", -1.05, 1.06, 0.6, C.green, "right");
+        },
+        controls(ui) { ui.button("New run", () => { run(); ui.replay(); }); },
+        status(st, t) { return `average reward ${rounds[Math.round(this.row(st, t))].b.toFixed(2)}`; },
+        legend: [["tries that beat the average", C.yellow], ["tries that fell short", C.red], ["the reward", C.green]],
+      };
+    })(),
+
     walk: (() => {
       const NV = 40, NU = 56, T0 = 0.1, sig = t => 0.42 * Math.sqrt(t);
       const tAt = j => T0 + (1 - T0) * j / (NV - 1);
@@ -523,6 +577,146 @@
         controls(ui) { ui.button("New walks", () => { newWalks(); ui.replay(); }); },
         legend: [["coin-flip walks", C.blue], ["the bell they spread into", C.yellow]],
         view: [2.55, 0.72],  // the narrow bell at the back, spreading toward you
+      };
+    })(),
+
+    // Diffusion: data (three narrow bumps) blurred into noise, then run backwards. The front row is pure noise and
+    // the back row is the data; in between, x = αx₀ + √(1 − α²)·σε for α from 0 to 1. The surface is the density at
+    // each α (√ of it, so the low noise row shows). The dots start as noise and follow the probability-flow ODE,
+    // using the exact score of this mixture, which is what a perfectly trained model would learn; they end on the
+    // bumps, in the right proportions.
+    diffusion: (() => {
+      const NV = 40, NU = 72, SN = 0.42, MU = [-0.55, 0.08, 0.6], WT = [0.3, 0.4, 0.3], SG = [0.07, 0.06, 0.08], SUBS = 10;
+      const vk = (k, a) => a * a * SG[k] ** 2 + (1 - a * a) * SN * SN;
+      const dens = (x, a) => MU.reduce((s, mu, k) => s + WT[k] * Math.exp(-((x - a * mu) ** 2) / (2 * vk(k, a))) / Math.sqrt(vk(k, a)), 0);
+      const vel = (x, a) => {  // E[dx/dα | x]: each bump's share of x, times where that bump would carry it
+        const p = MU.map((mu, k) => WT[k] * Math.exp(-((x - a * mu) ** 2) / (2 * vk(k, a))) / Math.sqrt(vk(k, a))), z = p.reduce((s, c) => s + c, 0) || 1;
+        return MU.reduce((s, mu, k) => s + p[k] / z * (mu + a * (SG[k] ** 2 - SN * SN) / vk(k, a) * (x - a * mu)), 0);
+      };
+      let top = 0; for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) top = Math.max(top, dens(gx(NU, i), j / (NV - 1)));
+      const m = mesh(NU, NV, (u, v, i, j) => Math.sqrt(dens(u, j / (NV - 1)) / top), levels(6));
+      let paths;
+      const newNoise = () => {
+        paths = Array.from({ length: 30 }, () => {
+          let x = gauss() * SN; const p = [x];
+          for (let j = 1; j < NV; j++) { for (let s = 0; s < SUBS; s++) { const a = (j - 1 + s / SUBS) / (NV - 1); x += vel(x, a) / (NV - 1) / SUBS; } p.push(x); }
+          return p;
+        });
+      };
+      newNoise();
+      const cl = x => Math.max(-1, Math.min(1, x));
+      return {
+        steps: NV - 1, every: 150, zTop: LIFT + 0.08,
+        hint: "Drag to turn it. Ask for new noise to watch it find the data again.",
+        init: () => ({ row: 0 }),
+        step(st) { st.row = Math.min(st.row + 1, NV - 1); },
+        row: (st, t) => Math.min(st.row + t, NV - 1),
+        draw(st, t) {
+          const r = this.row(st, t), j0 = Math.floor(r), j1 = Math.min(j0 + 1, NV - 1), f = r - j0, y = lerp(gx(NV, j0), gx(NV, j1), f), a = r / (NV - 1);
+          floor(); floorContours(m, 0.35);
+          const now = paths.map(p => cl(lerp(p[j0], p[j1], f)));
+          paths.forEach((p, k) => { const pts = p.slice(0, j0 + 1).map((x, j) => [cl(x), gx(NV, j), 0.004]); pts.push([now[k], y, 0.004]); line(pts, C.blue, 1.3, 0.6); });
+          drawMesh(m, { glow: r, alpha: 0.82, rows: 3, contours: false }); rowSlice(m, r, C.yellow);
+          for (const x of now) dot(x, y, Math.sqrt(dens(x, a) / top) * LIFT + 0.02, 3.2, C.blue, false);
+          text("x", 0, -1.2, 0); text("noise", 1.1, -1, 0, C.faint, "left"); text("data", 1.1, 1, 0, C.faint, "left");
+        },
+        controls(ui) { ui.button("New noise", () => { newNoise(); ui.replay(); }); },
+        status(st, t) { return `noise left ${Math.round(Math.sqrt(1 - (this.row(st, t) / (NV - 1)) ** 2) * 100)}%`; },
+        legend: [["noise flowing back into data", C.blue], ["the density at this step", C.yellow]],
+      };
+    })(),
+
+    // Control barrier functions: a robot heads for a goal past a round obstacle. h(x) = |x − c|² − r² is the safety
+    // margin, positive outside. The nominal controller drives straight at the goal; the safety filter changes it as
+    // little as it can so that dh/dt ≥ −γh, which lets the robot near the edge only as fast as the margin shrinks,
+    // so h never goes below 0. The surface is √h (flat inside the obstacle); the red ball has no filter.
+    cbf: (() => {
+      const C0 = [0.08, -0.02], RO = 0.34, GOAL = [0.72, 0.58], DT = 0.03, home = [-0.78, -0.62];
+      const h = ([x, y]) => (x - C0[0]) ** 2 + (y - C0[1]) ** 2 - RO * RO;
+      let hmax = 0; for (const x of [-1, 1]) for (const y of [-1, 1]) hmax = Math.max(hmax, h([x, y]));
+      const zf = (x, y) => Math.sqrt(Math.max(h([x, y]), 0) / hmax) * LIFT;
+      const m = mesh(48, 48, (x, y) => zf(x, y) / LIFT, levels(8));
+      let start = home, gamma = 3;
+      const nominal = p => { let u = [2.2 * (GOAL[0] - p[0]), 2.2 * (GOAL[1] - p[1])]; const n = Math.hypot(...u); return n > 1 ? u.map(v => v / n) : u; };
+      const safe = p => {  // the smallest change to the nominal command that keeps dh/dt ≥ −γh (one constraint, so in closed form)
+        const u = nominal(p), g = [2 * (p[0] - C0[0]), 2 * (p[1] - C0[1])], c = g[0] * u[0] + g[1] * u[1] + gamma * h(p);
+        if (c >= 0) return u;
+        const l = -c / (g[0] ** 2 + g[1] ** 2); return [u[0] + l * g[0], u[1] + l * g[1]];
+      };
+      const ring = z => { const pts = []; for (let k = 0; k <= 96; k++) { const a = k / 96 * TAU; pts.push([C0[0] + RO * Math.cos(a), C0[1] + RO * Math.sin(a), z]); } return pts; };
+      return {
+        steps: 140, every: 45, zTop: LIFT + 0.1,
+        hint: "Drag to turn it. Click the ground to start both robots there; slide to let it rush the edge more or less.",
+        surface: zf,
+        click(x, y) { if (h([x, y]) <= 0.01) return false; start = [x, y]; return true; },
+        reset() { start = home; },
+        init: () => ({ blue: [start], red: [start] }),
+        step(st) {
+          const b = st.blue.at(-1), u = safe(b); st.blue.push([b[0] + DT * u[0], b[1] + DT * u[1]]);
+          const r = st.red.at(-1), v = nominal(r); st.red.push([r[0] + DT * v[0], r[1] + DT * v[1]]);
+        },
+        draw(st, t) {
+          floor(); floorContours(m, 0.35);
+          glowLine(ring(0.004), C.yellow, 2);
+          drawMesh(m);
+          const glide = p => p.length < 2 ? p : [...p.slice(0, -1), [lerp(p.at(-2)[0], p.at(-1)[0], t), lerp(p.at(-2)[1], p.at(-1)[1], t)]];
+          const a = glide(st.blue), b = glide(st.red);
+          glowLine(b.map(([x, y]) => [x, y, zf(x, y) + 0.012]), C.red, 2.2);
+          glowLine(a.map(([x, y]) => [x, y, zf(x, y) + 0.012]), C.blue, 2.6);
+          dot(GOAL[0], GOAL[1], zf(...GOAL) + 0.02, 5, C.green);
+          const [rx, ry] = b.at(-1), [bx, by] = a.at(-1);
+          dot(rx, ry, zf(rx, ry) + 0.04, 6.5, C.red); dot(bx, by, zf(bx, by) + 0.04, 7, C.blue);
+        },
+        controls(ui) {
+          ui.slider("rushing the edge", 1, 10, gamma, v => { gamma = v; ui.replay(); });
+        },
+        status(st, t) { const p = st.blue.at(-1); return `safety margin h = ${Math.max(0, h(p)).toFixed(2)}`; },
+        legend: [["with the safety filter", C.blue], ["without it", C.red], ["the edge, h = 0", C.yellow]],
+      };
+    })(),
+
+    // Markov chains: six states, fixed odds of moving between them (each row of P sums to 1). The chain starts
+    // surely in one state; each row is the next step, p ← pP. Whatever the start, the rows settle into the same
+    // shape, the stationary distribution π = πP (dashed). Heights are √ of the chance, so small ones show.
+    markov: (() => {
+      const P = [
+        [0.2, 0.5, 0, 0, 0, 0.3],
+        [0.1, 0.2, 0.6, 0, 0, 0.1],
+        [0, 0.1, 0.3, 0.6, 0, 0],
+        [0, 0, 0.2, 0.2, 0.6, 0],
+        [0.4, 0, 0, 0.1, 0.3, 0.2],
+        [0.5, 0.1, 0, 0, 0.1, 0.3],
+      ], K = 6, NV = 20, SUB = 8, NU = K * SUB + 1;
+      const next = p => p.map((_, j) => p.reduce((s, q, i) => s + q * P[i][j], 0));
+      let pi = new Array(K).fill(1 / K); for (let k = 0; k < 500; k++) pi = next(pi);
+      const cell = u => Math.min(K - 1, Math.max(0, Math.floor((u + 1) / 2 * K)));
+      let from = 0, rows, m;
+      const build = () => {
+        rows = [Array.from({ length: K }, (_, k) => k === from ? 1 : 0)];
+        for (let j = 1; j < NV; j++) rows.push(next(rows.at(-1)));
+        m = mesh(NU, NV, (u, v, i, j) => Math.sqrt(rows[j][cell(u)]));
+      };
+      build();
+      const tv = p => p.reduce((s, q, k) => s + Math.abs(q - pi[k]), 0) / 2;
+      return {
+        steps: NV - 1, every: 300, zTop: LIFT + 0.08,
+        hint: "Drag to turn it. Click a column to start the chain there instead.",
+        surface: (x, y) => Math.sqrt(rows[Math.round((y + 1) / 2 * (NV - 1))][cell(x)]) * LIFT,
+        click(x) { from = cell(x); build(); return true; },
+        reset() { from = 0; build(); },
+        init: () => ({ row: 0 }),
+        step(st) { st.row = Math.min(st.row + 1, NV - 1); },
+        row: (st, t) => Math.min(st.row + t, NV - 1),
+        draw(st, t) {
+          const r = this.row(st, t), y = lerp(gx(NV, Math.floor(r)), gx(NV, Math.min(Math.floor(r) + 1, NV - 1)), r - Math.floor(r));
+          floor(); drawMesh(m, { glow: r, upTo: Math.max(r, 0.02), rows: 1, contours: false }); rowSlice(m, r, C.yellow);
+          const steps = []; pi.forEach((q, k) => { const z = Math.sqrt(q) * LIFT + 0.01; steps.push([-1 + 2 * k / K, y, z], [-1 + 2 * (k + 1) / K, y, z]); });
+          line(steps, C.ink, 1.6, 0.8, [5, 5]);
+          for (let k = 0; k < K; k++) text(String(k + 1), -1 + (2 * k + 1) / K, -1.12, 0, k === from ? C.yellow : C.faint);
+          text("state", 0, -1.25, 0); text("time", 1.12, 0, 0, C.faint, "left");
+        },
+        status(st, t) { return `${Math.round(tv(rows[Math.round(this.row(st, t))]) * 100)}% away from where it settles`; },
+        legend: [["where the chain could be now", C.yellow], ["where it settles, from any start", C.ink]],
       };
     })(),
 
@@ -577,6 +771,42 @@
         controls(ui) { slider = ui.slider("circles", 1, N, 1, v => ui.hold(st => { st.row = v - 1; })); },
         status(st, t) { const n = Math.round(this.row(st, t)) + 1; return `${n} circle${n > 1 ? "s" : ""}`; },
         legend: [["the circles added so far", C.yellow], ["the square wave they build", C.ink]],
+      };
+    })(),
+
+    // The Mandelbrot set: the points c for which z ← z² + c, from z = 0, never runs off to infinity. Outside it the
+    // height is how long z takes to escape (smoothed, √ of its share of the slowest), so the set is a still,
+    // flat lake and its edge a ridge of slow escapes. The view dives toward the seahorse valley; the surface is
+    // rebuilt each step, with more iterations the deeper it goes.
+    mandel: (() => {
+      const NM = 73, HOME = [-0.7436, 0.1318], C0 = [-0.6, 0], HW0 = 1.35, SHRINK = 0.965;
+      let target = HOME;
+      const land = (cx, cy, hw) => {
+        const it = Math.round(60 + 40 * Math.log2(HW0 / hw)), raw = [];
+        let mx = 1;
+        for (let j = 0; j < NM; j++) { raw.push([]); for (let i = 0; i < NM; i++) {
+          const ca = cx + gx(NM, i) * hw, cb = cy + gx(NM, j) * hw;
+          let x = 0, y = 0, n = 0;
+          while (n < it && x * x + y * y < 256) { const t = x * x - y * y + ca; y = 2 * x * y + cb; x = t; n++; }
+          const v = n >= it ? -1 : n + 1 - Math.log2(Math.log2(x * x + y * y) / 2);
+          raw[j].push(v); if (v > mx) mx = v;
+        } }
+        return mesh(NM, NM, (u, v, i, j) => raw[j][i] < 0 ? 0 : Math.sqrt(Math.max(raw[j][i], 0) / mx));
+      };
+      const viewAt = k => { const hw = HW0 * SHRINK ** k, f = hw / HW0; return [target[0] + (C0[0] - target[0]) * f, target[1] + (C0[1] - target[1]) * f, hw]; };
+      let cache = null;
+      const at = k => { if (!cache || cache.k !== k || cache.target !== target) cache = { k, target, m: land(...viewAt(k)) }; return cache.m; };
+      return {
+        steps: 100, every: 90, zTop: LIFT + 0.08,
+        hint: "Drag to turn it. Click anywhere to dive toward that point instead.",
+        surface: (x, y) => { const m = at(cache ? cache.k : 0), i = Math.round((x + 1) / 2 * (NM - 1)), j = Math.round((y + 1) / 2 * (NM - 1)); return m.z[j][i] * LIFT; },
+        click(x, y) { const [cx, cy, hw] = viewAt(cache ? cache.k : 0); target = [cx + x * hw, cy + y * hw]; return true; },
+        reset() { target = HOME; },
+        init: () => ({ k: 0 }),
+        step(st) { st.k++; },
+        draw(st) { floor(); drawMesh(at(st.k), { contours: false }); },
+        status(st) { return `zoom ×${Math.round(1 / SHRINK ** st.k)}`; },
+        legend: [["the set: never escapes", "#2c4bd6"], ["its edge: slow to escape", C.yellow]],
       };
     })(),
 
