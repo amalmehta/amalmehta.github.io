@@ -45,7 +45,7 @@
   addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => { d.open = true; }));
 })();
 
-// Profile: a link to something folded under a toggle (the Apps cards, Coming to iPhone) opens it first, so it lands on it.
+// A link to something inside a closed <details> opens it first, so it lands on it.
 (() => {
   const open = () => {
     const id = decodeURIComponent(location.hash.slice(1));

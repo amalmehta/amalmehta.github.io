@@ -1196,7 +1196,7 @@ body { hanging-punctuation: first last; }
 @media (prefers-reduced-motion: reduce) { .trip-countdown { animation: none; } }
 .trip-stops > summary { margin-top: 0.8rem; font-size: 0.88rem; color: var(--accent); cursor: pointer; width: fit-content; }
 .trip-stops > summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-/* Profile: the Apps cards and Coming to iPhone wait behind a toggle (a link to something inside opens it). */
+/* Saved for later, 2026-12-10 to 2026-12-13, while the profile folded detail under "More" (a link to something inside opened it):
 .more-detail > summary { margin-top: 0.5rem; font-size: 0.88rem; color: var(--accent); cursor: pointer; width: fit-content; list-style: none; min-height: 44px; display: flex; align-items: center; }
 .more-detail > summary::-webkit-details-marker { display: none; }
 .more-detail > summary::after { content: "↓"; margin-left: 0.35em; display: inline-block; transition: transform 0.2s; }
@@ -1204,6 +1204,7 @@ body { hanging-punctuation: first last; }
 .more-detail > summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .more-detail[open] > summary { margin-bottom: 0.4rem; }
 @media (prefers-reduced-motion: reduce) { .more-detail > summary::after { transition: none; } }
+*/
 .trip-timeline { --dot: 0.7rem; position: relative; list-style: none; margin: 1rem 0 0; padding: 0 0 0 1.6rem; font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
 .trip-timeline::before { content: ""; position: absolute; left: calc(var(--dot) / 2 - 1px); top: 0.45rem; bottom: 0.6rem; width: 2px; border-radius: 2px;
   background: linear-gradient(var(--warm), color-mix(in srgb, var(--accent) 70%, var(--warm))); transform-origin: top; }
