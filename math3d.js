@@ -1,4 +1,4 @@
-// Interests, Math I love: one 3D scene with nine tabs, in the deep blue-and-yellow style of 3Blue1Brown.
+// Interests, Math I love: one 3D scene with ten tabs, in the deep blue-and-yellow style of 3Blue1Brown.
 // Drag to turn it; left alone it turns slowly. Each scene frames itself to fit, glides between steps, and
 // has level curves (or cross-section lines) on the surface with their shadow on the floor. Each can be played with:
 //   Gradient descent: a narrow valley; plain steps zigzag across it, momentum glides down it. Click the valley
@@ -12,6 +12,8 @@
 //     one noisy measurement per row. A new run on request.
 //   KL divergence: KL(q ‖ p) over q's centre and width, a bowl that is zero only where q = p; a ball rolls q
 //     down to p, and an inset draws the two bells. Click the bowl to start q somewhere else.
+//   Softmax attention: one attention head's map for a short sentence, from even to sharp as the softmax sharpens.
+//     Click a row to choose the word asking; a slider sets the sharpness.
 //   Random walks: coin-flip walks on the floor, and the bell they spread into, wider like √t. New walks on request.
 //   Fourier transform: a square wave built from spinning circles, one more per row; an inset spins them.
 //     A slider sets how many.
@@ -19,7 +21,7 @@
 //     The height is the fluid's spin. Click the fluid to stir in a vortex.
 // Every scene can be paused and replayed. Drawn on a plain canvas: a perspective projection and depth-sorted,
 // lit quads, no library. With reduced motion nothing turns or moves on its own, and each scene shows its
-// finished state. Without JS the section is a plain list of the nine ideas.
+// finished state. Without JS the section is a plain list of the ten ideas.
 (() => {
   const root = document.querySelector(".math3d");
   const list = document.querySelector(".math-list");
@@ -439,6 +441,50 @@
         },
         status(st, t) { return `KL(q ‖ p) = ${Math.max(0, kl(...this.now(st, t))).toFixed(2)}`; },
         legend: [["q, the model", C.blue], ["p, the reference", C.yellow]],
+      };
+    })(),
+
+    // Softmax attention: one attention head's map for a short sentence. Each row is a word asking (the query),
+    // each column a word it may look at (the key: itself and earlier words only, as in a language model). The
+    // height is the weight, softmax(β · score) along the row, so every row sums to 1. β ramps up from 0, where
+    // each word spreads its attention evenly, to sharp, where it picks the few words that matter. The scores
+    // are set by hand to read like a trained head ("it" looks back at "ball").
+    attention: (() => {
+      const WORDS = ["the", "robot", "kicked", "the", "ball", "and", "it", "rolled", "far"], T = WORDS.length, SUB = 6, NM = T * SUB + 1, BMAX = 2.6;
+      const S = WORDS.map(() => new Array(T).fill(0));
+      for (let i = 0; i < T; i++) S[i][i] = 0.5;
+      [[1, 0, 1], [2, 1, 2], [3, 2, 0.8], [4, 3, 1], [4, 2, 1.5], [5, 2, 1], [5, 4, 1], [6, 4, 2.6], [6, 1, 1.2], [7, 6, 2], [7, 4, 1.4], [8, 7, 2.2]].forEach(([i, j, v]) => { S[i][j] = v; });
+      const weights = b => S.map((row, i) => { const e = row.map((s, j) => j <= i ? Math.exp(b * s) : 0), z = e.reduce((a, c) => a + c, 0); return e.map(c => c / z); });
+      const cell = u => Math.min(T - 1, Math.max(0, Math.floor((u + 1) / 2 * T)));
+      const mid = k => -1 + (2 * k + 1) / T;
+      let q = 6, slider = null, cache = null;
+      const at = b => {  // the surface for one sharpness, rebuilt only when β moves on by 0.01
+        b = Math.round(b * 100) / 100;
+        if (!cache || cache.b !== b) { const w = weights(b); cache = { b, w, m: mesh(NM, NM, (u, v) => w[cell(v)][cell(u)]) }; }
+        return cache;
+      };
+      return {
+        steps: 60, every: 80, zTop: LIFT + 0.1,
+        hint: "Drag to turn it. Click a row to choose which word is asking; slide to sharpen the softmax.",
+        surface: (x, y) => at(cache ? cache.b : 0).w[cell(y)][cell(x)] * LIFT,
+        click(x, y) { q = cell(y); return false; },
+        reset() { q = 6; },
+        init: () => ({ k: 0, b: BMAX }),
+        step(st) { st.k++; },
+        beta(st, t) { return st.manual ? st.b : BMAX * Math.min(1, (st.k + t) / this.steps); },
+        draw(st, t) {
+          const { w, m } = at(this.beta(st, t)), top = w[q].indexOf(Math.max(...w[q]));
+          floor(); drawMesh(m, { rows: SUB, contours: false });
+          rowSlice(m, (q + 0.5) * SUB, C.yellow);
+          WORDS.forEach((s, k) => {
+            text(s, mid(k), -1.13, 0, k === top ? C.yellow : C.faint, "center", 12);  // the keys, along the front
+            text(s, 1.08, mid(k), 0, k === q ? C.yellow : C.faint, "left", 12);        // the queries, down the side
+          });
+          if (slider && !st.manual) slider.value = Math.round(this.beta(st, t) / BMAX * 10);
+        },
+        controls(ui) { slider = ui.slider("sharpness", 0, 10, 0, v => ui.hold(st => { st.b = BMAX * v / 10; })); },
+        status(st, t) { const w = at(this.beta(st, t)).w[q], top = w.indexOf(Math.max(...w)); return `“${WORDS[q]}” looks at “${WORDS[top]}” ${Math.round(w[top] * 100)}%`; },
+        legend: [["the weights of the word asking", C.yellow]],
       };
     })(),
 

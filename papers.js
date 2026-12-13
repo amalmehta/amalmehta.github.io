@@ -1,4 +1,4 @@
-// Interests, Papers that shaped me: a thin line of years above the list, 2016 to 2024, with a dot for each
+// Interests, Papers that shaped me: a thin line of years above the list, first year to last, with a dot for each
 // paper on its year (papers from the same year stack). The dots drop onto the line, one after another, the
 // first time it scrolls into view; pointing at a paper lights its dot, and pointing at a dot lights its paper.
 // Added only with JavaScript, from the years already in the list; without it the list reads the same.
