@@ -1252,6 +1252,15 @@ class PolishTest(unittest.TestCase):
             with self.subTest(page=name):
                 self.assertEqual(seen, [])
 
+    def test_comments_are_closed(self):
+        # A "Saved for later" comment closed in the wrong place hides live sections (2026-12-14: Research & work).
+        for name in self.PAGES:
+            html = (ROOT / name).read_text(encoding="utf-8")
+            rest = re.sub(r"<!--.*?-->", "", html, flags=re.S)
+            with self.subTest(page=name):
+                self.assertNotIn("<!--", rest)
+                self.assertNotIn("-->", rest)
+
     def test_search_index_is_current(self):
         # The site search (search.js) looks through search.json; it must match the pages as they are.
         import importlib.util
