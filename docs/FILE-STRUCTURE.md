@@ -16,6 +16,7 @@ books.json                    Books: reading now, read (stars and reviews) and w
 404.html                      Page not found: GitHub Pages shows it for any missing address (full URLs only)
 feed.xml                      RSS feed of Things I'm thinking about (built by tools/make-feed.py)
 search.json                   What the site search (search.js, ⌘K or /) looks through: every public page and its sections, projects, papers, math, books and notes (built by tools/make-search.py; the tests check it's current)
+later.js                      Profile: loads the scripts for sections further down only as they near the screen
 sitemap.xml                   Every public page for search engines, with the date each last changed (built by tools/make-sitemap.py; noindex pages stay out; the tests check the list)
 favicon.svg                   Browser-tab icon (AM monogram)
 styles.css                    Layout, typography, light and dark colours, @font-face rules
@@ -45,7 +46,7 @@ images/                       Project screenshots (and their WebP copies the car
   favicon-32.png              PNG copy of the tab icon, for browsers without SVG icons
   <project>.jpg               Full-size screenshot per project (the source for its poster)
   <project>-960.webp          960 px copy shown on the card (the poster, once it has a clip)
-papers/                       PDFs linked from the site: the robot soccer project report and school reports
+papers/                       PDFs linked from the site: the robot soccer project report, the drone paper draft and school reports
 resume/
   amal-mehta-resume.tex       Resume source (latest resume, no phone number)
   amal-mehta-resume.pdf       Built resume, linked from the site
