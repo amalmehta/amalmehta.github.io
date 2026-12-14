@@ -114,7 +114,7 @@
             "item": {
                 "@type": "SoftwareSourceCode",
                 "name": "Drone Autonomy",
-                "description": "A simulated quadrotor that maps unknown rooms, plans paths with A* and adapts to payload, wind and worn motors; a learned residual roughly halves tuned adaptive control’s error on held-out tasks.",
+                "description": "A simulated quadrotor that maps unknown rooms, plans paths with A* and adapts to payload, wind and worn motors; a learned residual roughly halves tuned adaptive control’s error on held-out tasks (7.3 cm vs 14.0 cm).",
                 "url": "https://amalmehta.com/DroneAutonomy/",
                 "codeRepository": "https://github.com/amalmehta/DroneAutonomy",
                 "author": {
@@ -307,7 +307,7 @@
         <div class="project-text">
           <p class="card-when">2026 · simulation only; paper draft</p>
           <h3>Drone Autonomy</h3>
-          <p>A simulated quadrotor that maps unknown rooms, plans paths with A* and adapts to payload, wind and worn motors; a learned residual roughly halves tuned adaptive control’s error on held-out tasks.</p><!-- Saved for later, shown 2026-12-10 to 2026-12-11: <p>A simulated drone maps rooms, plans paths and adapts to wind and worn motors; a learned residual roughly halves adaptive control’s error.</p> -->
+          <p>A simulated quadrotor that maps unknown rooms, plans paths with A* and adapts to payload, wind and worn motors; a learned residual roughly halves tuned adaptive control’s error on held-out tasks (7.3 cm vs 14.0 cm).</p><!-- Saved for later, shown 2026-12-10 to 2026-12-11: <p>A simulated drone maps rooms, plans paths and adapts to wind and worn motors; a learned residual roughly halves adaptive control’s error.</p> -->
           <!-- Saved for later, cut 2026-11-26 to match the other cards: <p class="card-miss"><span>What didn’t work</span> Out of distribution every method fails (navigation success ≤ 17%), and learned residuals crash more often than the plain controller, 43–49% against 34%.</p> -->
           <p class="tags"><span class="chip">Meta-learning</span> <span class="chip">L1 adaptive control</span> <span class="chip">A* planning</span></p><!-- Saved for later, chips cut 2026-11-26 to match the other cards: Python, Meta-learning (7 methods), Simulation -->
           <p class="links"><a class="deep" href="project-drone.html">Deep dive →</a> <a href="https://amalmehta.com/DroneAutonomy/">Live demo: replay the flights →</a> <a href="https://github.com/amalmehta/DroneAutonomy">Source on GitHub →</a></p>
@@ -418,11 +418,11 @@
           <!-- Saved for later, shown 2026-12-10 to 2026-12-11 above "More": <p>Melanoma segmentation that tripled F1 over the previous best.</p> -->
           <!-- Saved for later, the fuller text before the 2026-11-17 recruiter pass (~~ marks an old inner comment):
           <p>Built a deep-learning pipeline that outlines invasive melanoma pixel by pixel in very large tissue images, to help pathologists measure how far a cancer has spread.</p>
-          <p>Invasive and in-situ melanoma look alike under the microscope; what matters is whether the tumour has crossed below the epidermis. So the pipeline segments the epidermis and the melanoma separately, at four magnifications, and keeps the melanoma outside the epidermis. Trained on slides from 57 UCSF patients outlined by two pathologists, it more than tripled F1 on invasive melanoma over the previous best, from 0.14 to 0.44.</p>
+          <p>Invasive and in-situ melanoma look alike under the microscope; what matters is whether the tumor has crossed below the epidermis. So the pipeline segments the epidermis and the melanoma separately, at four magnifications, and keeps the melanoma outside the epidermis. Trained on slides from 57 UCSF patients outlined by two pathologists, it more than tripled F1 on invasive melanoma over the previous best, from 0.14 to 0.44.</p>
           <!~~ Saved for later: Most of the work was engineering around the slides: cutting very large images into patches that fit on two GPUs, dropping empty ones, removing glue stains, and rebalancing rare classes with flips and rotations. HRNet+OCR started from Cityscapes weights and was benchmarked against HookNet, U-Net and the earlier published model. ~~>
           -->
           <p>Built a pipeline that outlines invasive melanoma in very large tissue images; it more than tripled F1 over the previous best, from 0.14 to 0.44.</p>
-          <figure class="shot"><img src="images/vip-lab.svg" alt="Drawing: a whole-slide tissue image with the predicted melanoma region outlined, and a zoomed-in square showing the tumour boundary cell by cell" loading="lazy" width="1280" height="720"></figure>
+          <figure class="shot"><img src="images/vip-lab.svg" alt="Drawing: a whole-slide tissue image with the predicted melanoma region outlined, and a zoomed-in square showing the tumor boundary cell by cell" loading="lazy" width="1280" height="720"></figure>
           <p class="tags pubs">Published: <a class="pub-link" href="#spie-2023"><em>SPIE Medical Imaging</em> 2023</a> · <a class="pub-link" href="#uscap-2022"><em>USCAP</em> 2022, Stowell-Orbison Award Poster Session</a></p>
           <!-- Saved for later, cut 2026-11-19 (the same link is in Publications): <p class="links"><a href="https://doi.org/10.1117/12.2654672">Paper (SPIE Digital Library) →</a></p> -->
         </div>
@@ -625,7 +625,7 @@
         <!-- Saved for later, moved up to Featured on 2026-11-26:
         <li class="mini" id="drone-autonomy-mini">
           <h3>Drone Autonomy <a class="try-badge inline" href="https://amalmehta.com/DroneAutonomy/">Try it</a></h3>
-          <p>A simulated quadrotor that maps unknown rooms, plans paths with A* and adapts to payload, wind and worn motors; a learned residual roughly halves tuned adaptive control’s error on held-out tasks.</p>
+          <p>A simulated quadrotor that maps unknown rooms, plans paths with A* and adapts to payload, wind and worn motors; a learned residual roughly halves tuned adaptive control’s error on held-out tasks (7.3 cm vs 14.0 cm).</p>
           <p class="links"><a href="project-drone.html">Deep dive →</a> <a href="https://amalmehta.com/DroneAutonomy/">Demo →</a> <a href="https://github.com/amalmehta/DroneAutonomy">Code →</a></p>
         </li>
         -->
@@ -765,11 +765,12 @@
       </ul>
       <p class="app-note apps-note">Not notarized yet: open it once from System Settings › Privacy &amp; Security.</p><!-- Saved for later, the long version: macOS will warn you because these apps aren’t notarized yet. To open one the first time, click Open Anyway in System Settings › Privacy &amp; Security (on macOS 14 or earlier, you can also right-click it and choose Open); the code is public if you’d like to check it first. -->
       <!-- iPhone apps that aren't on the App Store yet; swap "Coming soon" for an App Store link once each is live -->
-      <div class="iphone-apps" id="iphone-apps">
+      <!-- Hidden 2026-12-14 until the first one ships; delete "hidden" then. -->
+      <div class="iphone-apps" id="iphone-apps" hidden>
         <h3>Coming to iPhone</h3>
         <ul>
           <li><a class="iphone-name" href="https://amalmehta.com/UsefulApps/#what-to-cook-next"><strong>What To Cook Next</strong></a> An adaptive cooking course that picks one recipe at a time to train your weakest skill. <span class="soon">Coming soon</span></li>
-          <li><a class="iphone-name" href="https://amalmehta.com/UsefulApps/#goal-garden"><strong>Goal Garden</strong></a> Goals grow as plants as you log steps, with a home-screen widget. <span class="soon">Coming soon</span></li>
+          <li><a class="iphone-name" href="https://amalmehta.com/UsefulApps/#goal-garden"><strong>Goal Garden</strong></a> Log a step and your goal’s plant grows; a home-screen widget keeps it in view.<!-- Saved for later, until 2026-12-14: Goals grow as plants as you log steps, with a home-screen widget. --> <span class="soon">Coming soon</span></li>
           <li><a class="iphone-name" href="https://amalmehta.com/ai-advances/"><strong>AI Advances</strong></a> The Mac app on your phone: the latest models, what each lab is working on, and forecasts that update every morning. <span class="soon">Coming soon</span></li>
           <li><a class="iphone-name" href="https://amalmehta.com/LLMUnderstander/"><strong>LLM Understander</strong></a> The Mac app on your phone: how a large language model is trained, from tokens to RLHF, with a tiny transformer training live on your iPhone. <span class="soon">Coming soon</span></li>
         </ul>
@@ -797,10 +798,10 @@
     <section id="open-to" class="wrap section">
       <h2 class="section-title">Open to</h2>
       <ul class="inspo">
-        <li class="inspo-item"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h8M9 20v-5l5-5"/><circle cx="9" cy="15" r="1.4"/><circle cx="14" cy="10" r="1.4"/><path d="M14 10l3-4M17 6l2 1M17 6l-1 2"/></svg><strong>Research engineer roles in RL and robotics</strong></li>
+        <li class="inspo-item"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h8M9 20v-5l5-5"/><circle cx="9" cy="15" r="1.4"/><circle cx="14" cy="10" r="1.4"/><path d="M14 10l3-4M17 6l2 1M17 6l-1 2"/></svg><strong>Research engineer and applied research scientist roles in RL and robotics</strong></li><!-- Saved for later, until 2026-12-14: Research engineer roles in RL and robotics -->
         <li class="inspo-item"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5a3 3 0 00-3 3 3 3 0 00-1.5 5.5A3 3 0 007.5 18a2.5 2.5 0 004.5 1V5.5A2 2 0 009 4.5z"/><path d="M15 4.5a3 3 0 013 3 3 3 0 011.5 5.5 3 3 0 01-3 5 2.5 2.5 0 01-4.5 1"/><path d="M12 12h3l1.5-2 1.5 4 1-2h1.5"/></svg><strong>Brain–computer interface research</strong></li>
         <li class="inspo-item"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="12" r="4.5"/><circle cx="15.5" cy="12" r="4.5"/></svg><strong>Research collaborations</strong></li>
-        <li class="inspo-item"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7.5" r="2.5"/><path d="M3.5 19a4.5 4.5 0 019 0"/><path d="M16.5 4.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/><path d="M14 19a3 3 0 015-2.2"/></svg><strong>Mentoring people getting into RL, robotics or BCIs</strong></li>
+        <!-- Saved for later, cut 2026-12-14: <li class="inspo-item"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7.5" r="2.5"/><path d="M3.5 19a4.5 4.5 0 019 0"/><path d="M16.5 4.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/><path d="M14 19a3 3 0 015-2.2"/></svg><strong>Mentoring people getting into RL, robotics or BCIs</strong></li> -->
         <!-- Saved for later, cut 2026-11-19: <li class="inspo-item"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4"/><path d="M6 5h11l-2.5 4 2.5 4H6"/></svg><strong>Starting a company</strong></li> -->
         <!-- Saved for later, cut 2026-11-19: <li class="inspo-item"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg><strong>Talking to folks with strong ideas</strong></li> -->
       </ul>
