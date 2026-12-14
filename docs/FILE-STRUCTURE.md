@@ -9,6 +9,7 @@ photos.html                   Travel: places I'm going, places I'd like to go, t
 writings.html                 Writings: the list of pieces, newest first
 writing-<id>.html             One page per piece (built by write/pieces.js)
 uses.html                     Uses: what I work with (machine, code, notes); linked from every footer
+lab.html                      The lab: an experiment followed as it runs, with dated updates; noindex and unlinked until the first update
 values.html                   What I try to live by: values, beliefs, how to lead a life, inspiration; linked from the profile footer
 interests.html                Live interests: hobby and curiosity tiles, Books (built from books.json), hidden My art; in every header
 books.json                    Books: reading now, read (stars and reviews) and want to read; run tools/make-books.py after editing
