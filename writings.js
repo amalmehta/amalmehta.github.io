@@ -1,0 +1,70 @@
+// Writings list, two quiet touches:
+//  1. Point at a piece and the lines after its first one fade in under it, a short preview of how it goes on.
+//     Read from the piece's own page the first time you point at it. Mouse only; phones see the list as written.
+//  2. A piece you've read to the end (reading.js notes it, in this browser only) gets a small ink tick beside its
+//     title, which draws itself once.
+// Without JavaScript the list reads as written.
+(() => {
+  const entries = [...document.querySelectorAll(".writings > .writing[id]")];
+  if (!entries.length) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const NS = "http://www.w3.org/2000/svg";
+
+  // 2. Read ticks
+  for (const a of entries) {
+    let read = false;
+    try { read = localStorage.getItem(`read-writing:${a.id}`) === "1"; } catch (e) { /* none */ }
+    if (!read) continue;
+    const tick = document.createElement("span");
+    tick.className = "read-tick";
+    tick.setAttribute("role", "img");
+    tick.setAttribute("aria-label", "You’ve read this");
+    tick.title = "You’ve read this";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 20 20");
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", "M3.5,10.8 C5.2,12 6.6,13.6 7.8,15.4 C10.2,10.6 13.2,6.8 16.8,4");
+    p.setAttribute("pathLength", "1");
+    svg.appendChild(p);
+    tick.appendChild(svg);
+    a.querySelector("h2").append(" ", tick);
+    if (!reduce) requestAnimationFrame(() => requestAnimationFrame(() => tick.classList.add("drawn")));
+    else tick.classList.add("drawn");
+  }
+
+  // 1. Previews
+  if (!matchMedia("(hover: hover)").matches) return;
+  const sentences = t => (t.match(/[^.!?]+(?:[.!?]+[”’)]*|$)\s*/g) || []).map(s => s.trim()).filter(Boolean);
+  for (const a of entries) {
+    const href = a.querySelector("h2 a")?.getAttribute("href");
+    const shown = a.querySelector("p:not(.when):not(.more)");
+    if (!href || !shown || !/^writing-[\w-]+\.html$/.test(href)) continue;
+    let peek = null, asked = false;
+    const open = () => {
+      if (peek) { a.classList.add("peeking"); return; }
+      if (asked) return;
+      asked = true;
+      fetch(href).then(r => r.ok ? r.text() : "").then(html => {
+        if (!html) return;
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const paras = [...doc.querySelectorAll("article.piece > p:not(.when):not(.reply)")].map(p => p.textContent.replace(/\s+/g, " ").trim());
+        const all = sentences(paras.join(" "));
+        const first = shown.textContent.trim();
+        const start = all.findIndex(s => s === first || first.startsWith(s));
+        let out = "", i = start + 1;
+        for (; i < all.length && out.length < 140; i++) out = out ? `${out} ${all[i]}` : all[i];
+        if (!out) return;
+        peek = document.createElement("div");
+        peek.className = "writing-peek";
+        peek.setAttribute("aria-hidden", "true");  // the piece itself is one link away
+        const inner = document.createElement("p");
+        inner.textContent = out + (i < all.length ? " …" : "");
+        peek.appendChild(inner);
+        shown.after(peek);
+        requestAnimationFrame(() => requestAnimationFrame(() => { if (a.matches(":hover")) a.classList.add("peeking"); }));
+      }).catch(() => {});
+    };
+    a.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") open(); });
+    a.addEventListener("pointerleave", () => a.classList.remove("peeking"));
+  }
+})();

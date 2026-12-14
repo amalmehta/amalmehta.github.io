@@ -24,6 +24,8 @@ POSTS = [
         "place": "death-valley",  # its Trip timeline card on Travel, and the drawing at the top
         "dates": ("2026-11-20", "2026-11-22"),
         "posted": "2026-12-05",
+        # The way there, drawn across the sky of the top drawing: (label or None, latitude, longitude), in order
+        "route": [("Las Vegas", 36.17, -115.14), (None, 36.21, -115.98), (None, 36.30, -116.41), ("Death Valley", 36.46, -116.87)],
         "parts": [
             (None, ["I went on my own: the Las Vegas Grand Prix, go-karting, then Death Valley."]),
             ("Las Vegas Grand Prix", ["I watched practice, qualifying and the race on the Strip at night."]),
@@ -96,6 +98,25 @@ def laps_chart(runs, extra=""):
     return f'<figure class="laps-figure">{"".join(out)}<figcaption>Lap times in seconds, faster laps higher. {note}{" " + extra if extra else ""}</figcaption></figure>'
 
 
+def route_overlay(route):
+    """A thin line from the first place to the last, across the sky of the 1200 × 800 drawing: east on the right,
+    north up. trip.js draws it once when the page opens; without JavaScript it's simply there."""
+    lats, lons = [p[1] for p in route], [p[2] for p in route]
+    x0, x1, y0, y1 = 200, 1000, 70, 160  # the sky band, clear of the ridgeline
+    sx = lambda lon: x0 + (x1 - x0) * (lon - min(lons)) / ((max(lons) - min(lons)) or 1)
+    sy = lambda lat: y1 - (y1 - y0) * (lat - min(lats)) / ((max(lats) - min(lats)) or 1)
+    pts = [(sx(lon), sy(lat)) for _, lat, lon in route]
+    d = f"M{pts[0][0]:.1f},{pts[0][1]:.1f}" + "".join(  # a gentle curve through each point
+        f" Q{(a[0] + b[0]) / 2:.1f},{min(a[1], b[1]) - 10:.1f} {b[0]:.1f},{b[1]:.1f}" for a, b in zip(pts, pts[1:]))
+    out = ['<svg class="trip-route" viewBox="0 0 1200 800" aria-hidden="true">', f'<path class="trip-route-line" d="{d}"/>']
+    for (label, _, _), (x, y) in zip(route, pts):
+        if label:
+            end = "end" if (x, y) == pts[-1] else "start"
+            out.append(f'<g class="trip-route-stop trip-route-{end}"><circle cx="{x:.1f}" cy="{y:.1f}" r="7"/>'
+                       f'<text x="{x:.1f}" y="{y + 40:.1f}" text-anchor="middle">{html.escape(label)}</text></g>')
+    return "".join(out) + "</svg>"
+
+
 def block(b):
     if isinstance(b, str):
         return f"<p>{b}</p>"
@@ -121,7 +142,8 @@ def page(post):
     body = [f'    <article class="writing piece trip-post" id="{post["id"]}">',
             f'      <p class="when written">{span(*post["dates"])}</p>',
             f'      <p class="when posted">Posted <time datetime="{post["posted"]}">{day(post["posted"])}</time></p>',
-            f'      <figure class="photo trip-hero"><img src="{img}" alt="{alt}" width="1200" height="800"></figure>']
+            f'      <figure class="photo trip-hero"><img src="{img}" alt="{alt}" width="1200" height="800">'
+            + (route_overlay(post["route"]) if post.get("route") else "") + "</figure>"]
     for heading, blocks in post["parts"]:
         if heading:
             body.append(f"      <h2>{heading}</h2>")
@@ -142,7 +164,7 @@ def page(post):
     for key in ('property="og:image:alt"', 'name="twitter:image:alt"'):
         out = re.sub(rf'(<meta {key} content=")[^"]*(">)', lambda m: m.group(1) + html.escape(og_alt, quote=True) + m.group(2), out)
     # Only the scripts a post uses
-    scripts = "".join(f'  <script src="{s}" defer></script>\n' for s in ("email.js", "updated.js", "localtime.js", "nav.js", "develop.js", "reading.js"))
+    scripts = "".join(f'  <script src="{s}" defer></script>\n' for s in ("email.js", "updated.js", "localtime.js", "nav.js", "develop.js", "reading.js", "trip.js"))
     out = re.sub(r'(  <script src="email\.js" defer></script>\n)(  <script src="[^"]+" defer></script>\n)*', scripts, out, count=1)
     return re.sub(r'<main id="top" class="wrap page photos-page">[\s\S]*?</main>', lambda m: main, out)
 
