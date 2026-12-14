@@ -2189,7 +2189,7 @@ polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
 .page-jump { display: flex; flex-wrap: wrap; gap: 0.3rem 0.4rem; margin: -0.6rem 0 2.2rem; }
 .page-jump a { font: 500 0.8rem/1 var(--sans); padding: 0.45rem 0.75rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); text-decoration: none; transition: color 0.2s, border-color 0.2s; }
 .page-jump a:hover { color: var(--text); border-color: color-mix(in srgb, var(--text) 30%, var(--line)); }
-#now, #hobbies, #books, #papers, #math, #media, #artists, #joys { scroll-margin-top: 4.5rem; }
+#now, #hobbies, #books, #papers, #math, #media, #films-soon, #shows, #shows-now, #artists, #joys { scroll-margin-top: 4.5rem; }
 /* Papers that shaped me: three groups, and a line under each title on what it showed */
 .paper-group { margin: 1.6rem 0 0.7rem; font: 600 0.78rem/1.2 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
 .paper-gist { display: block; color: var(--text); opacity: 0.85; line-height: 1.5; }
