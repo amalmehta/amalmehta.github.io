@@ -2,6 +2,8 @@
 // and slides back when the pointer leaves the menu. Without JS the underline simply sits under the current page;
 // with reduced motion it moves without gliding. Below it: the back-to-top ring for long pages, the glow on
 // whatever a link lands you on, and the bike that rides along the footer's ridge.
+{ const s = document.createElement("script"); s.src = "search.js"; s.defer = true; document.head.append(s); }  // site search, on every page with this menu
+
 (() => {
   const links = document.querySelector(".nav-links");
   if (!links || !matchMedia("(hover: hover)").matches) return;

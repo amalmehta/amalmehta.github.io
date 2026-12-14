@@ -2,7 +2,7 @@
 // that used it, each a link that takes you there and lights the entry up for a moment. A skill is matched
 // by its name (or each name in it, like "PPO, SAC, TD3") appearing in a role, project or app, or in that entry's
 // USED list below (for what the work used but its text doesn't name; each checked against that project's code
-// or the resume).
+// or the resume). A skill with a scene in Math I love (MATH below) also links to that scene.
 (() => {
   const section = document.getElementById("skills");
   if (!section) return;
@@ -20,6 +20,14 @@
     "alphago-lite": "MCTS self-play, ONNX, Core ML",
     "llm-understander": "Swift, SwiftUI",
     "ai-advances": "Swift, SwiftUI, Claude API",
+  };
+  // The Math I love scene behind a skill, on the Interests page
+  const MATH = {
+    "PPO, SAC, TD3": ["pg", "Policy gradient"],
+    "SFT, GRPO, DPO": ["kl", "KL divergence"],
+    "Meta-RL (MAML, PEARL)": ["bayes", "Bayesian updating"],
+    "Hugging Face Transformers": ["attention", "Softmax attention"],
+    "Kalman filtering": ["kalman", "Kalman filter"],
   };
   // Words that only make sense as part of a skill's name ("Claude API & agents"), not as a match on their own
   const GENERIC = new Set(["agents"]);
@@ -39,12 +47,14 @@
     if (current === chip && !pop.hidden) return;
     current?.classList.remove("open");
     current = chip; chip.classList.add("open");
-    pop.replaceChildren(Object.assign(document.createElement("span"), { className: "skill-pop-label", textContent: "Used in" }));
+    pop.replaceChildren(...(chip._work.length ? [Object.assign(document.createElement("span"), { className: "skill-pop-label", textContent: "Used in" })] : []));
     for (const { el, title } of chip._work) {
       const a = Object.assign(document.createElement("a"), { href: `#${el.id}`, textContent: title });
       a.addEventListener("click", () => { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); hide(); });
       pop.append(a);
     }
+    const m = MATH[chip.textContent.trim()];
+    if (m) pop.append(Object.assign(document.createElement("a"), { className: "skill-pop-math", href: `interests.html#math-${m[0]}`, textContent: `The math: ${m[1]} →` }));
     pop.hidden = false;
     const s = section.getBoundingClientRect(), c = chip.getBoundingClientRect();
     pop.style.top = `${c.bottom - s.top + 6}px`;
@@ -54,11 +64,12 @@
   for (const chip of section.querySelectorAll(".chip")) {
     const names = chip.textContent.split(/[,()/&]/).map(s => s.trim()).filter(s => s.length > 1 && !GENERIC.has(s));
     chip._work = entries.filter(({ text }) => names.some(n => new RegExp(`(^|[^\\w-])${esc(n)}($|[^\\w-])`).test(text)));
-    if (!chip._work.length) continue;
+    const math = MATH[chip.textContent.trim()];
+    if (!chip._work.length && !math) continue;
     chip.classList.add("has-work");
     chip.tabIndex = 0;
     chip.setAttribute("role", "button");
-    chip.setAttribute("aria-label", `${chip.textContent}: used in ${chip._work.map(w => w.title).join(", ")}`);
+    chip.setAttribute("aria-label", [chip.textContent, chip._work.length && `used in ${chip._work.map(w => w.title).join(", ")}`, math && `the math: ${math[1]}`].filter(Boolean).join(": "));
     chip.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") show(chip); });
     chip.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") later(); });
     chip.addEventListener("click", () => (current === chip && !pop.hidden ? hide() : show(chip)));

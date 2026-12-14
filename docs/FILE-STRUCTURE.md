@@ -8,11 +8,13 @@ thinking.html                 "Things I'm thinking about": linked from Live inte
 photos.html                   Travel: places I'm going, places I'd like to go, then photos; linked from Live interests and every footer
 writings.html                 Writings: the list of pieces, newest first
 writing-<id>.html             One page per piece (built by write/pieces.js)
+uses.html                     Uses: what I work with (machine, code, notes); linked from every footer
 values.html                   What I try to live by: values, beliefs, how to lead a life, inspiration; linked from the profile footer
 interests.html                Live interests: hobby and curiosity tiles, Books (built from books.json), hidden My art; in every header
 books.json                    Books: reading now, read (stars and reviews) and want to read; run tools/make-books.py after editing
 404.html                      Page not found: GitHub Pages shows it for any missing address (full URLs only)
 feed.xml                      RSS feed of Things I'm thinking about (built by tools/make-feed.py)
+search.json                   What the site search (search.js, ⌘K or /) looks through: every public page and its sections, projects, papers, math, books and notes (built by tools/make-search.py; the tests check it's current)
 sitemap.xml                   Every public page for search engines, with the date each last changed (built by tools/make-sitemap.py; noindex pages stay out; the tests check the list)
 favicon.svg                   Browser-tab icon (AM monogram)
 styles.css                    Layout, typography, light and dark colours, @font-face rules
@@ -51,6 +53,7 @@ tools/
   draw-places.py              Draws the Travel page's place drawings in images/places/
   check-links.py              Checks the site's external links (run weekly on GitHub)
   make-feed.py                Builds feed.xml (RSS for Things I'm thinking about) from thinking.html
+  make-search.py              Builds search.json, the site search's index, from the public pages
   make-sitemap.py             Builds sitemap.xml from the public pages, with the date each last changed
   make-books.py               Builds the Books section of interests.html from books.json
   make-map.py                 Builds the Travel page's world map of places going, wanted and been, from tools/data/

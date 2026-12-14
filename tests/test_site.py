@@ -1252,6 +1252,14 @@ class PolishTest(unittest.TestCase):
             with self.subTest(page=name):
                 self.assertEqual(seen, [])
 
+    def test_search_index_is_current(self):
+        # The site search (search.js) looks through search.json; it must match the pages as they are.
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("make_search", ROOT / "tools/make-search.py")
+        make_search = importlib.util.module_from_spec(spec); spec.loader.exec_module(make_search)
+        self.assertEqual((ROOT / "search.json").read_text(encoding="utf-8"), make_search.build(),
+                         "search.json is out of date: run python3 tools/make-search.py")
+
     def test_feed_matches_thinking_page(self):
         import importlib.util, xml.etree.ElementTree as ET
         spec = importlib.util.spec_from_file_location("make_feed", ROOT / "tools/make-feed.py")

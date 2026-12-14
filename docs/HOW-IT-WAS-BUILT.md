@@ -69,6 +69,7 @@ flowchart TD
 | Stylesheet | `styles.css` | Layout, fonts, and colour tokens that switch with the system's dark mode. |
 | Section builders | `tools/make-books.py`, `tools/make-map.py`, `tools/make-case-studies.py`, `tools/make-sitemap.py` | Rebuild the Books section from `books.json`, the Travel map, the `project-*.html` deep dives, and `sitemap.xml` plus the "Evolving site" month in every header. |
 | Art and image tools | `tools/draw-places.py`, `tools/draw-research-art.py`, `tools/make-images.sh` | Draw the SVG illustrations in code, and turn JPEGs into the AVIF and WebP copies the pages serve. |
+| Search index | `tools/make-search.py`, `search.js` | Builds `search.json` from every public page (sections, projects, roles, papers, math scenes, books, notes; hidden parts and comments stay out). `search.js`, loaded by `nav.js`, adds a Search button to the top menu and opens a box on ⌘K, Ctrl+K or /. |
 | Feed builder, Python | `tools/make-feed.py` | Builds `feed.xml` from the thoughts in `thinking.html` and the pieces in `writings.html`. |
 | Feed builder, browser | `write/feed.js` | The same feed, built the same way in JavaScript, so the editor can update `feed.xml` in the same commit as a post. |
 | Writings editor | `write/write.js`, `write/index.html` | A private page that loads `writings.html` from GitHub, lets Amal edit a post in place, and commits the result. |

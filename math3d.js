@@ -107,7 +107,11 @@
   };
   const text = (s, x, y, z, colour = C.faint, align = "center", size = 14) => {
     const [sx, sy] = P(x, y, z);
-    g.fillStyle = colour; g.font = `italic ${size}px Newsreader, Georgia, serif`; g.textAlign = align; g.fillText(s, sx, sy);
+    g.fillStyle = colour; g.font = `italic ${size}px Newsreader, Georgia, serif`;
+    // kept inside the frame: on a narrow canvas a label near the edge slides in instead of being cut off
+    const w = g.measureText(s).width, left = align === "center" ? sx - w / 2 : align === "right" ? sx - w : sx;
+    const nudge = Math.max(0, 6 - left) - Math.max(0, left + w - (W - 6));
+    g.textAlign = align; g.fillText(s, sx + nudge, Math.min(Math.max(sy, size + 2), H - 4));
   };
 
   // ---------------------------------------------------------------- surfaces
@@ -197,9 +201,10 @@
   };
 
   // ---------------------------------------------------------------- the six scenes
-  // draw(state, t): t runs 0 → 1 between one step and the next, so everything glides instead of ticking
+  // draw(state, t): t runs 0 → 1 between one step and the next, so everything glides instead of ticking.
+  // Each scene is built the first time its tab opens (its meshes and fields cost time), then kept.
   const scenes = {
-    descent: (() => {
+    descent: () => {
       const c = Math.cos(0.55), s = Math.sin(0.55), K = 2.2;
       const f = (x, y) => { const a = (x * c + y * s) * K, b = (-x * s + y * c) * K; return 0.15 * a * a + 1.6 * b * b; };
       const grad = (x, y) => { const a = (x * c + y * s) * K, b = (-x * s + y * c) * K, ga = 0.3 * a, gb = 3.2 * b; return [(c * ga - s * gb) * K, (s * ga + c * gb) * K]; };
@@ -235,9 +240,9 @@
         },
         legend: [["gradient descent", C.blue], ["with momentum", C.yellow]],
       };
-    })(),
+    },
 
-    lagrange: (() => {
+    lagrange: () => {
       const cx = 0.75, cy = 0.45, home = 0.62;
       let R = home;
       const f = (x, y) => Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / 0.55);
@@ -278,9 +283,9 @@
         },
         legend: [["constraint g = r", C.blue], ["the hill f along it", C.yellow]],
       };
-    })(),
+    },
 
-    clt: (() => {
+    clt: () => {
       const w = [3, 1, 1, 1, 1, 3].map(v => v / 10), N = 12, NU = 64;
       const dists = [[1]];  // dists[n][k]: chance the n rolls sum to n + k
       for (let n = 1; n <= N; n++) { const prev = dists[n - 1], next = new Array(prev.length + 5).fill(0); prev.forEach((p, k) => w.forEach((q, f) => next[k + f] += p * q)); dists.push(next); }
@@ -310,9 +315,9 @@
         status(st, t) { const n = Math.round(this.row(st, t)) + 1; return `average of ${n} roll${n > 1 ? "s" : ""}`; },
         legend: [["one lopsided die, mostly 1s and 6s", C.green]],
       };
-    })(),
+    },
 
-    bayes: (() => {
+    bayes: () => {
       const N = 41, NU = 60, seeded = [];
       for (let k = 0; k < N - 1; k++) seeded.push(rand() < 0.7);
       const lg = x => { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5]; let y = x, t = x + 5.5; t -= (x + 0.5) * Math.log(t); let s = 1.000000000190015; for (const q of c) s += q / ++y; return -t + Math.log(2.5066282746310005 * s / x); };
@@ -354,12 +359,12 @@
         status(st, t) { const [a, b] = counts[Math.round(this.row(st, t))]; return `${a} head${a === 1 ? "" : "s"}, ${b} tail${b === 1 ? "" : "s"}`; },
         legend: [["heads", C.yellow], ["tails", C.faint]],
       };
-    })(),
+    },
 
     // Kalman filter: a hidden point drifts along a line (x ← 0.97x + noise) and is measured with a lot of noise.
     // Each row is one step: the model moves the belief and widens it, then the measurement pulls it in by the
     // Kalman gain K = P / (P + R) and narrows it. The first row is the belief before any measurement.
-    kalman: (() => {
+    kalman: () => {
       const NV = 40, NU = 64, A = 0.97, Q = 0.006, R = 0.09, P0 = 0.25;
       const pdf = (x, mean, v) => Math.exp(-((x - mean) ** 2) / (2 * v)) / Math.sqrt(v);
       const cl = x => Math.max(-1, Math.min(1, x));
@@ -387,7 +392,7 @@
           line(truth.slice(0, j0 + 1).map((x, j) => [cl(x), gx(NV, j), 0.004]), C.green, 1.8, 0.9);
           for (let j = 1; j <= j0; j++) if (Math.abs(meas[j]) <= 1) dot(meas[j], gx(NV, j), 0.004, j === j0 ? 4 : 2.6, C.red, j === j0);
           drawMesh(m, { glow: r, upTo: Math.max(r, 0.02), alpha: 0.82, rows: 4, contours: false }); rowSlice(m, r, C.yellow);
-          line(mu.slice(0, j0 + 1).map((x, j) => [cl(x), gx(NV, j), pdf(x, x, Pv[j]) / top * LIFT + 0.01]), C.blue, 2, 0.9);  // the estimate, along the top of the bell
+          line(mu.slice(0, j0 + 1).map((x, j) => [cl(x), gx(NV, j), 0.006]), C.blue, 2.2, 0.95);  // the estimate, one smooth line on the floor beside the truth
           const mx = cl(lerp(mu[j0], mu[j1], f)), pk = lerp(pdf(0, 0, Pv[j0]), pdf(0, 0, Pv[j1]), f) / top * LIFT;
           dot(cl(lerp(truth[j0], truth[j1], f)), y, 0.008, 4, C.green, false);
           dot(mx, y, pk + 0.03, 6.5, C.blue);
@@ -397,12 +402,12 @@
         status(st, t) { const j = Math.round(this.row(st, t)); return j ? `trusting the measurement ${Math.round(gain[j] * 100)}%` : "before any measurement"; },
         legend: [["noisy measurements", C.red], ["where it really is", C.green], ["the estimate", C.blue]],
       };
-    })(),
+    },
 
     // KL divergence: how far a model q has drifted from a reference p, both bells on the same line. The surface
     // is KL(q ‖ p) = ln(σp/σq) + (σq² + (μq − μp)²) / 2σp² − ½ over q's centre (across) and width (deep, on a log
     // scale); it is zero only where q = p. A ball rolls q down to p by Adam, and the inset draws both bells.
-    kl: (() => {
+    kl: () => {
       const MP = 0.3, SP = 0.3, S0 = 0.1, S1 = 0.7;
       const sig = y => S0 * (S1 / S0) ** ((y + 1) / 2);
       const kl = (x, y) => { const s = sig(y); return Math.log(SP / s) + (s * s + (x - MP) ** 2) / (2 * SP * SP) - 0.5; };
@@ -450,14 +455,14 @@
         status(st, t) { return `KL(q ‖ p) = ${Math.max(0, kl(...this.now(st, t))).toFixed(2)}`; },
         legend: [["q, the model", C.blue], ["p, the reference", C.yellow]],
       };
-    })(),
+    },
 
     // Softmax attention: one attention head's map for a short sentence. Each row is a word asking (the query),
     // each column a word it may look at (the key: itself and earlier words only, as in a language model). The
     // height is the weight, softmax(β · score) along the row, so every row sums to 1. β ramps up from 0, where
     // each word spreads its attention evenly, to sharp, where it picks the few words that matter. The scores
     // are set by hand to read like a trained head ("it" looks back at "ball").
-    attention: (() => {
+    attention: () => {
       const WORDS = ["the", "robot", "kicked", "the", "ball", "and", "it", "rolled", "far"], T = WORDS.length, SUB = 6, NM = T * SUB + 1, BMAX = 2.6;
       const S = WORDS.map(() => new Array(T).fill(0));
       for (let i = 0; i < T; i++) S[i][i] = 0.5;
@@ -485,23 +490,27 @@
           floor(); drawMesh(m, { rows: SUB, contours: false });
           rowSlice(m, (q + 0.5) * SUB, C.yellow);
           WORDS.forEach((s, k) => {
-            text(s, mid(k), -1.13, 0, k === top ? C.yellow : C.faint, "center", 12);  // the keys, along the front
-            text(s, 1.08, mid(k), 0, k === q ? C.yellow : C.faint, "left", 12);        // the queries, down the side
+            text(s, mid(k), -1.13, 0, k === top ? C.yellow : C.faint, "center", 13);  // the keys, along the front
+            text(s, 1.08, mid(k), 0, k === q ? C.yellow : C.faint, "left", 13);        // the queries, down the side
           });
           if (slider && !st.manual) slider.value = Math.round(this.beta(st, t) / BMAX * 10);
         },
         controls(ui) { slider = ui.slider("sharpness", 0, 10, 0, v => ui.hold(st => { st.b = BMAX * v / 10; })); },
         status(st, t) { const w = at(this.beta(st, t)).w[q], top = w.indexOf(Math.max(...w)); return `“${WORDS[q]}” looks at “${WORDS[top]}” ${Math.round(w[top] * 100)}%`; },
+        readout(st, t) {  // the asking word's weights in words, largest first, so they read without turning the scene
+          const w = at(this.beta(st, t)).w[q];
+          return `“${WORDS[q]}” → ` + w.map((v, k) => [v, k]).filter(([v]) => v >= 0.05).sort((a, b) => b[0] - a[0]).slice(0, 4).map(([v, k]) => `${WORDS[k]} ${Math.round(v * 100)}%`).join(" · ");
+        },
         legend: [["the weights of the word asking", C.yellow]],
       };
-    })(),
+    },
 
     // Policy gradient (REINFORCE with a baseline): a Gaussian policy picks an action a in [−1, 1]; the reward has
     // a small hill at −0.5 and a taller one at 0.55. Each row is one round: 32 tries, each try's advantage
     // (its reward minus the round's average, over their spread) times ∇ log π(a) moves the policy's centre and
     // width. Tries that beat the average pull the policy toward them; the rest push it away. Heights are √ of
     // the policy's density, so the wide first rounds stay visible.
-    pg: (() => {
+    pg: () => {
       const NV = 40, NU = 64, BATCH = 32, LR = 0.25;
       const reward = a => 0.55 * Math.exp(-((a + 0.5) ** 2) / 0.04) + Math.exp(-((a - 0.55) ** 2) / 0.025);
       const dens = (a, mu, s) => Math.exp(-((a - mu) ** 2) / (2 * s * s)) / s;
@@ -544,9 +553,9 @@
         status(st, t) { return `average reward ${rounds[Math.round(this.row(st, t))].b.toFixed(2)}`; },
         legend: [["tries that beat the average", C.yellow], ["tries that fell short", C.red], ["the reward", C.green], ["this round's average", C.ink]],
       };
-    })(),
+    },
 
-    walk: (() => {
+    walk: () => {
       const NV = 40, NU = 56, T0 = 0.1, sig = t => 0.42 * Math.sqrt(t);
       const tAt = j => T0 + (1 - T0) * j / (NV - 1);
       const pdf = (x, t) => Math.exp(-x * x / (2 * sig(t) ** 2)) / sig(t);
@@ -582,14 +591,14 @@
         legend: [["coin-flip walks", C.blue], ["the bell they spread into", C.yellow]],
         view: [2.55, 0.72],  // the narrow bell at the back, spreading toward you
       };
-    })(),
+    },
 
     // Diffusion: data (three narrow bumps) blurred into noise, then run backwards. The front row is pure noise and
     // the back row is the data; in between, x = αx₀ + √(1 − α²)·σε for α from 0 to 1. The surface is the density at
     // each α (√ of it, so the low noise row shows). The dots start as noise and follow the probability-flow ODE,
     // using the exact score of this mixture, which is what a perfectly trained model would learn; they end on the
     // bumps, in the right proportions.
-    diffusion: (() => {
+    diffusion: () => {
       const NV = 40, NU = 72, SN = 0.42, MU = [-0.55, 0.08, 0.6], WT = [0.3, 0.4, 0.3], SG = [0.07, 0.06, 0.08], SUBS = 10;
       const vk = (k, a) => a * a * SG[k] ** 2 + (1 - a * a) * SN * SN;
       const dens = (x, a) => MU.reduce((s, mu, k) => s + WT[k] * Math.exp(-((x - a * mu) ** 2) / (2 * vk(k, a))) / Math.sqrt(vk(k, a)), 0);
@@ -628,13 +637,13 @@
         status(st, t) { return `noise left ${Math.round(Math.sqrt(1 - (this.row(st, t) / (NV - 1)) ** 2) * 100)}%`; },
         legend: [["noise flowing back into data", C.blue], ["the density at this step", C.yellow]],
       };
-    })(),
+    },
 
     // Control barrier functions: a robot heads for a goal past a round obstacle. h(x) = |x − c|² − r² is the safety
     // margin, positive outside. The nominal controller drives straight at the goal; the safety filter changes it as
     // little as it can so that dh/dt ≥ −γh, which lets the robot near the edge only as fast as the margin shrinks,
     // so h never goes below 0. The surface is level ground that drops in a cliff to the edge (flat inside the obstacle); the red ball has no filter.
-    cbf: (() => {
+    cbf: () => {
       const C0 = [0.08, -0.02], RO = 0.34, GOAL = [0.72, 0.58], DT = 0.03, home = [-0.78, -0.62];
       const h = ([x, y]) => (x - C0[0]) ** 2 + (y - C0[1]) ** 2 - RO * RO;
       const zf = (x, y) => { const v = h([x, y]); return v > 0 ? (1 - Math.exp(-v / 0.12)) * 0.75 * LIFT : 0; };  // level ground, then a cliff down to the edge
@@ -676,12 +685,12 @@
         status(st, t) { const p = st.blue.at(-1); return `safety margin h = ${Math.max(0, h(p)).toFixed(2)}`; },
         legend: [["with the safety filter", C.blue], ["without it", C.red], ["the edge, h = 0", C.yellow], ["the goal", C.green]],
       };
-    })(),
+    },
 
     // Markov chains: six states, fixed odds of moving between them (each row of P sums to 1). The chain starts
     // surely in one state; each row is the next step, p ← pP. Whatever the start, the rows settle into the same
     // shape, the stationary distribution π = πP (dashed). Heights are √ of the chance, so small ones show.
-    markov: (() => {
+    markov: () => {
       const P = [
         [0.2, 0.5, 0, 0, 0, 0.3],
         [0.1, 0.2, 0.6, 0, 0, 0.1],
@@ -722,12 +731,12 @@
         status(st, t) { return `${Math.round(tv(rows[Math.round(this.row(st, t))]) * 100)}% away from where it settles`; },
         legend: [["where the chain could be now", C.yellow], ["where it settles, from any start", C.ink]],
       };
-    })(),
+    },
 
     // Fourier: a square wave as a stack of spinning circles. Row n adds the nth circle, (4/π) sin(kθ)/k for
     // k = 1, 3, 5, …; the bumps flatten and the edges sharpen, with a small overshoot at each jump that never
     // goes away (Gibbs). The inset spins the circles for the row in front, and their tip draws the wave.
-    fourier: (() => {
+    fourier: () => {
       const N = 10, NU = 161, SPIN = 48;  // SPIN steps per turn; each row gets one turn
       const sum = (n, th) => { let s = 0; for (let q = 0; q < n; q++) { const k = 2 * q + 1; s += Math.sin(k * th) / k; } return s * 4 / Math.PI; };
       const hOf = s => 0.5 + 0.38 * s;
@@ -776,13 +785,13 @@
         status(st, t) { const n = Math.round(this.row(st, t)) + 1; return `${n} circle${n > 1 ? "s" : ""}`; },
         legend: [["the circles added so far", C.yellow], ["the square wave they build", C.ink]],
       };
-    })(),
+    },
 
     // The Mandelbrot set: the points c for which z ← z² + c, from z = 0, never runs off to infinity. Outside it the
     // height is how long z takes to escape (smoothed, blurred lightly and on a log scale), so the set is a still,
     // flat lake and its edge a ridge of slow escapes. The view dives toward the seahorse valley; the surface is
     // rebuilt each step, with more iterations the deeper it goes.
-    mandel: (() => {
+    mandel: () => {
       const NM = 73, HOME = [-0.7436, 0.1318], C0 = [-0.6, 0], HW0 = 1.35, SHRINK = 0.965;
       let target = HOME;
       const land = (cx, cy, hw) => {
@@ -818,13 +827,13 @@
         status(st) { return `zoom ×${Math.round(1 / SHRINK ** st.k)}`; },
         legend: [["the set: never escapes", "#2c4bd6"], ["its edge: slow to escape", C.yellow]],
       };
-    })(),
+    },
 
     // Navier–Stokes in 2D, in its vorticity form: ∂ω/∂t + u·∇ω = ν∇²ω, with u found from ω through a stream
     // function (∇²ψ = −ω, u = ∂ψ/∂y, v = −∂ψ/∂x) on a periodic square. A band of fluid moves right through fluid
     // moving left; each edge is a thin sheet of spin, and a slight wobble grows until the sheets curl into
     // vortices (Kelvin–Helmholtz). The surface's height is the spin: up turns one way, down the other.
-    navier: (() => {
+    navier: () => {
       const N = 64, h = 2 / N, U = 1, DEL = 0.07, NU_ = 0.0004, DT = 0.018, WMAX = U / DEL, NM = 65;  // NM: one surface point per grid point (65 closes the loop), so the two never beat against each other
       const idx = (i, j) => ((j & 63) << 6) | (i & 63);  // wraps round the periodic square (N = 64: a mask, not %)
       const at = (f, x, y) => {  // bilinear, periodic, x and y in [-1, 1)
@@ -890,18 +899,27 @@
         },
         legend: [["spinning one way", C.yellow], ["the other way", C.blue], ["dye carried by the flow", C.ink]],
       };
-    })(),
+    },
   };
 
   // ---------------------------------------------------------------- tabs, controls, dragging and the loop
+  const built = {};
+  const sceneFor = n => built[n] ??= scenes[n]();
   const tabs = [...root.querySelectorAll('[role="tab"]')];
   const caption = root.querySelector(".math3d-caption");
   const hint = root.querySelector(".math3d-hint");
   const bar = document.createElement("div");
   bar.className = "math3d-controls";
   canvas.after(bar);
+  // On a narrow canvas there's no room to draw the legend, so it sits under the scene as text instead
+  const key = document.createElement("ul");
+  key.className = "math3d-key";
+  canvas.after(key);
+  const readout = document.createElement("p");  // a line of numbers under the scene, for scenes that give one
+  readout.className = "math3d-readout";
+  key.after(readout);
   const items = Object.fromEntries([...list.querySelectorAll("li[data-scene]")].map(li => [li.dataset.scene, li]));
-  let name = tabs[0].dataset.scene, scene = scenes[name], state, stepsDone, acc = 0, hold = 0, last = 0, onScreen = false, lastTouch = -1e9, paused = false, pauseBtn = null;
+  let name = tabs[0].dataset.scene, scene = sceneFor(name), state, stepsDone, acc = 0, hold = 0, last = 0, onScreen = false, lastTouch = -1e9, paused = false, pauseBtn = null;
   const restart = () => {
     state = scene.init(); stepsDone = 0; acc = 0; hold = 0;
     if (reduce) while (stepsDone < scene.steps) { scene.step(state); stepsDone++; }
@@ -923,7 +941,7 @@
   };
   const choose = (tab, focus) => {
     tabs.forEach(t => { const on = t === tab; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
-    name = tab.dataset.scene; scene = scenes[name]; restart(); setPaused(false);
+    name = tab.dataset.scene; scene = sceneFor(name); restart(); setPaused(false);
     zTop = scene.zTop || LIFT + 0.1;
     const v = scene.view || [-0.75, 0.55];
     if (reduce || !W || !onScreen) { [yaw, pitch] = v; goal = null; } else goal = v;
@@ -931,6 +949,7 @@
     const li = items[name];
     if (li) { caption.innerHTML = li.innerHTML; canvas.setAttribute("aria-label", li.dataset.alt || li.textContent); }
     hint.textContent = scene.hint || "Drag to turn it.";
+    key.replaceChildren(...scene.legend.map(([s, col]) => { const li = document.createElement("li"); li.style.setProperty("--key", col); li.textContent = s; return li; }));
     bar.replaceChildren();
     scene.controls?.(ui);
     const spacer = document.createElement("span"); spacer.className = "spacer"; bar.appendChild(spacer);
@@ -983,6 +1002,7 @@
     const r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
     W = r.width; H = r.height;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    key.hidden = W >= 480;
     fit();
   };
   function paint() {
@@ -992,6 +1012,9 @@
     bg.addColorStop(0, "#151a2b"); bg.addColorStop(1, C.bg);
     g.fillStyle = bg; g.fillRect(0, 0, W, H);
     scene.draw(state, t);
+    const line = scene.readout ? scene.readout(state, t) : "";
+    if (readout.textContent !== line) readout.textContent = line;
+    readout.hidden = !line;
     if (scene.status) { g.font = "italic 16px Newsreader, Georgia, serif"; g.textAlign = "right"; g.fillStyle = C.yellow; g.fillText(scene.status(state, t), W - 18, 30); }
     g.font = "italic 14px Newsreader, Georgia, serif"; g.textAlign = "left";
     if (W >= 480) scene.legend.forEach(([s, col], i) => { g.fillStyle = col; g.fillRect(16, 21 + i * 20, 14, 3); g.fillText(s, 36, 26 + i * 20); });

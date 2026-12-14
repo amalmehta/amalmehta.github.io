@@ -388,7 +388,7 @@ picture { display: contents; }
 
 /* Musings: short notes in three groups, side by side on wide screens */
 .musings { display: grid; gap: 1.25rem; }
-@media (min-width: 820px) { .musings { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 820px) { .musings { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); } }  /* hidden groups take no column */
 .musing-group { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem 1.25rem 0.4rem; }
 .musing-group h3 { font-size: 1.3rem; margin: 0 0 0.15rem; }
 .musing-blurb { margin: 0 0 0.9rem; font-size: 0.9rem; color: var(--muted); }
@@ -2184,3 +2184,58 @@ polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
 .role:has(> div > .more-detail[open]) { margin-bottom: 2rem; }
 .role > div > .more-detail > summary { margin-top: 0; min-height: 36px; }
 */
+
+/* Interests: a slim bar of links to each section, under the title */
+.page-jump { display: flex; flex-wrap: wrap; gap: 0.3rem 0.4rem; margin: -0.6rem 0 2.2rem; }
+.page-jump a { font: 500 0.8rem/1 var(--sans); padding: 0.45rem 0.75rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); text-decoration: none; transition: color 0.2s, border-color 0.2s; }
+.page-jump a:hover { color: var(--text); border-color: color-mix(in srgb, var(--text) 30%, var(--line)); }
+#now, #hobbies, #books, #papers, #math, #media, #artists, #joys { scroll-margin-top: 4.5rem; }
+/* Papers that shaped me: three groups, and a line under each title on what it showed */
+.paper-group { margin: 1.6rem 0 0.7rem; font: 600 0.78rem/1.2 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+.paper-gist { display: block; color: var(--text); opacity: 0.85; line-height: 1.5; }
+/* Math I love: tabs in labelled rows; under the scene, its formula, where I use it, and (on phones) the legend */
+.math3d-tabs { flex-direction: column; flex-wrap: nowrap; gap: 0.45rem; }
+.math3d-group { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; padding-left: 8.5rem; }
+.math3d-group-label { position: absolute; left: 0; top: 0.55rem; width: 8rem; font: 600 0.72rem/1.2 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+@media (max-width: 640px) { .math3d-group { padding-left: 0; } .math3d-group-label { position: static; flex-basis: 100%; width: auto; margin-top: 0.3rem; } }
+.math-eq { display: block; margin: 0.35rem 0 0; font-family: var(--serif); font-style: italic; font-size: 1.02rem; color: var(--text); }
+.math-uses { display: block; margin: 0.25rem 0 0; font-size: 0.85rem; }
+.math-uses a + a { margin-left: 0.8rem; }
+.math-list .math-eq, .math-list .math-uses { display: inline; margin-left: 0.4rem; }
+.math3d-key[hidden], .math3d-readout[hidden] { display: none; }
+.math3d-key { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; list-style: none; padding: 0; margin: 0.6rem 0 0; font: italic 0.88rem/1.3 var(--serif); color: var(--muted); }
+.math3d-key li::before { content: ""; display: inline-block; width: 0.9rem; height: 3px; margin: 0 0.4rem 0.2rem 0; vertical-align: middle; background: var(--key); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25); }
+.math3d-readout { margin: 0.6rem 0 0; font: italic 0.95rem/1.4 var(--serif); color: var(--text); }
+/* Profile, Research & work: the years strip (years.js), roles as bars in lanes, papers and reports as dots */
+.year-strip { position: relative; height: calc(1.2rem + var(--lanes, 3) * 0.7rem + 1.2rem); margin: 0.2rem 0 1.9rem; border-bottom: 1px solid var(--line); }
+.year-tick { position: absolute; bottom: -1.35rem; translate: -50% 0; font-size: 0.7rem; color: var(--faint); font-variant-numeric: tabular-nums; }
+.year-bar { position: absolute; bottom: calc(0.4rem + var(--lane) * 0.7rem); height: 0.42rem; margin-left: 2px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 55%, var(--surface)); transition: background 0.2s, scale 0.2s; }
+.year-dot { position: absolute; bottom: calc(1.2rem + var(--lanes, 3) * 0.7rem + var(--stack) * 0.75rem - 0.3rem); width: 0.55rem; height: 0.55rem; margin-left: -0.275rem; border-radius: 50%; background: var(--warm); opacity: 0.8; transition: opacity 0.2s, scale 0.2s; }
+.year-bar:hover, .year-bar:focus-visible { background: var(--accent); }
+.year-dot:hover, .year-dot:focus-visible { opacity: 1; scale: 1.4; }
+.year-key { margin: 0 0 1.6rem; font-size: 0.75rem; color: var(--faint); }
+.year-key-bar, .year-key-dot { display: inline-block; vertical-align: middle; margin: 0 0.3rem 0 0; }
+.year-key-bar { width: 1rem; height: 0.42rem; border-radius: 999px; background: color-mix(in srgb, var(--accent) 55%, var(--surface)); }
+.year-key-dot { width: 0.55rem; height: 0.55rem; margin-left: 0.8rem; border-radius: 50%; background: var(--warm); }
+@media print { .year-strip, .year-key { display: none; } }
+.skill-pop-math { width: 100%; margin-top: 0.15rem; padding-top: 0.4rem; border-top: 1px solid var(--line); color: var(--muted); }
+/* Site search (search.js): a small button in the top menu and a box in the middle of the page */
+.nav-search { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.45rem; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--muted); font: 500 0.72rem/1 var(--sans); cursor: pointer; }
+.nav-search:hover { color: var(--text); border-color: color-mix(in srgb, var(--text) 30%, var(--line)); }
+.nav-search svg { width: 0.95rem; height: 0.95rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.nav-search kbd { font: inherit; }
+@media (max-width: 640px) { .nav-search kbd { display: none; } }
+.search { width: min(40rem, calc(100vw - 2rem)); max-height: min(34rem, calc(100vh - 6rem)); margin: 12vh auto auto; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); box-shadow: 0 30px 60px -25px rgb(0 0 0 / 0.5); overflow: hidden; }
+.search[open] { display: flex; flex-direction: column; }
+.search::backdrop { background: rgb(10 10 14 / 0.35); backdrop-filter: blur(2px); }
+.search input { flex: none; width: 100%; padding: 1rem 1.2rem; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: 1.05rem var(--sans); outline: none; }
+.search ul { list-style: none; margin: 0; padding: 0.4rem; overflow-y: auto; }
+.search ul:empty { display: none; }
+.search li a { display: block; padding: 0.6rem 0.8rem; border-radius: 9px; color: var(--text); text-decoration: none; }
+.search li[aria-selected="true"] a { background: color-mix(in srgb, var(--warm) 14%, var(--surface)); }
+.search li strong { font-weight: 600; }
+.search-where { margin-left: 0.5rem; font-size: 0.75rem; color: var(--faint); }
+.search-text { display: block; margin-top: 0.15rem; font-size: 0.82rem; line-height: 1.4; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.search-empty { margin: 0; padding: 0.9rem 1.2rem; font-size: 0.9rem; color: var(--muted); }
+@media print { .nav-search { display: none; } }
+.math-eq sub, .math-eq sup { font-size: 0.7em; line-height: 0; }
