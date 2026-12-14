@@ -2,9 +2,9 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <atom:link href="https://amalmehta.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <title>Thinking and writing · Amal Mehta</title>
+    <title>Thinking, writing and new work · Amal Mehta</title>
     <link>https://amalmehta.com/thinking.html</link>
-    <description>Open questions and writing by Amal Mehta.</description>
+    <description>Open questions, writing and new work by Amal Mehta.</description>
     <language>en</language>
     <item>
       <title>How do we revamp the education system?</title>
@@ -75,6 +75,20 @@
       <guid>https://amalmehta.com/writings.html#a-hard-day</guid>
       <pubDate>Thu, 19 Nov 2026 12:00:00 +0000</pubDate>
       <description>My legs burned.</description>
+    </item>
+    <item>
+      <title>New paper: Where Does Meta-Learning Help a Quadrotor?</title>
+      <link>https://amalmehta.com/#drone-paper-2026</link>
+      <guid>https://amalmehta.com/#drone-paper-2026</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Paper draft · a simulation study of seven meta-learning algorithms with classical control and planning</description>
+    </item>
+    <item>
+      <title>New project: Distributed Training</title>
+      <link>https://amalmehta.com/#distributed-training</link>
+      <guid>https://amalmehta.com/#distributed-training</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
+      <description>One PyTorch training loop, split across processes four ways (single, DDP, FSDP and pipeline), with proof that all four train the exact same model.</description>
     </item>
   </channel>
 </rss>

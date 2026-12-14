@@ -1,5 +1,6 @@
-// Publications & reports: a small "Cite" beside each paper with a DOI. Pressing it copies the paper's BibTeX and
-// shows it underneath, selectable, in case copying isn't allowed. Pressing again hides it.
+// Publications & reports: a small "Cite" beside each paper with a DOI, and beside my thesis and paper draft.
+// Pressing it copies the paper's BibTeX and shows it underneath, selectable, in case copying isn't allowed.
+// Pressing again hides it.
 // Research & work's "Published: …" and "Poster: …" lines link to their entries here, which flash on arrival.
 (() => {
   for (const a of document.querySelectorAll("a.pub-link[href^='#']")) {
@@ -11,6 +12,20 @@
 })();
 (() => {
   const BIB = {
+    "drone-paper-2026": `@unpublished{mehta2026quadrotor,
+  title  = {Where Does Meta-Learning Help a Quadrotor? {A} Simulation Study of Seven Algorithms with Classical Control and Planning},
+  author = {Mehta, Amal},
+  note   = {Paper draft},
+  year   = {2026},
+  url    = {https://amalmehta.com/papers/drone-meta-learning-quadrotor.pdf}
+}`,
+    "robot-soccer-thesis": `@misc{mehta2024robotsoccer,
+  title        = {Robot Soccer with Deep {RL}: Training One Policy to Walk a {Unitree Go1} to a Ball and Kick It at a Target},
+  author       = {Mehta, Amal},
+  howpublished = {Thesis, Hybrid Robotics Lab, UC Berkeley. Advised by Koushil Sreenath},
+  year         = {2024},
+  url          = {https://amalmehta.com/papers/robot-soccer-thesis.pdf}
+}`,
     "spie-2023": `@inproceedings{shah2023melanoma,
   title     = {Deep learning segmentation of invasive melanoma},
   author    = {Shah, Aman and Mehta, Amal and Wang, Michael and Neumann, Neil and Zakhor, Avideh and McCalmont, Timothy},

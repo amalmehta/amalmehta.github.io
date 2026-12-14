@@ -511,7 +511,7 @@ class ProjectsTest(unittest.TestCase):
         # One line each: an anchor, a name (with a "Play it" badge if it runs in the browser, which may open
         # it in place via data-embed), a sentence,
         # and a link or a note that the repo is private.
-        items = re.findall(r'<li class="mini" id="[a-z0-9-]+">\s*<h3>[^<]+(?: <a class="try-badge inline" href="https://amalmehta\.com/[^"]+"(?: data-embed="/[A-Za-z]+/")?>[^<]+</a>)?</h3>\s*<p>[^\n]+</p>\s*<p class="links[^"]*">.*?<a href=', self.section("more-projects"))
+        items = re.findall(r'<li class="mini" id="[a-z0-9-]+"(?: data-added="\d{4}-\d{2}-\d{2}")?>\s*<h3>[^<]+(?: <a class="try-badge inline" href="https://amalmehta\.com/[^"]+"(?: data-embed="/[A-Za-z]+/")?>[^<]+</a>)?</h3>\s*<p>[^\n]+</p>\s*<p class="links[^"]*">.*?<a href=', self.section("more-projects"))
         self.assertEqual(len(items), self.section("more-projects").count('<li class="mini"'))
         self.assertTrue(items)
         self.assertNotIn("<img", self.section("more-projects"))
@@ -1302,6 +1302,7 @@ class PolishTest(unittest.TestCase):
         items = ET.parse(ROOT / "feed.xml").findall(".//item")
         ids = re.findall(r'<li class="thought" id="([^"]+)">', re.sub(r"<!--.*?-->", "", THINKING.read_text(encoding="utf-8"), flags=re.S))
         ids += re.findall(r'<article class="writing" id="([^"]+)">', re.sub(r"<!--.*?-->", "", (ROOT / "writings.html").read_text(encoding="utf-8"), flags=re.S))
+        ids += re.findall(r'id="([^"]+)" data-added="', re.sub(r"<!--.*?-->", "", (ROOT / "index.html").read_text(encoding="utf-8"), flags=re.S))  # new work on the profile
         self.assertEqual([i.find("guid").text.rsplit("#", 1)[1] for i in items], ids)  # a piece's link is its own page
         self.assertIn('<link rel="alternate" type="application/rss+xml"', THINKING.read_text(encoding="utf-8"))
 
@@ -1334,7 +1335,7 @@ class WriteEditorTest(unittest.TestCase):
         spec = importlib.util.spec_from_file_location("make_feed", ROOT / "tools/make-feed.py")
         make_feed = importlib.util.module_from_spec(spec); spec.loader.exec_module(make_feed)
         js = ('const {build}=require("./write/feed.js"),fs=require("fs");'
-              'process.stdout.write(build(fs.readFileSync("thinking.html","utf8"),fs.readFileSync("writings.html","utf8")))')
+              'process.stdout.write(build(fs.readFileSync("thinking.html","utf8"),fs.readFileSync("writings.html","utf8"),fs.readFileSync("index.html","utf8")))')
         out = subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True, check=True).stdout
         self.assertEqual(out, make_feed.build(), "write/feed.js and tools/make-feed.py build different feeds: change both")
 

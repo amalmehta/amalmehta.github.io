@@ -400,15 +400,18 @@ picture { display: contents; }
 .nav-name, .nav-links a { white-space: nowrap; }
 /* Narrow screens: there's room for three links. On the profile, Featured projects start right below
    the intro while Research is screens further down, so Projects gives way; on the other pages Profile
-   already leads to the projects. */
+   already leads to the projects. Of Profile, Interests, Writings and Resume, the page you're on gives way
+   (Profile on the profile, Interests on Interests and its pages, Writings on Writings); on a page that's
+   none of those, Interests does. Until 2026-12-14 Writings showed only on its own page. */
 @media (max-width: 600px) {
-  .nav-links { gap: 0.8rem; }
+  .nav-links { gap: 0.5rem; }
+  .nav-links a { font-size: 0.86rem; }
   .nav-links a[href$="#featured"], .nav-links .file { display: none; }
-  .nav-links a[href$="writings.html"]:not([aria-current]) { display: none; }  /* Writings is in every footer; its header link shows only on its own page */
-  .nav-links:has(a[href$="writings.html"][aria-current]) a[href$="interests.html"] { display: none; }  /* on Writings itself, Interests gives way to keep three links */
+  .nav-links a[href="#top"], .nav-links a[aria-current]:not([href$="#featured"]) { display: none; }
+  .nav-links:not(:has(a[href="#top"], a[aria-current]:not([href$="#featured"]))) a[href$="interests.html"] { display: none; }
 }
-@media (max-width: 380px) { .nav-links { gap: 0.6rem; } }
-@media (max-width: 360px) { .nav-name { font-size: 1.02rem; } .nav-links { gap: 0.5rem; font-size: 0.86rem; } }  /* 320 px phones */
+@media (max-width: 360px) { .nav-name { font-size: 1.02rem; } }
+@media (max-width: 359px) { html { scroll-padding-top: 6rem; } .nav { flex-wrap: wrap; row-gap: 0.15rem; height: auto; padding-block: 0.4rem; } .nav-links { width: 100%; justify-content: flex-end; } }  /* 320–359 px phones: the links take a row of their own */
 
 /* Things I'm thinking about: its own page (thinking.html) */
 .page { padding-top: 3.5rem; padding-bottom: 2rem; max-width: 760px; }
@@ -2207,10 +2210,10 @@ polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
 .math3d-key li::before { content: ""; display: inline-block; width: 0.9rem; height: 3px; margin: 0 0.4rem 0.2rem 0; vertical-align: middle; background: var(--key); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25); }
 .math3d-readout { margin: 0.6rem 0 0; font: italic 0.95rem/1.4 var(--serif); color: var(--text); }
 /* Profile, Research & work: the years strip (years.js), roles as bars in lanes, papers and reports as dots */
-.year-strip { position: relative; height: calc(1.2rem + var(--lanes, 3) * 0.7rem + 1.2rem); margin: 0.2rem 0 1.9rem; border-bottom: 1px solid var(--line); }
+.year-strip { --lane-gap: 0.7rem; --dot-gap: 0.75rem; position: relative; height: calc(1.2rem + var(--lanes, 3) * var(--lane-gap) + 1.2rem); margin: 0.2rem 0 1.9rem; border-bottom: 1px solid var(--line); }
 .year-tick { position: absolute; bottom: -1.35rem; translate: -50% 0; font-size: 0.7rem; color: var(--faint); font-variant-numeric: tabular-nums; }
-.year-bar { position: absolute; bottom: calc(0.4rem + var(--lane) * 0.7rem); height: 0.42rem; margin-left: 2px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 55%, var(--surface)); transition: background 0.2s, scale 0.2s; }
-.year-dot { position: absolute; bottom: calc(1.2rem + var(--lanes, 3) * 0.7rem + var(--stack) * 0.75rem - 0.3rem); width: 0.55rem; height: 0.55rem; margin-left: -0.275rem; border-radius: 50%; background: var(--warm); opacity: 0.8; transition: opacity 0.2s, scale 0.2s; }
+.year-bar { position: absolute; bottom: calc(0.4rem + var(--lane) * var(--lane-gap)); height: 0.42rem; margin-left: 2px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 55%, var(--surface)); transition: background 0.2s, scale 0.2s; }
+.year-dot { position: absolute; bottom: calc(1.2rem + var(--lanes, 3) * var(--lane-gap) + var(--stack) * var(--dot-gap) - 0.3rem); width: 0.55rem; height: 0.55rem; margin-left: -0.275rem; border-radius: 50%; background: var(--warm); opacity: 0.8; transition: opacity 0.2s, scale 0.2s; }
 .year-bar:hover, .year-bar:focus-visible { background: var(--accent); }
 .year-dot:hover, .year-dot:focus-visible { opacity: 1; scale: 1.4; }
 .year-key { margin: 0 0 1.6rem; font-size: 0.75rem; color: var(--faint); }
@@ -2218,6 +2221,12 @@ polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
 .year-key-bar { width: 1rem; height: 0.42rem; border-radius: 999px; background: color-mix(in srgb, var(--accent) 55%, var(--surface)); }
 .year-key-dot { width: 0.55rem; height: 0.55rem; margin-left: 0.8rem; border-radius: 50%; background: var(--warm); }
 @media print { .year-strip, .year-key { display: none; } }
+/* Touch screens: lanes and stacked dots sit further apart, and each mark answers a finger-sized area around it */
+@media (pointer: coarse) {
+  .year-strip { --lane-gap: 1.4rem; --dot-gap: 1.5rem; margin-top: 2.6rem; }  /* room for stacked dots above */
+  .year-bar::before, .year-dot::before { content: ""; position: absolute; inset: -0.5rem -0.15rem; }
+  .year-dot::before { inset: -0.5rem; border-radius: 50%; }
+}
 .skill-pop-math { width: 100%; margin-top: 0.15rem; padding-top: 0.4rem; border-top: 1px solid var(--line); color: var(--muted); }
 /* Site search (search.js): a small button in the top menu and a box in the middle of the page */
 .nav-search { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.45rem; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--muted); font: 500 0.72rem/1 var(--sans); cursor: pointer; }

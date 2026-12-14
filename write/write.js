@@ -237,7 +237,7 @@
       const shell = pages[post.id] || Object.values(pages)[0] || writings;
       const nextPage = mode === "archive" ? null : P.piecePage(shell, post);
       const nextIndex = P.withChip(index, next);
-      const feed = window.buildFeed(thinking, next);
+      const feed = window.buildFeed(thinking, next, nextIndex);
       const name = curl(post.title), message = mode === "archive" ? `Writings: “${name}” saved for later` : isNew ? `Writings: “${name}”` : `Writings: edit “${name}”`;
       const photos = nextPage ? photosIn(nextPage) : [];
       const nextPages = { ...pages };

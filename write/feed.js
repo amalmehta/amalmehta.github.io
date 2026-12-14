@@ -40,7 +40,20 @@
       + `      <description>${escape(summary)}</description>\n    </item>\n`;
   }
 
-  function build(thinkingHtml, writingsHtml) {
+  // New work on the profile: an entry with data-added="YYYY-MM-DD" (the day it went up) becomes an item
+  const NEW_WORK = /<(article|li) class="(project|mini|role)" id="([^"]+)" data-added="(\d{4}-\d{2}-\d{2})"[^>]*>([\s\S]*?)<\/\1>/g;
+  function workItem(kind, id, added, body) {
+    let title = text(/<h3>([\s\S]*?)<\/h3>/.exec(body)[1].replace(/<a class="try-badge[^"]*"[^>]*>[\s\S]*?<\/a>/g, ""));
+    title = (kind === "role" ? "New paper: " : "New project: ") + title;
+    const para = /<p>([\s\S]*?)<\/p>/.exec(body) || /<p class="where">([\s\S]*?)<\/p>/.exec(body);
+    const summary = para ? text(para[1]) : title;
+    const link = `${SITE}#${id}`;
+    return `    <item>\n      <title>${escape(title)}</title>\n      <link>${link}</link>\n`
+      + `      <guid>${link}</guid>\n      <pubDate>${rfc822(added)}</pubDate>\n`
+      + `      <description>${escape(summary)}</description>\n    </item>\n`;
+  }
+
+  function build(thinkingHtml, writingsHtml, indexHtml) {
     const thinking = thinkingHtml.replace(/<!--[\s\S]*?-->/g, "");
     const writings = writingsHtml.replace(/<!--[\s\S]*?-->/g, "");
     const items = [...thinking.matchAll(/<li class="thought" id="([^"]+)">([\s\S]*?)<\/li>/g)].map((m) => item("thinking.html", m[1], m[2]));
@@ -49,11 +62,13 @@
       const own = /<h2><a href="([^":]+)">/.exec(m[2]);
       items.push(item("writings.html", m[1], m[2].replace(/<p class="when[^"]*">[\s\S]*?<\/p>/g, "") + m[2], own ? SITE + own[1] : undefined));
     }
+    const index = indexHtml.replace(/<!--[\s\S]*?-->/g, "");
+    for (const m of index.matchAll(NEW_WORK)) items.push(workItem(m[2], m[3], m[4], m[5]));
     return '<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n'
       + `    <atom:link href="${SITE}feed.xml" rel="self" type="application/rss+xml"/>\n`
-      + "    <title>Thinking and writing · Amal Mehta</title>\n"
+      + "    <title>Thinking, writing and new work · Amal Mehta</title>\n"
       + `    <link>${SITE}thinking.html</link>\n`
-      + "    <description>Open questions and writing by Amal Mehta.</description>\n"
+      + "    <description>Open questions, writing and new work by Amal Mehta.</description>\n"
       + "    <language>en</language>\n" + items.join("") + "  </channel>\n</rss>\n";
   }
 
