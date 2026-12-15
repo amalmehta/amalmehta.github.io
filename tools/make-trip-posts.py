@@ -164,14 +164,15 @@ def page(post):
     for key in ('property="og:image:alt"', 'name="twitter:image:alt"'):
         out = re.sub(rf'(<meta {key} content=")[^"]*(">)', lambda m: m.group(1) + html.escape(og_alt, quote=True) + m.group(2), out)
     # Only the scripts a post uses
-    scripts = "".join(f'  <script src="{s}" defer></script>\n' for s in ("email.js", "updated.js", "localtime.js", "nav.js", "develop.js", "reading.js", "trip.js"))
+    scripts = "".join(f'  <script src="{s}" defer></script>\n' for s in ("email.js", "updated.js", "localtime.js", "nav.js", "develop.js", "reading.js", "trip.js", "reply.js"))
     out = re.sub(r'(  <script src="email\.js" defer></script>\n)(  <script src="[^"]+" defer></script>\n)*', scripts, out, count=1)
     return re.sub(r'<main id="top" class="wrap page photos-page">[\s\S]*?</main>', lambda m: main, out)
 
 
 def entry(post):
     href = f"trip-{post['id']}.html"
-    return "\n".join([f'        <article class="trip-entry">',
+    img, _ = card(post["place"])  # trips.js slides this drawing in beside the entry as you point at it
+    return "\n".join([f'        <article class="trip-entry" data-drawing="{img}">',
                       f'          <h3><a href="{href}">{post["title"]}</a></h3>',
                       f'          <p class="when written">{span(*post["dates"])}</p>',
                       f"          <p>{html.escape(first_sentence(post))}</p>",

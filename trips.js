@@ -1,6 +1,7 @@
 // Travel: a trip card with photos (images/trips/trips.json, written by tools/add-trip-photos.py) gets a small
 // "N photos" button in the top-left corner of its drawing. Pressing it opens the photos one at a time over the page: arrows or the
 // ‹ › buttons step through them, Esc, the × or a click outside closes. Without JS, or with no photos, nothing shows.
+// Below it, the Trip posts list: each trip's drawing slides in beside it as you point at it.
 (() => {
   const cards = document.querySelectorAll('figure.photo[id^="place-"]');
   if (!cards.length || !window.fetch) return;
@@ -53,4 +54,29 @@
       });
     }
   }).catch(() => {});
+})();
+
+// Travel, Trip posts: point at a trip and its place drawing slides in beside it, then slides away when you move on.
+// Wide screens with a mouse only (there's room to the right of the list); decoration, hidden from screen readers.
+(() => {
+  if (!matchMedia("(hover: hover) and (min-width: 1000px)").matches) return;
+  for (const entry of document.querySelectorAll(".trip-entry[data-drawing]")) {
+    let peek = null;
+    entry.addEventListener("pointerenter", e => {
+      if (e.pointerType !== "mouse") return;
+      if (!peek) {
+        peek = document.createElement("img");
+        peek.className = "trip-peek";
+        peek.src = entry.dataset.drawing;
+        peek.alt = "";
+        peek.setAttribute("aria-hidden", "true");
+        peek.width = 1200; peek.height = 800;
+        entry.appendChild(peek);
+        peek.decode().catch(() => {}).then(() => requestAnimationFrame(() => { if (entry.matches(":hover")) entry.classList.add("peeking"); }));
+        return;
+      }
+      entry.classList.add("peeking");
+    });
+    entry.addEventListener("pointerleave", () => entry.classList.remove("peeking"));
+  }
 })();
