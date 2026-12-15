@@ -2502,3 +2502,13 @@ a.out:hover::after { max-width: 1em; margin-left: 0.12em; opacity: 0.8; translat
 /* Reduce motion, for everything: whatever moves (on load, on scroll, on hover, or added later) jumps to where it ends.
    Each effect also has its own rule; this one catches any that are missed. Canvas worlds and games start only on a click and have Pause. */
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; } }
+
+/* Header (updated.js): a small warm dot when the site changed since you last opened What changed */
+.news-dot { display: inline-block; width: 0.4rem; height: 0.4rem; margin-left: 0.35rem; vertical-align: 0.12em; border-radius: 50%; background: var(--warm); animation: news-glow 2.4s ease-out 0.8s 1 both; }
+@keyframes news-glow { 0% { opacity: 0; transform: scale(0.3); box-shadow: 0 0 0 0 color-mix(in srgb, var(--warm) 60%, transparent); } 35% { opacity: 1; transform: scale(1); } 100% { opacity: 1; box-shadow: 0 0 0 0.55rem transparent; } }
+@media (prefers-reduced-motion: reduce) { .news-dot { animation: none; } }
+@media (max-width: 520px) { .news-dot { width: 0.35rem; height: 0.35rem; } }
+
+/* Writings list (writings.js): a piece posted since your last visit */
+.writing .when .new-since { color: var(--warm); }
+.writing .when .new-since::before { content: "·"; margin: 0 0.45rem; color: var(--faint); }

@@ -3,6 +3,8 @@
 //     Read from the piece's own page the first time you point at it. Mouse only; phones see the list as written.
 //  2. A piece you've read to the end (reading.js notes it, in this browser only) gets a small ink tick beside its
 //     title, which draws itself once.
+//  3. A piece posted since your last visit (this browser remembers the day, localStorage "writings-seen") says
+//     "new since your last visit" in warm ink after its date. The first visit marks nothing.
 // Without JavaScript the list reads as written.
 (() => {
   const entries = [...document.querySelectorAll(".writings > .writing[id]")];
@@ -30,6 +32,20 @@
     a.querySelector("h2").append(" ", tick);
     if (!reduce) requestAnimationFrame(() => requestAnimationFrame(() => tick.classList.add("drawn")));
     else tick.classList.add("drawn");
+  }
+
+  // 3. New since your last visit
+  const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  let seen = null;
+  try { seen = localStorage.getItem("writings-seen"); localStorage.setItem("writings-seen", ymd(new Date())); } catch (e) { /* private mode */ }
+  if (seen) for (const piece of entries) {
+    const line = piece.querySelector("p.when.posted");
+    const posted = line?.querySelector("time")?.getAttribute("datetime");
+    if (!posted || posted <= seen) continue;
+    const n = document.createElement("span");
+    n.className = "new-since";
+    n.textContent = "new since your last visit";
+    line.append(n);
   }
 
   // 1. Previews
@@ -67,4 +83,5 @@
     a.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") open(); });
     a.addEventListener("pointerleave", () => a.classList.remove("peeking"));
   }
+
 })();
