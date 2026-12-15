@@ -2,7 +2,7 @@
 //   Dusk falls as you scroll toward it: the page's own background warms toward sunset (--dusk), so the page
 //     and the garden's sky are one sky, and a moon rises over the garden (--rise).
 //   A festoon string runs between the trees, and each lantern hangs from it; a row's string draws itself in
-//     as its lanterns light, one by one, as they scroll into view.
+//     as its lanterns light, one by one, as they scroll into view (never two at once: they light in turn).
 //   Stars twinkle and fireflies drift and blink low in the garden.
 // Without JS the lanterns are simply lit, with no moon, string or fireflies; with reduced motion everything is
 // there but still.
@@ -97,11 +97,21 @@
 
   // ------------------------------------------------ each lantern lights in turn as it scrolls into view
   if (!("IntersectionObserver" in window) || reduce) return;
+  // Lanterns that come into view together still light one after another, in page order, about 0.7 s apart
+  const waiting = [];
+  let lightingNow = false;
+  const next = () => {
+    const lantern = waiting.shift();
+    if (!lantern) { lightingNow = false; return; }
+    lightingNow = true;
+    lantern.classList.add("lit");
+    rowOf.get(lantern)?.classList.add("strung");
+    setTimeout(next, 700);
+  };
   const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) {
-      e.target.classList.add("lit"); io.unobserve(e.target);
-      rowOf.get(e.target)?.classList.add("strung");
-    }
+    for (const e of entries) if (e.isIntersecting) { waiting.push(e.target); io.unobserve(e.target); }
+    waiting.sort((x, y) => items.indexOf(x) - items.indexOf(y));
+    if (!lightingNow) next();
   }, { rootMargin: "0px 0px -12% 0px" });
   for (const lantern of items) {
     lantern.classList.add("unlit");

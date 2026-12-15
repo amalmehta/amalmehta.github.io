@@ -1,6 +1,7 @@
 // Home: an ensō closes the visit the way the opening one began it. The first time the footer comes into view, a
 // small brush circle draws itself once above the credits (and above the little-things line when it's there) (heavy where the brush lands, dry where it lifts, left a
-// little open), then rests. With reduced motion it's simply there, already drawn. Decoration only.
+// little open), then rests. As the brush lifts, the sign-off under it ("Create from your soul.") writes itself in
+// from left to right, once. With reduced motion both are simply there. Decoration only.
 (() => {
   const credits = document.querySelector(".footer .credits");
   if (!credits) return;
@@ -40,6 +41,8 @@
     g.globalAlpha = 1;
   };
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { draw(1); return; }
+  const signoff = document.querySelector(".footer .signoff");
+  signoff?.classList.add("to-write");
   const io = new IntersectionObserver(es => {
     if (!es.some(e => e.isIntersecting)) return;
     io.disconnect();
@@ -50,6 +53,7 @@
       const k = Math.min(1, (now - t0) / 2600);
       draw(ease(k));
       if (k < 1) requestAnimationFrame(frame);
+      if (k > 0.8) signoff?.classList.add("written");
     };
     requestAnimationFrame(frame);
   }, { threshold: 1 });
