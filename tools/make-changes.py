@@ -43,17 +43,21 @@ def published(path):
 today = datetime.date.today()
 first = today - datetime.timedelta(days=DAYS - 1)
 changes, per_day = [], {}
-for line in git("log", "--format=%H\x1f%ad\x1f%s", "--date=short").splitlines():
-    sha, day, subject = line.split("\x1f")
+# The commit date, not the author date: a rebased commit keeps its old author date, which split a day in two
+# One git call for every commit and the files it touched (a call per commit took minutes)
+log = git("log", "--format=\x1e%H\x1f%cd\x1f%ct\x1f%s", "--date=short", "--name-only", "--no-renames")
+for record in log.split("\x1e")[1:]:
+    head, _, names = record.partition("\n")
+    sha, day, stamp, subject = head.split("\x1f")
     if len(changes) >= SHOW and datetime.date.fromisoformat(day) < first:
         break
     if PRIVATE.search(subject):
         continue
-    files = git("show", "--name-only", "--format=", sha).split()
+    files = names.split()
     if any(f.startswith("_resumes/companies/") for f in files) or not any(published(f) for f in files):
         continue
     if len(changes) < SHOW:
-        changes.append((day, REWORD.get(subject.strip(), subject.strip())))
+        changes.append((day, int(stamp), REWORD.get(subject.strip(), subject.strip())))
     per_day[day] = per_day.get(day, 0) + 1
 
 # The activity strip: one dot per day, its area growing with the number of changes
@@ -65,7 +69,7 @@ for i in range(DAYS):
     r = 1.4 if n == 0 else 2 + 3.6 * (n / busiest) ** 0.5  # area grows with the count, relative to the busiest day
     label = f'{d.strftime("%b")} {d.day}: {n} change{"" if n == 1 else "s"}'
     dot = f'<circle class="{"a-none" if n == 0 else "a-day"}" cx="{8 + i * 12}" cy="16" r="{r:.1f}"><title>{label}</title></circle>'
-    shown = any(day == d.isoformat() for day, _ in changes)
+    shown = any(day == d.isoformat() for day, _, _ in changes)
     dots.append(f'<a href="#day-{d.isoformat()}">{dot}</a>' if shown else dot)
 strip = (f'    <figure class="activity">\n      <svg viewBox="0 0 {16 + (DAYS - 1) * 12} 40" role="img" aria-label="Changes per day over the last {DAYS // 7} weeks: '
          f'{sum(per_day.get((first + datetime.timedelta(days=i)).isoformat(), 0) for i in range(DAYS))} in all">'
@@ -84,19 +88,19 @@ def parts(subject):
     return out
 
 
-out, current, by_day = [], None, {}
-for day, subject in changes:
-    if day != current:
-        if current:
-            out.append("        </ul>\n      </li>")
-        d = datetime.date.fromisoformat(day)
-        out.append(f'      <li class="change-day" id="day-{day}">\n        <h2><time datetime="{day}">{d.strftime("%B")} {d.day}, {d.year}</time></h2>\n        <ul>')
-        current = day
+# One group per day, newest first; each change carries when it went in (data-t, Unix seconds) so changes.js can
+# mark the ones that are new since a visitor last came
+out, by_day, rows = [], {}, {}
+for day, stamp, subject in changes:
     for part in parts(subject):
-        out.append(f"          <li>{html.escape(part, quote=False)}</li>")
+        rows.setdefault(day, []).append(f'          <li data-t="{stamp}">{html.escape(part, quote=False)}</li>')
         by_day.setdefault(day, []).append(part)
-if current:
+for day in sorted(rows, reverse=True):
+    d = datetime.date.fromisoformat(day)
+    out.append(f'      <li class="change-day" id="day-{day}">\n        <h2><time datetime="{day}">{d.strftime("%B")} {d.day}, {d.year}</time></h2>\n        <ul>')
+    out += rows[day]
     out.append("        </ul>\n      </li>")
+by_day = {day: by_day[day] for day in sorted(by_day, reverse=True)}
 
 page = PAGE.read_text(encoding="utf-8")
 a, b = page.index(START) + len(START), page.index(END)
@@ -147,3 +151,18 @@ for path in sorted(ROOT.glob("*.html")):
     if new != text:
         path.write_text(new, encoding="utf-8")
         print(f"updated the month labels in {path.name}")
+
+
+# Uses: "Everything on this site was built on it: <N> changes so far", where N is every commit to the site
+# (uses.js counts up to it). Kept true here, since this runs after every commit.
+built = int(git("rev-list", "--count", "HEAD").strip())
+uses = ROOT / "uses.html"
+text = uses.read_text(encoding="utf-8")
+new = re.sub(r'(<span class="built-count" data-n=")\d+(">)<span class="built-n">[\d,]+</span>',
+             lambda m: f'{m.group(1)}{built}{m.group(2)}<span class="built-n">{built:,}</span>', text)
+if new != text:
+    uses.write_text(new, encoding="utf-8")
+    print(f"updated the change count in uses.html to {built:,}")
+
+# The site search reads the pages' text, the count above included, so rebuild it to match
+subprocess.run(["python3", str(ROOT / "tools" / "make-search.py")], cwd=ROOT, check=True)
