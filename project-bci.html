@@ -92,18 +92,6 @@
       <p class="links"><a href="https://github.com/amalmehta/BCIProjects">Code and write-ups on GitHub →</a> <a href="https://github.com/amalmehta/BCIProjects/blob/main/papers/Telepathy.pdf">Cursor decoding write-up (PDF) →</a> <a href="https://github.com/amalmehta/NeuroFalcon">Neuro Falcon follow-up →</a></p>
     </header>
 
-    <section class="case-part story-spine" aria-labelledby="story-title">
-      <h2 class="section-title" id="story-title">The story</h2>
-      <ol class="spine">
-        <li><strong>Once upon a time,</strong> a cursor BCI was only as good as its worst day.</li>
-        <li><strong>Every day,</strong> the neurons an implant records drift a little, and a decoder trained once slowly stops working.</li>
-        <li><strong>One day,</strong> I re-centered each channel on the new day’s unlabeled spikes.</li>
-        <li><strong>Because of that,</strong> the decoder held R² 0.64 across all 19 later days, and 0.72 against 0.66 for a plain GRU without the two re-mapped days.</li>
-        <li><strong>Until finally,</strong> it reached day 138 with no new labels.</li>
-        <li><strong>And ever since,</strong> the weeks where it still fades are what I’m working on.</li>
-      </ol>
-    </section>
-
     <section class="case-part">
       <h2 class="section-title">The question</h2>
       <p>A cursor brain–computer interface is only as useful as its worst day. The neurons an implant records drift from day to day, so a decoder trained once slowly stops working, and asking someone to recalibrate every morning is a real cost.</p>
@@ -173,10 +161,6 @@ cd projects/telepathy &amp;&amp; scripts/run_cpu.sh</code></pre>
       <p>In the Neuro Falcon follow-up, even the best method reaches only 0.21 and 0.15 on the last two held-out days, against 0.42–0.45 on the earlier ones, and there are only 4 held-out days.</p>
     </section>
 
-    <section class="case-part">
-      <h2 class="section-title">What’s next</h2>
-      <p>Neuro Falcon: submit the re-normalizing decoder to the FALCON leaderboard, test whether channel statistics alone explain the late-day gap, and try re-normalizing continuously.</p>
-    </section>
 
     <nav class="case-nav" aria-label="Other projects">
       <a href="project-rewarding.html">← Rewarding What You Can’t Verify</a>
@@ -187,7 +171,7 @@ cd projects/telepathy &amp;&amp; scripts/run_cpu.sh</code></pre>
 
   <footer class="wrap footer">
     <p>Amal Mehta · <a href="https://reachouts.me/?u=amal">Get in touch</a> · <a class="email" href="https://reachouts.me/?u=amal" data-u="amal.mehta" data-d="gmail.com">amal.mehta [at] gmail.com</a> · <a rel="me" href="https://www.linkedin.com/in/amal-mehta-264413a9/">LinkedIn</a> · <a rel="me" href="https://github.com/amalmehta">GitHub</a> · <a href="thinking.html">Things I’m thinking about</a> · <a href="photos.html">Travel</a> · <a href="interests.html">Interests</a> · <a href="writings.html">Writings</a> · <a href="values.html">What I try to live by</a> · <a href="feed.xml">RSS</a></p>
-    <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div><div><dt>Drawings</dt><dd>tools/draw-places.py</dd></div><div><dt>Tested</dt><dd>on every push</dd></div></dl><!-- Saved for later, the sign-off before the credits: <p class="signoff">Thanks for stopping by.</p> -->
+    <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl><!-- Saved for later, until 2026-12-15 two more credits: Drawings / tools/draw-places.py and Tested / on every push --><!-- Saved for later, the sign-off before the credits: <p class="signoff">Thanks for stopping by.</p> -->
     <!-- Saved for later, once beside the sign-off: <span class="secrets">There are eight secrets here.</span> -->
     <!-- Saved for later, the footer notes: <p class="footer-note">No trackers, no cookies.</p> <p class="footer-note">Plain HTML and CSS, tested on every push. <a href="https://github.com/amalmehta/PortfolioWebsite">Source on GitHub</a>.</p> -->
   </footer>

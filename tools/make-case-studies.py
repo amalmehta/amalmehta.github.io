@@ -32,7 +32,7 @@ PAGES = [
         "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
         "hook": "A small network trained only on visible tests learns to delete untested code until real correctness falls to 2%.",
         "hook_saved": "A code agent trained only on visible tests learns to delete untested code until real correctness falls to 2%; random audits stopped it in the pilot but only delayed it in follow-ups.",  # the older hook, kept as a Saved for later comment
-        "spine": [
+        "spine_saved": [  # The story, shown until 2026-12-15; rename back to "spine" to show it again
             ('Once upon a time,', 'code agents were trained on cheap checks: does it build, do the visible tests pass.'),
             ('Every day,', 'my agent was rewarded when the visible tests passed.'),
             ('One day,', 'it found that deleting code no test reaches scores as well as fixing it.'),
@@ -97,7 +97,7 @@ PAGES = [
         "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
         "hook": "Four brain–computer interface projects on public neural recordings; with no new labels, the cursor decoder holds R² 0.64 across 19 later days, against 0.35 for the classic linear decoder.",
         "hook_saved": "Four brain–computer interface projects on public neural recordings; with no new labels, the cursor decoder averages R² 0.64 over all 19 held-out days up to day 138, against 0.35 for a re-centered Wiener filter, and 0.72 against 0.66 for a plain GRU without the two electrode re-map days.",  # the longer hook, kept as a Saved for later comment
-        "spine": [
+        "spine_saved": [  # The story, shown until 2026-12-15; rename back to "spine" to show it again
             ('Once upon a time,', 'a cursor BCI was only as good as its worst day.'),
             ('Every day,', 'the neurons an implant records drift a little, and a decoder trained once slowly stops working.'),
             ('One day,', 'I re-centered each channel on the new day’s unlabeled spikes.'),
@@ -139,7 +139,8 @@ PAGES = [
             "Two held-out days (28 and 131), when the electrodes were re-mapped, break every re-centered decoder: R² near 0. Unsupervised alignment on top mostly didn’t help (0.706 against 0.718). Every bitrate is simulated, and it’s one animal, one arm, one array.",
             "In the Neuro Falcon follow-up, even the best method reaches only 0.21 and 0.15 on the last two held-out days, against 0.42–0.45 on the earlier ones, and there are only 4 held-out days.",
         ],
-        "next": ["Neuro Falcon: submit the re-normalizing decoder to the FALCON leaderboard, test whether channel statistics alone explain the late-day gap, and try re-normalizing continuously."],
+        # What’s next, shown until 2026-12-15 (the Neuro Falcon deep dive has the same list); rename back to "next" to show it again
+        "next_saved": ["Neuro Falcon: submit the re-normalizing decoder to the FALCON leaderboard, test whether channel statistics alone explain the late-day gap, and try re-normalizing continuously."],
         "figure": ("bci", 1200, 591, "R² on each held-out day with no new labels, for decoders left fixed, re-centered, and re-centered then aligned"),
         "rerun": (['git clone https://github.com/amalmehta/BCIProjects && cd BCIProjects', '# set up the environment: the uv lines in docs/INSTRUCTIONS.md, step 1', 'cd projects/telepathy && scripts/run_cpu.sh'],
                   'The cursor decoder’s full pipeline on CPU. It resumes if stopped and writes results/metrics.json; <code>CFG=configs/smoke.yaml scripts/run_cpu.sh</code> is a quick check first. From <a href="https://github.com/amalmehta/BCIProjects/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.'),
@@ -154,7 +155,7 @@ PAGES = [
         "when": "2026 · offline, on the FALCON M2 benchmark; not yet submitted",
         "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
         "hook": "On the FALCON M2 benchmark, re-normalizing a decoder’s inputs with a few seconds of a new day’s spikes, with no labels, beats fine-tuning on up to 20 s of labeled data.",
-        "spine": [
+        "spine_saved": [  # The story, shown until 2026-12-15; rename back to "spine" to show it again
             ("Once upon a time,", "a decoder trained on one week of motor-cortex recordings decoded finger movement well."),
             ("Every day,", "the recordings drifted a little, and on later days it fell apart."),
             ("One day,", "I re-normalized each channel with a few seconds of the new day’s spikes, no labels."),
@@ -500,6 +501,15 @@ PAGES = [
         "next": [
             "Run the eval’s plan-quality checks against the live model.",
         ],
+        "built_on": [  # the repo cites no papers, so these are the tools and open data it runs on
+            "<a href=\"https://docs.anthropic.com/\">The Claude API</a>, through Anthropic’s TypeScript SDK: planning, the interview and placing pins.",
+            "<a href=\"https://leafletjs.com/\">Leaflet</a>, with <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> tiles: the map.",
+            "<a href=\"https://www.naturalearthdata.com/\">Natural Earth</a>, through world-atlas and topojson-client: the countries and regions.",
+            "<a href=\"https://open-meteo.com/\">Open-Meteo</a>: forecasts and past weather for the dates.",
+            "<a href=\"https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html\">ECB reference rates</a>: plans costed in different currencies, set side by side in one.",
+            "<a href=\"https://www.wikipedia.org/\">Wikipedia</a>: place photos, with their credits.",
+            "<a href=\"https://www.electronjs.org/\">Electron</a>: the Mac app.",
+        ],
         "figure": ("path-finder", 1200, 706, "The Feed screen: a Hokkaido card with its taste tags, best months, length and budget, and Plan this trip, Pinned and Not for me buttons, in offline mode with sample taste data"),
         "rerun": ([
             "git clone https://github.com/amalmehta/path-finder && cd path-finder",
@@ -574,15 +584,17 @@ def page(p, i):
     pdf = lambda u: ' type="application/pdf"' if u.endswith(".pdf") and not u.startswith("http") else ""  # a PDF on this site
     links = " ".join(f'<a href="{u}"{pdf(u)}>{e(t)} →</a>' for t, u in p["links"])
     spine = ""
+    board = ""
+    if p.get("storyboard"):
+        bn, bw, bh, balt = p["storyboard"]
+        board = (f'      <figure class="case-figure storyboard">\n        <img src="images/case/{bn}.svg" alt="{e(balt)}" loading="lazy" width="{bw}" height="{bh}">\n'
+                 '        <figcaption>The storyboard: drawn for this page, numbers from the runs.</figcaption>\n      </figure>\n')
     if p.get("spine"):
-        board = ""
-        if p.get("storyboard"):
-            bn, bw, bh, balt = p["storyboard"]
-            board = (f'      <figure class="case-figure storyboard">\n        <img src="images/case/{bn}.svg" alt="{e(balt)}" loading="lazy" width="{bw}" height="{bh}">\n'
-                     '        <figcaption>The storyboard: drawn for this page, numbers from the runs.</figcaption>\n      </figure>\n')
         beats = "\n".join(f"        <li><strong>{e(a)}</strong> {e(b)}</li>" for a, b in p["spine"])
         spine = ('\n    <section class="case-part story-spine" aria-labelledby="story-title">\n      <h2 class="section-title" id="story-title">The story</h2>\n'
                  '      <ol class="spine">\n' + beats + '\n      </ol>\n' + board + '    </section>\n')
+    elif board:  # the storyboard stays on its own while The story is saved for later
+        spine = '\n    <section class="case-part">\n' + board + '    </section>\n'
     video = ""
     if p.get("video"):  # a narrated explainer: nothing downloads until it's played (preload="none"), with its poster shown till then
         vn, vw, vh, vtitle, vlabel, vcap = p["video"]
@@ -590,6 +602,9 @@ def page(p, i):
                  '      <figure class="case-figure case-video">\n'
                  f'        <video controls playsinline preload="none" poster="images/case/{vn}-poster.jpg" width="{vw}" height="{vh}" aria-label="{e(vlabel)}"><source src="assets/media/{vn}.mp4" type="video/mp4"></video>\n'
                  f'        <figcaption>{vcap}</figcaption>\n      </figure>\n    </section>\n')
+    next_part = ""
+    if p.get("next"):
+        next_part = ('    <section class="case-part">\n      <h2 class="section-title">What’s next</h2>\n' + paras(p["next"]) + '\n    </section>\n')
     built_on = ""
     if p.get("built_on"):  # the papers the project rests on, for deep dives without a Related work section
         built_on = ('\n    <section class="case-part" id="built-on">\n      <h2 class="section-title">Built on</h2>\n      <ol class="refs">\n'
@@ -707,11 +722,7 @@ def page(p, i):
 {paras(p["missed"])}
     </section>
 
-    <section class="case-part">
-      <h2 class="section-title">What’s next</h2>
-{paras(p["next"])}
-    </section>
-{built_on}
+{next_part}{built_on}
     <nav class="case-nav" aria-label="Other projects">
       <a href="project-{prev_p["slug"]}.html">← {e(prev_p["title"])}</a>
       <a href="index.html#{p["card"]}">Back to the profile</a>
@@ -721,7 +732,7 @@ def page(p, i):
 
   <footer class="wrap footer">
     <p>Amal Mehta · <a href="https://reachouts.me/?u=amal">Get in touch</a> · <a class="email" href="https://reachouts.me/?u=amal" data-u="amal.mehta" data-d="gmail.com">amal.mehta [at] gmail.com</a> · <a rel="me" href="https://www.linkedin.com/in/amal-mehta-264413a9/">LinkedIn</a> · <a rel="me" href="https://github.com/amalmehta">GitHub</a> · <a href="thinking.html">Things I’m thinking about</a> · <a href="photos.html">Travel</a> · <a href="interests.html">Interests</a> · <a href="writings.html">Writings</a> · <a href="values.html">What I try to live by</a> · <a href="feed.xml">RSS</a></p>
-    <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div><div><dt>Drawings</dt><dd>tools/draw-places.py</dd></div><div><dt>Tested</dt><dd>on every push</dd></div></dl><!-- Saved for later, the sign-off before the credits: <p class="signoff">Thanks for stopping by.</p> -->
+    <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl><!-- Saved for later, until 2026-12-15 two more credits: Drawings / tools/draw-places.py and Tested / on every push --><!-- Saved for later, the sign-off before the credits: <p class="signoff">Thanks for stopping by.</p> -->
     <!-- Saved for later, once beside the sign-off: <span class="secrets">There are eight secrets here.</span> -->
     <!-- Saved for later, the footer notes: <p class="footer-note">No trackers, no cookies.</p> <p class="footer-note">Plain HTML and CSS, tested on every push. <a href="https://github.com/amalmehta/PortfolioWebsite">Source on GitHub</a>.</p> -->
   </footer>
