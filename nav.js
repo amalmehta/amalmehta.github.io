@@ -8,6 +8,7 @@
 { const s = document.createElement("script"); s.src = "underline.js"; s.defer = true; document.head.append(s); }  // link underlines draw in
 { const s = document.createElement("script"); s.src = "fadein.js"; s.defer = true; document.head.append(s); }  // lazy pictures fade in as they arrive
 { const s = document.createElement("script"); s.src = "outbound.js"; s.defer = true; document.head.append(s); }  // ↗ beside links that leave the site
+if (document.querySelector("article.writing.piece, main.case")) { const s = document.createElement("script"); s.src = "resume.js"; s.defer = true; document.head.append(s); }  // pick up where you left off
 
 (() => {
   const links = document.querySelector(".nav-links");

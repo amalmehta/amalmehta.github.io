@@ -2462,3 +2462,39 @@ img.img-in { transition: opacity 0.6s ease; }
 a.out::after { content: "↗"; display: inline-block; max-width: 0; overflow: hidden; vertical-align: top; font-size: 0.8em; opacity: 0; translate: -0.15em 0.15em; transition: max-width 0.2s ease, opacity 0.2s ease, translate 0.2s ease, margin 0.2s ease; }
 a.out:hover::after { max-width: 1em; margin-left: 0.12em; opacity: 0.8; translate: 0 0; }
 @media (prefers-reduced-motion: reduce) { a.out::after { transition: none; } }
+
+/* Page not found (lost.js): the page it guesses you meant, with an ink trail drawing itself toward it */
+.guess { display: flex; align-items: center; gap: 0.6rem; margin: -0.4rem 0 1.4rem; font-family: var(--serif); font-size: 1.1rem; color: var(--muted); }
+.guess a { font-weight: 600; opacity: 0; transition: opacity 0.5s ease 1s; }
+.guess-trail { width: 5.5rem; height: 1.1rem; flex-shrink: 0; overflow: visible; }
+.guess-trail path { fill: none; stroke: var(--warm); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s ease-out; }
+.guess-trail .guess-tip { transition-delay: 0.9s; transition-duration: 0.25s; }
+.guess.drawn a { opacity: 1; }
+.guess.drawn .guess-trail path { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .guess a, .guess-trail path { transition: none; } }
+
+/* Pieces, trip posts and deep dives (resume.js): the way back to where you left off */
+.pick-up { display: inline-block; margin: -0.3rem 0 1.2rem; padding: 0.3rem 0.75rem; font: 500 0.85rem var(--sans); color: var(--accent); background: var(--accent-soft); border: 0; border-radius: 999px; cursor: pointer; opacity: 0; translate: 0 -4px; transition: opacity 0.4s ease, translate 0.4s ease; }
+.pick-up.shown { opacity: 1; translate: 0 0; }
+.pick-up:hover { filter: brightness(1.08); }
+.picked-up { animation: picked-up 2.4s ease-out; border-radius: 6px; }
+@keyframes picked-up { 0%, 30% { background: color-mix(in srgb, var(--warm) 18%, transparent); } 100% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .pick-up { transition: none; } .picked-up { animation: none; } }
+
+/* What I try to live by (care.js): Things I care about lines link to where they live on the site */
+#things-i-care-about .inspo-item.has-card { position: relative; }
+.care-card { position: absolute; left: 0; top: calc(100% - 0.35rem); z-index: 3; display: flex; flex-direction: column; gap: 0.1rem; min-width: 14rem; max-width: 22rem; padding: 0.55rem 0.8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 12px 28px -16px rgb(0 0 0 / 0.4); text-decoration: none; opacity: 0; visibility: hidden; translate: 0 -4px; transition: opacity 0.2s ease, translate 0.2s ease, visibility 0s 0.2s; }
+#things-i-care-about .inspo-item.has-card:hover .care-card, .care-card:focus-visible, #things-i-care-about .inspo-item.has-card:focus-within .care-card { opacity: 1; visibility: visible; translate: 0 0; transition: opacity 0.2s ease, translate 0.2s ease; }
+.care-card:hover { text-decoration: none; border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.care-where { font: 600 0.68rem var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+.care-title { font-family: var(--serif); font-size: 1rem; color: var(--accent); }
+@media (hover: none) { .care-card { position: static; margin-top: 0.4rem; min-width: 0; padding: 0; border: 0; background: none; box-shadow: none; opacity: 1; visibility: visible; translate: none; } }
+@media print { .care-card { display: none; } }
+
+/* Someday (care.js): a horizon draws across, then the lines rise above it, once */
+#someday .inspo.to-rise { position: relative; overflow: hidden; padding-bottom: 0.6rem; }
+#someday .inspo.to-rise::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--warm) 70%, transparent) 20%, color-mix(in srgb, var(--warm) 70%, transparent) 80%, transparent); transform: scaleX(0); transform-origin: left; transition: transform 1.1s ease-out; }
+#someday .inspo.to-rise .inspo-item { opacity: 0; translate: 0 1.4rem; transition: opacity 1.1s ease-out, translate 1.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+#someday .inspo.risen::after { transform: scaleX(1); }
+#someday .inspo.risen .inspo-item { opacity: 1; translate: 0 0; transition-delay: 0.7s; }
+#someday .inspo.risen .inspo-item + .inspo-item { transition-delay: 1.3s; }
