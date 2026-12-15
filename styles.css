@@ -1903,8 +1903,8 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 @media (prefers-reduced-motion: reduce) { .next-case { transition: none; } .next-case.risen .next-thumb img { animation: none; } .next-card, .next-arrow { transition: none; } }
 
 /* Case studies: figures zoom open full screen (zoom.js) */
-.case-figure img.zoomable { cursor: zoom-in; }
-.case-figure img.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+img.zoomable { cursor: zoom-in; }
+img.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .zoom-lock { overflow: hidden; }
 .zoom-layer { position: fixed; inset: 0; z-index: 100; background: rgb(10 12 16 / 0); transition: background-color 0.32s ease; touch-action: none; }
 .zoom-layer.open { background: rgb(10 12 16 / 0.86); }
@@ -2457,3 +2457,8 @@ img.img-in { transition: opacity 0.6s ease; }
 .photos-page figure.photo[id^="place-"] img { transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform 0.25s ease-out, filter 0.2s; }
 .photos-page figure.photo[id^="place-"].develop img { transition: transform 0.25s ease-out, filter 1.8s ease-out, opacity 1.2s ease-out; }  /* develop.js keeps its slow colour */
 @media (prefers-reduced-motion: reduce) { .photos-page figure.photo[id^="place-"] img { transform: none; } }
+
+/* Every page (outbound.js): a link that leaves the site slides a small ↗ in beside it as you point at it */
+a.out::after { content: "↗"; display: inline-block; max-width: 0; overflow: hidden; vertical-align: top; font-size: 0.8em; opacity: 0; translate: -0.15em 0.15em; transition: max-width 0.2s ease, opacity 0.2s ease, translate 0.2s ease, margin 0.2s ease; }
+a.out:hover::after { max-width: 1em; margin-left: 0.12em; opacity: 0.8; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { a.out::after { transition: none; } }

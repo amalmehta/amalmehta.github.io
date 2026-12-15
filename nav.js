@@ -7,6 +7,7 @@
 { const s = document.createElement("script"); s.src = "ago.js"; s.defer = true; document.head.append(s); }  // dates say how long ago, when you point at them
 { const s = document.createElement("script"); s.src = "underline.js"; s.defer = true; document.head.append(s); }  // link underlines draw in
 { const s = document.createElement("script"); s.src = "fadein.js"; s.defer = true; document.head.append(s); }  // lazy pictures fade in as they arrive
+{ const s = document.createElement("script"); s.src = "outbound.js"; s.defer = true; document.head.append(s); }  // ↗ beside links that leave the site
 
 (() => {
   const links = document.querySelector(".nav-links");

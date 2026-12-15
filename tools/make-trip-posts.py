@@ -164,7 +164,7 @@ def page(post):
     for key in ('property="og:image:alt"', 'name="twitter:image:alt"'):
         out = re.sub(rf'(<meta {key} content=")[^"]*(">)', lambda m: m.group(1) + html.escape(og_alt, quote=True) + m.group(2), out)
     # Only the scripts a post uses
-    scripts = "".join(f'  <script src="{s}" defer></script>\n' for s in ("email.js", "updated.js", "localtime.js", "nav.js", "develop.js", "reading.js", "trip.js", "reply.js", "line-link.js"))
+    scripts = "".join(f'  <script src="{s}" defer></script>\n' for s in ("email.js", "updated.js", "localtime.js", "nav.js", "develop.js", "reading.js", "trip.js", "reply.js", "line-link.js", "zoom.js"))
     out = re.sub(r'(  <script src="email\.js" defer></script>\n)(  <script src="[^"]+" defer></script>\n)*', scripts, out, count=1)
     return re.sub(r'<main id="top" class="wrap page photos-page">[\s\S]*?</main>', lambda m: main, out)
 

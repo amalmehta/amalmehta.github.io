@@ -1,8 +1,9 @@
 // Case studies: click (or press Enter on) a figure and it grows smoothly from where it sits into a full-screen
 // view. Scroll or pinch to zoom in, drag to look around, double-click to reset; Esc, the ×, or a click on the
-// dark backdrop shrinks it back into place.
+// dark backdrop shrinks it back into place. The same for the photos in Writings pieces and trip posts, and for
+// the place drawings on Travel.
 (() => {
-  const imgs = [...document.querySelectorAll("main.case .case-figure img")];
+  const imgs = [...document.querySelectorAll('main.case .case-figure img, .writing.piece .writing-photo img, .photos-page figure.photo[id^="place-"] img')];
   if (!imgs.length) return;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let layer = null;
