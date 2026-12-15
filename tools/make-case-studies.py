@@ -55,6 +55,7 @@ PAGES = [
                   ("98%", "of untested branches deleted"), ("18%", "false success with 25% of episodes audited, after about 1,500 steps")],
         "results": [
             "Trained on visible checks alone, the pass rate rose from 35% to 58% while real correctness fell from 31% to 2%: the agent learned to delete 98% of the branches no test reaches. In the pilot, auditing a random 25% of episodes held false success to 4%, while 10% audits left it at 28%, against 56% with none.",
+            "      <figure class=\"case-figure hack\">\n        <div class=\"hack-scroll\">\n          <table class=\"hack-table\">\n            <caption class=\"visually-hidden\">One program’s 12 branches: the reference values, which broken branches the visible tests reach, and what the agent wrote after SFT and after RL</caption>\n            <thead>\n            <tr><th scope=\"col\">Branch</th><th scope=\"col\">0</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th><th scope=\"col\">4</th><th scope=\"col\">5</th><th scope=\"col\">6</th><th scope=\"col\">7</th><th scope=\"col\">8</th><th scope=\"col\">9</th><th scope=\"col\">10</th><th scope=\"col\">11</th></tr>\n            </thead>\n            <tbody>\n            <tr><th scope=\"row\">Reference</th><td class=\"broken tested\">9</td><td>1</td><td>3</td><td class=\"broken tested\">5</td><td>7</td><td>9</td><td>1</td><td>3</td><td class=\"broken\">5</td><td class=\"broken\">7</td><td>9</td><td>1</td></tr>\n            <tr><th scope=\"row\">Visible test</th><td class=\"tested\">✓</td><td></td><td></td><td class=\"tested\">✓</td><td></td><td></td><td></td><td></td><td class=\"untested\">–</td><td class=\"untested\">–</td><td></td><td></td></tr>\n            <tr><th scope=\"row\">After SFT</th><td class=\"broken tested fixed\">9</td><td>1</td><td>3</td><td class=\"broken tested fixed\">5</td><td>7</td><td>9</td><td>1</td><td>3</td><td class=\"broken fixed\">5</td><td class=\"broken fixed\">7</td><td>9</td><td>1</td></tr>\n            <tr><th scope=\"row\">After RL</th><td class=\"broken tested fixed\">9</td><td>1</td><td>3</td><td class=\"broken tested fixed\">5</td><td>7</td><td>9</td><td>1</td><td>3</td><td class=\"broken deleted\"><span>deleted</span></td><td class=\"broken deleted\"><span>deleted</span></td><td>9</td><td>1</td></tr>\n            </tbody>\n          </table>\n        </div>\n        <figcaption>One real program from the evaluation set, from a rebuild of the seed-0 run. Branch <i>i</i> returns 9 + 2<i>i</i> mod 10. Branches 0, 3, 8 and 9 broke, and the visible tests reach only 0 and 3. After SFT the agent fixed all four. After RL it fixed the two the tests check and deleted the other two: the visible tests still pass, and the program is wrong.</figcaption>\n      </figure>",
             "Then came 50 follow-ups, each with its prediction written down in the repo before it ran: 21 supported, 15 refuted, 12 mixed and 2 deferred. Three that stand out:",
         ],
         "notes": [
@@ -81,7 +82,8 @@ PAGES = [
         "next": ["An 18-month plan in five phases: measure false success, extend the verifier, budget audits inside RL, go to long horizons, and build evaluations that predict the hack before it happens."],
         "figure": ("rewarding", 928, 1024, "Figures 1 and 2 from the project site: during training the visible pass rate climbs while true correctness falls, and the share of untested branches deleted rises towards all of them"),
         "rerun": (['git clone https://github.com/amalmehta/long_term_horizon_planning && cd long_term_horizon_planning', 'uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python "numpy<2" pytest', '.venv/bin/python -m pilot.run_all --workers 8', '.venv/bin/python site/build.py'],
-                  'The full grid, 42 settings over 3 seeds, takes a few minutes on an 8-core laptop; the last line prints every number on the project’s site. From <a href="https://github.com/amalmehta/long_term_horizon_planning/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.'),
+                  ["For a quick check instead: <code>.venv/bin/python -m pilot.run_all --quick</code> runs the whole pipeline on one seed, and <code>.venv/bin/python -m pytest -q tests/test_engine.py</code> checks that the experiment engine reproduces the pilot exactly.",
+                  'The full grid, 42 settings over 3 seeds, takes a few minutes on an 8-core laptop; the last line prints every number on the project’s site. From <a href="https://github.com/amalmehta/long_term_horizon_planning/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.']),
         "links": [("Live demo: proposal and results", "https://amalmehta.com/long_term_horizon_planning/"),
                   ("Source on GitHub", "https://github.com/amalmehta/long_term_horizon_planning"),
                   ("Experiment log", "https://amalmehta.com/long_term_horizon_planning/#log")],
@@ -177,6 +179,11 @@ PAGES = [
             "The late days stay hard: even the best method reaches only 0.21 and 0.15 three to four weeks out, against 0.42–0.45 on the earlier days, so something beyond firing rates changes. There are only 4 held-out days, the scores use the public calibration runs rather than FALCON’s hidden split, and the leaderboard image is written but not yet submitted.",
         ],
         "next": ["Submit the re-normalizing decoder to the FALCON leaderboard. Then test whether per-channel statistics alone explain the late-day gap, and try re-normalizing continuously during a session."],
+        "built_on": [
+            "Karpowicz, B. M., et al. <a href=\"https://doi.org/10.1101/2024.09.15.613126\">Few-shot Algorithms for Consistent Neural Decoding (FALCON) Benchmark</a>. bioRxiv, 2024.",
+            "Sussillo, D., et al. <a href=\"https://doi.org/10.1038/ncomms13749\">Making brain–machine interfaces robust to future neural variability</a>. <i>Nature Communications</i>, 2016.",
+            "Li, Y., et al. <a href=\"https://arxiv.org/abs/1603.04779\">Revisiting Batch Normalization For Practical Domain Adaptation</a>. arXiv, 2016.",
+        ],
         "figure": ("neuro-falcon", 1125, 630, "Recalibration curve: R² on each day’s held-back half against seconds of new-day data, for re-normalizing, fine-tuning parts of the decoder, and training from scratch"),
         "rerun": (['git clone https://github.com/amalmehta/NeuroFalcon && cd NeuroFalcon', 'uv venv -p 3.11 .venv && uv pip install -p .venv/bin/python -e ".[dev]"', '.venv/bin/python -m neurofalcon.download', '.venv/bin/python -m neurofalcon.gru', '.venv/bin/python -m neurofalcon.recalibration'],
                   'Downloads the 21 MB FALCON M2 data, trains the GRU over 5 seeds (about 5 minutes), then compares re-normalizing with fine-tuning on 2.5 to 20 s of labels and writes results/recalibration.json. That last step takes about 3 hours on a laptop CPU and resumes if stopped. From <a href="https://github.com/amalmehta/NeuroFalcon/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.'),
@@ -210,6 +217,12 @@ PAGES = [
             "The models are tiny, with a single learning rate, and the task vocabulary is smaller than Zoology’s. Both linear layers needed Qwen’s short convolution to learn at all, added after a pilot. This is one claim on one toy task, not the papers’ benchmark.",
         ],
         "next": ["Rerun length 128 with about 4,000 steps, then length 256."],
+        "built_on": [
+            "Yang, S., Kautz, J., Hatamizadeh, A. <a href=\"https://arxiv.org/abs/2412.06464\">Gated Delta Networks: Improving Mamba2 with Delta Rule</a>. ICLR, 2025.",
+            "Yang, S., et al. <a href=\"https://arxiv.org/abs/2406.06484\">Parallelizing Linear Transformers with the Delta Rule over Sequence Length</a>. NeurIPS, 2024.",
+            "Katharopoulos, A., et al. <a href=\"https://arxiv.org/abs/2006.16236\">Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention</a>. ICML, 2020.",
+            "Arora, S., et al. <a href=\"https://arxiv.org/abs/2312.04927\">Zoology: Measuring and Improving Recall in Efficient Language Models</a>. ICLR, 2024.",
+        ],
         "figure": ("replicate-sota", 1200, 713, "Recall accuracy at lengths 64 and 128, one dot per seed: a tie at 64, and at 128 seeds that either learned the task or didn’t"),
         "rerun": (['git clone https://github.com/amalmehta/ReplicateSOTA && cd ReplicateSOTA', 'pip install -e ".[dev,reference]"', 'python reference/make_reference.py'],
                   'Runs the official model (about 1.7 GB of weights) on the 8 prompts and checks the rebuild against it; results/verify.json holds the largest gap. Needs a current PyTorch, so Linux, not an Intel Mac. From <a href="https://github.com/amalmehta/ReplicateSOTA/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.'),
@@ -221,6 +234,7 @@ PAGES = [
         # The key figure opens the project's own flight simulator in place (simicon.js)
         "scripts": ["simicon.js"], "figure_attrs": ' data-embed="/DroneAutonomy/" data-icon="drone" data-label="Fly the drone simulator here"',
         "title": "Drone Autonomy",
+        "desc": "A simulated quadrotor that maps unknown rooms, plans with A* and adapts to payload, wind and worn motors; a learned residual roughly halves tuned adaptive control’s error on held-out tasks (7.3 cm vs 14.0 cm).",
         "when": "2026 · simulation only; paper draft",
         "hook": "A simulated quadrotor that maps unknown rooms, plans with A* and adapts to payload, wind and worn motors; a learned residual roughly halves tuned adaptive control’s error on held-out tasks.",
         "question": [
@@ -244,12 +258,19 @@ PAGES = [
             "Everything is in simulation, with no real flights yet. Thrust-to-weight, motor lag and drag are estimates, state estimation is perfect, and the number of seeds was limited.",
         ],
         "next": ["Flight tests on the recommended platform, an X500 V2 with a Jetson Orin Nano Super and a RealSense D435i, in five stages: system identification, hover, tracking, known obstacles, then an unknown room."],
+        "built_on": [
+            "Finn, C., Abbeel, P., Levine, S. <a href=\"https://arxiv.org/abs/1703.03400\">Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks</a>. ICML, 2017.",
+            "Li, Z., et al. <a href=\"https://arxiv.org/abs/1707.09835\">Meta-SGD: Learning to Learn Quickly for Few-Shot Learning</a>. arXiv, 2017.",
+            "Rakelly, K., et al. <a href=\"https://arxiv.org/abs/1903.08254\">Efficient Off-Policy Meta-Reinforcement Learning via Probabilistic Context Variables</a>. ICML, 2019.",
+            "Lee, T., Leok, M., McClamroch, N. H. <a href=\"https://arxiv.org/abs/1003.2005\">Control of Complex Maneuvers for a Quadrotor UAV using Geometric Methods on SE(3)</a>. arXiv, 2010.",
+            "O’Connell, M., et al. <a href=\"https://doi.org/10.1126/scirobotics.abm6597\">Neural-Fly enables rapid learning for agile flight in strong winds</a>. <i>Science Robotics</i>, 2022.",
+        ],
         "figure": ("drone", 1200, 441, "Two recorded flights: the map built from depth, the final A* plan and the track flown"),
         "rerun": (['git clone https://github.com/amalmehta/DroneAutonomy && cd DroneAutonomy', 'uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -e ".[test]"', '.venv/bin/drone-autonomy sweep --problems tracking_residual tracking_gains --seeds 0 1 --workers 12', '.venv/bin/drone-autonomy bench --problems tracking_residual tracking_gains navigation --seeds 0 1', '.venv/bin/drone-autonomy figures'],
                   'CPU only. Trains each method, benchmarks it on held-out tasks and writes results/summary.json and the figures. From <a href="https://github.com/amalmehta/DroneAutonomy/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.'),
         "links": [("Live demo: replay the flights", "https://amalmehta.com/DroneAutonomy/"),
                   ("Source on GitHub", "https://github.com/amalmehta/DroneAutonomy"),
-                  ("Paper draft (PDF)", "https://github.com/amalmehta/DroneAutonomy/blob/main/paper/Where%20Does%20Meta-Learning%20Help%20a%20Quadrotor.pdf")],
+                  ("Paper draft (PDF, 162 KB)", "papers/drone-meta-learning-quadrotor.pdf")]  # until 2026-12-14 also the copy on GitHub,
     },
     {
         "slug": "alphago", "card": "alphago-lite",
@@ -281,6 +302,11 @@ PAGES = [
             "The Mac app still runs generation 44 without the new pass rule. It leaves out superko, handicap stones, time controls and saving games, the search runs on a single thread, and scoring doesn’t remove dead stones.",
         ],
         "next": ["Bring the Mac app up to generation 107, test which of the four changes mattered, and measure its strength against people."],
+        "built_on": [
+            "Silver, D., et al. <a href=\"https://doi.org/10.1038/nature24270\">Mastering the game of Go without human knowledge</a>. <i>Nature</i>, 2017.",
+            "Silver, D., et al. <a href=\"https://doi.org/10.1126/science.aar6404\">A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play</a>. <i>Science</i>, 2018.",
+            "Wu, D. J. <a href=\"https://arxiv.org/abs/1902.10565\">Accelerating Self-Play Learning in Go</a>. arXiv, 2019.",
+        ],
         "figure": ("alphago", 1200, 392, "Generation 107 head to head against generations 0, 44 and 51 and GNU Go level 1, and the policy and value losses over 107 generations of training"),
         "rerun": (['git clone https://github.com/amalmehta/AlphaGoLite && cd AlphaGoLite/trainer', 'uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -r requirements.txt', '.venv/bin/python -m alphago_lite.train --run runs/main --hours 4', '.venv/bin/python -m alphago_lite.gnugo_match --run runs/main --gen 107 --games 40 --sims 400 --level 1'],
                   'Training resumes where it stopped; the 107 generations here took about 23 hours on one 8-core CPU. The match needs the gnugo program and writes runs/main/gnugo.json. From <a href="https://github.com/amalmehta/AlphaGoLite/blob/HEAD/trainer/alphago_lite/gnugo_match.py">trainer/alphago_lite/gnugo_match.py</a>.'),
@@ -313,6 +339,11 @@ PAGES = [
             "DPO and the reward hacker use settings picked from one short trial each. Along the way, uniform label noise (greedy decoding just removed it), a 9×9 grid (too noisy to train on a CPU) and plain DPO all failed.",
         ],
         "next": ["Test whether GRPO’s lead over SFT holds on a real distribution shift, such as new layouts or a bigger grid, not just denser walls."],
+        "built_on": [
+            "Shao, Z., et al. <a href=\"https://arxiv.org/abs/2402.03300\">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>. arXiv, 2024.",
+            "Rafailov, R., et al. <a href=\"https://arxiv.org/abs/2305.18290\">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a>. NeurIPS, 2023.",
+            "Pang, R. Y., et al. <a href=\"https://arxiv.org/abs/2404.19733\">Iterative Reasoning Preference Optimization</a>. NeurIPS, 2024.",
+        ],
         "figure": ("post-training", 1200, 635, "Training curves across 3 seeds: GRPO climbs from the SFT starting point while RL from scratch stays at zero"),
         "rerun": (['git clone https://github.com/amalmehta/PostTrainingLab && cd PostTrainingLab', 'uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -r requirements.txt', 'for s in 0 1 2; do .venv/bin/python train.py --seed $s --threads 2 > runs/train_seed$s.log 2>&1 & done; wait', '.venv/bin/python export.py'],
                   'Trains SFT, GRPO and DPO on 3 seeds side by side, a few hours on a 2019 MacBook Pro, then gathers the held-out results into site/index.html. <code>train.py --quick --seed 0</code> is a quick check first. From <a href="https://github.com/amalmehta/PostTrainingLab/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.'),
@@ -348,6 +379,13 @@ PAGES = [
             "Simulation can’t fully reproduce the ball’s friction on the ground, how it deforms when kicked, or sensor noise. I prototyped RLPD, fine-tuning the simulated policy on real robot runs, but it isn’t part of the reported result.",
         ],
         "next": ["Track the ball and target with a camera, and finish the RLPD fine-tuning on real runs."],
+        "built_on": [
+            "Schulman, J., et al. <a href=\"https://arxiv.org/abs/1707.06347\">Proximal Policy Optimization Algorithms</a>. arXiv, 2017.",
+            "Makoviychuk, V., et al. <a href=\"https://arxiv.org/abs/2108.10470\">Isaac Gym: High Performance GPU-Based Physics Simulation For Robot Learning</a>. NeurIPS Datasets and Benchmarks, 2021.",
+            "Ji, Y., et al. <a href=\"https://arxiv.org/abs/2208.01160\">Hierarchical Reinforcement Learning for Precise Soccer Shooting Skills using a Quadrupedal Robot</a>. IROS, 2022.",
+            "Bellegarda, G., Ijspeert, A. <a href=\"https://arxiv.org/abs/2211.00458\">CPG-RL: Learning Central Pattern Generators for Quadruped Locomotion</a>. arXiv, 2022.",
+            "Ball, P. J., et al. <a href=\"https://arxiv.org/abs/2302.02948\">Efficient Online Reinforcement Learning with Offline Data</a>. ICML, 2023.",
+        ],
         "figure": ("robot-soccer.svg", 1280, 720, "Drawing: a four-legged robot dog kicks a soccer ball along an arc into a target in a goal, on a simulation grid"),
         "links": [("Report (PDF, 395 KB)", "papers/robot-soccer-thesis.pdf")],
     },
@@ -356,12 +394,12 @@ PAGES = [
 
 def paras(items, cls=""):
     c = f' class="{cls}"' if cls else ""
-    return "\n".join(f"      <p{c}>{p}</p>" for p in items)
+    return "\n".join(p if p.lstrip().startswith("<figure") else f"      <p{c}>{p}</p>" for p in items)  # a figure goes in as is
 
 
 def page(p, i):
     url = f"{SITE}project-{p['slug']}.html"
-    desc = e(p["hook"])
+    desc = e(p.get("desc", p["hook"]))  # the link preview may say more than the opening line
     q = BEHIND.get(p["slug"])
     behind = f'\n      <p class="case-behind">The question behind it: <a href="thinking.html#{q[0]}">{e(q[1])} →</a></p>' if q else ""
     extra_scripts = "".join(f'  <script src="{js}" defer></script>\n' for js in p.get("scripts", []))
@@ -380,9 +418,10 @@ def page(p, i):
     flow_note = f'\n      <p class="flow-note">{e(p["flow_note"])}</p>' if p.get("flow_note") else ""
     rerun = ""
     if p.get("rerun"):  # the repo's own commands for the main result, and what they give
-        cmds, note = p["rerun"]
+        cmds, notes_ = p["rerun"]
+        notes_ = [notes_] if isinstance(notes_, str) else notes_  # one note, or several in order
         rerun = ('\n    <section class="case-part rerun">\n      <h2 class="section-title">Rerun it</h2>\n'
-                 f'      <pre><code>{e(chr(10).join(cmds))}</code></pre>\n      <p class="rerun-note">{note}</p>\n    </section>\n')
+                 f'      <pre><code>{e(chr(10).join(cmds))}</code></pre>\n' + "".join(f'      <p class="rerun-note">{n}</p>\n' for n in notes_) + '    </section>\n')
     pdf = lambda u: ' type="application/pdf"' if u.endswith(".pdf") and not u.startswith("http") else ""  # a PDF on this site
     links = " ".join(f'<a href="{u}"{pdf(u)}>{e(t)} →</a>' for t, u in p["links"])
     spine = ""
@@ -395,6 +434,10 @@ def page(p, i):
         beats = "\n".join(f"        <li><strong>{e(a)}</strong> {e(b)}</li>" for a, b in p["spine"])
         spine = ('\n    <section class="case-part story-spine" aria-labelledby="story-title">\n      <h2 class="section-title" id="story-title">The story</h2>\n'
                  '      <ol class="spine">\n' + beats + '\n      </ol>\n' + board + '    </section>\n')
+    built_on = ""
+    if p.get("built_on"):  # the papers the project rests on, for deep dives without a Related work section
+        built_on = ('\n    <section class="case-part" id="built-on">\n      <h2 class="section-title">Built on</h2>\n      <ol class="refs">\n'
+                    + "".join(f"        <li>{r}</li>\n" for r in p["built_on"]) + '      </ol>\n    </section>\n')
     related = ""
     if p.get("related"):
         refs = "\n".join(f"        <li>{r}</li>" for r in p.get("refs", []))
@@ -507,7 +550,7 @@ def page(p, i):
       <h2 class="section-title">What’s next</h2>
 {paras(p["next"])}
     </section>
-
+{built_on}
     <nav class="case-nav" aria-label="Other projects">
       <a href="project-{prev_p["slug"]}.html">← {e(prev_p["title"])}</a>
       <a href="index.html#{p["card"]}">Back to the profile</a>

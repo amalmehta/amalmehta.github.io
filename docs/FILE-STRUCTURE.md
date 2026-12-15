@@ -17,12 +17,13 @@ books.json                    Books: reading now, read (stars and reviews) and w
 feed.xml                      RSS feed of Things I'm thinking about (built by tools/make-feed.py)
 search.json                   What the site search (search.js, ⌘K or /) looks through: every public page and its sections, projects, papers, math, books and notes (built by tools/make-search.py; the tests check it's current)
 later.js                      Profile: loads the scripts for sections further down only as they near the screen
+next-piece.js                 Writings pieces: a "Next piece" link below the piece, read from the Writings list
 sitemap.xml                   Every public page for search engines, with the date each last changed (built by tools/make-sitemap.py; noindex pages stay out; the tests check the list)
 favicon.svg                   Browser-tab icon (AM monogram)
 styles.css                    Layout, typography, light and dark colours, @font-face rules
 media.js                      Lazy-loads and plays looping clips; on the page only once a card has one
 messi.js                      Hidden replay of Messi's 2011 solo goal at the Bernabéu, behind "soccer tournaments" on the profile
-visits.js                     Counts each visit with GoatCounter (cookieless; skips Do Not Track) on every public page
+visits.js                     Counts each visit with GoatCounter (cookieless; skips Do Not Track) on every public page; held (COUNTING = false) until the GoatCounter account exists
 email.js                      Turns the bot-proofed "name [at] domain" email links back into real ones
 anchors.js                    Adds the "#" link beside each entry's heading on the profile and Thinking
 reel.js                       Rolls Travel's Trip timeline past on its own, looping, and marks past trips

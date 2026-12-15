@@ -411,6 +411,13 @@ picture { display: contents; }
   .nav-links:not(:has(a[href="#top"], a[aria-current]:not([href$="#featured"]))) a[href$="interests.html"] { display: none; }
 }
 @media (max-width: 360px) { .nav-name { font-size: 1.02rem; } }
+/* Phones: under the intro, a row that jumps to the profile's main sections (the phone menu has no Projects link) */
+.jump { display: none; }
+@media (max-width: 600px) {
+  .jump { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; max-width: 22rem; margin: 1.1rem 0 0; font-size: 0.86rem; }
+  .jump a { text-align: center; padding: 0.4rem 0.7rem; border: 1px solid var(--line); border-radius: 999px; color: var(--text); text-decoration: none; }
+  .jump a:hover, .jump a:focus-visible { border-color: var(--accent); color: var(--accent); }
+}
 @media (max-width: 359px) { html { scroll-padding-top: 6rem; } .nav { flex-wrap: wrap; row-gap: 0.15rem; height: auto; padding-block: 0.4rem; } .nav-links { width: 100%; justify-content: flex-end; } }  /* 320–359 px phones: the links take a row of their own */
 
 /* Things I'm thinking about: its own page (thinking.html) */
@@ -578,6 +585,8 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .writing.piece { padding-top: 0; border-bottom: 0; }
 .writing.piece .reply { margin: 1.6rem 0 0; font-size: 0.92rem; }
 .writing.piece .reply a { color: var(--accent); }
+.next-piece { margin: 2.4rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: 0.95rem; }
+.next-piece a { color: var(--accent); }
 .writing .more { margin: 0; font-size: 0.92rem; }
 .writings-empty { margin: 0; padding: 0 0 1rem; border-bottom: 1px dashed var(--line); color: var(--muted); font-style: italic; }
 

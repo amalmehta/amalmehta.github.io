@@ -66,7 +66,7 @@
       <h1>Drone Autonomy</h1>
       <p class="case-hook" data-ink="roughly halves">A simulated quadrotor that maps unknown rooms, plans with A* and adapts to payload, wind and worn motors; a learned residual roughly halves tuned adaptive control’s error on held-out tasks.</p>
       <p class="case-behind">The question behind it: <a href="thinking.html#vla-and-physical-intelligence">Where do vision-language-action models meet physical intelligence? →</a></p>
-      <p class="links"><a href="https://amalmehta.com/DroneAutonomy/">Live demo: replay the flights →</a> <a href="https://github.com/amalmehta/DroneAutonomy">Source on GitHub →</a> <a href="https://github.com/amalmehta/DroneAutonomy/blob/main/paper/Where%20Does%20Meta-Learning%20Help%20a%20Quadrotor.pdf">Paper draft (PDF) →</a> <a href="papers/drone-meta-learning-quadrotor.pdf" type="application/pdf">Paper draft (PDF, 162 KB) →</a></p>
+      <p class="links"><a href="https://amalmehta.com/DroneAutonomy/">Live demo: replay the flights →</a> <a href="https://github.com/amalmehta/DroneAutonomy">Source on GitHub →</a> <a href="papers/drone-meta-learning-quadrotor.pdf" type="application/pdf">Paper draft (PDF, 162 KB) →</a></p>
     </header>
 
     <section class="case-part">
@@ -128,6 +128,17 @@ uv venv --python 3.11 .venv &amp;&amp; uv pip install --python .venv/bin/python 
     <section class="case-part">
       <h2 class="section-title">What’s next</h2>
       <p>Flight tests on the recommended platform, an X500 V2 with a Jetson Orin Nano Super and a RealSense D435i, in five stages: system identification, hover, tracking, known obstacles, then an unknown room.</p>
+    </section>
+
+    <section class="case-part" id="built-on">
+      <h2 class="section-title">Built on</h2>
+      <ol class="refs">
+        <li>Finn, C., Abbeel, P., Levine, S. <a href="https://arxiv.org/abs/1703.03400">Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks</a>. ICML, 2017.</li>
+        <li>Li, Z., et al. <a href="https://arxiv.org/abs/1707.09835">Meta-SGD: Learning to Learn Quickly for Few-Shot Learning</a>. arXiv, 2017.</li>
+        <li>Rakelly, K., et al. <a href="https://arxiv.org/abs/1903.08254">Efficient Off-Policy Meta-Reinforcement Learning via Probabilistic Context Variables</a>. ICML, 2019.</li>
+        <li>Lee, T., Leok, M., McClamroch, N. H. <a href="https://arxiv.org/abs/1003.2005">Control of Complex Maneuvers for a Quadrotor UAV using Geometric Methods on SE(3)</a>. arXiv, 2010.</li>
+        <li>O’Connell, M., et al. <a href="https://doi.org/10.1126/scirobotics.abm6597">Neural-Fly enables rapid learning for agile flight in strong winds</a>. <i>Science Robotics</i>, 2022.</li>
+      </ol>
     </section>
 
     <nav class="case-nav" aria-label="Other projects">
