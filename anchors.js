@@ -2,14 +2,18 @@
 // hover or focus; clicking it puts that entry's address in the address bar and on the clipboard.
 // Deep dives: the same "#" beside each part's title (Results, What didn't work…); a part without an id gets
 // one from its title, and a link that arrives with that address scrolls to it.
+// Interests, What I try to live by, Travel and Uses: the same "#" beside each section's title.
 (() => {
   const slug = t => t.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   for (const h of document.querySelectorAll(".case .case-part > h2.section-title")) {
     const part = h.parentElement;
     if (!part.id) { const id = slug(h.textContent); if (id && !document.getElementById(id)) part.id = id; }
   }
-  document.querySelectorAll(".project[id] > div > h3, .role[id] > div > h3, .mini[id] > h3, .thought[id] > h2, .case .case-part[id] > h2.section-title").forEach(h => {
-    const id = h.closest("[id]").id;
+  const sections = document.querySelector("main.case, .hero, .thoughts") ? [] :
+    [...document.querySelectorAll("main h2.section-title")].filter(h => (h.id || h.closest("section[id]")) && !h.closest("[hidden]"));
+  for (const h of sections) h.closest("section")?.classList.add("has-anchor");
+  [...document.querySelectorAll(".project[id] > div > h3, .role[id] > div > h3, .mini[id] > h3, .thought[id] > h2, .case .case-part[id] > h2.section-title"), ...sections].forEach(h => {
+    const id = h.id || h.closest("[id]").id;
     const link = document.createElement("a");
     link.className = "anchor";
     link.href = "#" + id;

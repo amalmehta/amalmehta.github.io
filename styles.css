@@ -343,6 +343,7 @@ h3 { font-family: var(--serif); font-weight: 600; font-size: 1.55rem; line-heigh
 /* The "#" link beside each entry's heading (anchors.js): faint until the entry is hovered or focused */
 .anchor { margin-left: 0.15rem; font: 500 0.8em var(--sans); color: var(--faint); text-decoration: none; opacity: 0; transition: opacity 0.15s; }
 .project:hover .anchor, .role:hover .anchor, .mini:hover .anchor, .thought:hover .anchor, .case-part:hover .anchor, .anchor:focus-visible { opacity: 1; }
+.has-anchor > .section-title:hover .anchor, .has-anchor > h2:hover .anchor { opacity: 1; }  /* sections: only while pointing at the title */
 .anchor:hover { color: var(--accent); text-decoration: none; }
 /* Phones have no hover: keep the "#" on Thinking, where linking one thought matters, and drop it on the profile. */
 @media (hover: none) { .anchor { opacity: 0.6; } .project .anchor, .role .anchor, .mini .anchor { display: none; } }
@@ -2450,3 +2451,9 @@ img.img-in { transition: opacity 0.6s ease; }
 /* Things I'm thinking about (ticking.js): a question added since your last visit says so beside its count */
 .open-for .new-since { color: var(--warm); }
 .open-for .new-since::before { content: "·"; margin-right: 0.45rem; color: var(--faint); }
+
+/* Travel (tilt.js): each place drawing tilts toward the cursor like a print held in the hand */
+.photos-page figure.photo[id^="place-"] { perspective: 900px; }
+.photos-page figure.photo[id^="place-"] img { transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform 0.25s ease-out, filter 0.2s; }
+.photos-page figure.photo[id^="place-"].develop img { transition: transform 0.25s ease-out, filter 1.8s ease-out, opacity 1.2s ease-out; }  /* develop.js keeps its slow colour */
+@media (prefers-reduced-motion: reduce) { .photos-page figure.photo[id^="place-"] img { transform: none; } }

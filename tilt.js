@@ -1,5 +1,5 @@
 // A little life when the cursor is near: on What I try to live by, each Inspiration drawing tilts toward the
-// cursor like a print held in the hand; on the profile, each Featured project's picture leans gently toward it;
+// cursor like a print held in the hand, and so does each place drawing on Travel; on the profile, each Featured project's picture leans gently toward it;
 // and the contour lines behind Outside work and the Endurance tile drift toward it like a map under glass.
 // All settle back when the cursor leaves. Mouse and pen only; reduced motion turns it off.
 (() => {
@@ -16,6 +16,7 @@
     });
   };
   for (const card of document.querySelectorAll(".inspo-card .photo")) tilt(card, card, 1);
+  for (const card of document.querySelectorAll('.photos-page figure.photo[id^="place-"]')) if (card.querySelector("img")) tilt(card, card, 0.8);
   for (const shot of document.querySelectorAll(".project .shot")) tilt(shot, shot, 0.55);
   // The topographic lines behind Outside work (profile) and the Endurance tile (Interests) drift a little
   // toward the cursor, like a map under glass, and ease back when it goes
