@@ -1,4 +1,4 @@
-"""Draws the site's illustrations as SVGs in images/: the six research entries
+"""Draws the site's illustrations as SVGs in images/: the research entries
 (1280x720).
 
 Run from the repo root after changing a drawing:
@@ -593,8 +593,116 @@ def ibm_contracts():
     return svg("".join(b))
 
 
+# ---------------------------------------------------------------- MPC Lab: lidar fusion on a real car
+def mpc_lidar():
+    """Top-down street seen by the car's sensors: 3D lidar rings (blue), the 2D scan (ink) tracing
+    the faces it hits, and a detector's boxes on the fused points (warm)."""
+    rng = random.Random(7)
+    mono = 'font-family="Menlo,monospace"'
+    b = []
+    # Street: sidewalk, two lanes, curbs, a dashed centre line
+    top, mid, bot = 260, 400, 540
+    # Buildings along the far side of the sidewalk
+    blocks = [(-10, 210), (240, 470), (500, 760), (790, 1010), (1040, 1290)]
+    for x0, x1 in blocks:
+        b.append(f'<rect x="{x0}" y="-10" width="{x1 - x0}" height="{top - 100}" fill="#e4dfd3" stroke="{INK}" stroke-width="2.5"/>')
+    b.append(f'<rect x="0" y="{top}" width="{W}" height="{bot - top}" fill="#e4dfd3"/>')
+    b.append(f'<line x1="0" y1="{top}" x2="{W}" y2="{top}" stroke="{INK}" stroke-width="2.5"/>'
+             f'<line x1="0" y1="{bot}" x2="{W}" y2="{bot}" stroke="{INK}" stroke-width="2.5"/>'
+             f'<line x1="0" y1="{mid}" x2="{W}" y2="{mid}" stroke="#fff" stroke-width="5" stroke-dasharray="34 26"/>')
+
+    ox, oy = 250, 470  # the lidar on the car's roof
+    # Things on the street: (kind, cx, cy, w, h)
+    things = [("car", 720, 470, 150, 70), ("car", 1030, 330, 150, 70), ("person", 610, 205, 30, 40)]
+
+    def faces(cx, cy, w, h):
+        """The edges of a box that face the lidar, as point lists."""
+        x0, x1, y0, y1 = cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2
+        out = []
+        xe = x0 if ox < x0 else x1 if ox > x1 else None
+        ye = y0 if oy < y0 else y1 if oy > y1 else None
+        if xe is not None:
+            out.append([(xe, y0 + (y1 - y0) * t / 10) for t in range(11)])
+        if ye is not None:
+            out.append([(x0 + (x1 - x0) * t / 14, ye) for t in range(15)])
+        return out
+
+    def shadow(cx, cy, w, h):
+        corners = [(cx + sx * w / 2, cy + sy * h / 2) for sx in (-1, 1) for sy in (-1, 1)]
+        angs = [math.atan2(y - oy, x - ox) for x, y in corners]
+        near = min(math.hypot(x - ox, y - oy) for x, y in corners)
+        return min(angs), max(angs), near
+
+    shadows = [shadow(cx, cy, w, h) for _, cx, cy, w, h in things]
+
+    # 3D lidar: rings of returns on the ground, missing behind whatever blocks them
+    r = 70.0
+    while r < 1150:
+        n = int(2 * math.pi * r / 15)
+        for i in range(n):
+            a = 2 * math.pi * i / n + rng.uniform(-0.004, 0.004)
+            x, y = ox + r * math.cos(a), oy + r * 0.62 * math.sin(a)
+            if not (8 < x < W - 8 and top - 104 < y < H - 8) or (x > 1110 and y > 610):
+                continue
+            ang, dist = math.atan2(y - oy, x - ox), math.hypot(x - ox, y - oy)
+            if any(lo < ang < hi and dist > near for lo, hi, near in shadows):
+                continue
+            op = max(0.18, 0.7 - r / 1700)
+            b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.3" fill="{BLUE}" opacity="{op:.2f}"/>')
+        r += 46 + r * 0.05
+
+    # The car's own track, from its wheel and steering data
+    b.append(f'<path d="M-10,{oy + 6} C60,{oy + 6} 100,{oy} {ox - 80},{oy}" fill="none" stroke="{INK}" stroke-width="2.5" stroke-dasharray="3 10" stroke-linecap="round" opacity="0.6"/>')
+
+    def car(cx, cy, body, facing=1):
+        w, h = 150, 70
+        x0, y0 = cx - w / 2, cy - h / 2
+        ws = cx + facing * 38
+        return (f'<rect x="{x0 + 6}" y="{y0 + 8}" width="{w}" height="{h}" rx="20" fill="#1c1b19" opacity="0.08"/>'
+                f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="20" fill="{body}" stroke="{INK}" stroke-width="3.5"/>'
+                f'<rect x="{ws - 16}" y="{y0 + 9}" width="32" height="{h - 18}" rx="7" fill="#b9b4a8" stroke="{INK}" stroke-width="2"/>'
+                f'<rect x="{cx - facing * 48 - 12}" y="{y0 + 12}" width="24" height="{h - 24}" rx="6" fill="#c9c5bb" stroke="{INK}" stroke-width="1.5"/>')
+
+    b.append(car(ox, oy, "#dcd8cf"))
+    b.append(f'<circle cx="{ox}" cy="{oy}" r="15" fill="{BLUE}" stroke="{INK}" stroke-width="3"/>'
+             f'<circle cx="{ox}" cy="{oy}" r="5" fill="#fff"/>')
+
+    for kind, cx, cy, w, h in things:
+        if kind == "car":
+            b.append(car(cx, cy, "#d4cfc5", 1 if cy > mid else -1))
+        else:
+            b.append(f'<ellipse cx="{cx}" cy="{cy + 4}" rx="17" ry="11" fill="#cfcbc1" stroke="{INK}" stroke-width="3"/>'
+                     f'<circle cx="{cx}" cy="{cy - 6}" r="9" fill="#bdb8ad" stroke="{INK}" stroke-width="2.5"/>')
+
+    # 2D lidar: one flat scan, tracing the faces it hits
+    for kind, cx, cy, w, h in things:
+        for edge in faces(cx, cy, w + 8, h + 8):
+            for x, y in edge:
+                b.append(f'<circle cx="{x + rng.uniform(-1.5, 1.5):.1f}" cy="{y + rng.uniform(-1.5, 1.5):.1f}" r="3.2" fill="{INK}"/>')
+
+    # ...and the building fronts, where nothing stands in the way
+    for x0, x1 in blocks:
+        x = max(x0, 0) + 10.0
+        while x < min(x1, W) - 4:
+            y = top - 110
+            ang, dist = math.atan2(y - oy, x - ox), math.hypot(x - ox, y - oy)
+            if not any(lo < ang < hi and dist > near for lo, hi, near in shadows):
+                b.append(f'<circle cx="{x:.1f}" cy="{y + rng.uniform(-1.5, 1.5) + 3:.1f}" r="3.2" fill="{INK}" opacity="0.8"/>')
+            x += 15
+
+    # The detector's boxes on the fused data
+    for kind, cx, cy, w, h in things:
+        pad = 16
+        x0, y0, bw, bh = cx - w / 2 - pad, cy - h / 2 - pad, w + 2 * pad, h + 2 * pad
+        tw = 14 + len(kind) * 11
+        b.append(f'<rect x="{x0}" y="{y0}" width="{bw}" height="{bh}" rx="4" fill="none" stroke="{WARM}" stroke-width="3" stroke-dasharray="10 6"/>'
+                 f'<rect x="{x0 - 1.5}" y="{y0 - 26}" width="{tw}" height="26" rx="3" fill="{WARM}"/>'
+                 f'<text x="{x0 + 6}" y="{y0 - 8}" {mono} font-size="17" font-weight="bold" fill="#fff">{kind}</text>')
+    return svg("".join(b))
+
+
 DRAWINGS = (("robot-soccer", robot_soccer), ("physicsai", physicsai), ("vip-lab", vip_lab), ("brain-emd", brain_emd),
-            ("supernova", supernova), ("particles", particles), ("ibm-contracts", ibm_contracts))
+            ("supernova", supernova), ("particles", particles), ("ibm-contracts", ibm_contracts), ("mpc-lidar", mpc_lidar))
 os.makedirs(OUT, exist_ok=True)
 for name, fn in DRAWINGS:
     with open(os.path.join(OUT, f"{name}.svg"), "w") as f:
