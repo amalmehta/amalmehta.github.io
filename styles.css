@@ -210,6 +210,7 @@ h3 { font-family: var(--serif); font-weight: 600; font-size: 1.55rem; line-heigh
 }
 /* A Featured card's year and status, and Rewarding's pre-registered results */
 .card-when { margin: 0 0 0.2rem !important; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--faint); }
+.case-updated { margin: -0.1rem 0 0.4rem !important; font-size: 0.78rem; color: var(--faint); }  /* deep dives: the month the page last changed */
 .card-results { font-size: 0.9rem; color: var(--muted); }
 /* The honest miss on each Featured card, and the current bet under each thought */
 .card-miss, .bet { font-size: 0.9rem; color: var(--muted); }
@@ -428,6 +429,8 @@ picture { display: contents; }
   .nav-links:not(:has(a[href="#top"], a[aria-current]:not([href$="#featured"]))) a[href$="interests.html"] { display: none; }
 }
 @media (max-width: 360px) { .nav-name { font-size: 1.02rem; } }
+/* Phones: the intro leaves out its closing sentence on connecting fields and the Bay Area line (since 2026-12-14) */
+@media (max-width: 600px) { .wide-only { display: none; } }
 /* Phones: under the intro, a row that jumps to the profile's main sections (the phone menu has no Projects link) */
 .jump { display: none; }
 @media (max-width: 600px) {
@@ -2330,6 +2333,21 @@ polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
 .read-tick path { fill: none; stroke: var(--warm); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.6s ease 0.3s; }
 .read-tick.drawn path { stroke-dashoffset: 0; }
 @media (prefers-reduced-motion: reduce) { .writing-peek, .read-tick path { transition: none; } }
+/* Profile, phones: More projects and Apps start folded behind a button (fold.js) */
+.fold-toggle { display: block; margin: 0.4rem 0 0.2rem; padding: 0.55rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--accent); font: inherit; font-size: 0.92rem; cursor: pointer; }
+.fold-toggle:hover, .fold-toggle:focus-visible { border-color: var(--accent); }
+.fold-toggle[hidden], .folded, .folded ~ .apps-note { display: none !important; }
+@media print { .fold-toggle { display: none; } .folded, .folded ~ .apps-note { display: revert !important; } }
+/* Profile: the card a "Deep dive →" link shows while you point at it (deep-peek.js) */
+.deep-peek { position: absolute; z-index: 40; width: 20rem; padding: 0.8rem 0.9rem 0.9rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--lift), 0 18px 40px -24px rgb(60 40 20 / 0.35); pointer-events: none; opacity: 0; translate: 0 4px; transition: opacity 0.18s ease, translate 0.18s ease; }
+.deep-peek.shown { opacity: 1; translate: 0 0; }
+.deep-peek img { display: block; width: 100%; height: auto; max-height: 10rem; object-fit: contain; margin: 0 0 0.6rem; border-radius: 6px; background: var(--bg); }
+.deep-peek p { margin: 0; }
+.deep-peek-when { font-size: 0.75rem; color: var(--faint); }
+.deep-peek-title { margin-top: 0.1rem !important; font-family: var(--serif); font-size: 1.1rem; color: var(--text); }
+.deep-peek-hook { margin-top: 0.3rem !important; font-size: 0.85rem; line-height: 1.45; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .deep-peek { transition: none; translate: none; } }
+@media print { .deep-peek { display: none; } }
 
 /* Uses (uses.js): a small ink sketch of each thing draws at the end of its row as you point at it; the change count */
 .uses .inspo-item { position: relative; padding-right: 2.4rem; }

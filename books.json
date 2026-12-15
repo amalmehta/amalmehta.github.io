@@ -1,11 +1,5 @@
 {
-  "reading": [
-    {
-      "title": "Children of Time",
-      "author": "Adrian Tchaikovsky",
-      "note": "It’s hard sci-fi about how a non-human intelligence evolves, and it’s pure enjoyment that still makes you think."
-    }
-  ],
+  "reading": [],
   "read": [
     {
       "title": "Ender’s Game",
@@ -26,21 +20,6 @@
   ],
   "want": [
     {
-      "title": "The Art of Doing Science and Engineering",
-      "author": "Richard Hamming",
-      "why": "Choosing problems that matter, and building judgment over a career. First on my list."
-    },
-    {
-      "title": "The Brain from Inside Out",
-      "author": "György Buzsáki",
-      "why": "Buzsáki’s case against the outside-in view of perception."
-    },
-    {
-      "title": "Surfing Uncertainty",
-      "author": "Andy Clark",
-      "why": "Prediction, action and embodiment, close to the questions I work on."
-    },
-    {
       "title": "The Three-Body Problem",
       "author": "Liu Cixin",
       "why": "Hard sci-fi about first contact, told across decades."
@@ -49,6 +28,36 @@
       "title": "Dune",
       "author": "Frank Herbert",
       "why": "Frank Herbert’s desert epic about power, ecology and prophecy."
+    }
+  ],
+  "saved_for_later": [
+    {
+      "title": "Children of Time",
+      "author": "Adrian Tchaikovsky",
+      "note": "It’s hard sci-fi about how a non-human intelligence evolves, and it’s pure enjoyment that still makes you think.",
+      "was": "reading",
+      "saved": "2026-12-14"
+    },
+    {
+      "title": "The Art of Doing Science and Engineering",
+      "author": "Richard Hamming",
+      "why": "Choosing problems that matter, and building judgment over a career. First on my list.",
+      "was": "want",
+      "saved": "2026-12-14"
+    },
+    {
+      "title": "The Brain from Inside Out",
+      "author": "György Buzsáki",
+      "why": "Buzsáki’s case against the outside-in view of perception.",
+      "was": "want",
+      "saved": "2026-12-14"
+    },
+    {
+      "title": "Surfing Uncertainty",
+      "author": "Andy Clark",
+      "why": "Prediction, action and embodiment, close to the questions I work on.",
+      "was": "want",
+      "saved": "2026-12-14"
     }
   ]
 }

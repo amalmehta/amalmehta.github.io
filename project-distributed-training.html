@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://amalmehta.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Distributed Training · Amal Mehta</title>
+  <meta name="theme-color" content="#f8f3ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="description" content="One PyTorch training loop, split four ways (single, DDP, FSDP and pipeline); every distributed run matches the single process’s loss within 4.8×10⁻⁷ at every step.">
+  <link rel="canonical" href="https://amalmehta.com/project-distributed-training.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Amal Mehta">
+  <meta property="og:url" content="https://amalmehta.com/project-distributed-training.html">
+  <meta property="og:title" content="Distributed Training · Amal Mehta">
+  <meta property="og:description" content="One PyTorch training loop, split four ways (single, DDP, FSDP and pipeline); every distributed run matches the single process’s loss within 4.8×10⁻⁷ at every step.">
+  <meta property="og:image" content="https://amalmehta.com/images/og-project-distributed-training.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Distributed Training: the deep dive, from the question to what didn’t work">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="Distributed Training: the deep dive, from the question to what didn’t work">
+  <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="paper.js"></script>
+  <script src="visits.js" defer></script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="email.js" defer></script>
+  <script src="updated.js" defer></script>
+  <script src="localtime.js" defer></script>
+  <script src="nav.js" defer></script>
+  <script src="case.js" defer></script>
+  <script src="spine.js" defer></script>
+  <script src="countup.js" defer></script>
+  <script src="rerun.js" defer></script>
+  <script src="nextcase.js" defer></script>
+  <script src="zoom.js" defer></script>
+  <script src="anchors.js" defer></script>
+  <script src="steps.js" defer></script>
+  <script src="related.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#top">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap nav">
+      <span class="nav-brand"><a class="nav-name" href="index.html">Amal Mehta</a><a class="nav-status" href="changes.html" title="What changed lately">Evolving site · <time datetime="2026-12">Dec 2026</time></a></span>
+      <div class="nav-links">
+        <a href="index.html">Profile</a>
+        <a href="index.html#featured" aria-current="true">Projects</a>
+        <a href="interests.html">Interests</a>
+        <a href="writings.html">Writings</a>
+        <a href="resume/amal-mehta-resume.pdf" type="application/pdf">Resume <span class="file">PDF</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Built by tools/make-case-studies.py; edit the content there, not here. -->
+  <main id="top" class="wrap page case">
+    <header class="page-head">
+      <p class="card-when">2026 · 0.82M-parameter transformer, one laptop CPU</p>
+      <p class="case-updated">Updated <time datetime="2026-12">December 2026</time></p>
+      <h1>Distributed Training</h1>
+      <p class="case-hook" data-ink="4.8×10⁻⁷">One PyTorch training loop, split four ways (single, DDP, FSDP and pipeline); every distributed run matches the single process’s loss within 4.8×10⁻⁷ at every step.</p>
+      <p class="links"><a href="https://amalmehta.com/DistributedTraining/">Live demo: watch each strategy split the work →</a> <a href="https://github.com/amalmehta/DistributedTraining">Code on GitHub →</a></p>
+    </header>
+
+    <section class="case-part">
+      <h2 class="section-title">The question</h2>
+      <p>Large models are trained by splitting the work across processes: full copies of the model on slices of the batch (DDP), shards of every layer (FSDP), or consecutive stages of layers (pipeline). Each split changes what every process stores and sends, and each is a place for bugs that quietly change the model being trained.</p>
+      <p>The question is whether one training loop can switch between all four with a single flag and still train exactly the same model.</p>
+    </section>
+
+    <section class="case-part">
+      <h2 class="section-title">Setup</h2>
+      <p>A small transformer, 817,984 parameters (4 blocks, width 128, 4 heads), trained for 150 AdamW steps on sequences of 64 tokens, 32 per step, with the same seed and data in every run. The strategy is one flag, <code>--strategy</code> single, ddp, fsdp or pipeline, launched with torchrun on 1, 2 or 4 processes.</p>
+      <p>Every run is compared step by step with the single process. Checkpoints hold the whole model and Adam state under plain layer names, so a run saved under one strategy can resume under another. Mixed precision (bf16) runs inside autocast, with fp32 weights, gradients and Adam state.</p>
+    </section>
+
+    <section class="case-part">
+      <h2 class="section-title">How it works</h2>
+      <ol class="flow">
+        <li>Same batch and seed on every process</li>
+        <li>Split it: single, DDP, FSDP or pipeline</li>
+        <li>Forward and backward on each process</li>
+        <li>All-reduce, all-gather or pass activations</li>
+        <li>Step AdamW, log loss and memory</li>
+        <li>Compare every step with the single run</li>
+      </ol>
+    </section>
+
+    <section class="case-part">
+      <h2 class="section-title">Results</h2>
+      <div class="stats">
+        <div class="stat"><strong>4.8×10⁻⁷</strong><span>largest loss gap from the single run, at any step</span></div>
+        <div class="stat"><strong>25%</strong><span>memory per process with FSDP across 4</span></div>
+        <div class="stat"><strong>1.72×</strong><span>DDP ×4 throughput on one laptop CPU</span></div>
+        <div class="stat"><strong>7</strong><span>fp32 runs, plus a resume and 4 bf16 runs</span></div>
+      </div>
+      <p>All six distributed runs, DDP, FSDP and pipeline on 2 and 4 processes, reproduce the single process’s loss at every one of 150 steps within 4.8×10⁻⁷, and all end at 2.45 nats (2.36 is the best possible, 4.16 random guessing). A run trained under DDP on 4 processes for 75 steps, saved, then finished under FSDP on 2 stays within the same gap.</p>
+      <p>What changes is the cost. With 4 processes, FSDP holds 3.3 MB per process against 13.1 MB for a full copy, 25%, but sends about 1.5 times as much per step as DDP (7.4 MB against 4.9 MB). Pipeline holds 3.4 MB per process. In bf16, the four strategies stay within 4.3×10⁻⁴ of the bf16 single run over 40 steps.</p>
+      <figure class="case-figure">
+        <picture><source type="image/avif" srcset="images/case/distributed-training.avif"><source type="image/webp" srcset="images/case/distributed-training.webp"><img src="images/case/distributed-training.webp" alt="From the project site: the training loss of all seven runs on one curve, the memory each process holds, and the data each sends per step" loading="lazy" width="1040" height="875"></picture>
+        <figcaption>From the project site: the training loss of all seven runs on one curve, the memory each process holds, and the data each sends per step.</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-part rerun">
+      <h2 class="section-title">Rerun it</h2>
+      <pre><code>git clone https://github.com/amalmehta/DistributedTraining &amp;&amp; cd DistributedTraining
+uv venv -p 3.11 .venv &amp;&amp; uv pip install -p .venv/bin/python torch &quot;numpy&lt;2&quot; pytest
+.venv/bin/torchrun --nproc-per-node 4 -m disttrain.train --strategy fsdp
+.venv/bin/python -m pytest</code></pre>
+      <p class="rerun-note">Trains the transformer under FSDP on 4 processes, then the tests launch real torchrun jobs and check that DDP, FSDP and pipeline reproduce the single-process loss at every step, about five minutes on a laptop. <code>scripts/benchmark.py</code> reruns every run on this page in about 10 minutes. From <a href="https://github.com/amalmehta/DistributedTraining/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.</p>
+    </section>
+
+    <section class="case-part">
+      <h2 class="section-title">What didn’t work</h2>
+      <p>Only CPU has been run, with the Gloo backend; the GPU (NCCL), multi-node and fp16 paths follow the standard PyTorch pattern but are untested. On one laptop every process shares the same cores, so throughput shows overhead, not scaling: DDP on 4 processes was fastest, at 1.72× the single run, while FSDP and pipeline were slower than one process.</p>
+      <p>bf16 isn’t bit-exact across strategies, since its rounding depends on how the work is split, and this CPU emulates it, so it runs slower than fp32. The pipeline uses the GPipe schedule only, with stages balanced by block count; there’s no tensor parallelism and no combined strategies.</p>
+    </section>
+
+    <section class="case-part">
+      <h2 class="section-title">What’s next</h2>
+      <p>Run the GPU (NCCL) and multi-node paths, which are written but untested here.</p>
+    </section>
+
+    <section class="case-part" id="built-on">
+      <h2 class="section-title">Built on</h2>
+      <ol class="refs">
+        <li>Li, S., et al. <a href="https://arxiv.org/abs/2006.15704">PyTorch Distributed: Experiences on Accelerating Data Parallel Training</a>. VLDB, 2020.</li>
+        <li>Rajbhandari, S., et al. <a href="https://arxiv.org/abs/1910.02054">ZeRO: Memory Optimizations Toward Training Trillion Parameter Models</a>. SC, 2020.</li>
+        <li>Zhao, Y., et al. <a href="https://arxiv.org/abs/2304.11277">PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel</a>. VLDB, 2023.</li>
+        <li>Huang, Y., et al. <a href="https://arxiv.org/abs/1811.06965">GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism</a>. NeurIPS, 2019.</li>
+        <li>Micikevicius, P., et al. <a href="https://arxiv.org/abs/1710.03740">Mixed Precision Training</a>. ICLR, 2018.</li>
+      </ol>
+    </section>
+
+    <nav class="case-nav" aria-label="Other projects">
+      <a href="project-robot-soccer.html">← Robot Soccer</a>
+      <a href="index.html#distributed-training">Back to the profile</a>
+      <a href="project-rewarding.html">Rewarding What You Can’t Verify →</a>
+    </nav>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Amal Mehta · <a href="https://reachouts.me/?u=amal">Get in touch</a> · <a class="email" href="https://reachouts.me/?u=amal" data-u="amal.mehta" data-d="gmail.com">amal.mehta [at] gmail.com</a> · <a rel="me" href="https://www.linkedin.com/in/amal-mehta-264413a9/">LinkedIn</a> · <a rel="me" href="https://github.com/amalmehta">GitHub</a> · <a href="thinking.html">Things I’m thinking about</a> · <a href="photos.html">Travel</a> · <a href="interests.html">Interests</a> · <a href="writings.html">Writings</a> · <a href="values.html">What I try to live by</a> · <a href="feed.xml">RSS</a></p>
+    <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div><div><dt>Drawings</dt><dd>tools/draw-places.py</dd></div><div><dt>Tested</dt><dd>on every push</dd></div></dl><!-- Saved for later, the sign-off before the credits: <p class="signoff">Thanks for stopping by.</p> -->
+    <!-- Saved for later, once beside the sign-off: <span class="secrets">There are eight secrets here.</span> -->
+    <!-- Saved for later, the footer notes: <p class="footer-note">No trackers, no cookies.</p> <p class="footer-note">Plain HTML and CSS, tested on every push. <a href="https://github.com/amalmehta/PortfolioWebsite">Source on GitHub</a>.</p> -->
+  </footer>
+</body>
+</html>

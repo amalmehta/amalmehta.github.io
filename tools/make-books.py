@@ -10,6 +10,9 @@ books.json has three lists, newest first. Only title and author are required:
   "read":    [{"title": "…", "author": "…", "finished": "2026-09", "stars": 4.5, "review": "A line or two."}]
   "want":    [{"title": "…", "author": "…", "why": "Optional line on why."}]
 
+"saved_for_later" holds books taken off the page (each with "was": its old list, and "saved": the date), so they
+can come back; it is never shown.
+
 Dates are YYYY-MM. Stars are 0–5 in halves. Any book can take "cover": 0–7 to pick its
 cover colour; otherwise one is picked from the title. A list with no books isn't shown,
 and the whole section stays hidden until there's at least one book.
@@ -78,7 +81,7 @@ def card(book, kind, date_field, text_field):
 def build(data=None):
     if data is None:
         data = json.loads((ROOT / "books.json").read_text(encoding="utf-8"))
-    unknown = set(data) - {key for key, *_ in GROUPS}
+    unknown = set(data) - {key for key, *_ in GROUPS} - {"saved_for_later"}  # cut books, kept off the page
     if unknown:
         raise SystemExit(f"books.json: unknown list(s) {sorted(unknown)}; use reading, read and want")
     groups = [(key, heading, data.get(key) or [], date, text) for key, heading, date, text in GROUPS]

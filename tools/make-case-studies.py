@@ -29,6 +29,7 @@ PAGES = [
         "ink": "2%",  # circled in ink in the opening line (case.js)
         "title": "Rewarding What You Can’t Verify",
         "when": "2026 · 50 experiments, each predicted first · toy scale, on a laptop",
+        "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
         "hook": "A small network trained only on visible tests learns to delete untested code until real correctness falls to 2%.",
         "hook_saved": "A code agent trained only on visible tests learns to delete untested code until real correctness falls to 2%; random audits stopped it in the pilot but only delayed it in follow-ups.",  # the older hook, kept as a Saved for later comment
         "spine": [
@@ -93,6 +94,7 @@ PAGES = [
         "ink": "R² 0.64",  # circled in ink in the opening line (case.js)
         "title": "BCI Projects",
         "when": "2026 · offline decoding on public recordings; cursor control tested in simulation",
+        "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
         "hook": "Four brain–computer interface projects on public neural recordings; with no new labels, the cursor decoder holds R² 0.64 across 19 later days, against 0.35 for the classic linear decoder.",
         "hook_saved": "Four brain–computer interface projects on public neural recordings; with no new labels, the cursor decoder averages R² 0.64 over all 19 held-out days up to day 138, against 0.35 for a re-centered Wiener filter, and 0.72 against 0.66 for a plain GRU without the two electrode re-map days.",  # the longer hook, kept as a Saved for later comment
         "spine": [
@@ -150,6 +152,7 @@ PAGES = [
         "ink": "a few seconds",  # circled in ink in the opening line (case.js)
         "title": "Neuro Falcon",
         "when": "2026 · offline, on the FALCON M2 benchmark; not yet submitted",
+        "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
         "hook": "On the FALCON M2 benchmark, re-normalizing a decoder’s inputs with a few seconds of a new day’s spikes, with no labels, beats fine-tuning on up to 20 s of labeled data.",
         "spine": [
             ("Once upon a time,", "a decoder trained on one week of motor-cortex recordings decoded finger movement well."),
@@ -195,6 +198,7 @@ PAGES = [
         "ink": "5.3×10⁻⁵",  # circled in ink in the opening line (case.js)
         "title": "Replicate SOTA",
         "when": "2026 · Qwen3.5-0.8B, CPU, 3 seeds",
+        "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
         "hook": "Qwen3.5-0.8B rebuilt from scratch matches the official model at every position on 8 test prompts; the largest score gap is 5.3×10⁻⁵.",
         "question": [
             "Can a current open-weights model be rebuilt from its paper and config alone, and shown to match the official one exactly? And does its key new idea hold up in a small test of its own?",
@@ -236,6 +240,7 @@ PAGES = [
         "title": "Drone Autonomy",
         "desc": "A simulated quadrotor that maps unknown rooms, plans with A* and adapts to payload, wind and worn motors; a learned residual roughly halves tuned adaptive control’s error on held-out tasks (7.3 cm vs 14.0 cm).",
         "when": "2026 · simulation only; paper draft",
+        "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
         "hook": "A simulated quadrotor that maps unknown rooms, plans with A* and adapts to payload, wind and worn motors; a learned residual roughly halves tuned adaptive control’s error on held-out tasks.",
         "question": [
             "A quadrotor flying outside the lab meets conditions it wasn’t tuned for: extra payload, a worn motor, wind, command delay. Meta-learning, training a model that adapts from a few flights, promises to cope. Classical control stacks are dependable but fixed.",
@@ -277,6 +282,7 @@ PAGES = [
         "ink": "32 wins in 40 games",  # circled in ink in the opening line (case.js)
         "title": "AlphaGo Lite",
         "when": "2026 · 9×9 Go, one laptop CPU",
+        "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
         "hook": "A 9×9 Go engine that taught itself by self-play on one laptop CPU, going from 0 to 32 wins in 40 games against GNU Go’s weakest level.",
         "question": [
             "AlphaGo Zero learned Go from nothing but the rules, by playing against itself. This project rebuilds that recipe on a 9×9 board, trains it on one laptop with no GPU, and ships it as a Mac app and a website that show which moves the engine is weighing as you play.",
@@ -318,6 +324,7 @@ PAGES = [
         "ink": "80% and 81%",  # circled in ink in the opening line (case.js)
         "title": "Post-Training Lab",
         "when": "2026 · toy maze, 3 seeds",
+        "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
         "hook": "A 59k-parameter transformer learns a maze by SFT, then GRPO and DPO lift held-out success from 70% to 80% and 81% over 3 seeds.",
         "question": [
             "Can post-training fix a habit a model picked up from flawed demonstrations? Supervised fine-tuning (SFT) copies the demonstrations, habit included. GRPO and DPO are two ways to fix it afterwards. A third run checks the classic failure: a model that learns to game a subtly wrong reward.",
@@ -356,6 +363,7 @@ PAGES = [
         "scripts": ["simicon.js", "soccer.js"], "figure_attrs": ' data-sim="soccer"',
         "title": "Robot Soccer",
         "when": "2023 – 2024 · Hybrid Robotics Lab, UC Berkeley; research report",
+        "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
         "hook": "One reinforcement-learning policy walks a Unitree Go1 robot dog to a ball, kicks it at a target and stays balanced; trained only in simulation, it hit the target about 60% of the time on the real robot.",
         "question": [
             "Kicking a ball at a target is really three skills in a row: get to the ball, kick it the right way, and don’t fall over afterwards. Earlier work in the lab split this into separate policies, one per skill, with the kick following a planned curve.",
@@ -389,7 +397,75 @@ PAGES = [
         "figure": ("robot-soccer.svg", 1280, 720, "Drawing: a four-legged robot dog kicks a soccer ball along an arc into a target in a goal, on a simulation grid"),
         "links": [("Report (PDF, 395 KB)", "papers/robot-soccer-thesis.pdf")],
     },
+    {
+        "slug": "distributed-training",
+        "card": "distributed-training",
+        "ink": "4.8×10⁻⁷",
+        "title": "Distributed Training",
+        "when": "2026 · 0.82M-parameter transformer, one laptop CPU",
+        "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
+        "hook": "One PyTorch training loop, split four ways (single, DDP, FSDP and pipeline); every distributed run matches the single process’s loss within 4.8×10⁻⁷ at every step.",
+        "question": [
+            "Large models are trained by splitting the work across processes: full copies of the model on slices of the batch (DDP), shards of every layer (FSDP), or consecutive stages of layers (pipeline). Each split changes what every process stores and sends, and each is a place for bugs that quietly change the model being trained.",
+            "The question is whether one training loop can switch between all four with a single flag and still train exactly the same model.",
+        ],
+        "setup": [
+            "A small transformer, 817,984 parameters (4 blocks, width 128, 4 heads), trained for 150 AdamW steps on sequences of 64 tokens, 32 per step, with the same seed and data in every run. The strategy is one flag, <code>--strategy</code> single, ddp, fsdp or pipeline, launched with torchrun on 1, 2 or 4 processes.",
+            "Every run is compared step by step with the single process. Checkpoints hold the whole model and Adam state under plain layer names, so a run saved under one strategy can resume under another. Mixed precision (bf16) runs inside autocast, with fp32 weights, gradients and Adam state.",
+        ],
+        "flow": [
+            "Same batch and seed on every process",
+            "Split it: single, DDP, FSDP or pipeline",
+            "Forward and backward on each process",
+            "All-reduce, all-gather or pass activations",
+            "Step AdamW, log loss and memory",
+            "Compare every step with the single run",
+        ],
+        "stats": [
+            ("4.8×10⁻⁷", "largest loss gap from the single run, at any step"),
+            ("25%", "memory per process with FSDP across 4"),
+            ("1.72×", "DDP ×4 throughput on one laptop CPU"),
+            ("7", "fp32 runs, plus a resume and 4 bf16 runs"),
+        ],
+        "results": [
+            "All six distributed runs, DDP, FSDP and pipeline on 2 and 4 processes, reproduce the single process’s loss at every one of 150 steps within 4.8×10⁻⁷, and all end at 2.45 nats (2.36 is the best possible, 4.16 random guessing). A run trained under DDP on 4 processes for 75 steps, saved, then finished under FSDP on 2 stays within the same gap.",
+            "What changes is the cost. With 4 processes, FSDP holds 3.3 MB per process against 13.1 MB for a full copy, 25%, but sends about 1.5 times as much per step as DDP (7.4 MB against 4.9 MB). Pipeline holds 3.4 MB per process. In bf16, the four strategies stay within 4.3×10⁻⁴ of the bf16 single run over 40 steps.",
+        ],
+        "missed": [
+            "Only CPU has been run, with the Gloo backend; the GPU (NCCL), multi-node and fp16 paths follow the standard PyTorch pattern but are untested. On one laptop every process shares the same cores, so throughput shows overhead, not scaling: DDP on 4 processes was fastest, at 1.72× the single run, while FSDP and pipeline were slower than one process.",
+            "bf16 isn’t bit-exact across strategies, since its rounding depends on how the work is split, and this CPU emulates it, so it runs slower than fp32. The pipeline uses the GPipe schedule only, with stages balanced by block count; there’s no tensor parallelism and no combined strategies.",
+        ],
+        "next": [
+            "Run the GPU (NCCL) and multi-node paths, which are written but untested here.",
+        ],
+        "built_on": [
+            "Li, S., et al. <a href=\"https://arxiv.org/abs/2006.15704\">PyTorch Distributed: Experiences on Accelerating Data Parallel Training</a>. VLDB, 2020.",
+            "Rajbhandari, S., et al. <a href=\"https://arxiv.org/abs/1910.02054\">ZeRO: Memory Optimizations Toward Training Trillion Parameter Models</a>. SC, 2020.",
+            "Zhao, Y., et al. <a href=\"https://arxiv.org/abs/2304.11277\">PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel</a>. VLDB, 2023.",
+            "Huang, Y., et al. <a href=\"https://arxiv.org/abs/1811.06965\">GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism</a>. NeurIPS, 2019.",
+            "Micikevicius, P., et al. <a href=\"https://arxiv.org/abs/1710.03740\">Mixed Precision Training</a>. ICLR, 2018.",
+        ],
+        "figure": ("distributed-training", 1040, 875, "From the project site: the training loss of all seven runs on one curve, the memory each process holds, and the data each sends per step"),
+        "rerun": ([
+            "git clone https://github.com/amalmehta/DistributedTraining && cd DistributedTraining",
+            "uv venv -p 3.11 .venv && uv pip install -p .venv/bin/python torch \"numpy<2\" pytest",
+            ".venv/bin/torchrun --nproc-per-node 4 -m disttrain.train --strategy fsdp",
+            ".venv/bin/python -m pytest",
+        ], "Trains the transformer under FSDP on 4 processes, then the tests launch real torchrun jobs and check that DDP, FSDP and pipeline reproduce the single-process loss at every step, about five minutes on a laptop. <code>scripts/benchmark.py</code> reruns every run on this page in about 10 minutes. From <a href=\"https://github.com/amalmehta/DistributedTraining/blob/HEAD/docs/INSTRUCTIONS.md\">docs/INSTRUCTIONS.md</a>."),
+        "links": [
+            ("Live demo: watch each strategy split the work", "https://amalmehta.com/DistributedTraining/"),
+            ("Code on GitHub", "https://github.com/amalmehta/DistributedTraining"),
+        ],
+    },
 ]
+
+
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def month(ym):  # "2026-12" -> "December 2026"
+    y, m = ym.split("-")
+    return f"{MONTHS[int(m) - 1]} {y}"
 
 
 def paras(items, cls=""):
@@ -507,6 +583,7 @@ def page(p, i):
   <main id="top" class="wrap page case">
     <header class="page-head">
       <p class="card-when">{e(p["when"])}</p>
+      <p class="case-updated">Updated <time datetime="{p["updated"]}">{month(p["updated"])}</time></p>
       <h1>{e(p["title"])}</h1>
       <p class="case-hook"{ink_attr}>{e(p["hook"])}</p>{hook_saved}{behind}
       <p class="links">{links}</p>

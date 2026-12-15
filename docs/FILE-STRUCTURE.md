@@ -18,6 +18,8 @@ feed.xml                      RSS feed of Things I'm thinking about (built by to
 search.json                   What the site search (search.js, ⌘K or /) looks through: every public page and its sections, projects, papers, math, books and notes (built by tools/make-search.py; the tests check it's current)
 later.js                      Profile: loads the scripts for sections further down only as they near the screen
 next-piece.js                 Writings pieces: a "Next piece" link below the piece, read from the Writings list
+deep-peek.js                  Profile: pointing at a "Deep dive →" link shows a card with that deep dive's title, opening line and figure
+fold.js                       Profile, phones: More projects and Apps start folded behind a "Show the N …" button
 sitemap.xml                   Every public page for search engines, with the date each last changed (built by tools/make-sitemap.py; noindex pages stay out; the tests check the list)
 favicon.svg                   Browser-tab icon (AM monogram)
 styles.css                    Layout, typography, light and dark colours, @font-face rules
