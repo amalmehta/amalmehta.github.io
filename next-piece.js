@@ -16,6 +16,7 @@
   const next = items[(at + 1) % items.length];
   const p = document.createElement("p");
   p.className = "next-piece";
+  p.dataset.prev = items[(at - 1 + items.length) % items.length].getAttribute("href");  // for ← in keys.js
   const a = document.createElement("a");
   a.href = next.getAttribute("href");
   a.textContent = `Next piece: ${next.textContent.trim()} →`;

@@ -559,6 +559,7 @@ def page(p, i):
   <script src="countup.js" defer></script>
   <script src="rerun.js" defer></script>
   <script src="nextcase.js" defer></script>
+  <script src="keys.js" defer></script>
   <script src="zoom.js" defer></script>
   <script src="anchors.js" defer></script>
   <script src="steps.js" defer></script>

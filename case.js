@@ -1,5 +1,7 @@
 // Case studies: a thin warm line along the bottom of the header fills as you read the page, and each part's
 // title lights up once the reading line reaches it, so you can see how far through you are.
+// Reaching the end (after scrolling) is noted in this browser (localStorage "read-case:<page>"), so the profile can
+// tick that deep dive's link (deep-peek.js).
 // Added only with JavaScript; without it the page reads the same, every title in full ink.
 (() => {
   const main = document.querySelector("main.case");
@@ -19,7 +21,12 @@
     bar.style.setProperty("--read", read.toFixed(4));
     const line = innerHeight * 0.55;  // the reading line, a little above the middle of the screen
     for (const t of titles) t.classList.toggle("reached", read >= 0.999 || t.getBoundingClientRect().top < line);
+    if (read >= 0.97 && scrollY > 200 && !noted) {
+      noted = true;
+      try { localStorage.setItem(`read-case:${location.pathname.split("/").pop()}`, "1"); } catch (e) { /* private mode: no tick */ }
+    }
   };
+  let noted = false;
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", queue);

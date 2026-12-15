@@ -2420,3 +2420,14 @@ html.theme-switching::view-transition-old(root), html.theme-switching::view-tran
 .joy-sketch img { -webkit-mask: linear-gradient(120deg, #000 42%, transparent 58%) 100% 0 / 300% 100% no-repeat; mask: linear-gradient(120deg, #000 42%, transparent 58%) 100% 0 / 300% 100% no-repeat; filter: grayscale(1) sepia(0.25) contrast(0.6) brightness(1.12); opacity: 0.7; }
 .joy-sketch.joy-drawn img { -webkit-mask-position: 0 0; mask-position: 0 0; transition: -webkit-mask-position 1.3s ease-in-out, mask-position 1.3s ease-in-out; }
 .joy-sketch.joy-coloured img { filter: none; opacity: 1; transition: -webkit-mask-position 1.3s ease-in-out, mask-position 1.3s ease-in-out, filter 1.6s ease-out, opacity 1.2s ease-out; }
+
+/* Every page (ago.js): point at a date and how long ago it was shows above it */
+time.has-ago { position: relative; cursor: default; }
+time.has-ago::after { content: attr(data-ago); position: absolute; left: 50%; bottom: calc(100% + 0.35rem); translate: -50% 0.2rem; padding: 0.25rem 0.5rem; border-radius: 6px; background: var(--text); color: var(--bg); font: 500 0.72rem/1.2 var(--sans); font-style: normal; letter-spacing: 0; text-transform: none; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, translate 0.2s ease; z-index: 30; }
+@media (hover: hover) { time.has-ago:hover::after { opacity: 1; translate: -50% 0; transition-delay: 0.25s; } }
+time.has-ago.ago-shown::after { opacity: 1; translate: -50% 0; }
+@media print { time.has-ago::after { display: none; } }
+
+/* Every page (underline.js): a text link's underline draws in from the left as you point at it */
+a.draw-line { background: linear-gradient(currentColor, currentColor) left calc(100% - 0.15em) / 0 1px no-repeat; transition: background-size 0.3s ease; }
+a.draw-line:hover { text-decoration: none; background-size: 100% 1px; }
