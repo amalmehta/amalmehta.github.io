@@ -1359,3 +1359,24 @@ class ScriptSyntaxTest(unittest.TestCase):
             with self.subTest(script=js.name):
                 r = subprocess.run([node, "--check", str(js)], capture_output=True, text=True)
                 self.assertEqual(r.returncode, 0, r.stderr.strip().splitlines()[-1:] or r.stderr)
+
+
+class ThemeTest(unittest.TestCase):
+    # The light and dark switch (theme.js) works by data-theme on <html>: every prefers-color-scheme block in
+    # styles.css must hold back when the other theme is picked, and be followed by a copy for when its own is.
+    def test_every_color_scheme_block_follows_the_switch(self):
+        css = (ROOT / "styles.css").read_text(encoding="utf-8")
+        blocks = list(re.finditer(r"@media \(prefers-color-scheme: (dark|light)\)\s*\{", css))
+        self.assertTrue(blocks)
+        for m in blocks:
+            mode, other = m.group(1), {"dark": "light", "light": "dark"}[m.group(1)]
+            depth, j = 1, m.end()
+            while depth:
+                depth += (css[j] == "{") - (css[j] == "}"); j += 1
+            body, after = css[m.end():j - 1], css[j:j + 200].lstrip()
+            with self.subTest(block=body.strip()[:60]):
+                rules = re.findall(r"([^{}]+)\{", body)
+                for sel in (s.strip() for r in rules for s in r.split(",")):
+                    self.assertIn(f':not([data-theme="{other}"])', sel, f"{sel} ignores a picked {other} theme")
+                self.assertRegex(after, rf'^(:root:where\(|html:where\(|:where\(:root)\[data-theme="{mode}"\]',
+                                 f"no [data-theme={mode}] copy after this block")

@@ -30,7 +30,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:where(:not([data-theme="light"])) {
     --bg: #161412;
     --surface: #1e1b18;
     --text: #ece6dc;
@@ -46,6 +46,21 @@
     --page-line: #2a2724;
   }
 }
+:root:where([data-theme="dark"]) {
+    --bg: #161412;
+    --surface: #1e1b18;
+    --text: #ece6dc;
+    --muted: #aca294;
+    --faint: #8d8b85;
+    --line: #2f2a25;
+    --accent: #8db6dd;
+    --accent-soft: #1f2a35;
+    --warm: #d9a07f;
+    --warm-soft: #2b2320;
+    --been: #8cc79a;
+    --page: #3a3631;
+    --page-line: #2a2724;
+  }
 
 * { box-sizing: border-box; }
 
@@ -208,7 +223,8 @@ h3 { font-family: var(--serif); font-weight: 600; font-size: 1.55rem; line-heigh
 .shot .try-badge { position: absolute; top: 0.7rem; right: 0.7rem; }  /* the card's own links carry it for keyboards and screen readers */
 .try-badge:hover { text-decoration: none; background: var(--warm); }
 .try-badge.inline { vertical-align: 0.2em; margin-left: 0.4rem; font-size: 0.68rem; padding: 0.32rem 0.6rem; }
-@media (prefers-color-scheme: dark) { .try-badge { color: #1b1410; background: var(--warm); } .try-badge:hover { background: color-mix(in srgb, var(--warm) 85%, #fff); } }
+@media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) .try-badge { color: #1b1410; background: var(--warm); } :where(:root:not([data-theme="light"])) .try-badge:hover { background: color-mix(in srgb, var(--warm) 85%, #fff); } }
+:where(:root[data-theme="dark"]) .try-badge { color: #1b1410; background: var(--warm); } :where(:root[data-theme="dark"]) .try-badge:hover { background: color-mix(in srgb, var(--warm) 85%, #fff); }
 .shot:has(.shot-link) img { cursor: pointer; }
 /* More projects: one compact line each, two columns on wide screens, no pictures. */
 .minis { list-style: none; padding: 0; margin: 0; display: grid; column-gap: 2rem; }
@@ -239,7 +255,8 @@ h3 { font-family: var(--serif); font-weight: 600; font-size: 1.55rem; line-heigh
 .download { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.42rem 0.95rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem; color: #fff; background: var(--accent); transition: background-color 0.2s; }
 .download::before { content: "↓"; font-weight: 700; }
 .download:hover { text-decoration: none; background: color-mix(in srgb, var(--accent) 85%, #000); }
-@media (prefers-color-scheme: dark) { .download { color: #0f1a24; } .download:hover { background: color-mix(in srgb, var(--accent) 85%, #fff); } }
+@media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) .download { color: #0f1a24; } :where(:root:not([data-theme="light"])) .download:hover { background: color-mix(in srgb, var(--accent) 85%, #fff); } }
+:where(:root[data-theme="dark"]) .download { color: #0f1a24; } :where(:root[data-theme="dark"]) .download:hover { background: color-mix(in srgb, var(--accent) 85%, #fff); }
 .app .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; }
 .app .app-note { margin-top: 0.45rem; font-size: 0.8rem; color: var(--faint); }
 .apps-note { margin: 0.9rem 0 0; font-size: 0.8rem; color: var(--faint); }
@@ -511,7 +528,8 @@ picture { display: contents; }
 .sea-in { stop-color: color-mix(in srgb, var(--accent) 9%, var(--surface)); } .sea-out { stop-color: color-mix(in srgb, var(--accent) 24%, var(--surface)); }
 .map-grid { fill: none; stroke: color-mix(in srgb, var(--accent) 22%, var(--surface)); stroke-width: 0.8; }
 .map-land { fill: color-mix(in srgb, var(--text) 13%, var(--surface)); stroke: var(--surface); stroke-width: 0.7; }
-@media (prefers-color-scheme: dark) { .map-land { fill: color-mix(in srgb, var(--text) 22%, var(--surface)); } .sea-in { stop-color: color-mix(in srgb, var(--accent) 6%, var(--bg)); } .sea-out { stop-color: color-mix(in srgb, var(--accent) 16%, var(--bg)); } }
+@media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) .map-land { fill: color-mix(in srgb, var(--text) 22%, var(--surface)); } :where(:root:not([data-theme="light"])) .sea-in { stop-color: color-mix(in srgb, var(--accent) 6%, var(--bg)); } :where(:root:not([data-theme="light"])) .sea-out { stop-color: color-mix(in srgb, var(--accent) 16%, var(--bg)); } }
+:where(:root[data-theme="dark"]) .map-land { fill: color-mix(in srgb, var(--text) 22%, var(--surface)); } :where(:root[data-theme="dark"]) .sea-in { stop-color: color-mix(in srgb, var(--accent) 6%, var(--bg)); } :where(:root[data-theme="dark"]) .sea-out { stop-color: color-mix(in srgb, var(--accent) 16%, var(--bg)); }
 path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); stroke: color-mix(in srgb, var(--been) 70%, var(--surface)); }
 .pin-expedition { --pin: var(--text); }  /* ink, so the serious ones stand apart */
 .pin-going { --pin: var(--warm); }
@@ -891,11 +909,15 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 }
 /* Dark mode: bright drawings and screenshots are dimmed a touch so they don't glare, and brighten on hover. */
 @media (prefers-color-scheme: dark) {
-  .shot img, .photo img { filter: brightness(0.86); transition: filter 0.2s; }
-  .project:hover .shot img, .role:hover .shot img, .photo:hover img { filter: none; }
-  .portrait { filter: brightness(0.88); transition: filter 0.2s; }
-  .portrait:hover { filter: none; }
+  :where(:root:not([data-theme="light"])) .shot img, :where(:root:not([data-theme="light"])) .photo img { filter: brightness(0.86); transition: filter 0.2s; }
+  :where(:root:not([data-theme="light"])) .project:hover .shot img, :where(:root:not([data-theme="light"])) .role:hover .shot img, :where(:root:not([data-theme="light"])) .photo:hover img { filter: none; }
+  :where(:root:not([data-theme="light"])) .portrait { filter: brightness(0.88); transition: filter 0.2s; }
+  :where(:root:not([data-theme="light"])) .portrait:hover { filter: none; }
 }
+:where(:root[data-theme="dark"]) .shot img, :where(:root[data-theme="dark"]) .photo img { filter: brightness(0.86); transition: filter 0.2s; }
+  :where(:root[data-theme="dark"]) .project:hover .shot img, :where(:root[data-theme="dark"]) .role:hover .shot img, :where(:root[data-theme="dark"]) .photo:hover img { filter: none; }
+  :where(:root[data-theme="dark"]) .portrait { filter: brightness(0.88); transition: filter 0.2s; }
+  :where(:root[data-theme="dark"]) .portrait:hover { filter: none; }
 
 /* Print: a few tidy pages instead of a long screen layout. Hide the chrome and the
    pictures, use print-sized type, keep dates beside each entry, and don't split an
@@ -988,7 +1010,8 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .links a.buy, .links a.download, .try-badge { background-image: none; }
 .links a.download { background-color: var(--accent); }  /* the underline rule above would clear it */
 .links a.download:hover { background-color: color-mix(in srgb, var(--accent) 85%, #000); }
-@media (prefers-color-scheme: dark) { .links a.download:hover { background-color: color-mix(in srgb, var(--accent) 85%, #fff); } }
+@media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) .links a.download:hover { background-color: color-mix(in srgb, var(--accent) 85%, #fff); } }
+:where(:root[data-theme="dark"]) .links a.download:hover { background-color: color-mix(in srgb, var(--accent) 85%, #fff); }
 @media (prefers-reduced-motion: reduce) { .links a, .page-link a, .nav-links a { transition: none; } }
 
 /* Featured cards: a soft blue-to-terracotta glow around the image on hover */
@@ -1148,12 +1171,17 @@ body { hanging-punctuation: first last; }
 .tile:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--accent) 55%, transparent); }
 .tile:nth-child(even):hover { border-color: color-mix(in srgb, var(--warm) 45%, var(--line)); box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--warm) 55%, transparent); }
 @media (prefers-color-scheme: dark) {
-  .tile { border-color: #34342f; }
-  .tile h3 { color: #f1efe9; }
-  .tile p { color: #bcbab3; }
-  .tile-icon { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
-  .tile:nth-child(even) .tile-icon { background: color-mix(in srgb, var(--warm) 24%, var(--surface)); }
+  :where(:root:not([data-theme="light"])) .tile { border-color: #34342f; }
+  :where(:root:not([data-theme="light"])) .tile h3 { color: #f1efe9; }
+  :where(:root:not([data-theme="light"])) .tile p { color: #bcbab3; }
+  :where(:root:not([data-theme="light"])) .tile-icon { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
+  :where(:root:not([data-theme="light"])) .tile:nth-child(even) .tile-icon { background: color-mix(in srgb, var(--warm) 24%, var(--surface)); }
 }
+:where(:root[data-theme="dark"]) .tile { border-color: #34342f; }
+  :where(:root[data-theme="dark"]) .tile h3 { color: #f1efe9; }
+  :where(:root[data-theme="dark"]) .tile p { color: #bcbab3; }
+  :where(:root[data-theme="dark"]) .tile-icon { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
+  :where(:root[data-theme="dark"]) .tile:nth-child(even) .tile-icon { background: color-mix(in srgb, var(--warm) 24%, var(--surface)); }
 /* …and the quote closes after the belief, in the same warm serif */
 #beliefs-current .inspo-item strong::after { content: "”"; font-family: var(--serif); font-style: normal; font-size: 2em; line-height: 0; vertical-align: -0.38em; margin-left: 0.08em; color: var(--warm); opacity: 0.85; }
 /* A line that links somewhere (or opens an easter egg): it reads as text, with only a faint underline that warms on hover */
@@ -1243,7 +1271,8 @@ html:has(#grateful-for), body:has(#grateful-for) { overflow-x: clip; }  /* 100vw
 /* Dusk falls as you scroll toward it: haven.js sets --dusk (0 to 1) and the page's own background warms
    toward sunset, so the cream page, the sunset band and the night sky are one sky with no edge. */
 body:has(#grateful-for) { --dusk-tint: #f0cfb2; --page-bg: color-mix(in oklab, var(--bg), var(--dusk-tint) calc(var(--dusk, 0) * 70%)); background-color: var(--page-bg); }
-@media (prefers-color-scheme: dark) { body:has(#grateful-for) { --dusk-tint: #2a2b55; } }
+@media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) body:has(#grateful-for) { --dusk-tint: #2a2b55; } }
+:where(:root[data-theme="dark"]) body:has(#grateful-for) { --dusk-tint: #2a2b55; }
 #grateful-for { margin: 4rem calc(50% - 50vw) 0; position: relative; overflow: hidden; padding: 16rem max(16px, calc(50vw - 340px)) 15rem; color-scheme: dark; background: #2d3570 url("images/inspiration/grateful-garden.svg") no-repeat center bottom / cover; }
 /* Saved for later, before the page and the dusk became one sky: #grateful-for { margin: 4rem calc(50% - 50vw) 3rem; position: relative; padding: 9rem max(16px, calc(50vw - 340px)) 15rem; color-scheme: dark; background: #2d3570 url("images/inspiration/grateful-garden.svg") no-repeat center bottom / cover; } */
 /* The page runs into the sky through a sunset band instead of meeting it at a hard edge */
@@ -1545,7 +1574,8 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 .seg-fill { fill: #13a594; opacity: 0; }
 .played .seg-outline { stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s cubic-bezier(0.45, 0, 0.3, 1) 0.2s; }
 .played .seg-fill { opacity: 0.22; transition: opacity 0.6s ease 1.7s; }
-@media (prefers-color-scheme: dark) { .seg-tissue { fill: #c98ea6; } .seg-streak { stroke: #b87c95; } }
+@media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) .seg-tissue { fill: #c98ea6; } :where(:root:not([data-theme="light"])) .seg-streak { stroke: #b87c95; } }
+:where(:root[data-theme="dark"]) .seg-tissue { fill: #c98ea6; } :where(:root[data-theme="dark"]) .seg-streak { stroke: #b87c95; }
 .plan-room { fill: color-mix(in srgb, var(--surface) 70%, transparent); stroke: var(--line); stroke-width: 1.2; }
 .plan-wall { stroke: var(--muted); stroke-width: 3; stroke-linecap: round; }
 .plan-route { fill: none; stroke: var(--warm); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0.8; }
@@ -1580,7 +1610,8 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 @keyframes fx-rise { 0% { opacity: 0; translate: 0 0; } 15% { opacity: 0.9; } 100% { opacity: 0; translate: var(--dx) -150px; } }
 @keyframes fx-fall { 0% { opacity: 0; translate: 0 0; } 10% { opacity: 0.95; } 85% { opacity: 0.9; } 100% { opacity: 0; translate: var(--dx) 170px; } }
 @keyframes fx-flash { 0% { opacity: 0; } 12% { opacity: 0.85; } 100% { opacity: 0; } }
-@media (prefers-color-scheme: dark) { .fx.flash { background: #f6efe2; } }
+@media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) .fx.flash { background: #f6efe2; } }
+:where(:root[data-theme="dark"]) .fx.flash { background: #f6efe2; }
 
 /* Profile (signature.js): a pen flourish signs itself under the name, after the opening drawing */
 .hero h1.signed::after { display: none; }
@@ -2108,8 +2139,9 @@ body { line-height: 1.8; }
 
 /* Evening paper (nav.js): after sunset by the visitor's clock, the paper warms and dims a shade, like lamplight */
 @media (prefers-color-scheme: light) {
-  html[data-evening] { --bg: #f3e9d8; --surface: #fbf3e4; --line: #e3d6c0; --page: #ebe1cf; --faint: #64615b; }  /* --faint darkened to keep 4.5:1 on the warmer paper */
+  html:where(:not([data-theme="dark"]))[data-evening] { --bg: #f3e9d8; --surface: #fbf3e4; --line: #e3d6c0; --page: #ebe1cf; --faint: #64615b; }  /* --faint darkened to keep 4.5:1 on the warmer paper */
 }
+html:where([data-theme="light"])[data-evening] { --bg: #f3e9d8; --surface: #fbf3e4; --line: #e3d6c0; --page: #ebe1cf; --faint: #64615b; }  /* --faint darkened to keep 4.5:1 on the warmer paper */
 html.paper-live body { transition: background-color 4s ease; }  /* only a page left open across sunset fades */
 
 /* Header (nav.js): the latest change, shown while you point at "updated …" */
@@ -2133,12 +2165,15 @@ html.paper-live body { transition: background-color 4s ease; }  /* only a page l
 .project:hover .shot, .featured .project:hover .shot { box-shadow: 0 2px 4px rgb(60 40 20 / 0.06), 0 14px 28px -14px rgb(60 40 20 / 0.24); }
 .portrait { filter: drop-shadow(0 8px 14px rgb(60 40 20 / 0.12)); }
 @media (prefers-color-scheme: light) {
-  :root { --muted: #5a524a; }
-  .hero h1, .project-text h3, .role h3 { color: #231f1b; }
+  :root:where(:not([data-theme="dark"])) { --muted: #5a524a; }
+  :where(:root:not([data-theme="dark"])) .hero h1, :where(:root:not([data-theme="dark"])) .project-text h3, :where(:root:not([data-theme="dark"])) .role h3 { color: #231f1b; }
 }
+:root:where([data-theme="light"]) { --muted: #5a524a; }
+  :where(:root[data-theme="light"]) .hero h1, :where(:root[data-theme="light"]) .project-text h3, :where(:root[data-theme="light"]) .role h3 { color: #231f1b; }
 @media (prefers-color-scheme: dark) {
-  :root { --lift: 0 0 0 1px rgb(255 255 255 / 0.04), 0 10px 24px -14px rgb(0 0 0 / 0.6); }
+  :root:where(:not([data-theme="light"])) { --lift: 0 0 0 1px rgb(255 255 255 / 0.04), 0 10px 24px -14px rgb(0 0 0 / 0.6); }
 }
+:root:where([data-theme="dark"]) { --lift: 0 0 0 1px rgb(255 255 255 / 0.04), 0 10px 24px -14px rgb(0 0 0 / 0.6); }
 
 /* Case studies: "Rerun it", the commands from the repo that reproduce the main result */
 .rerun pre { margin: 0.4rem 0 0.8rem; padding: 0.9rem 1.1rem; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; box-shadow: var(--lift); }
@@ -2330,3 +2365,31 @@ polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
 .trip-peek { position: absolute; left: calc(100% + 1.75rem); top: 0.2rem; width: 13rem; height: auto; border-radius: 10px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.12); opacity: 0; translate: -0.6rem 0; pointer-events: none; transition: opacity 0.45s ease, translate 0.45s ease; }
 .trip-entry.peeking .trip-peek { opacity: 1; translate: 0 0; }
 @media (prefers-reduced-motion: reduce) { .trip-peek { transition: none; translate: 0 0; } }
+
+/* Pieces and trip posts (reading.js): "3 min left", counting down at the bottom of the screen while you read */
+.read-left { position: fixed; left: 1.1rem; bottom: 1.1rem; z-index: 20; margin: 0; padding: 0.3rem 0.6rem; border-radius: 999px; background: color-mix(in srgb, var(--surface) 88%, transparent); box-shadow: 0 0 0 1px var(--line); font: 500 0.75rem/1 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; opacity: 0; translate: 0 0.3rem; pointer-events: none; transition: opacity 0.5s ease, translate 0.5s ease; }
+.read-left.shown { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .read-left { transition: none; translate: 0 0; } }
+@media print { .read-left { display: none; } }
+
+/* Pieces and trip posts (line-link.js): "Link to this" under a selected line, copying a link that highlights it */
+.line-link { position: absolute; z-index: 30; translate: -50% 0; padding: 0.3rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--accent); font: 500 0.75rem/1 var(--sans); cursor: pointer; box-shadow: 0 4px 14px rgb(0 0 0 / 0.1); opacity: 0; transition: opacity 0.25s ease; }
+.line-link.shown { opacity: 1; }
+.line-link:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+::target-text { background: color-mix(in srgb, var(--warm) 30%, transparent); color: inherit; }
+@media print { .line-link { display: none; } }
+
+/* Light and dark switch (theme.js): a chosen theme overrides the system's. Every prefers-color-scheme block above
+   holds back when the other theme is chosen, and is followed by a [data-theme] copy for when its own is chosen */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+.nav-theme { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.6rem; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--muted); cursor: pointer; }
+.nav-theme:hover { color: var(--text); border-color: color-mix(in srgb, var(--text) 30%, var(--line)); }
+.nav-theme svg { width: 0.95rem; height: 0.95rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
+html.theme-switching::view-transition-old(root), html.theme-switching::view-transition-new(root) { animation-duration: 0.6s; }
+@media print { .nav-theme { display: none; } }
+.footer-theme { display: none; margin: 0.4rem 0 0; }
+.footer-theme button { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); font: 500 0.78rem/1 var(--sans); cursor: pointer; }
+.footer-theme svg { width: 0.9rem; height: 0.9rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 640px) { .nav-theme { display: none; } .footer-theme { display: block; } }

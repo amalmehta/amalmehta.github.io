@@ -39,6 +39,7 @@
                text: c("--text"), serif: c("--serif"), sans: c("--sans") };
     };
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { col = readColors(); });
+    addEventListener("themechange", () => { col = readColors(); });
 
     function reset() { me = meTo = cpu = H / 2; score = [0, 0]; over = false; serve(1); show(); }
     function serve(dir) {

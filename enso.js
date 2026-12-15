@@ -56,4 +56,5 @@
   io.observe(canvas);
   // Dark or light, the ink follows the page
   matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => draw(1));
+  addEventListener("themechange", () => draw(1));
 })();
