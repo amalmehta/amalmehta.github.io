@@ -1,10 +1,16 @@
 // Things I'm thinking about: under each question, how long it's been open ("open 47 days"), counted from the
 // date it was added. The count runs up from zero as the question scrolls into view, with a faint pulse on its
 // dot. Without JS the questions read as before; with reduced motion the count just shows.
+// A question added since your last visit (kept in this browser, localStorage "thinking-seen") says so beside the
+// count, in warm ink; nothing is marked on a first visit. A question shown again after being hidden is new from its
+// data-shown date rather than the date it was first added.
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const DAY = 86400000, today = new Date();
   const lines = [];
+  const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  let seen = null;
+  try { seen = localStorage.getItem("thinking-seen"); localStorage.setItem("thinking-seen", ymd(today)); } catch (e) { /* private mode: nothing marked */ }
   for (const li of document.querySelectorAll("li.thought:not([hidden])")) {
     const time = li.querySelector("time[datetime]"), h = li.querySelector("h2");
     if (!time || !h) continue;
@@ -18,6 +24,14 @@
     const say = n => { text.textContent = days === 0 ? "opened today" : `open ${n} day${n === 1 ? "" : "s"}`; };
     say(days);
     h.after(p);
+    const shown = li.querySelector("[data-shown]")?.dataset.shown || iso;  // on its "Added" line
+    if (seen && shown > seen) {
+      const n = document.createElement("span");
+      n.className = "new-since";
+      n.textContent = "new since your last visit";
+      p.append(n);
+      li.classList.add("is-new");
+    }
     lines.push({ p, days, say });
   }
   if (!lines.length || reduce || !("IntersectionObserver" in window)) return;
