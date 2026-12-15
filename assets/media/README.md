@@ -11,6 +11,7 @@ Narrated videos with controls, on deep dive pages. They load only when played (`
 | File | Page | What it shows |
 |---|---|---|
 | `drone-video.mp4` | Drone Autonomy deep dive | Where meta-learning helps a quadrotor (87 s, 720p, from the paper draft) |
+| `rewarding-video.mp4` | Rewarding What You Can’t Verify deep dive | Check who, not just how much: random against targeted audits (89 s, 720p, from the published results page) |
 
 ## Clips worth recording
 

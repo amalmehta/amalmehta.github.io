@@ -32,6 +32,7 @@ PAGES = [
         "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
         "hook": "A small network trained only on visible tests learns to delete untested code until real correctness falls to 2%.",
         "hook_saved": "A code agent trained only on visible tests learns to delete untested code until real correctness falls to 2%; random audits stopped it in the pilot but only delayed it in follow-ups.",  # the older hook, kept as a Saved for later comment
+        "video": ("rewarding-video", 1280, 720, "In 90 seconds", "A 90-second narrated video with captions: how many episodes to audit, and which ones", "Narrated, with captions."),
         "spine_saved": [  # The story, shown until 2026-12-15; rename back to "spine" to show it again
             ('Once upon a time,', 'code agents were trained on cheap checks: does it build, do the visible tests pass.'),
             ('Every day,', 'my agent was rewarded when the visible tests passed.'),
