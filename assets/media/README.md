@@ -4,6 +4,14 @@ Looping clips for the project cards, once they're recorded. None are here yet: e
 
 To add a clip, follow [docs/INSTRUCTIONS.md](../../docs/INSTRUCTIONS.md#clips): keep it under 2 MB and swap the card's `<img>` for the `<video>` markup there. The tests check every clip is a silent, lazy-loaded loop with a matching poster.
 
+## Deep dive videos
+
+Narrated videos with controls, on deep dive pages. They load only when played (`preload="none"`), with a poster till then.
+
+| File | Page | What it shows |
+|---|---|---|
+| `drone-video.mp4` | Drone Autonomy deep dive | Where meta-learning helps a quadrotor (87 s, 720p, from the paper draft) |
+
 ## Clips worth recording
 
 | File | Card | What it should show |

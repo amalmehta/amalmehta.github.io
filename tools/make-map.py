@@ -22,24 +22,24 @@ PINS = [
     ("expedition", "Climbing Cerro Torre, Argentina", -49.29, -73.10, "place-cerro-torre"),
     # Saved for later, archived 2026-11-18: ("going", "Lassen Volcanic, California", 40.54, -121.56, "place-lassen"),  # Manzanita Lake
     ("going", "Chamonix, France", 45.92, 6.87, "place-chamonix"),
-    ("want", "Lofoten, Norway", 67.93, 13.09, "place-lofoten"),
+    # Saved for later, archived 2026-12-15: ("want", "Lofoten, Norway", 67.93, 13.09, "place-lofoten"),
     ("want", "Patagonia, Chile", -50.94, -73.41, "place-patagonia"),
-    ("want", "Bhutan", 27.49, 89.36, "place-bhutan"),
-    ("want", "Samarkand, Uzbekistan", 39.65, 66.96, "place-samarkand"),
-    ("want", "Pamir Highway, Tajikistan", 37.49, 71.55, "place-pamir-highway"),  # Khorog
-    ("want", "Faroe Islands", 62.11, -7.43, "place-faroe-islands"),
-    ("want", "Garibaldi, British Columbia", 49.93, -123.03, "place-garibaldi"),
+    # Saved for later, archived 2026-12-15: ("want", "Bhutan", 27.49, 89.36, "place-bhutan"),
+    # Saved for later, archived 2026-12-15: ("want", "Samarkand, Uzbekistan", 39.65, 66.96, "place-samarkand"),
+    # Saved for later, archived 2026-12-15: ("want", "Pamir Highway, Tajikistan", 37.49, 71.55, "place-pamir-highway"),  # Khorog
+    # Saved for later, archived 2026-12-15: ("want", "Faroe Islands", 62.11, -7.43, "place-faroe-islands"),
+    # Saved for later, archived 2026-12-15: ("want", "Garibaldi, British Columbia", 49.93, -123.03, "place-garibaldi"),
     ("want", "Glacier National Park, Montana", 48.68, -113.60, "place-glacier-national-park"),
-    ("want", "Moorea, French Polynesia", -17.53, -149.83, "place-moorea"),
-    ("want", "Mexico City, Mexico", 19.44, -99.14, "place-mexico-city"),
-    ("want", "Azores (São Miguel), Portugal", 37.86, -25.78, "place-azores"),
-    ("want", "Swimming with humpback whales, Tonga", -18.65, -173.98, "place-tonga"),  # Vava'u
+    # Saved for later, archived 2026-12-15: ("want", "Moorea, French Polynesia", -17.53, -149.83, "place-moorea"),
+    # Saved for later, archived 2026-12-15: ("want", "Mexico City, Mexico", 19.44, -99.14, "place-mexico-city"),
+    # Saved for later, archived 2026-12-15: ("want", "Azores (São Miguel), Portugal", 37.86, -25.78, "place-azores"),
+    # Saved for later, archived 2026-12-15: ("want", "Swimming with humpback whales, Tonga", -18.65, -173.98, "place-tonga"),  # Vava'u
     ("want", "Dublin, Ireland", 53.35, -6.26, "place-dublin"),
     ("want", "Edinburgh, Scotland", 55.95, -3.19, "place-edinburgh"),
     ("want", "Taipei, Taiwan", 25.03, 121.56, "place-taipei"),
     ("want", "Acatenango, Guatemala", 14.50, -90.88, "place-acatenango"),  # the summit camp facing Fuego
-    ("want", "Volcán Chimborazo, Ecuador", -1.47, -78.82, "place-chimborazo"),  # the Whymper refuge side
-    ("want", "Kathmandu, Nepal", 27.72, 85.36, "place-kathmandu"),  # Boudhanath Stupa
+    # Saved for later, archived 2026-12-15: ("want", "Volcán Chimborazo, Ecuador", -1.47, -78.82, "place-chimborazo"),  # the Whymper refuge side
+    # Saved for later, archived 2026-12-15: ("want", "Kathmandu, Nepal", 27.72, 85.36, "place-kathmandu"),  # Boudhanath Stupa
     ("been", "London", 51.51, -0.13, None),
     ("been", "Rome", 41.90, 12.50, None),
     ("been", "Florence", 43.77, 11.26, "place-florence"),

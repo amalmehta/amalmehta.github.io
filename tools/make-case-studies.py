@@ -270,6 +270,7 @@ PAGES = [
             "Lee, T., Leok, M., McClamroch, N. H. <a href=\"https://arxiv.org/abs/1003.2005\">Control of Complex Maneuvers for a Quadrotor UAV using Geometric Methods on SE(3)</a>. arXiv, 2010.",
             "O’Connell, M., et al. <a href=\"https://doi.org/10.1126/scirobotics.abm6597\">Neural-Fly enables rapid learning for agile flight in strong winds</a>. <i>Science Robotics</i>, 2022.",
         ],
+        "video": ("drone-video", 1280, 720, "In 90 seconds", "A 90-second narrated video with captions: where meta-learning helps a quadrotor's flight stack", "Narrated, with captions."),
         "figure": ("drone", 1200, 441, "Two recorded flights: the map built from depth, the final A* plan and the track flown"),
         "rerun": (['git clone https://github.com/amalmehta/DroneAutonomy && cd DroneAutonomy', 'uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -e ".[test]"', '.venv/bin/drone-autonomy sweep --problems tracking_residual tracking_gains --seeds 0 1 --workers 12', '.venv/bin/drone-autonomy bench --problems tracking_residual tracking_gains navigation --seeds 0 1', '.venv/bin/drone-autonomy figures'],
                   'CPU only. Trains each method, benchmarks it on held-out tasks and writes results/summary.json and the figures. From <a href="https://github.com/amalmehta/DroneAutonomy/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.'),
@@ -582,6 +583,13 @@ def page(p, i):
         beats = "\n".join(f"        <li><strong>{e(a)}</strong> {e(b)}</li>" for a, b in p["spine"])
         spine = ('\n    <section class="case-part story-spine" aria-labelledby="story-title">\n      <h2 class="section-title" id="story-title">The story</h2>\n'
                  '      <ol class="spine">\n' + beats + '\n      </ol>\n' + board + '    </section>\n')
+    video = ""
+    if p.get("video"):  # a narrated explainer: nothing downloads until it's played (preload="none"), with its poster shown till then
+        vn, vw, vh, vtitle, vlabel, vcap = p["video"]
+        video = ('\n    <section class="case-part" id="video">\n      <h2 class="section-title">' + e(vtitle) + '</h2>\n'
+                 '      <figure class="case-figure case-video">\n'
+                 f'        <video controls playsinline preload="none" poster="images/case/{vn}-poster.jpg" width="{vw}" height="{vh}" aria-label="{e(vlabel)}"><source src="assets/media/{vn}.mp4" type="video/mp4"></video>\n'
+                 f'        <figcaption>{vcap}</figcaption>\n      </figure>\n    </section>\n')
     built_on = ""
     if p.get("built_on"):  # the papers the project rests on, for deep dives without a Related work section
         built_on = ('\n    <section class="case-part" id="built-on">\n      <h2 class="section-title">Built on</h2>\n      <ol class="refs">\n'
@@ -664,7 +672,7 @@ def page(p, i):
       <p class="case-hook"{ink_attr}>{e(p["hook"])}</p>{hook_saved}{behind}
       <p class="links">{links}</p>
     </header>
-{spine}
+{video}{spine}
     <section class="case-part">
       <h2 class="section-title">The question</h2>
 {paras(p["question"])}
