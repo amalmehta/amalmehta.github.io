@@ -2498,3 +2498,7 @@ a.out:hover::after { max-width: 1em; margin-left: 0.12em; opacity: 0.8; translat
 #someday .inspo.risen::after { transform: scaleX(1); }
 #someday .inspo.risen .inspo-item { opacity: 1; translate: 0 0; transition-delay: 0.7s; }
 #someday .inspo.risen .inspo-item + .inspo-item { transition-delay: 1.3s; }
+
+/* Reduce motion, for everything: whatever moves (on load, on scroll, on hover, or added later) jumps to where it ends.
+   Each effect also has its own rule; this one catches any that are missed. Canvas worlds and games start only on a click and have Pause. */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; } }

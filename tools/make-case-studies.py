@@ -6,7 +6,7 @@ numbers, the key figure, related work (optional; raw HTML, with references), wha
 own repo (results files, paper, write-up); change it there first, then here.
 Run from the repo root after editing: python3 tools/make-case-studies.py
 """
-import html, pathlib
+import html, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://amalmehta.com/"
@@ -457,6 +457,60 @@ PAGES = [
             ("Code on GitHub", "https://github.com/amalmehta/DistributedTraining"),
         ],
     },
+    {
+        "slug": "path-finder",
+        "card": "path-finder",
+        "ink": "24 of 24",
+        "title": "Path Finder",
+        "when": "2026 · Node, plain JavaScript and a Mac app",
+        "updated": "2026-12",
+        "hook": "A trip planner that starts from your taste in music, film and books rather than a map; on three fixed briefs its plans passed 24 of 24 checks.",
+        "question": [
+            "Trip planners start from a map and a date and give everyone much the same week. The things that make a trip right for one person, what they listen to, watch and read, why they want to go now and what would ruin it, are rarely asked.",
+            "The question is whether a planner can start from taste instead, and write plans that could only be for that one person, with facts that hold up.",
+        ],
+        "setup": [
+            "A short survey about music, film, books and what you like to do becomes a travel profile (pace, solitude, physicality, novelty and more) that shows which answer implied what. It drives an endless feed of places, each argued from something you said. Before planning, it interviews you, motive first, for up to two rounds.",
+            "Every model call returns JSON that must fit a fixed schema, and the schema’s field order makes the plan say the one thing it has to get right, and the generic trip it won’t write, before any day is written. A second, separate read then rewrites up to four blocks that could be in anyone’s trip. Entry rules, permits, closures and prices are checked on the web and kept with their sources, and each plan adds what it learned about you to the next.",
+            "The server is plain Node with no framework and a plain JavaScript page, run locally or inside an Electron Mac app, for one person on one machine.",
+        ],
+        "flow": [
+            "Taste survey becomes a travel profile",
+            "A feed of places, each argued from your answers",
+            "Interview: why now, and what would ruin it",
+            "The plan says what it must get right, then writes the days",
+            "A second read rewrites what could be anyone’s",
+            "Laid onto real dates: weather, daylight, your calendar",
+        ],
+        "stats": [
+            ("24 of 24", "eval checks passed on three fixed briefs"),
+            ("$0.75", "one live trip, taste to schedule, in about 6 minutes"),
+            ("3", "model tiers: one plans, one interviews, one places pins"),
+            ("46", "test files, none calling the live API"),
+        ],
+        "results": [
+            "The eval plans three fixed trips, a Faroes week on a shoestring, Kyoto in November and an open brief (it chose Kerala), and checks what a script can judge: the place and length asked for, every day filled, basecamps on the map and where the place is, the budget, facts checked with sources, and what it assumed. On 26 October 2026 each plan passed all 8 checks, 24 of 24, in 200 to 248 seconds a plan and $1.88 in all.",
+            "One live trip from taste to schedule passed every step for $0.75 in about six minutes, with the itinerary taking 3.7 minutes and $0.45. Splitting calls by job made that run about 40% faster and 25% cheaper than the same run on the largest model alone. On the Mac app’s own store, 13 plans and 47 pins, every tab opens within a frame or two, the map in 57 to 66 ms and a plan in 59 to 72 ms.",
+        ],
+        "missed": [
+            "Live runs are by hand: the end-to-end check and the eval aren’t in CI, so the real model’s answers are only checked when someone runs them, and the eval’s checks of plan quality, generic against specific, haven’t been run live yet. The tests run against a mocked API.",
+            "Offline mode is deliberately thin, tag-matching over 30 built-in places, and the interview stops at two rounds, so anything left unsaid becomes an assumption listed at the top of the plan. Map regions are coordinate boxes, so pins near borders can be coloured wrongly.",
+        ],
+        "next": [
+            "Run the eval’s plan-quality checks against the live model.",
+        ],
+        "figure": ("path-finder", 1200, 706, "The Feed screen: a Hokkaido card with its taste tags, best months, length and budget, and Plan this trip, Pinned and Not for me buttons, in offline mode with sample taste data"),
+        "rerun": ([
+            "git clone https://github.com/amalmehta/path-finder && cd path-finder",
+            "npm install",
+            "npm run demo",
+            "npm test",
+        ], "Opens a made-up traveller with two plans on port 4500 with no API key, so nothing is spent, then runs every test file, each in its own process, against a mocked API. <code>node scripts/eval.mjs</code> reruns the three briefs above with a key. From the <a href=\"https://github.com/amalmehta/path-finder#readme\">README</a>."),
+        "links": [
+            ("How it was built, with diagrams", "https://github.com/amalmehta/path-finder/blob/HEAD/docs/HOW-IT-WAS-BUILT.md"),
+            ("Code on GitHub", "https://github.com/amalmehta/path-finder"),
+        ],
+    },
 ]
 
 
@@ -471,6 +525,24 @@ def month(ym):  # "2026-12" -> "December 2026"
 def paras(items, cls=""):
     c = f' class="{cls}"' if cls else ""
     return "\n".join(p if p.lstrip().startswith("<figure") else f"      <p{c}>{p}</p>" for p in items)  # a figure goes in as is
+
+
+def ld(p, url):  # what search engines read: the article, who wrote it, when it last changed, and the code it is about
+    code = next((u for _, u in p["links"] if re.fullmatch(r"https://github\.com/[^/]+/[^/]+/?", u)), None)
+    data = {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": f"{p['title']}: a deep dive",
+        "description": re.sub(r"<[^>]+>", "", p.get("desc", p["hook"])),
+        "url": url,
+        "image": f"{SITE}images/og-project-{p['slug']}.png",
+        "inLanguage": "en",
+        "dateModified": p["updated"],
+        "author": {"@type": "Person", "name": "Amal Mehta", "url": SITE},
+    }
+    if code:
+        data["about"] = {"@type": "SoftwareSourceCode", "name": p["title"], "codeRepository": code}
+    return json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
 
 def page(p, i):
@@ -545,6 +617,9 @@ def page(p, i):
   <meta property="og:image:alt" content="{e(p["title"])}: the deep dive, from the question to what didn’t work">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image:alt" content="{e(p["title"])}: the deep dive, from the question to what didn’t work">
+  <script type="application/ld+json">
+{ld(p, url)}
+  </script>
   <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="paper.js"></script>

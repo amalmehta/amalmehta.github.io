@@ -78,6 +78,11 @@
       html = setMeta(html, "name", "twitter:image:alt", DEFAULT_ALT);
     }
     html = html.replace('<a href="writings.html" aria-current="page">', '<a href="writings.html" aria-current="true">');
+    html = html.replace(/  <script type="application\/ld\+json">[\s\S]*?<\/script>\n/g, "");  // what search engines read: built fresh each time
+    const image = html.includes(`<meta property="og:image" content="${own}">`) ? own : `${SITE}images/og-default.png`;
+    const data = { "@context": "https://schema.org", "@type": "BlogPosting", headline: curl(post.title), description: about, url, image, inLanguage: "en",
+      datePublished: post.posted, dateModified: post.updated || post.posted, author: { "@type": "Person", name: "Amal Mehta", url: SITE } };
+    html = html.replace("</head>", `  <script type="application/ld+json">\n${JSON.stringify(data, null, 2).replace(/<\//g, "<\\/")}\n  </script>\n</head>`);
     return html.replace(/<main id="top" class="wrap page">[\s\S]*?<\/main>/, main(post));
   }
 
