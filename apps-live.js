@@ -150,3 +150,19 @@
   };
   const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
 })();
+
+// Apps you can use: pressing "Download for Mac" makes that app's icon hop twice, like an app opening in the Mac
+// Dock. The download goes ahead as usual. With reduced motion the icon stays still.
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (const a of document.querySelectorAll("#apps .download")) {
+    const icon = a.closest(".app")?.querySelector(".app-icon");
+    if (!icon) continue;
+    a.addEventListener("click", () => {
+      icon.classList.remove("hop");
+      void icon.offsetWidth;  // restart if pressed again
+      icon.classList.add("hop");
+    });
+    icon.addEventListener("animationend", () => icon.classList.remove("hop"));
+  }
+})();

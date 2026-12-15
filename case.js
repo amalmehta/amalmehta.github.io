@@ -1,5 +1,7 @@
 // Case studies: a thin warm line along the bottom of the header fills as you read the page, and each part's
 // title lights up once the reading line reaches it, so you can see how far through you are.
+// The browser tab's title follows the part you're reading ("Results · Drone Autonomy · Amal Mehta"), and goes back
+// to the page's own title above the first part.
 // Reaching the end (after scrolling) is noted in this browser (localStorage "read-case:<page>"), so the profile can
 // tick that deep dive's link (deep-peek.js).
 // Added only with JavaScript; without it the page reads the same, every title in full ink.
@@ -20,13 +22,22 @@
     const read = end > 0 ? Math.min(Math.max(scrollY / end, 0), 1) : 1;
     bar.style.setProperty("--read", read.toFixed(4));
     const line = innerHeight * 0.55;  // the reading line, a little above the middle of the screen
-    for (const t of titles) t.classList.toggle("reached", read >= 0.999 || t.getBoundingClientRect().top < line);
+    let part = null;
+    for (const t of titles) {
+      const reached = read >= 0.999 || t.getBoundingClientRect().top < line;
+      t.classList.toggle("reached", reached);
+      if (reached) part = t;
+    }
+    const name = part && [...part.childNodes].filter(n => !(n.nodeType === 1 && n.matches("a, button, svg"))).map(n => n.textContent).join("").trim();  // without the "#" link
+    const title = name && scrollY > 80 ? `${name} · ${baseTitle}` : baseTitle;
+    if (document.title !== title) document.title = title;
     if (read >= 0.97 && scrollY > 200 && !noted) {
       noted = true;
       try { localStorage.setItem(`read-case:${location.pathname.split("/").pop()}`, "1"); } catch (e) { /* private mode: no tick */ }
     }
   };
   let noted = false;
+  const baseTitle = document.title;
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", queue);
