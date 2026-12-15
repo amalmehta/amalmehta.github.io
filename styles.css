@@ -24,6 +24,7 @@
   --been: #4f8a5b;
   --page: #efe9dd;  /* book page edges */
   --page-line: #ddd5c4;
+  --redline: #c8372d;  /* Redline mode (redline.js) */
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color-scheme: light dark;
@@ -44,6 +45,7 @@
     --been: #8cc79a;
     --page: #3a3631;
     --page-line: #2a2724;
+    --redline: #ff7a6b;
   }
 }
 :root:where([data-theme="dark"]) {
@@ -60,6 +62,7 @@
     --been: #8cc79a;
     --page: #3a3631;
     --page-line: #2a2724;
+    --redline: #ff7a6b;
   }
 
 * { box-sizing: border-box; }
@@ -1052,7 +1055,7 @@ h1, h2, h3 { text-wrap: balance; }  /* not the intro: its secret button would le
 p, li, figcaption { text-wrap: pretty; }
 body { hanging-punctuation: first last; }
 .when, .card-when, .events time, .skills-updated { font-variant-numeric: tabular-nums lining-nums; }
-:focus-visible { box-shadow: 0 0 0 5px var(--accent-soft); }
+:where(html:not(.ink-focus)) :focus-visible { box-shadow: 0 0 0 5px var(--accent-soft); }  /* with JS, craft.js draws an ink loop instead */
 /* Each page's title gets the intro's soft wash */
 .page-head { position: relative; }
 .page-head::before { content: ""; position: absolute; inset: -4.5rem 0 -1.5rem; z-index: -1; pointer-events: none;
@@ -2512,3 +2515,123 @@ a.out:hover::after { max-width: 1em; margin-left: 0.12em; opacity: 0.8; translat
 /* Writings list (writings.js): a piece posted since your last visit */
 .writing .when .new-since { color: var(--warm); }
 .writing .when .new-since::before { content: "·"; margin: 0 0.45rem; color: var(--faint); }
+
+/* ---- For people who look closely (craft.js, redline.js, morph.js) ---- */
+
+/* Morphing page moves (morph.js): a card's title, year line and opening line carry across into the deep dive's
+   (or piece's) heading. The new page's heading carries the names; the old page names the card that was clicked. */
+main.case .page-head h1, :root:has(article.writing.piece) .page-head h1 { view-transition-name: m-title; }
+main.case .page-head .card-when { view-transition-name: m-when; }
+main.case .case-hook { view-transition-name: m-hook; }
+::view-transition-group(m-title), ::view-transition-group(m-when), ::view-transition-group(m-hook) { animation-duration: 0.62s; animation-timing-function: cubic-bezier(0.22, 0.8, 0.24, 1); }
+::view-transition-old(m-title), ::view-transition-new(m-title), ::view-transition-old(m-when), ::view-transition-new(m-when), ::view-transition-old(m-hook), ::view-transition-new(m-hook) { height: 100%; object-fit: none; object-position: left top; }
+::view-transition-old(m-title), ::view-transition-old(m-when), ::view-transition-old(m-hook) { animation: m-out 0.3s ease-out both; }
+::view-transition-new(m-title), ::view-transition-new(m-when), ::view-transition-new(m-hook) { animation: m-in 0.5s ease-in 0.08s both; }
+@keyframes m-out { to { opacity: 0; } }
+@keyframes m-in { from { opacity: 0; } }
+
+/* Ink focus rings (craft.js): the plain outline gives way to a loop drawn round the focused thing */
+html.ink-focus :focus-visible { outline-color: transparent !important; }
+html.ink-focus .search input:focus-visible, html.ink-focus input:focus-visible, html.ink-focus textarea:focus-visible, html.ink-focus select:focus-visible { outline-color: var(--accent) !important; }
+.focus-ink { position: fixed; left: 0; top: 0; z-index: 2147483000; overflow: visible; pointer-events: none; opacity: 0; transition: opacity 0.15s ease; }
+.focus-ink.on { opacity: 1; }
+.focus-ink path { fill: none; stroke: var(--accent); stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--len) var(--len); stroke-dashoffset: var(--len); }
+.focus-ink.drawn path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.34s cubic-bezier(0.5, 0.1, 0.25, 1); }
+@media (prefers-reduced-motion: reduce) { .focus-ink path, .focus-ink.drawn path { stroke-dashoffset: 0; transition: none; } }
+@media print { .focus-ink { display: none; } }
+
+/* Lamplight (craft.js): after sunset, a warm pool of light follows the mouse, with the paper's grain inside it */
+.lamp { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0; transition: opacity 0.9s ease;
+  background: radial-gradient(circle 30rem at var(--lx) var(--ly), rgb(255 250 235 / 0) 0%, rgb(255 244 225 / 0) 30%, rgb(150 110 70 / 0.13) 100%);
+  mix-blend-mode: multiply; }
+.lamp::after { content: ""; position: absolute; inset: 0; background: url("images/ink/grain.svg"); opacity: 0.35;
+  -webkit-mask: radial-gradient(circle 17rem at var(--lx) var(--ly), #000, transparent 75%); mask: radial-gradient(circle 17rem at var(--lx) var(--ly), #000, transparent 75%); }
+.lamp.on { opacity: 1; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .lamp { background: radial-gradient(circle 24rem at var(--lx) var(--ly), rgb(255 190 120 / 0.11), rgb(255 170 100 / 0.04) 45%, transparent 72%); mix-blend-mode: screen; }
+  :root:where(:not([data-theme="light"])) .lamp::after { opacity: 0.22; mix-blend-mode: overlay; }
+}
+:root:where([data-theme="dark"]) .lamp { background: radial-gradient(circle 24rem at var(--lx) var(--ly), rgb(255 190 120 / 0.11), rgb(255 170 100 / 0.04) 45%, transparent 72%); mix-blend-mode: screen; }
+:root:where([data-theme="dark"]) .lamp::after { opacity: 0.22; mix-blend-mode: overlay; }
+html.redline .lamp { display: none; }
+@media print { .lamp { display: none; } }
+
+/* Shortcuts (craft.js): ? opens the list; g waits for a letter */
+.keys-sheet { width: min(34rem, calc(100vw - 2rem)); max-height: calc(100vh - 4rem); margin: 10vh auto auto; padding: 1.3rem 1.5rem 1.4rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); box-shadow: 0 30px 60px -25px rgb(0 0 0 / 0.5); overflow-y: auto; }
+.keys-sheet::backdrop { background: rgb(10 10 14 / 0.35); backdrop-filter: blur(2px); }
+.keys-sheet[open] { animation: keys-in 0.22s cubic-bezier(0.2, 0.8, 0.3, 1); }
+@keyframes keys-in { from { opacity: 0; transform: translateY(8px) scale(0.985); } }
+.keys-sheet header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 0.4rem; }
+.keys-sheet h2 { margin: 0; font: 500 1.6rem/1.2 var(--serif); outline: none; }
+.keys-close { border: 0; background: none; color: var(--muted); font: 1.5rem/1 var(--sans); cursor: pointer; padding: 0.2rem 0.4rem; }
+.keys-close:hover { color: var(--text); }
+.keys-sheet h3 { margin: 1.1rem 0 0.35rem; font: 600 0.7rem/1.4 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+.keys-sheet ul { list-style: none; margin: 0; padding: 0; columns: 2 13rem; column-gap: 1.6rem; }
+.keys-sheet li { display: flex; align-items: center; gap: 0.7rem; padding: 0.28rem 0; break-inside: avoid; font-size: 0.9rem; line-height: 1.4; }
+.keys-k { display: inline-flex; align-items: center; gap: 0.25rem; min-width: 5.2rem; }
+.keys-then { font-size: 0.7rem; color: var(--faint); }
+.keys-what { color: var(--muted); }
+.keys-sheet kbd, .keys-chip kbd, .colophon kbd { display: inline-block; min-width: 1.55rem; padding: 0.12rem 0.4rem 0.16rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; background: var(--bg); color: var(--text); font: 500 0.78rem/1.2 var(--sans); text-align: center; }
+.keys-chip { position: fixed; left: 1rem; bottom: 1rem; z-index: 95; display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.7rem 0.4rem 0.45rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--muted); font-size: 0.8rem; box-shadow: 0 12px 30px -18px rgb(0 0 0 / 0.45); opacity: 0; transform: translateY(6px); transition: opacity 0.18s ease, transform 0.18s ease; pointer-events: none; }
+.keys-chip.on { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .keys-sheet[open] { animation: none; } .keys-chip { transform: none; } }
+@media print { .keys-chip { display: none; } }
+
+/* Redline (redline.js): the page's own spec, drawn over it in red */
+.rl { position: fixed; inset: 0; z-index: 2147482000; pointer-events: none; display: none; font: 500 11px/1.35 var(--sans); color: var(--redline); }
+html.redline .rl { display: block; }
+.rl-rhythm { position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--rl-line) - 1px), color-mix(in srgb, var(--redline) 16%, transparent) calc(var(--rl-line) - 1px) var(--rl-line)); background-position: 0 var(--rl-shift); }
+.rl-cols { position: absolute; top: 0; bottom: 0; border-inline: 1px dashed color-mix(in srgb, var(--redline) 60%, transparent); background: color-mix(in srgb, var(--redline) 3%, transparent); }
+.rl-cols::before { content: "← " attr(data-w) " →"; position: absolute; left: 0; right: 0; top: 3.9rem; text-align: center; letter-spacing: 0.04em; }
+.rl-box, .rl-pad, .rl-tag, .rl-gap { position: absolute; display: none; }
+.rl.hit .rl-box, .rl.hit .rl-pad, .rl.hit .rl-tag, .rl.hit .rl-gap:not([hidden]) { display: block; }
+.rl-box { outline: 1px solid var(--redline); background: color-mix(in srgb, var(--redline) 6%, transparent); }
+.rl-pad { box-sizing: border-box; border-style: solid; border-color: color-mix(in srgb, var(--redline) 14%, transparent); }
+.rl-gap { width: 0; border-left: 1px solid var(--redline); }
+.rl-gap::before, .rl-gap::after { content: ""; position: absolute; left: -4px; width: 7px; border-top: 1px solid var(--redline); }
+.rl-gap::before { top: 0; } .rl-gap::after { bottom: 0; }
+.rl-gap-n { position: absolute; top: 50%; left: 6px; transform: translateY(-50%); padding: 0 4px; border-radius: 3px; background: var(--redline); color: var(--bg); font-variant-numeric: tabular-nums; }
+.rl-tag { display: none; padding: 5px 8px 6px; border-radius: 6px; background: var(--redline); color: var(--bg); white-space: nowrap; box-shadow: 0 8px 20px -12px rgb(0 0 0 / 0.5); font-variant-numeric: tabular-nums; }
+.rl-tag strong { display: block; font-weight: 600; }
+.rl-tag span { display: block; opacity: 0.92; }
+.rl-badge { position: fixed; right: 1rem; bottom: 1rem; z-index: 2147482001; display: none; align-items: center; gap: 0.5rem; padding: 0.35rem 0.35rem 0.35rem 0.75rem; border-radius: 999px; background: var(--redline); color: var(--bg); font: 500 0.75rem/1.2 var(--sans); font-variant-numeric: tabular-nums; }
+html.redline .rl-badge { display: flex; }
+.rl-close { border: 0; border-radius: 50%; width: 1.5rem; height: 1.5rem; background: color-mix(in srgb, var(--bg) 22%, transparent); color: inherit; font: 1rem/1 var(--sans); cursor: pointer; }
+@media print { .rl, .rl-badge { display: none !important; } }
+
+/* Colophon (colophon.html, colophon.js) */
+.col-part { margin-bottom: 3.6rem; }
+.col-note { max-width: 62ch; color: var(--muted); }
+.col-sub { margin: 2rem 0 0.2rem; font: 600 0.72rem/1.4 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+.specimens { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.2rem; margin: 1rem 0 0.8rem; }
+.specimen { margin: 0; padding: 1.4rem 1.4rem 1.2rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.specimen.serif { font-family: var(--serif); font-weight: 500; }
+.specimen.sans { font-family: var(--sans); font-weight: 500; }
+.spec-big { margin: 0; font-size: clamp(4.5rem, 12vw, 6.5rem); line-height: 1; letter-spacing: -0.02em; color: var(--text); }
+.spec-line { margin: 0.8rem 0 1rem; font-size: 1.15rem; line-height: 1.45; color: var(--text); }
+.specimen figcaption { font: 400 0.85rem/1.5 var(--sans); color: var(--muted); }
+.specimen figcaption strong { margin-right: 0.35rem; font-weight: 600; color: var(--text); }
+.spec-weight { display: flex; align-items: center; gap: 0.8rem; margin: 0 0 0.6rem; font-size: 0.85rem; color: var(--muted); }
+.spec-weight input { flex: 0 1 16rem; accent-color: var(--warm); }
+.spec-weight output { min-width: 2.2rem; font-variant-numeric: tabular-nums; color: var(--text); }
+.swatches { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.4rem 1.2rem; }
+.sw { display: grid; gap: 0.1rem; font-size: 0.85rem; line-height: 1.4; }
+.sw-chip { height: 4.2rem; margin-bottom: 0.45rem; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--text) 12%, transparent); transition: background-color 0.6s ease; }
+.sw code { font: 500 0.82rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text); }
+.sw-what { color: var(--muted); }
+.sw-hex { font-variant-numeric: tabular-nums; color: var(--faint); }
+.sw[data-t="bg"] .sw-chip { background: var(--bg); }
+.sw[data-t="surface"] .sw-chip { background: var(--surface); }
+.sw[data-t="line"] .sw-chip { background: var(--line); }
+.sw[data-t="text"] .sw-chip { background: var(--text); }
+.sw[data-t="muted"] .sw-chip { background: var(--muted); }
+.sw[data-t="faint"] .sw-chip { background: var(--faint); }
+.sw[data-t="accent"] .sw-chip { background: var(--accent); }
+.sw[data-t="warm"] .sw-chip { background: var(--warm); }
+.sw[data-t="been"] .sw-chip { background: var(--been); }
+.sw[data-t="redline"] .sw-chip { background: var(--redline); }
+.touches .inspo-item a { white-space: nowrap; }
+.col-btn { margin-left: 0.3rem; padding: 0.15rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--accent); font: 500 0.8rem/1.4 var(--sans); cursor: pointer; }
+.col-btn:hover { border-color: var(--accent); }
+.col-btn[aria-pressed="true"] { border-color: var(--redline); color: var(--redline); }
+@media (prefers-reduced-motion: reduce) { .sw-chip { transition: none; } }

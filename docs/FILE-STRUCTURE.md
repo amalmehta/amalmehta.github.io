@@ -9,6 +9,8 @@ photos.html                   Travel: places I'm going, places I'd like to go, t
 writings.html                 Writings: the list of pieces, newest first
 writing-<id>.html             One page per piece (built by write/pieces.js)
 uses.html                     Uses: what I work with (machine, code, notes); linked from every footer
+colophon.html                 Colophon: the type, the colours (live, colophon.js), the small moving things and how it's built; linked from every footer after Uses
+colophon.js                   Colophon: the type specimens' weight slider, and each swatch's value and contrast in the theme you're looking at
 lab.html                      The lab: an experiment followed as it runs, with dated updates; noindex and unlinked until the first update
 values.html                   What I try to live by: values, beliefs, how to lead a life, inspiration; linked from the profile footer
 interests.html                Live interests: hobby and curiosity tiles, Books (built from books.json), hidden My art; in every header
@@ -17,6 +19,10 @@ books.json                    Books: reading now, read (stars and reviews) and w
 feed.xml                      RSS feed of Things I'm thinking about (built by tools/make-feed.py)
 search.json                   What the site search (search.js, ⌘K or /) looks through: every public page and its sections, projects, papers, math, books and notes (built by tools/make-search.py; the tests check it's current)
 later.js                      Profile: loads the scripts for sections further down only as they near the screen
+morph.js                      Every page (via nav.js): opening a deep dive or piece from its card carries the card's title, year line and opening line into the new page's heading (cross-document view transitions)
+craft.js                      Every page (via nav.js): ink focus rings, evening lamplight that follows the mouse, and the keyboard shortcuts (? lists them; g then a letter; d; r)
+redline.js                    The redline (r, or the Colophon's button): the page's column, rhythm and each element's type, colour and spacing, drawn over it; fetched by craft.js on first use
+images/ink/grain.svg          The paper grain inside the evening lamplight
 next-piece.js                 Writings pieces: a "Next piece" link below the piece, read from the Writings list
 deep-peek.js                  Profile: pointing at a "Deep dive →" link shows a card with that deep dive's title, opening line and figure
 fold.js                       Profile, phones: More projects and Apps start folded behind a "Show the N …" button

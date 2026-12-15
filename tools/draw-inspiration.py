@@ -1487,6 +1487,135 @@ def neistat():
     return wrap(defs, body)
 
 
+def khanna():
+    """Vikas Khanna, superstar chef, grew up in Amritsar: the Golden Temple's langar at dusk, the temple glowing gold
+    on its pool behind, and in front rows of people seated on the floor with steel plates, big pots steaming, and a
+    sevadar going down the row with a bucket and ladle."""
+    rng = random.Random(1971)
+    defs = ('<linearGradient id="vsky" x1="0" y1="0" x2="0" y2="1">'
+            '<stop offset="0" stop-color="#1c2550"/><stop offset="0.6" stop-color="#7a4f72"/><stop offset="1" stop-color="#eea36a"/></linearGradient>'
+            '<linearGradient id="vpool" x1="0" y1="0" x2="0" y2="1">'
+            '<stop offset="0" stop-color="#2b3460"/><stop offset="1" stop-color="#151a36"/></linearGradient>'
+            '<linearGradient id="vfloor" x1="0" y1="0" x2="0" y2="1">'
+            '<stop offset="0" stop-color="#cdb79a"/><stop offset="1" stop-color="#a88f72"/></linearGradient>'
+            '<radialGradient id="vglow" cx="0.5" cy="0.5" r="0.5">'
+            '<stop offset="0" stop-color="#ffd877" stop-opacity="0.6"/><stop offset="1" stop-color="#ffd877" stop-opacity="0"/></radialGradient>'
+            '<linearGradient id="vgold" x1="0" y1="0" x2="1" y2="0">'
+            '<stop offset="0" stop-color="#b8841f"/><stop offset="0.45" stop-color="#f2cf6b"/><stop offset="1" stop-color="#c38f27"/></linearGradient>')
+    body = [f'<rect width="{W}" height="{H}" fill="url(#vsky)"/>']
+    for _ in range(40):  # first stars
+        body.append(f'<circle cx="{rng.uniform(0, W):.0f}" cy="{rng.uniform(0, 150):.0f}" r="{rng.uniform(0.8, 1.8):.1f}" fill="#fff6dc" opacity="{rng.uniform(0.4, 0.9):.2f}"/>')
+    # The white marble walk round the pool, its arcade lit from inside
+    body.append(f'<rect y="282" width="{W}" height="80" fill="#efe6da"/>')
+    for x in range(10, W, 64):
+        body.append(f'<path d="M{x} 352 V316 a22 22 0 0 1 44 0 V352 Z" fill="#f6c77a" opacity="0.75"/>')
+    body.append(f'<rect y="276" width="{W}" height="10" fill="#fbf6ee"/><rect y="352" width="{W}" height="12" fill="#d8ccbd"/>')
+    # The pool
+    body.append(f'<rect y="364" width="{W}" height="106" fill="url(#vpool)"/>')
+    # The temple on the water, glowing
+    body.append('<circle cx="600" cy="300" r="230" fill="url(#vglow)"/>')
+    def temple(flip):
+        g = []
+        g.append('<rect x="512" y="300" width="176" height="78" fill="url(#vgold)"/>')
+        for i in range(5):
+            x = 526 + i * 32
+            g.append(f'<path d="M{x} 372 V334 a10 12 0 0 1 20 0 V372 Z" fill="#8a5d16"/>')
+        g.append('<rect x="506" y="294" width="188" height="9" fill="#ffe39a"/>')
+        g.append('<rect x="540" y="252" width="120" height="44" fill="url(#vgold)"/>')
+        for i in range(4):
+            x = 552 + i * 26
+            g.append(f'<path d="M{x} 292 V270 a8 9 0 0 1 16 0 V292 Z" fill="#8a5d16"/>')
+        g.append('<rect x="534" y="248" width="132" height="7" fill="#ffe39a"/>')
+        # the dome, an upturned lotus with its finial, and the little domed kiosks at the corners
+        g.append('<path d="M556 248 C552 212 574 186 600 168 C626 186 648 212 644 248 Z" fill="url(#vgold)"/>')
+        g.append('<path d="M600 168 V140" stroke="#f2cf6b" stroke-width="5"/><circle cx="600" cy="138" r="6" fill="#ffe39a"/>')
+        for cx, top in ((520, 294), (680, 294), (548, 248), (652, 248)):
+            g.append(f'<path d="M{cx - 11} {top} C{cx - 12} {top - 16} {cx - 4} {top - 24} {cx} {top - 30} C{cx + 4} {top - 24} {cx + 12} {top - 16} {cx + 11} {top} Z" fill="#e8b84a"/>')
+        out = "".join(g)
+        if flip:  # its reflection, broken by ripples
+            return f'<g transform="translate(0 756) scale(1 -1)" opacity="0.32">{out}</g>'
+        return out
+    body.append(temple(True))
+    for i in range(14):
+        y = 388 + i * 6
+        x0 = rng.uniform(460, 560)
+        body.append(f'<path d="M{x0:.0f} {y} h{rng.uniform(80, 180):.0f}" stroke="#ffe39a" stroke-width="2" opacity="{rng.uniform(0.2, 0.5):.2f}"/>')
+    body.append(temple(False))
+    # The causeway out to it
+    body.append('<path d="M0 392 L512 368 L512 378 L0 404 Z" fill="#e9dccb"/>')
+    for i in range(7):
+        x = 40 + i * 70
+        y = 398 - x * 0.05
+        body.append(f'<circle cx="{x}" cy="{y - 14:.0f}" r="4" fill="#ffe7a8"/><path d="M{x} {y - 10:.0f} V{y:.0f}" stroke="#bfae95" stroke-width="2"/>')
+    # The langar floor, and the long mats
+    body.append(f'<rect y="470" width="{W}" height="330" fill="url(#vfloor)"/>')
+    body.append(f'<rect y="466" width="{W}" height="8" fill="#e9dccb"/>')
+    body.append(f'<rect y="548" width="{W}" height="42" fill="#9c3b34"/><path d="M0 556 H{W} M0 582 H{W}" stroke="#c6604f" stroke-width="2"/>')
+    body.append(f'<rect y="690" width="{W}" height="60" fill="#9c3b34"/><path d="M0 700 H{W} M0 740 H{W}" stroke="#c6604f" stroke-width="2"/>')
+    HEADS = ("#e07b24", "#f2a93b", "#2f4f8a", "#f4f1ea", "#d9493a", "#1f2a44", "#e8c33a", "#7a3b6b")
+    SHIRTS = ("#f4f1ea", "#6d8fb3", "#c9a27a", "#efe0c2", "#8a6d9e", "#d98c5f", "#5f7f6a")
+    SKINS = ("#b9845c", "#a87450", "#c8946b", "#9a6a47")
+    def person(x, base, s, server_side=False):
+        g = []
+        skin = rng.choice(SKINS)
+        shirt = rng.choice(SHIRTS)
+        g.append(f'<ellipse cx="{x}" cy="{base}" rx="{30 * s:.1f}" ry="{9 * s:.1f}" fill="{shirt}" opacity="0.9"/>')  # folded legs
+        g.append(f'<path d="M{x - 22 * s:.1f} {base} C{x - 24 * s:.1f} {base - 40 * s:.1f} {x - 16 * s:.1f} {base - 58 * s:.1f} {x} {base - 58 * s:.1f} '
+                 f'C{x + 16 * s:.1f} {base - 58 * s:.1f} {x + 24 * s:.1f} {base - 40 * s:.1f} {x + 22 * s:.1f} {base} Z" fill="{shirt}"/>')
+        g.append(f'<rect x="{x - 4 * s:.1f}" y="{base - 66 * s:.1f}" width="{8 * s:.1f}" height="{10 * s:.1f}" fill="{skin}"/>')
+        g.append(f'<circle cx="{x}" cy="{base - 78 * s:.1f}" r="{14 * s:.1f}" fill="{skin}"/>')
+        head = rng.choice(HEADS)
+        if rng.random() < 0.6:  # a turban or patka
+            g.append(f'<path d="M{x - 15 * s:.1f} {base - 78 * s:.1f} C{x - 17 * s:.1f} {base - 98 * s:.1f} {x + 17 * s:.1f} {base - 98 * s:.1f} {x + 15 * s:.1f} {base - 78 * s:.1f} '
+                     f'L{x + 13 * s:.1f} {base - 82 * s:.1f} L{x - 13 * s:.1f} {base - 82 * s:.1f} Z" fill="{head}"/>')
+        else:  # a dupatta or scarf over the head, as everyone covers their head there
+            g.append(f'<path d="M{x - 17 * s:.1f} {base - 62 * s:.1f} C{x - 20 * s:.1f} {base - 98 * s:.1f} {x + 20 * s:.1f} {base - 98 * s:.1f} {x + 17 * s:.1f} {base - 62 * s:.1f} '
+                     f'L{x + 11 * s:.1f} {base - 66 * s:.1f} C{x + 12 * s:.1f} {base - 86 * s:.1f} {x - 12 * s:.1f} {base - 86 * s:.1f} {x - 11 * s:.1f} {base - 66 * s:.1f} Z" fill="{head}"/>')
+        # the steel plate in front, with dal, sabzi and a roti
+        py = base + 12 * s
+        g.append(f'<ellipse cx="{x}" cy="{py:.1f}" rx="{24 * s:.1f}" ry="{7 * s:.1f}" fill="#c9ced4"/><ellipse cx="{x}" cy="{py - 1 * s:.1f}" rx="{19 * s:.1f}" ry="{5 * s:.1f}" fill="#e4e8ec"/>')
+        g.append(f'<ellipse cx="{x - 8 * s:.1f}" cy="{py - 1 * s:.1f}" rx="{6 * s:.1f}" ry="{2.4 * s:.1f}" fill="#d9a13a"/>')
+        g.append(f'<ellipse cx="{x + 2 * s:.1f}" cy="{py - 1 * s:.1f}" rx="{5 * s:.1f}" ry="{2.2 * s:.1f}" fill="#8a6a2a"/>')
+        g.append(f'<ellipse cx="{x + 11 * s:.1f}" cy="{py - 1.5 * s:.1f}" rx="{6 * s:.1f}" ry="{2.6 * s:.1f}" fill="#e9c88f"/>')
+        return "".join(g)
+    # The far row, on the first mat, then the near row
+    for i, x in enumerate(range(250, 1180, 62)):
+        body.append(person(x + rng.uniform(-6, 6), 566, 0.62))
+    for x in range(330, 1100, 92):
+        if 860 < x < 990:
+            continue  # room for the sevadar
+        body.append(person(x + rng.uniform(-8, 8), 708, 0.95))
+    # The big pots, steaming, and a basket of rotis
+    for cx, cy, r in ((90, 640, 78), (205, 700, 62)):
+        body.append(f'<ellipse cx="{cx}" cy="{cy + r * 0.55:.0f}" rx="{r}" ry="{r * 0.25:.0f}" fill="#6e5a44" opacity="0.5"/>')
+        body.append(f'<path d="M{cx - r} {cy - r * 0.35:.0f} C{cx - r} {cy + r * 0.7:.0f} {cx + r} {cy + r * 0.7:.0f} {cx + r} {cy - r * 0.35:.0f} Z" fill="#8f949b"/>')
+        body.append(f'<ellipse cx="{cx}" cy="{cy - r * 0.35:.0f}" rx="{r}" ry="{r * 0.22:.0f}" fill="#b9bec4"/><ellipse cx="{cx}" cy="{cy - r * 0.33:.0f}" rx="{r * 0.86:.0f}" ry="{r * 0.17:.0f}" fill="#c9862f"/>')
+        for k in range(3):
+            sx = cx - r * 0.4 + k * r * 0.4
+            body.append(f'<path d="M{sx:.0f} {cy - r * 0.5:.0f} c-14 -22 14 -34 0 -58 c-12 -20 10 -30 2 -46" fill="none" stroke="#f6ecdc" stroke-width="5" stroke-linecap="round" opacity="0.55"/>')
+    body.append('<ellipse cx="300" cy="780" rx="46" ry="14" fill="#c9a36a"/>')
+    for k in range(4):
+        body.append(f'<ellipse cx="300" cy="{774 - k * 5}" rx="34" ry="9" fill="#efd39a" stroke="#c79c58" stroke-width="1.5"/>')
+    # The sevadar, a saffron patka on, leaning down the row with a steel bucket, ladling dal onto a plate
+    sx, sb = 940, 778
+    body.append(f'<path d="M{sx - 26} {sb} L{sx - 18} {sb - 110} L{sx + 22} {sb - 110} L{sx + 26} {sb} Z" fill="#e9e4da"/>')  # pajama
+    body.append(f'<path d="M{sx - 16} {sb - 110} L{sx - 6} {sb} M{sx + 4} {sb - 100} L{sx + 8} {sb}" stroke="#cfc8bb" stroke-width="2"/>')
+    body.append(f'<path d="M{sx - 38} {sb - 96} L{sx + 34} {sb - 96} L{sx + 22} {sb - 214} C{sx + 4} {sb - 226} {sx - 34} {sb - 226} {sx - 50} {sb - 206} Z" fill="#f7f4ee"/>')  # kurta, leaning forward
+    body.append(f'<rect x="{sx - 44}" y="{sb - 236}" width="12" height="14" fill="#a87450" transform="rotate(-14 {sx - 38} {sb - 230})"/>')
+    body.append(f'<circle cx="{sx - 46}" cy="{sb - 250}" r="21" fill="#a87450"/>')
+    body.append(f'<path d="M{sx - 68} {sb - 251} C{sx - 70} {sb - 282} {sx - 22} {sb - 284} {sx - 24} {sb - 252} L{sx - 28} {sb - 258} L{sx - 64} {sb - 258} Z" fill="#f2a93b"/>')
+    body.append(f'<path d="M{sx - 70} {sb - 254} h46" stroke="#d98a1c" stroke-width="3"/>')
+    body.append(f'<path d="M{sx - 52} {sb - 232} C{sx - 54} {sb - 226} {sx - 40} {sb - 222} {sx - 30} {sb - 230}" fill="#3a2a20"/>')  # beard
+    body.append(f'<path d="M{sx - 40} {sb - 200} C{sx - 70} {sb - 170} {sx - 92} {sb - 140} {sx - 110} {sb - 118}" fill="none" stroke="#f7f4ee" stroke-width="18" stroke-linecap="round"/>')
+    body.append(f'<circle cx="{sx - 112}" cy="{sb - 116}" r="8" fill="#a87450"/>')
+    body.append(f'<path d="M{sx - 112} {sb - 116} L{sx - 140} {sb - 92}" stroke="#9aa0a6" stroke-width="5" stroke-linecap="round"/><ellipse cx="{sx - 144}" cy="{sb - 88}" rx="11" ry="6" fill="#9aa0a6"/><ellipse cx="{sx - 144}" cy="{sb - 90}" rx="8" ry="3" fill="#d9a13a"/>')
+    body.append(f'<path d="M{sx + 14} {sb - 200} C{sx + 32} {sb - 176} {sx + 40} {sb - 156} {sx + 44} {sb - 140}" fill="none" stroke="#f7f4ee" stroke-width="17" stroke-linecap="round"/>')
+    body.append(f'<circle cx="{sx + 44}" cy="{sb - 136}" r="7" fill="#a87450"/>')
+    body.append(f'<path d="M{sx + 26} {sb - 136} C{sx + 30} {sb - 166} {sx + 66} {sb - 166} {sx + 70} {sb - 136}" fill="none" stroke="#7d8288" stroke-width="3"/>')
+    body.append(f'<path d="M{sx + 22} {sb - 132} L{sx + 74} {sb - 132} L{sx + 66} {sb - 80} L{sx + 30} {sb - 80} Z" fill="#b9bec4"/><ellipse cx="{sx + 48}" cy="{sb - 132}" rx="26" ry="6" fill="#d9a13a"/>')
+    return wrap(defs, body)
+
+
 DRAWINGS = {"messi-world-cup": messi, "alphago-lee-sedol": alphago, "feynman-blackboard": feynman,
             "kipchoge-vienna": kipchoge, "honnold-el-capitan": honnold, "alcaraz-wimbledon": alcaraz,
             "neuralink-chess": neuralink, "jobs-empty-room": jobs,
@@ -1495,7 +1624,8 @@ DRAWINGS = {"messi-world-cup": messi, "alphago-lee-sedol": alphago, "feynman-bla
             "maps-earth": maps_earth, "grateful-garden": grateful_garden, "waymo-crosswalk": waymo,
             "zimmer-studio": zimmer, "nolan-folding-city": nolan,
             "finn-robot-arm": finn, "kalanithi-desk": kalanithi,
-            "langer-chip": langer, "hamming-chalkboard": hamming, "kobe-gym": kobe, "neistat-boosted": neistat}
+            "langer-chip": langer, "hamming-chalkboard": hamming, "kobe-gym": kobe, "neistat-boosted": neistat,
+            "khanna-langar": khanna}
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)

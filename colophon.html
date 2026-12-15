@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://amalmehta.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Colophon · Amal Mehta</title>
+  <meta name="theme-color" content="#f8f3ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="description" content="How Amal Mehta’s site is made: the type, the colours, the small moving things and the plain code under them.">
+  <link rel="canonical" href="https://amalmehta.com/colophon.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Amal Mehta">
+  <meta property="og:url" content="https://amalmehta.com/colophon.html">
+  <meta property="og:title" content="Colophon · Amal Mehta">
+  <meta property="og:description" content="How Amal Mehta’s site is made: the type, the colours, the small moving things and the plain code under them.">
+  <meta property="og:image" content="https://amalmehta.com/images/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Amal Mehta, in Newsreader, on warm paper">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="Amal Mehta, in Newsreader, on warm paper">
+  <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" type="application/rss+xml" title="Thinking, writing and new work" href="feed.xml">
+  <script src="paper.js"></script>
+  <script src="visits.js" defer></script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="email.js" defer></script>
+  <script src="updated.js" defer></script>
+  <script src="localtime.js" defer></script>
+  <script src="nav.js" defer></script>
+  <script src="anchors.js" defer></script>
+  <script src="colophon.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#top">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap nav">
+      <span class="nav-brand"><a class="nav-name" href="index.html">Amal Mehta</a><a class="nav-status" href="changes.html" title="What changed lately">Evolving site · <time datetime="2026-12">Dec 2026</time></a></span>
+      <div class="nav-links">
+        <a href="index.html">Profile</a>
+        <a href="index.html#featured">Projects</a>
+        <a href="interests.html">Interests</a>
+        <a href="writings.html">Writings</a>
+        <a href="resume/amal-mehta-resume.pdf" type="application/pdf">Resume <span class="file">PDF</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="wrap page colophon">
+    <header class="page-head">
+      <h1>Colophon</h1>
+      <p>How this site is made.</p>
+      <p class="page-updated">Updated <time datetime="2026-12">December 2026</time></p>
+    </header>
+
+    <section class="col-part" aria-labelledby="type">
+      <h2 class="section-title" id="type">Type</h2>
+      <div class="specimens">
+        <figure class="specimen serif">
+          <p class="spec-big" aria-hidden="true">Aa</p>
+          <p class="spec-line">Understand it from first principles, then build it.</p>
+          <figcaption><strong>Newsreader</strong> Headings and reading. Weights 400 to 600, SIL OFL.</figcaption>
+        </figure>
+        <figure class="specimen sans">
+          <p class="spec-big" aria-hidden="true">Aa</p>
+          <p class="spec-line">Understand it from first principles, then build it.</p>
+          <figcaption><strong>Inter</strong> Everything else. Weights 400 to 600, SIL OFL.</figcaption>
+        </figure>
+      </div>
+      <p class="spec-weight" hidden><label for="spec-w">Weight</label> <input id="spec-w" type="range" min="400" max="600" step="1" value="500"> <output for="spec-w">500</output></p>
+      <p class="col-note">Both are self-hosted and cut to Latin.</p>
+    </section>
+
+    <section class="col-part" aria-labelledby="colour">
+      <h2 class="section-title" id="colour">Colour</h2>
+      <p class="col-note">Warm paper and brown-black ink by day; the same names, turned down, at night. After 5 pm the paper warms a shade. These follow whichever you’re looking at<span class="col-d" hidden> (press <kbd>d</kbd> to switch)</span>.</p>
+      <ul class="swatches">
+        <li class="sw" data-t="bg"><span class="sw-chip"></span><code>--bg</code><span class="sw-what">Paper</span><span class="sw-hex"></span></li>
+        <li class="sw" data-t="surface"><span class="sw-chip"></span><code>--surface</code><span class="sw-what">Cards</span><span class="sw-hex"></span></li>
+        <li class="sw" data-t="line"><span class="sw-chip"></span><code>--line</code><span class="sw-what">Rules</span><span class="sw-hex"></span></li>
+        <li class="sw" data-t="text"><span class="sw-chip"></span><code>--text</code><span class="sw-what">Ink</span><span class="sw-hex"></span></li>
+        <li class="sw" data-t="muted"><span class="sw-chip"></span><code>--muted</code><span class="sw-what">Second ink</span><span class="sw-hex"></span></li>
+        <li class="sw" data-t="faint"><span class="sw-chip"></span><code>--faint</code><span class="sw-what">Notes and dates</span><span class="sw-hex"></span></li>
+        <li class="sw" data-t="accent"><span class="sw-chip"></span><code>--accent</code><span class="sw-what">Links</span><span class="sw-hex"></span></li>
+        <li class="sw" data-t="warm"><span class="sw-chip"></span><code>--warm</code><span class="sw-what">Brush and highlights</span><span class="sw-hex"></span></li>
+        <li class="sw" data-t="been"><span class="sw-chip"></span><code>--been</code><span class="sw-what">Places I’ve been</span><span class="sw-hex"></span></li>
+        <li class="sw" data-t="redline"><span class="sw-chip"></span><code>--redline</code><span class="sw-what">The redline</span><span class="sw-hex"></span></li>
+      </ul>
+    </section>
+
+    <section class="col-part" aria-labelledby="small-things">
+      <h2 class="section-title" id="small-things">Small things</h2>
+      <p class="col-note">Most things here move once, the first time you see them, then rest. With Reduce motion on, each one jumps to where it ends.</p>
+      <h3 class="col-sub">Everywhere</h3>
+      <ul class="inspo touches">
+        <li class="inspo-item"><strong>Morphing page moves</strong> Open a deep dive from its card, or a piece from Writings, and the card’s title carries across into the new page’s heading.</li>
+        <li class="inspo-item"><strong>Ink focus rings</strong> Move through a page with Tab and each link gets a loop drawn round it in ink.</li>
+        <li class="inspo-item"><strong>Lamplight</strong> After sunset, a warm pool of light follows the mouse over the paper, grain and all.</li>
+        <li class="inspo-item"><strong>Evening paper</strong> From 5 pm to 6 am the paper warms and dims a shade, like lamplight.</li>
+        <li class="inspo-item"><strong>Redline</strong> Press <kbd>r</kbd> and the page marks up its own layout: the column, the rhythm, and the font, size and colour of whatever you point at. <button class="col-btn" type="button" data-redline hidden aria-pressed="false">Turn it on</button></li>
+        <li class="inspo-item"><strong>Shortcuts</strong> Press <kbd>?</kbd> for all of them, or <kbd>g</kbd> then a letter to go to a page. <button class="col-btn" type="button" data-shortcuts hidden>Show them</button></li>
+      </ul>
+      <h3 class="col-sub">On the profile</h3>
+      <ul class="inspo touches">
+        <li class="inspo-item"><strong>The opening ensō</strong> The profile opens on one brush circle drawing itself, and the footer closes the visit with another. <a href="index.html">See it →</a></li>
+        <li class="inspo-item"><strong>The ridge</strong> Along the bottom of the intro, a few dots learn to cross a five-pass ridge by the cross-entropy method, then rest. <a href="index.html">See it →</a></li>
+        <li class="inspo-item"><strong>The rail</strong> The line beside Research &amp; work fills in as you read, and each year lights up as you reach it. <a href="index.html#research">See it →</a></li>
+        <li class="inspo-item"><strong>Skills</strong> Point at a skill to see the work on the page that used it. <a href="index.html#skills">See it →</a></li>
+      </ul>
+      <h3 class="col-sub">In the deep dives</h3>
+      <ul class="inspo touches">
+        <li class="inspo-item"><strong>The story</strong> Told one line at a time, from “Once upon a time” to “And ever since”. <a href="project-bci.html">See it →</a></li>
+        <li class="inspo-item"><strong>Results</strong> The headline numbers count up from zero, keeping their decimals. <a href="project-bci.html">See it →</a></li>
+        <li class="inspo-item"><strong>Figures</strong> Click one and it grows from where it sits into a view you can zoom and pan. <a href="project-bci.html">See it →</a></li>
+      </ul>
+      <h3 class="col-sub">Elsewhere</h3>
+      <ul class="inspo touches">
+        <li class="inspo-item"><strong>Math I love</strong> Scenes in the style of 3Blue1Brown, and one 3D scene with fifteen tabs you can turn by hand. <a href="interests.html#math">See it →</a></li>
+        <li class="inspo-item"><strong>Books</strong> Point at a cover and it swings open to the title page. <a href="interests.html#books">See it →</a></li>
+        <li class="inspo-item"><strong>The map</strong> Pins drop in from west to east, then the routes draw themselves. <a href="photos.html">See it →</a></li>
+        <li class="inspo-item"><strong>The lantern garden</strong> Dusk falls as you scroll toward Grateful for. <a href="values.html#grateful-for">See it →</a></li>
+        <li class="inspo-item"><strong>Reading</strong> In a piece, the paragraph you’re on stays full ink while the rest softens. <a href="writing-a-hard-day.html">See it →</a></li>
+      </ul>
+    </section>
+
+    <section class="col-part" aria-labelledby="build">
+      <h2 class="section-title" id="build">Build</h2>
+      <ul class="inspo">
+        <li class="inspo-item"><strong>Plain files</strong> HTML, one stylesheet and small scripts, written by hand. No framework, no build step.</li>
+        <li class="inspo-item"><strong>Written by scripts</strong> The parts that repeat (deep dives, pieces, the map, books, search, the feed) come from small Python and JavaScript tools.</li>
+        <li class="inspo-item"><strong>Without JavaScript</strong> Every page reads the same; the moving parts are added on top.</li>
+        <li class="inspo-item"><strong>Locked down</strong> Each page runs only the site’s own files, plus a cookieless visit counter.</li>
+        <li class="inspo-item"><strong>Tested</strong> On every push: the links between pages, contrast in both themes, link previews, the search index and more.</li>
+        <li class="inspo-item"><strong>The long version</strong> <a href="https://github.com/amalmehta/amalmehta.github.io/blob/main/docs/HOW-IT-WAS-BUILT.md">How this site is built →</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Amal Mehta · <a href="https://reachouts.me/?u=amal">Get in touch</a> · <a class="email" href="https://reachouts.me/?u=amal" data-u="amal.mehta" data-d="gmail.com">amal.mehta [at] gmail.com</a> · <a rel="me" href="https://www.linkedin.com/in/amal-mehta-264413a9/">LinkedIn</a> · <a rel="me" href="https://github.com/amalmehta">GitHub</a></p>
+    <p class="footer-pages"><a href="thinking.html">Things I’m thinking about</a> · <a href="photos.html">Travel</a> · <a href="interests.html">Interests</a> · <a href="writings.html">Writings</a> · <a href="values.html">What I try to live by</a> · <a href="uses.html">Uses</a> · <a href="colophon.html">Colophon</a> · <a href="https://github.com/amalmehta/amalmehta.github.io/blob/main/docs/HOW-IT-WAS-BUILT.md">How this site is built</a> · <a href="feed.xml">RSS</a></p>
+    <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl><!-- Saved for later, two credits: Drawings / tools/draw-places.py and Tested / on every push --><!-- Saved for later, the sign-off before the credits: <p class="signoff">Thanks for stopping by.</p> -->
+    <!-- Saved for later, once beside the sign-off: <span class="secrets">There are eight secrets here.</span> -->
+    <!-- Saved for later, the footer notes: <p class="footer-note">No trackers, no cookies.</p> <p class="footer-note">Plain HTML and CSS, tested on every push. <a href="https://github.com/amalmehta/PortfolioWebsite">Source on GitHub</a>.</p> -->
+  </footer>
+</body>
+</html>
