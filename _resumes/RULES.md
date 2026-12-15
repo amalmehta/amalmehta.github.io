@@ -26,6 +26,7 @@ The living rulebook for every resume and cover note in `_resumes/` and `resume/`
 - **Read the posting on the company's own site.** Recruiters' titles map loosely (Tom's "Research / RL Environments" was Fleet's *Applied Research Scientist* and Halluminate's *Environment Engineer*). If a company has several matching roles, pick the one that fits the work, and flag a weak fit (Halluminate's *Applied AI Researcher* wanted 4+ years in finance). *(2026-11-30)*
 - **Flag what the posting says that you can't meet**, such as years required ("8+ years"), in the chat. Don't hide it, and don't apologize for it on the page. *(2026-11-30)*
 - **Don't open recruiters' file-sharing links** (SharePoint, Drive folders from outreach); use the company's public posting. *(2026-11-30)*
+- **When the recruiter hasn't named the company,** tailor to the email's own description, ask for the name and JDs in the reply, and keep any guess at the company out of the resume (a note in `cover-note.md` is fine). *(2026-12-15)*
 - **Use the posting's words only where the work truly matches**: e.g. "graders" for Halluminate's grading, "supervision, preference and RL data" for Fleet. *(2026-11-30)*
 
 ## One resume for several companies
@@ -49,6 +50,7 @@ The living rulebook for every resume and cover note in `_resumes/` and `resume/`
 
 Newest first. Each run that teaches something adds a line here.
 
+- 2026-12-15 · Science and medicine founding team (Tom, unnamed company): built from `fleet-halluminate/`. A "Science data" skills row pushed the last publication to page two; cutting the least relevant row (Apps & agents) fixed it in one pass, without touching type size. Moving the Berkeley medical-imaging role above IBM (it ended later) put the science work higher at no cost. Amal picked the recommended option on all three drafts.
 - 2026-11-30 · The loop's first run: the Downloads copies for Lute and Fleet had drifted to long, company-named files; renamed to `Amal_Mehta_Resume`, and `check.py --downloads` now catches it. `--all` showed older resumes still listing stable-baselines3 and invented skill phrases, older cover notes without the "Hi … Thanks, Amal" form, and four three-sentence headlines.
 - 2026-11-30 · Fleet + Halluminate: a recruiter's two roles needed one CV. The first version used a company-specific file name; switched to the plain name. The headline left a one-word second line; filled it with the honest scale of the work instead of squeezing.
 - 2026-11-30 · Fleet: trimming to one page took three passes. Cutting whole low-relevance bullets first (BCI, a publications line) was faster than rewording.
