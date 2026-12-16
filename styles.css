@@ -695,6 +695,7 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 /* Outdated: the old belief struck through, and what changed my mind on its own line below */
 #beliefs-outdated .inspo-item strong { display: block; color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent); }
 #beliefs-outdated .changed { display: block; margin-top: 0.35rem; font-size: 0.95rem; }
+#beliefs-predictions .changed { display: block; margin-top: 0.35rem; font-size: 0.95rem; color: var(--muted); }
 /* Predictions: upright serif at a calmer size, so a list of longer claims scans easily */
 #beliefs-predictions .inspo-item strong { font-style: normal; font-weight: 400; font-size: 1.1rem; line-height: 1.5; }
 .inspo-empty { padding: 1rem 0; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); color: var(--muted); font-style: italic; }
