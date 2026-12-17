@@ -2,6 +2,7 @@
 // looks through every page, project, role, paper, math scene, book and note (search.json, built by
 // tools/make-search.py). Arrow keys move, Enter goes, Escape closes. Loaded by nav.js; without JS there's no button.
 (() => {
+  const base = new URL(".", document.currentScript.src);  // the site root, even from the 404 page at any depth
   const links = document.querySelector(".nav-links");
   if (!links || typeof HTMLDialogElement !== "function") return;
   const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
@@ -21,19 +22,19 @@
   const input = box.querySelector("input"), list = box.querySelector("ul"), empty = box.querySelector(".search-empty");
   let data = null, hits = [], at = 0;
 
-  const load = () => data || (data = fetch("search.json").then(r => r.json()).catch(() => []));
+  const load = () => data || (data = fetch(new URL("search.json", base)).then(r => r.json()).catch(() => []));
   const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   const score = (e, words) => {
     const t = norm(e.t), all = `${t} ${norm(e.x)} ${norm(e.p)}`;
     if (!words.every(w => all.includes(w))) return 0;
     return words.reduce((s, w) => s + (t.startsWith(w) ? 6 : t.includes(w) ? 4 : 1), 0) + (e.p ? 0 : 1);
   };
-  const go = e => { box.close(); location.href = e.u; };
+  const go = e => { box.close(); location.href = new URL(e.u, base).href; };
   const show = () => {
     list.replaceChildren(...hits.map((e, k) => {
       const li = document.createElement("li"), a = document.createElement("a");
       li.setAttribute("role", "option"); li.setAttribute("aria-selected", k === at);
-      a.href = e.u;
+      a.href = new URL(e.u, base).href;
       a.append(Object.assign(document.createElement("strong"), { textContent: e.t }));
       if (e.p) a.append(Object.assign(document.createElement("span"), { className: "search-where", textContent: e.p }));
       if (e.x) a.append(Object.assign(document.createElement("span"), { className: "search-text", textContent: e.x }));

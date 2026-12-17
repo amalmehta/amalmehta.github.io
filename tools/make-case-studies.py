@@ -155,7 +155,7 @@ PAGES = [
         "title": "Neuro Falcon",
         "when": "2026 · offline, on the FALCON M2 benchmark; not yet submitted",
         "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
-        "hook": "On the FALCON M2 benchmark, re-normalizing a decoder’s inputs with a few seconds of a new day’s spikes, with no labels, beats fine-tuning on up to 20 s of labeled data.",
+        "hook": "On the FALCON M2 benchmark, rescaling a decoder’s inputs to a few seconds of a new day’s unlabeled spikes beats fine-tuning it on up to 20 s of labeled data.",
         "spine_saved": [  # The story, shown until 2026-12-15; rename back to "spine" to show it again
             ("Once upon a time,", "a decoder trained on one week of motor-cortex recordings decoded finger movement well."),
             ("Every day,", "the recordings drifted a little, and on later days it fell apart."),

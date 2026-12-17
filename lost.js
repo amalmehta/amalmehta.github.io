@@ -1,9 +1,16 @@
 // Page not found: guesses the page you meant from the address you typed (/hard-day → A hard day), using the
 // site's search index, and offers it under the apology, with a thin ink trail drawing itself toward the link.
-// Nothing shows when no page is a fair match. Without JavaScript the page reads as written.
+// Nothing shows when no page is a fair match. It also adds Search the site to the line of links.
+// Without JavaScript the page reads as written.
 (() => {
   const head = document.querySelector("main .page-head");
   if (!head) return;
+  const more = document.querySelector("main .more");
+  if (more) {  // the same search as the top menu's button, once nav.js has added it
+    const a = Object.assign(document.createElement("a"), { href: "#", textContent: "Search the site" });
+    a.addEventListener("click", e => { e.preventDefault(); document.querySelector(".nav-search")?.click(); });
+    more.append(" · ", a);
+  }
   const stop = new Set(["html", "index", "the", "a", "an", "of", "and", "to", "in", "on", "for", "www", "amp", "page", "pages"]);
   const words = s => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ’']/g, "").split(/[^a-z0-9]+/).filter(w => w.length > 1 && !stop.has(w));
   const asked = words(decodeURIComponent(location.pathname + " " + location.hash));

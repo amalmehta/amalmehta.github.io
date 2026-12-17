@@ -2,15 +2,16 @@
 // and slides back when the pointer leaves the menu. Without JS the underline simply sits under the current page;
 // with reduced motion it moves without gliding. Below it: the back-to-top ring for long pages, the glow on
 // whatever a link lands you on, and the bike that rides along the footer's ridge.
-{ const s = document.createElement("script"); s.src = "search.js"; s.defer = true; document.head.append(s); }  // site search, on every page with this menu
-{ const s = document.createElement("script"); s.src = "theme.js"; s.defer = true; document.head.append(s); }  // the light and dark switch beside it
-{ const s = document.createElement("script"); s.src = "ago.js"; s.defer = true; document.head.append(s); }  // dates say how long ago, when you point at them
-{ const s = document.createElement("script"); s.src = "underline.js"; s.defer = true; document.head.append(s); }  // link underlines draw in
-{ const s = document.createElement("script"); s.src = "fadein.js"; s.defer = true; document.head.append(s); }  // lazy pictures fade in as they arrive
-{ const s = document.createElement("script"); s.src = "outbound.js"; s.defer = true; document.head.append(s); }  // ↗ beside links that leave the site
-{ const s = document.createElement("script"); s.src = "morph.js"; s.defer = true; document.head.append(s); }  // a card's title carries across into the page it opens
-{ const s = document.createElement("script"); s.src = "craft.js"; s.defer = true; document.head.append(s); }  // ink focus rings, lamplight, shortcuts, redline
-if (document.querySelector("article.writing.piece, main.case")) { const s = document.createElement("script"); s.src = "resume.js"; s.defer = true; document.head.append(s); }  // pick up where you left off
+const navScriptAt = f => new URL(f, document.currentScript.src).href;  // beside nav.js, so the 404 page finds them at any depth
+{ const s = document.createElement("script"); s.src = navScriptAt("search.js"); s.defer = true; document.head.append(s); }  // site search, on every page with this menu
+{ const s = document.createElement("script"); s.src = navScriptAt("theme.js"); s.defer = true; document.head.append(s); }  // the light and dark switch beside it
+{ const s = document.createElement("script"); s.src = navScriptAt("ago.js"); s.defer = true; document.head.append(s); }  // dates say how long ago, when you point at them
+{ const s = document.createElement("script"); s.src = navScriptAt("underline.js"); s.defer = true; document.head.append(s); }  // link underlines draw in
+{ const s = document.createElement("script"); s.src = navScriptAt("fadein.js"); s.defer = true; document.head.append(s); }  // lazy pictures fade in as they arrive
+{ const s = document.createElement("script"); s.src = navScriptAt("outbound.js"); s.defer = true; document.head.append(s); }  // ↗ beside links that leave the site
+{ const s = document.createElement("script"); s.src = navScriptAt("morph.js"); s.defer = true; document.head.append(s); }  // a card's title carries across into the page it opens
+{ const s = document.createElement("script"); s.src = navScriptAt("craft.js"); s.defer = true; document.head.append(s); }  // ink focus rings, lamplight, shortcuts, redline
+if (document.querySelector("article.writing.piece, main.case")) { const s = document.createElement("script"); s.src = navScriptAt("resume.js"); s.defer = true; document.head.append(s); }  // pick up where you left off
 
 (() => {
   const links = document.querySelector(".nav-links");
