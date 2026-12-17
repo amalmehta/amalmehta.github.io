@@ -1,6 +1,7 @@
 // Interests: each upcoming event says how far off it is, like the next trip on Travel:
 // "In 136 days", "Tomorrow", or "Tonight" on the day. Worked out from today's date in the visitor's browser.
 // A count still days off flips down to its number like a departure board, the first time it scrolls into view.
+// A film's release date (.release) says "Out now" from that day on, until the tile moves to Films I love.
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const today = Date.parse(new Date().toLocaleDateString("en-CA"));
@@ -38,5 +39,9 @@
       requestAnimationFrame(tick);
     }, { threshold: 1 });
     io.observe(tag);
+  }
+  for (const time of document.querySelectorAll(".release time[datetime]")) {
+    const day = time.getAttribute("datetime");
+    if (/^\d{4}-\d{2}-\d{2}$/.test(day) && Date.parse(day) <= today) time.textContent = "Out now";
   }
 })();

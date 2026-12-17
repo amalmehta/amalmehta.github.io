@@ -21,6 +21,7 @@ BEHIND = {
     "drone": ("vla-and-physical-intelligence", "Where do vision-language-action models meet physical intelligence?"),
     "robot-soccer": ("vla-and-physical-intelligence", "Where do vision-language-action models meet physical intelligence?"),
     "alphago": ("long-horizon-multi-agent-rl", "How do we train many agents to work together over long horizons?"),
+    "path-finder": ("tools-for-anyone", "How do we build tools so anyone can do anything they want?"),
 }
 
 PAGES = [
@@ -309,14 +310,14 @@ PAGES = [
             "The question is how far self-play gets at laptop scale.",
         ],
         "setup": [
-            "Standard 9×9 Go: simple ko, no suicide, area scoring and a komi of 7.5. The network is a small residual net, 4 blocks of 48 channels and 188,173 parameters, that reads 6 planes describing the board and outputs a move (any of the 81 points, or pass) and a guess at who will win. It was chosen over a 6×64 net that took about twice as long per position.",
+            "Standard 9×9 Go: simple ko, no suicide, area scoring and a komi of 7.5. The network is a small residual net, 4 blocks of 48 channels and 188,173 parameters, that reads 6 planes describing the board and outputs a move (any of the 81 points, or pass) and a guess at who will win.",  # Saved for later, cut 2026-12-16 from the end: It was chosen over a 6×64 net that took about twice as long per position.
             "Each generation plays 160 games against itself with Monte Carlo tree search guided by the network: 160 simulations on a quarter of the moves and 40 on the rest, so most moves are cheap. The network then trains on where the search spent its visits and on who won, with every position seen in all 8 rotations and reflections.",
             "In all, 107 generations and 17,120 self-play games, in about 23 hours on one 8-core Intel Core i9 with no GPU. After generation 44, which still lost every game to GNU Go, four things changed at once: each generation trained only on the last 12 generations’ games, a small extra output learned to predict who owns each point at the end, the engine could pass only once the game was played out, and self-play games could run to 250 moves instead of 162.",
         ],
         "flow": ["Self-play: 10 workers, 16 games each", "Tree search guided by the network", "Train on visit counts and results",
                  "Check generations head to head", "Export to Core ML and ONNX", "Play in the Mac app or the browser"],
         "stats": [("32/40", "games won against GNU Go at its weakest level, up from 0"), ("76/80", "against generation 44"),
-                  ("80/80", "against generation 0"), ("23 h", "of training on one laptop CPU")],
+                  ("23 h", "of training on one laptop CPU")],  # Saved for later, cut 2026-12-16: ("80/80", "against generation 0"),
         "results": [
             "At 400 simulations a move, generation 107 beat GNU Go 3.8 at level 1, its weakest setting, in 32 of 40 games: 17 of 20 as Black and 15 of 20 as White, by a median of 3.5 points. Generation 44 lost all 40 of the same games by a median of 81.",
             "Against its own past, generation 107 beat generation 44 in 76 of 80 games and generation 51 in 77 at 160 simulations a move, and generation 0 in all 80 at 64. Over training the policy loss fell from 4.09 to 2.26 nats and the value loss from 0.69 to about 0.41, though part of that drop comes from training on fewer, newer games.",
@@ -406,7 +407,7 @@ PAGES = [
             "The report gives the 60% without a trial count or a side-by-side comparison with the earlier multi-policy system, so it shows the approach works, not that it’s better.",
             "Simulation can’t fully reproduce the ball’s friction on the ground, how it deforms when kicked, or sensor noise. I prototyped RLPD, fine-tuning the simulated policy on real robot runs, but it isn’t part of the reported result.",
         ],
-        "next": ["Track the ball and target with a camera, and finish the RLPD fine-tuning on real runs."],
+        "next_saved": ["Track the ball and target with a camera, and finish the RLPD fine-tuning on real runs."],  # saved, cut 2026-12-16: the project ended in March 2024
         "built_on": [
             "Schulman, J., et al. <a href=\"https://arxiv.org/abs/1707.06347\">Proximal Policy Optimization Algorithms</a>. arXiv, 2017.",
             "Makoviychuk, V., et al. <a href=\"https://arxiv.org/abs/2108.10470\">Isaac Gym: High Performance GPU-Based Physics Simulation For Robot Learning</a>. NeurIPS Datasets and Benchmarks, 2021.",
