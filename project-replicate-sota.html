@@ -121,7 +121,6 @@
         <div class="stat"><strong>8/8</strong><span>prompts match the official model</span></div>
         <div class="stat"><strong>5.3×10⁻⁵</strong><span>largest score gap at any position</span></div>
         <div class="stat"><strong>97.8% / 97.9%</strong><span>Gated DeltaNet / linear attention recall at length 64</span></div>
-        <div class="stat"><strong>1 of 3</strong><span>softmax seeds that learned length 128</span></div>
       </div>
       <p>The rebuild matches on all 8 prompts. The largest gap in any next-token score is 5.3×10⁻⁵ (on the 4,534-token prompt), the top token agrees at every position, and 32 tokens of greedy decoding come out the same. The official model ran on a newer PyTorch than the rebuild, so the match holds across versions.</p>
       <p>At length 64, recall is a tie: Gated DeltaNet 97.8%, linear attention 97.9%, softmax 100%. Gated DeltaNet trails by 0.2 points, well inside the seed spread, so the hypothesis isn’t supported there.</p>

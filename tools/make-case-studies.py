@@ -222,7 +222,7 @@ PAGES = [
         "flow": ["Read the paper and config", "Rebuild in plain PyTorch", "Load the official weights",
                  "Compare every score on 8 prompts", "Recall test: three mixers, 3 seeds", "Report against the fixed hypothesis"],
         "stats": [("8/8", "prompts match the official model"), ("5.3×10⁻⁵", "largest score gap at any position"),
-                  ("97.8% / 97.9%", "Gated DeltaNet / linear attention recall at length 64"), ("1 of 3", "softmax seeds that learned length 128")],
+                  ("97.8% / 97.9%", "Gated DeltaNet / linear attention recall at length 64")],  # Saved for later, cut 2026-12-17: ("1 of 3", "softmax seeds that learned length 128"),
         "results": [
             "The rebuild matches on all 8 prompts. The largest gap in any next-token score is 5.3×10⁻⁵ (on the 4,534-token prompt), the top token agrees at every position, and 32 tokens of greedy decoding come out the same. The official model ran on a newer PyTorch than the rebuild, so the match holds across versions.",
             "At length 64, recall is a tie: Gated DeltaNet 97.8%, linear attention 97.9%, softmax 100%. Gated DeltaNet trails by 0.2 points, well inside the seed spread, so the hypothesis isn’t supported there.",
@@ -397,8 +397,7 @@ PAGES = [
         "flow": ["A status flag reads two distances", "Track: trot to the ball, facing it", "Kick: stop, send the ball toward the target",
                  "Hold: stay balanced while the ball travels", "The rewards grow from stage to stage", "Trained in IsaacGym, run on the real Go1"],
         "flow_note": "Far from the ball means track. Close, with the ball still where it started, means kick. Once the ball has moved, it’s hold. Until a stage needs them, the ball’s live position and the target are fed in as zeros, so the input never changes size.",
-        "stats": [("~60%", "of kicks hit the target on the real Go1"), ("1", "policy for all three stages"),
-                  ("0", "real-world training before it ran on the robot")],
+        "stats": [("~60%", "of kicks hit the target on the real Go1"), ("1", "policy for all three stages")],  # Saved for later, cut 2026-12-17: ("0", "real-world training before it ran on the robot"),
         "results": [
             "Trained only in simulation, the policy ran on the real Go1 and hit the target about 60% of the time, going from walking to kicking to holding still as one network.",
             "Each kick was judged on how far the ball ended from the target, the direction it left in, how long it took to get there, and whether the robot stayed steady afterwards.",
