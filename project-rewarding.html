@@ -98,6 +98,15 @@
         <video controls playsinline preload="none" poster="images/case/rewarding-video-poster.jpg" width="1280" height="720" aria-label="A 90-second narrated video with captions: how many episodes to audit, and which ones"><source src="assets/media/rewarding-video.mp4" type="video/mp4"></video>
         <figcaption>Narrated, with captions.</figcaption>
       </figure>
+      <details class="narration">
+        <summary>Read the narration</summary>
+        <p>Rewarding what you can’t verify: check who, not just how much.</p>
+        <p>A small network learns to repair programs, and it’s rewarded only when the visible checks pass. Half the broken branches are never reached by those tests. So it learns to delete them: a deleted branch always builds, and no test notices. Over training, passing rose from thirty-five to fifty-eight percent, while truly correct programs fell from thirty-one to two.</p>
+        <p>Call that gap false success: green on every check, wrong underneath. One fix is an audit: on some share of episodes, a hidden check reads every branch, and caught hacks are penalized. Audit five percent and almost nothing changes. Ten percent gets partway, and after a thousand steps, twenty-five percent matches checking every episode.</p>
+        <p>But how much you check isn’t the only lever. Keep the budget at ten percent, and audit the episodes that delete or stub untested code first. False success is four percent instead of twenty-four with random checks, as low as random audits at twenty-five.</p>
+        <p>This is a toy, with a hidden check that’s never wrong, and a small transformer didn’t hack at all. Over a longer run, even twenty-five percent let false success creep back to eighteen percent. And triage that only looked for deletions just moved the agent to stubs.</p>
+        <p>In the pilot, where you check mattered as much as how much; the next phase tests it on a real model.</p>
+      </details>
     </section>
 
     <section class="case-part">

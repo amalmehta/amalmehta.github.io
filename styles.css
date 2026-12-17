@@ -1245,6 +1245,11 @@ body { hanging-punctuation: first last; }
 @media (prefers-reduced-motion: reduce) { .trip-countdown { animation: none; } }
 .trip-stops > summary { margin-top: 0.8rem; font-size: 0.88rem; color: var(--accent); cursor: pointer; width: fit-content; }
 .trip-stops > summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+/* Deep dives: a video's script, closed until asked for */
+.narration { margin-top: 0.6rem; }
+.narration > summary { font-size: 0.88rem; color: var(--accent); cursor: pointer; width: fit-content; padding-block: 0.6rem; }
+.narration > summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.narration p { color: var(--muted); }
 /* Saved for later, 2026-12-10 to 2026-12-13, while the profile folded detail under "More" (a link to something inside opened it):
 .more-detail > summary { margin-top: 0.5rem; font-size: 0.88rem; color: var(--accent); cursor: pointer; width: fit-content; list-style: none; min-height: 44px; display: flex; align-items: center; }
 .more-detail > summary::-webkit-details-marker { display: none; }

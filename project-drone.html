@@ -99,6 +99,16 @@
         <video controls playsinline preload="none" poster="images/case/drone-video-poster.jpg" width="1280" height="720" aria-label="A 90-second narrated video with captions: where meta-learning helps a quadrotor&#x27;s flight stack"><source src="assets/media/drone-video.mp4" type="video/mp4"></video>
         <figcaption>Narrated, with captions.</figcaption>
       </figure>
+      <details class="narration">
+        <summary>Read the narration</summary>
+        <p>Where does meta-learning help a quadrotor?</p>
+        <p>A drone rarely flies in the conditions it was tuned for. Meta-learning promises to adapt in a few flights, while classical control is dependable but fixed. So where in the stack should learning enter?</p>
+        <p>Take one classical stack: map the room, plan a path, then control the drone. Learning can add a correction to the controller, choose the controller’s seven gains, or replace the local planner.</p>
+        <p>First, the correction: a learned residual roughly halves the error of tuned adaptive control, 7.3 against 14 centimetres. Meta-learning on top adds little: after 30 adaptation episodes, it ends where the plain residual starts.</p>
+        <p>Second, the seven gains: this is where meta-learning pays off. Meta-SGD drops from 15.8 to 10.8 centimetres, three and a half centimetres better than fine-tuned gains, and better on 83 percent of paired tasks.</p>
+        <p>Third, the planner: adapting it at its meta-trained step size makes it worse, and MAML falls from 73 to 36 percent success. On the full stack, the classical planner is the most reliable, reaching the goal in 73 percent of 96 flights in unseen rooms.</p>
+        <p>Where learning enters matters more than which algorithm is used. Keep the classical parts in the loop, and adapt their parameters with care.</p>
+      </details>
     </section>
 
     <section class="case-part">

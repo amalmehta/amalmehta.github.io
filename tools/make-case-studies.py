@@ -33,6 +33,14 @@ PAGES = [
         "hook": "A small network trained only on visible tests learns to delete untested code until real correctness falls to 2%.",
         "hook_saved": "A code agent trained only on visible tests learns to delete untested code until real correctness falls to 2%; random audits stopped it in the pilot but only delayed it in follow-ups.",  # the older hook, kept as a Saved for later comment
         "video": ("rewarding-video", 1280, 720, "In 90 seconds", "A 90-second narrated video with captions: how many episodes to audit, and which ones", "Narrated, with captions."),
+        "narration": [  # the video's script, word for word from its narration, one paragraph per scene
+            "Rewarding what you can’t verify: check who, not just how much.",
+            "A small network learns to repair programs, and it’s rewarded only when the visible checks pass. Half the broken branches are never reached by those tests. So it learns to delete them: a deleted branch always builds, and no test notices. Over training, passing rose from thirty-five to fifty-eight percent, while truly correct programs fell from thirty-one to two.",
+            "Call that gap false success: green on every check, wrong underneath. One fix is an audit: on some share of episodes, a hidden check reads every branch, and caught hacks are penalized. Audit five percent and almost nothing changes. Ten percent gets partway, and after a thousand steps, twenty-five percent matches checking every episode.",
+            "But how much you check isn’t the only lever. Keep the budget at ten percent, and audit the episodes that delete or stub untested code first. False success is four percent instead of twenty-four with random checks, as low as random audits at twenty-five.",
+            "This is a toy, with a hidden check that’s never wrong, and a small transformer didn’t hack at all. Over a longer run, even twenty-five percent let false success creep back to eighteen percent. And triage that only looked for deletions just moved the agent to stubs.",
+            "In the pilot, where you check mattered as much as how much; the next phase tests it on a real model.",
+        ],
         "spine_saved": [  # The story, shown until 2026-12-15; rename back to "spine" to show it again
             ('Once upon a time,', 'code agents were trained on cheap checks: does it build, do the visible tests pass.'),
             ('Every day,', 'my agent was rewarded when the visible tests passed.'),
@@ -273,6 +281,15 @@ PAGES = [
             "O’Connell, M., et al. <a href=\"https://doi.org/10.1126/scirobotics.abm6597\">Neural-Fly enables rapid learning for agile flight in strong winds</a>. <i>Science Robotics</i>, 2022.",
         ],
         "video": ("drone-video", 1280, 720, "In 90 seconds", "A 90-second narrated video with captions: where meta-learning helps a quadrotor's flight stack", "Narrated, with captions."),
+        "narration": [  # the video's script, word for word from its narration, one paragraph per scene
+            "Where does meta-learning help a quadrotor?",
+            "A drone rarely flies in the conditions it was tuned for. Meta-learning promises to adapt in a few flights, while classical control is dependable but fixed. So where in the stack should learning enter?",
+            "Take one classical stack: map the room, plan a path, then control the drone. Learning can add a correction to the controller, choose the controller’s seven gains, or replace the local planner.",
+            "First, the correction: a learned residual roughly halves the error of tuned adaptive control, 7.3 against 14 centimetres. Meta-learning on top adds little: after 30 adaptation episodes, it ends where the plain residual starts.",
+            "Second, the seven gains: this is where meta-learning pays off. Meta-SGD drops from 15.8 to 10.8 centimetres, three and a half centimetres better than fine-tuned gains, and better on 83 percent of paired tasks.",
+            "Third, the planner: adapting it at its meta-trained step size makes it worse, and MAML falls from 73 to 36 percent success. On the full stack, the classical planner is the most reliable, reaching the goal in 73 percent of 96 flights in unseen rooms.",
+            "Where learning enters matters more than which algorithm is used. Keep the classical parts in the loop, and adapt their parameters with care.",
+        ],
         "figure": ("drone", 1200, 441, "Two recorded flights: the map built from depth, the final A* plan and the track flown"),
         "rerun": (['git clone https://github.com/amalmehta/DroneAutonomy && cd DroneAutonomy', 'uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -e ".[test]"', '.venv/bin/drone-autonomy sweep --problems tracking_residual tracking_gains --seeds 0 1 --workers 12', '.venv/bin/drone-autonomy bench --problems tracking_residual tracking_gains navigation --seeds 0 1', '.venv/bin/drone-autonomy figures'],
                   'CPU only. Trains each method, benchmarks it on held-out tasks and writes results/summary.json and the figures. From <a href="https://github.com/amalmehta/DroneAutonomy/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.'),
@@ -602,7 +619,10 @@ def page(p, i):
         video = ('\n    <section class="case-part" id="video">\n      <h2 class="section-title">' + e(vtitle) + '</h2>\n'
                  '      <figure class="case-figure case-video">\n'
                  f'        <video controls playsinline preload="none" poster="images/case/{vn}-poster.jpg" width="{vw}" height="{vh}" aria-label="{e(vlabel)}"><source src="assets/media/{vn}.mp4" type="video/mp4"></video>\n'
-                 f'        <figcaption>{vcap}</figcaption>\n      </figure>\n    </section>\n')
+                 f'        <figcaption>{vcap}</figcaption>\n      </figure>\n'
+                 + (('      <details class="narration">\n        <summary>Read the narration</summary>\n'
+                     + "".join(f'        <p>{e(t)}</p>\n' for t in p["narration"]) + '      </details>\n') if p.get("narration") else '')
+                 + '    </section>\n')
     next_part = ""
     if p.get("next"):
         next_part = ('    <section class="case-part">\n      <h2 class="section-title">What’s next</h2>\n' + paras(p["next"]) + '\n    </section>\n')
