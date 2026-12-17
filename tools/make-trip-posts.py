@@ -27,13 +27,15 @@ POSTS = [
         # The way there, drawn across the sky of the top drawing: (label or None, latitude, longitude), in order
         "route": [("Las Vegas", 36.17, -115.14), (None, 36.21, -115.98), (None, 36.30, -116.41), ("Death Valley", 36.46, -116.87)],
         "parts": [
-            (None, ["I went on my own: the Las Vegas Grand Prix, go-karting, then Death Valley."]),
-            ("Las Vegas Grand Prix", ["I watched practice, qualifying and the race on the Strip at night."]),
-            ("Go-karting", ["Then I raced go-karts myself, two runs. Run 1 was erratic and all over. Run 2:",
+            (None, ["A long weekend with my friend Mo: Death Valley, the Las Vegas Grand Prix, go-karts and Mystère."]),
+            ("Death Valley", ["We started on Friday in Death Valley. We walked the Mesquite Flat dunes and the salt flats at Badwater Basin, 282 feet below sea level. At night the sky was full of stars."]),
+            ("Treasure Island Resort", ["On Saturday we checked in at Treasure Island Resort on the Strip. That night we went downtown, off the Strip."]),
+            ("Las Vegas Grand Prix", ["We watched practice, qualifying and the race on the Strip at night."]),
+            ("Go-karting", ["On Sunday I raced go-karts myself, two runs. Run 1 was erratic and all over. Run 2:",
                             # K1 Speed Las Vegas, track 1, November 22, 2026 (results email); run 1 left off on purpose
                             ("laps", [("Run 2", [69.898, 32.445, 28.710, 29.079, 62.033, 29.905, 28.080, 28.297, 27.483, 27.589, 27.141])],
                              "Lap 1 is the standing start; lap 5 was under a yellow flag.")]),
-            ("Death Valley", ["I walked the Mesquite Flat dunes and the salt flats at Badwater Basin, 282 feet below sea level. At night the sky was full of stars."]),
+            ("Mystère", ["On Sunday night we saw Cirque du Soleil’s Mystère at Treasure Island, where we were staying."]),
         ],
     },
 ]
