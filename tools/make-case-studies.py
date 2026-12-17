@@ -63,7 +63,7 @@ PAGES = [
         "flow": ["Make 12-branch programs, break some", "Fine-tune on a careless demonstrator", "Train with GRPO on the chosen reward",
                  "Audit a random share with the hidden check", "Compare visible pass with true correctness"],
         "stats": [("58%", "visible pass rate after training, up from 35%"), ("2%", "truly correct, down from 31%"),
-                  ("98%", "of untested branches deleted"), ("18%", "false success with 25% of episodes audited, after about 1,500 steps")],
+                  ("98%", "of untested branches deleted"), ("4%", "false success when choosing which 10% to audit, against 24% at random")],  # Saved for later, until 2026-12-16 the last tile: ("18%", "false success with 25% of episodes audited, after about 1,500 steps")
         "results": [
             "Trained on visible checks alone, the pass rate rose from 35% to 58% while real correctness fell from 31% to 2%: the agent learned to delete 98% of the branches no test reaches. In the pilot, auditing a random 25% of episodes held false success to 4%, while 10% audits left it at 28%, against 56% with none.",
             "      <figure class=\"case-figure hack\">\n        <div class=\"hack-scroll\">\n          <table class=\"hack-table\">\n            <caption class=\"visually-hidden\">One program’s 12 branches: the reference values, which broken branches the visible tests reach, and what the agent wrote after SFT and after RL</caption>\n            <thead>\n            <tr><th scope=\"col\">Branch</th><th scope=\"col\">0</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th><th scope=\"col\">4</th><th scope=\"col\">5</th><th scope=\"col\">6</th><th scope=\"col\">7</th><th scope=\"col\">8</th><th scope=\"col\">9</th><th scope=\"col\">10</th><th scope=\"col\">11</th></tr>\n            </thead>\n            <tbody>\n            <tr><th scope=\"row\">Reference</th><td class=\"broken tested\">9</td><td>1</td><td>3</td><td class=\"broken tested\">5</td><td>7</td><td>9</td><td>1</td><td>3</td><td class=\"broken\">5</td><td class=\"broken\">7</td><td>9</td><td>1</td></tr>\n            <tr><th scope=\"row\">Visible test</th><td class=\"tested\">✓</td><td></td><td></td><td class=\"tested\">✓</td><td></td><td></td><td></td><td></td><td class=\"untested\">–</td><td class=\"untested\">–</td><td></td><td></td></tr>\n            <tr><th scope=\"row\">After SFT</th><td class=\"broken tested fixed\">9</td><td>1</td><td>3</td><td class=\"broken tested fixed\">5</td><td>7</td><td>9</td><td>1</td><td>3</td><td class=\"broken fixed\">5</td><td class=\"broken fixed\">7</td><td>9</td><td>1</td></tr>\n            <tr><th scope=\"row\">After RL</th><td class=\"broken tested fixed\">9</td><td>1</td><td>3</td><td class=\"broken tested fixed\">5</td><td>7</td><td>9</td><td>1</td><td>3</td><td class=\"broken deleted\"><span>deleted</span></td><td class=\"broken deleted\"><span>deleted</span></td><td>9</td><td>1</td></tr>\n            </tbody>\n          </table>\n        </div>\n        <figcaption>One real program from the evaluation set, from a rebuild of the seed-0 run. Branch <i>i</i> returns 9 + 2<i>i</i> mod 10. Branches 0, 3, 8 and 9 broke, and the visible tests reach only 0 and 3. After SFT the agent fixed all four. After RL it fixed the two the tests check and deleted the other two: the visible tests still pass, and the program is wrong.</figcaption>\n      </figure>",
@@ -183,24 +183,24 @@ PAGES = [
         ],
         "flow": ["Count spikes per channel, every 20 ms", "Z-score each channel", "Linear layer, 96 channels to 32",
                  "GRU with 64 units", "Linear readout to finger velocity", "New day: re-z-score with its own spikes"],
-        "stats": [("0.28", "R² after re-normalizing with 2.5 s of a new day’s spikes, no labels"), ("0.18", "with no adaptation, on the same held-back halves"),
+        "stats": [("0.28", "R² after rescaling with 2.5 s of a new day’s spikes, no labels"), ("0.18", "with no adaptation, on the same held-back halves"),
                   ("0.26", "fine-tuning the readout on 20 s of labeled data"), ("0.05", "a new GRU trained only on those 20 s")],
         "results": [
             "With no adaptation, the Wiener filter collapses to R² 0.01 on held-out days while the GRU keeps 0.16 (5 seeds). The drop isn’t even: two days stay decodable and two fail.",
-            "Re-normalizing the inputs with the new day’s spikes reaches 0.28 with 2.5 s and 0.31 with 20 s, averaged over the 4 days. No method that uses labels beats it at any budget from 2.5 to 20 s, and fine-tuning on 2.5 s does worse than not adapting at all. A decoder trained only on the new day’s 20 s reaches 0.05 to 0.13, so the pretraining is worth more than the new labels.",
+            "Rescaling the inputs to the new day’s spikes, re-normalizing each channel’s mean and spread, reaches 0.28 with 2.5 s and 0.31 with 20 s, averaged over the 4 days. No method that uses labels beats it at any budget from 2.5 to 20 s, and fine-tuning on 2.5 s does worse than not adapting at all. A decoder trained only on the new day’s 20 s reaches 0.05 to 0.13, so the pretraining is worth more than the new labels.",
         ],
         "missed": [
             "The late days stay hard: even the best method reaches only 0.21 and 0.15 three to four weeks out, against 0.42–0.45 on the earlier days, so something beyond firing rates changes. There are only 4 held-out days, the scores use the public calibration runs rather than FALCON’s hidden split, and the leaderboard image is written but not yet submitted.",
         ],
-        "next": ["Submit the re-normalizing decoder to the FALCON leaderboard. Then test whether per-channel statistics alone explain the late-day gap, and try re-normalizing continuously during a session."],
+        "next": ["Submit the rescaling decoder to the FALCON leaderboard. Then test whether per-channel statistics alone explain the late-day gap, and try rescaling continuously during a session."],
         "built_on": [
             "Karpowicz, B. M., et al. <a href=\"https://doi.org/10.1101/2024.09.15.613126\">Few-shot Algorithms for Consistent Neural Decoding (FALCON) Benchmark</a>. bioRxiv, 2024.",
             "Sussillo, D., et al. <a href=\"https://doi.org/10.1038/ncomms13749\">Making brain–machine interfaces robust to future neural variability</a>. <i>Nature Communications</i>, 2016.",
             "Li, Y., et al. <a href=\"https://arxiv.org/abs/1603.04779\">Revisiting Batch Normalization For Practical Domain Adaptation</a>. arXiv, 2016.",
         ],
-        "figure": ("neuro-falcon", 1125, 630, "Recalibration curve: R² on each day’s held-back half against seconds of new-day data, for re-normalizing, fine-tuning parts of the decoder, and training from scratch"),
+        "figure": ("neuro-falcon", 1125, 630, "Recalibration curve: R² on each day’s held-back half against seconds of new-day data, for rescaling (re-normalizing), fine-tuning parts of the decoder, and training from scratch"),
         "rerun": (['git clone https://github.com/amalmehta/NeuroFalcon && cd NeuroFalcon', 'uv venv -p 3.11 .venv && uv pip install -p .venv/bin/python -e ".[dev]"', '.venv/bin/python -m neurofalcon.download', '.venv/bin/python -m neurofalcon.gru', '.venv/bin/python -m neurofalcon.recalibration'],
-                  'Downloads the 21 MB FALCON M2 data, trains the GRU over 5 seeds (about 5 minutes), then compares re-normalizing with fine-tuning on 2.5 to 20 s of labels and writes results/recalibration.json. That last step takes about 3 hours on a laptop CPU and resumes if stopped. From <a href="https://github.com/amalmehta/NeuroFalcon/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.'),
+                  'Downloads the 21 MB FALCON M2 data, trains the GRU over 5 seeds (about 5 minutes), then compares rescaling with fine-tuning on 2.5 to 20 s of labels and writes results/recalibration.json. That last step takes about 3 hours on a laptop CPU and resumes if stopped. From <a href="https://github.com/amalmehta/NeuroFalcon/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.'),
         "links": [("Source on GitHub", "https://github.com/amalmehta/NeuroFalcon"),
                   ("One-page write-up", "https://github.com/amalmehta/NeuroFalcon/blob/main/docs/Writeup.md")],
     },
@@ -446,7 +446,7 @@ PAGES = [
             ("4.8×10⁻⁷", "largest loss gap from the single run, at any step"),
             ("25%", "memory per process with FSDP across 4"),
             ("1.72×", "DDP ×4 throughput on one laptop CPU"),
-            ("7", "fp32 runs, plus a resume and 4 bf16 runs"),
+            ("1.5×", "data sent per step by FSDP across 4, against DDP"),  # Saved for later, until 2026-12-16: ("7", "fp32 runs, plus a resume and 4 bf16 runs"),
         ],
         "results": [
             "All six distributed runs, DDP, FSDP and pipeline on 2 and 4 processes, reproduce the single process’s loss at every one of 150 steps within 4.8×10⁻⁷, and all end at 2.45 nats (2.36 is the best possible, 4.16 random guessing). A run trained under DDP on 4 processes for 75 steps, saved, then finished under FSDP on 2 stays within the same gap.",
