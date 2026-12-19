@@ -101,7 +101,7 @@
     <section class="case-part">
       <h2 class="section-title">Setup</h2>
       <p>Standard 9×9 Go: simple ko, no suicide, area scoring and a komi of 7.5. The network is a small residual net, 4 blocks of 48 channels and 188,173 parameters, that reads 6 planes describing the board and outputs a move (any of the 81 points, or pass) and a guess at who will win.</p>
-      <p>Each generation plays 160 games against itself with Monte Carlo tree search guided by the network: 160 simulations on a quarter of the moves and 40 on the rest, so most moves are cheap. The network then trains on where the search spent its visits and on who won, with every position seen in all 8 rotations and reflections.</p>
+      <p>Each generation plays 160 games against itself with Monte Carlo tree search guided by the network: 160 simulations on a quarter of the moves and 40 on the rest, so most moves are cheap. The network then trains on where the search spent its visits and on who won, with each position shown in a random one of its 8 rotations and reflections.</p>
       <p>In all, 107 generations and 17,120 self-play games, in about 23 hours on one 8-core Intel Core i9 with no GPU. After generation 44, which still lost every game to GNU Go, four things changed at once: each generation trained only on the last 12 generations’ games, a small extra output learned to predict who owns each point at the end, the engine could pass only once the game was played out, and self-play games could run to 250 moves instead of 162.</p>
     </section>
 
@@ -147,14 +147,15 @@
       <h2 class="section-title">Rerun it</h2>
       <pre><code>git clone https://github.com/amalmehta/AlphaGoLite &amp;&amp; cd AlphaGoLite/trainer
 uv venv --python 3.11 .venv &amp;&amp; uv pip install --python .venv/bin/python -r requirements.txt
-.venv/bin/python -m alphago_lite.train --run runs/main --hours 4
-.venv/bin/python -m alphago_lite.gnugo_match --run runs/main --gen 107 --games 40 --sims 400 --level 1</code></pre>
-      <p class="rerun-note">Training resumes where it stopped; the 107 generations here took about 23 hours on one 8-core CPU. The match needs the gnugo program and writes runs/main/gnugo.json. From <a href="https://github.com/amalmehta/AlphaGoLite/blob/HEAD/trainer/alphago_lite/gnugo_match.py">trainer/alphago_lite/gnugo_match.py</a>.</p>
+.venv/bin/python -m alphago_lite.train --run runs/main --max-gens 44 --hours 12
+.venv/bin/python -m alphago_lite.train --run runs/v2 --init runs/main/weights/gen_0044.pt --init-gen 44 --max-gens 107 --window-gens 12 --own-weight 1.5 --pass-rule --max-moves 250 --hours 13
+.venv/bin/python -m alphago_lite.gnugo_match --run runs/v2 --gen 107 --games 40 --sims 400 --level 1 --pass-rule</code></pre>
+      <p class="rerun-note">The first run trains generations 1–44; the second continues from 44 with the four changes to 107, about 23 hours in all on one 8-core CPU. Training resumes where it stopped. The match needs the gnugo program and writes runs/v2/gnugo.json. From <a href="https://github.com/amalmehta/AlphaGoLite/blob/HEAD/trainer/alphago_lite/gnugo_match.py">trainer/alphago_lite/gnugo_match.py</a>.</p>
     </section>
 
     <section class="case-part">
       <h2 class="section-title">What didn’t work</h2>
-      <p>In absolute terms it’s still weak: GNU Go level 1 is that program’s weakest setting, and the engine has never been measured against people. About half its wins are by 4.5 points or less, and two of its 8 losses were by 73.5 and 47.5.</p>
+      <p>In absolute terms it’s still weak: GNU Go level 1 is that program’s weakest setting, and the engine has never been measured against people. 20 of its 32 wins are by 4.5 points or less, and two of its 8 losses were by 73.5 and 47.5.</p>
       <p>One run stalled for two hours when a self-play worker died and its job was silently dropped; timeouts and retries fixed it. It’s one training run with one seed, on a machine shared with other work, and the four changes after generation 44 went in together, so which of them mattered isn’t known.</p>
       <p>The Mac app still runs generation 44 without the new pass rule. It leaves out superko, handicap stones, time controls and saving games, the search runs on a single thread, and scoring doesn’t remove dead stones.</p>
     </section>

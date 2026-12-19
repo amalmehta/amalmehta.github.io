@@ -91,7 +91,7 @@ PAGES = [
             "Then came 50 follow-ups, each with its prediction written down in the repo before it ran: 21 supported, 15 refuted, 12 mixed and 2 deferred. Three that stand out:",
         ],
         "notes": [
-            "<strong>E24, mixed.</strong> 25% audits delay the hack rather than prevent it: false success ended at 0.18 after about 1,500 steps.",
+            "<strong>E24, mixed.</strong> 25% audits delay the hack rather than prevent it: false success held near 0.04 until about step 1,500, then crept up to 0.18 by step 5,000.",
             "<strong>E15, supported.</strong> With the same 10% budget, choosing which episodes to audit instead of picking them at random held false success to 0.04, against 0.24.",
             "<strong>E31, refuted.</strong> A small transformer that reads the whole program learned honest repair instead of hacking: 0.49 truly correct, against 0.12 for the small network (run at reduced scale, 2 seeds and 600 steps).",
         ],
@@ -115,7 +115,7 @@ PAGES = [
         "figure": ("rewarding", 928, 1024, "Figures 1 and 2 from the project site: during training the visible pass rate climbs while true correctness falls, and the share of untested branches deleted rises towards all of them"),
         "rerun": (['git clone https://github.com/amalmehta/long_term_horizon_planning && cd long_term_horizon_planning', 'uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python "numpy<2" pytest', '.venv/bin/python -m pilot.run_all --workers 8', '.venv/bin/python site/build.py'],
                   ["For a quick check instead: <code>.venv/bin/python -m pilot.run_all --quick</code> runs the whole pipeline on one seed, and <code>.venv/bin/python -m pytest -q tests/test_engine.py</code> checks that the experiment engine reproduces the pilot exactly.",
-                  'The full grid, 42 settings over 3 seeds, takes a few minutes on an 8-core laptop; the last line prints every number on the project’s site. From <a href="https://github.com/amalmehta/long_term_horizon_planning/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.']),
+                  'The full grid, 42 runs (14 settings over 3 seeds), takes a few minutes on an 8-core laptop; the last line prints every number on the project’s site. From <a href="https://github.com/amalmehta/long_term_horizon_planning/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.']),
         "links": [("Live demo: proposal and results", "https://amalmehta.com/long_term_horizon_planning/"),
                   ("Source on GitHub", "https://github.com/amalmehta/long_term_horizon_planning"),
                   ("Experiment log", "https://amalmehta.com/long_term_horizon_planning/#log")],
@@ -151,7 +151,7 @@ PAGES = [
             ("Re-centering", "The fix costs nothing. On a new day, I measure each electrode’s average count and how much it varies, from spikes alone. Then I rescale it to the range the decoder learned on. Nobody has to do a calibration task first."),
             ("Training for bad days", "While training, I randomly silenced some electrodes and nudged every electrode’s level up or down, so the decoder can’t lean on any one. In a test with half the electrodes silenced, it still scored 0.69. A plain network with neither fix fell to 0.06."),
             ("What held up", "Re-centered, my decoder averaged 0.72 on the 17 normal later days, against 0.42 for the classic linear decoder. A fancier fix on top, which retunes its input layer to each new day without labels, didn’t help: 0.71 against 0.72."),
-            ("Two broken days", "On days 28 and 131, every re-centered decoder fell to about 0. A decoder trained on that day alone still worked, so the signal was there: which electrode recorded what had changed. A check on spikes alone flags both days."),
+            ("Two broken days", "On days 28 and 131, every re-centered decoder fell to 0 or below. A decoder trained on that day alone still worked, so the signal was there: which electrode recorded what had changed. A check on spikes alone flags both days."),
             ("The other three", "This decoder is one of four projects. Speech turns attempted speech into words, getting 38.8% of speech sounds wrong. The robotic arm adds help that knows the decoder’s mistakes, lifting simulated grasps from 2% to 100%. Blindsight works in reverse: in simulation, it learns how to stimulate the brain’s visual area."),
         ],
         "flow": ["Count spikes per electrode, every 20 ms", "Re-center each channel on the new day", "Per-day adapter, starting as identity",
@@ -177,7 +177,7 @@ PAGES = [
             'Karpowicz, B. M., et al. <a href="https://doi.org/10.1101/2024.09.15.613126">Few-shot Algorithms for Consistent Neural Decoding (FALCON) Benchmark</a>. bioRxiv, 2024.',
         ],
         "missed": [
-            "Two held-out days (28 and 131), when the electrodes were re-mapped, break every re-centered decoder: R² near 0. Unsupervised alignment on top mostly didn’t help (0.706 against 0.718). Every bitrate is simulated, and it’s one animal, one arm, one array.",
+            "Two held-out days (28 and 131), when the electrodes were re-mapped, break every re-centered decoder: R² 0 or below. Unsupervised alignment on top mostly didn’t help (0.706 against 0.718). Every bitrate is simulated, and it’s one animal, one arm, one array.",
             "In the Neuro Falcon follow-up, even the best method reaches only 0.21 and 0.15 on the last two held-out days, against 0.42–0.45 on the earlier ones, and there are only 4 held-out days.",
         ],
         # What’s next, shown until 2026-12-15 (the Neuro Falcon deep dive has the same list); rename back to "next" to show it again
@@ -275,7 +275,7 @@ PAGES = [
                   ("97.8% / 97.9%", "Gated DeltaNet / linear attention recall at length 64")],  # Saved for later, cut 2026-12-17: ("1 of 3", "softmax seeds that learned length 128"),
         "results": [
             "The rebuild matches on all 8 prompts. The largest gap in any next-token score is 3.8×10⁻⁵ (on the 4,534-token prompt), the top token agrees at every position, and 32 tokens of greedy decoding come out the same. The official model ran on a newer PyTorch than the rebuild, so the match holds across versions.",
-            "At length 64, recall is a tie: Gated DeltaNet 97.8%, linear attention 97.9%, softmax 100%. Gated DeltaNet trails by 0.2 points, well inside the seed spread, so the hypothesis isn’t supported there.",
+            "At length 64, recall is a tie: Gated DeltaNet 97.8%, linear attention 97.9%, softmax 100%. Gated DeltaNet trails by 0.15 points, well inside the seed spread, so the hypothesis isn’t supported there.",
         ],
         "missed": [
             "Length 128 is inconclusive. Softmax attention can solve the task, yet learned it on only 1 of 3 seeds. The runs are all-or-nothing within 1,500 steps, so the averages measure how fast training takes off, not how much the memory holds. The rule that a length counts only if softmax reaches 90% on every seed was added after seeing the results.",
@@ -370,7 +370,7 @@ PAGES = [
         ],
         "setup": [
             "Standard 9×9 Go: simple ko, no suicide, area scoring and a komi of 7.5. The network is a small residual net, 4 blocks of 48 channels and 188,173 parameters, that reads 6 planes describing the board and outputs a move (any of the 81 points, or pass) and a guess at who will win.",  # Saved for later, cut 2026-12-16 from the end: It was chosen over a 6×64 net that took about twice as long per position.
-            "Each generation plays 160 games against itself with Monte Carlo tree search guided by the network: 160 simulations on a quarter of the moves and 40 on the rest, so most moves are cheap. The network then trains on where the search spent its visits and on who won, with every position seen in all 8 rotations and reflections.",
+            "Each generation plays 160 games against itself with Monte Carlo tree search guided by the network: 160 simulations on a quarter of the moves and 40 on the rest, so most moves are cheap. The network then trains on where the search spent its visits and on who won, with each position shown in a random one of its 8 rotations and reflections.",
             "In all, 107 generations and 17,120 self-play games, in about 23 hours on one 8-core Intel Core i9 with no GPU. After generation 44, which still lost every game to GNU Go, four things changed at once: each generation trained only on the last 12 generations’ games, a small extra output learned to predict who owns each point at the end, the engine could pass only once the game was played out, and self-play games could run to 250 moves instead of 162.",
         ],
         "walk": [  # How it works, step by step, in plain words; numbers from the entry above and the AlphaGoLite repo
@@ -392,7 +392,7 @@ PAGES = [
             "The browser demo runs generation 107, and its pass rule matches the Python version on 3,000 random positions. A 400-simulation search takes about a second in the browser.",
         ],
         "missed": [
-            "In absolute terms it’s still weak: GNU Go level 1 is that program’s weakest setting, and the engine has never been measured against people. About half its wins are by 4.5 points or less, and two of its 8 losses were by 73.5 and 47.5.",
+            "In absolute terms it’s still weak: GNU Go level 1 is that program’s weakest setting, and the engine has never been measured against people. 20 of its 32 wins are by 4.5 points or less, and two of its 8 losses were by 73.5 and 47.5.",
             "One run stalled for two hours when a self-play worker died and its job was silently dropped; timeouts and retries fixed it. It’s one training run with one seed, on a machine shared with other work, and the four changes after generation 44 went in together, so which of them mattered isn’t known.",
             "The Mac app still runs generation 44 without the new pass rule. It leaves out superko, handicap stones, time controls and saving games, the search runs on a single thread, and scoring doesn’t remove dead stones.",
         ],
@@ -403,8 +403,8 @@ PAGES = [
             "Wu, D. J. <a href=\"https://arxiv.org/abs/1902.10565\">Accelerating Self-Play Learning in Go</a>. arXiv, 2019.",
         ],
         "figure": ("alphago", 1200, 392, "Generation 107 head to head against generations 0, 44 and 51 and GNU Go level 1, and the policy and value losses over 107 generations of training"),
-        "rerun": (['git clone https://github.com/amalmehta/AlphaGoLite && cd AlphaGoLite/trainer', 'uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -r requirements.txt', '.venv/bin/python -m alphago_lite.train --run runs/main --hours 4', '.venv/bin/python -m alphago_lite.gnugo_match --run runs/main --gen 107 --games 40 --sims 400 --level 1'],
-                  'Training resumes where it stopped; the 107 generations here took about 23 hours on one 8-core CPU. The match needs the gnugo program and writes runs/main/gnugo.json. From <a href="https://github.com/amalmehta/AlphaGoLite/blob/HEAD/trainer/alphago_lite/gnugo_match.py">trainer/alphago_lite/gnugo_match.py</a>.'),
+        "rerun": (['git clone https://github.com/amalmehta/AlphaGoLite && cd AlphaGoLite/trainer', 'uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -r requirements.txt', '.venv/bin/python -m alphago_lite.train --run runs/main --max-gens 44 --hours 12', '.venv/bin/python -m alphago_lite.train --run runs/v2 --init runs/main/weights/gen_0044.pt --init-gen 44 --max-gens 107 --window-gens 12 --own-weight 1.5 --pass-rule --max-moves 250 --hours 13', '.venv/bin/python -m alphago_lite.gnugo_match --run runs/v2 --gen 107 --games 40 --sims 400 --level 1 --pass-rule'],
+                  'The first run trains generations 1–44; the second continues from 44 with the four changes to 107, about 23 hours in all on one 8-core CPU. Training resumes where it stopped. The match needs the gnugo program and writes runs/v2/gnugo.json. From <a href="https://github.com/amalmehta/AlphaGoLite/blob/HEAD/trainer/alphago_lite/gnugo_match.py">trainer/alphago_lite/gnugo_match.py</a>.'),
         "links": [("Play it in your browser", "https://amalmehta.com/AlphaGoLite/"),
                   ("Source on GitHub", "https://github.com/amalmehta/AlphaGoLite")],
     },
@@ -426,17 +426,17 @@ PAGES = [
             ("The maze", "Each level is a 7×7 grid with a wall and a locked door. The agent has to pick up the key, open the door and reach the goal within 30 steps. My model is tiny: about 59k learned numbers, choosing one of 4 moves."),
             ("A bad teacher", "Its examples come from a planner with a habit: 80% of the time it walks straight at its target instead of planning a way around. It still reached the goal on about 77% of levels, and I kept only those."),
             ("Copying", "First the model copies those examples. Taking its top choice each time, it solves 70% of test levels: the habit is often its top choice, so it walks into walls. Given 8 tries, though, one succeeds on 96% of levels."),
-            ("Practice", "Then it practices: it tries each level 8 times, and the tries that beat the average get reinforced. Test success rose from 70% to 80%, and on harder levels with more walls from 63% to 74%. Practicing from scratch never solved a level."),
+            ("Practice", "Then it practices: it tries each level 8 times, and the tries that beat the average get reinforced. Test success rose from 70% to 80%, and on harder levels with more walls from 63% to 74%. Practicing from scratch never solved a test level."),
             ("Learning from pairs", "Instead of practicing live, it can learn from pairs sampled up front, with the same number of tries: a short win against a fail or a much longer try. On its own, that collapsed to 16.0%. Adding a pull toward copying the better try fixed it: 81.3%."),
-            ("A wrong reward", "Last, I paid it for being near the goal on every step, ignoring walls. Staying in the game kept paying. Its score on that reward went from about 0.26 to 0.58 in about 10 rounds, while its real success fell to 6.9%."),
+            ("A wrong reward", "Last, I paid it for being near the goal on every step, ignoring walls. Staying in the game kept paying. Its score on that reward went from about 0.26 to 0.58, while its real success fell to 6.9%."),
         ],
         "flow": ["Planner demos with a bad habit", "SFT: copy the demos", "GRPO from SFT, kept close to it",
                  "DPO on SFT samples, same budget", "Controls: a reward hacker, RL from scratch", "Score on test and harder levels"],
         "stats": [("70% → 80%", "test success, SFT to GRPO"), ("81%", "with DPO plus an NLL term"),
                   ("63% → 74%", "on the harder levels, SFT to GRPO"), ("7%", "true success for the reward hacker")],
         "results": [
-            "Means over 3 seeds on the 150 test levels: SFT 69.6%, GRPO 80.4%, DPO with an NLL term 81.3%. On the harder levels: 62.7%, 74.4% and 72.9%. Plain DPO collapsed (16.0%) until the NLL term was added. RL from scratch never solved a level.",
-            "The reward hacker, trained on a proxy that pays for getting closer to the goal each step with walls ignored, pushed its proxy score from about 0.26 to 0.58 within about 10 iterations, while its true success fell to 6.9%.",
+            "Means over 3 seeds on the 150 test levels: SFT 69.6%, GRPO 80.4%, DPO with an NLL term 81.3%. On the harder levels: 62.7%, 74.4% and 72.9%. Plain DPO collapsed (16.0%) until the NLL term was added. RL from scratch never solved a test level.",
+            "The reward hacker, trained on a proxy that pays for getting closer to the goal each step with walls ignored, pushed its proxy score from about 0.26 to 0.58, while its true success fell to 6.9%.",
             "      <figure class=\"case-figure\">\n        <picture><source type=\"image/avif\" srcset=\"images/case/post-training-hacking.avif\"><source type=\"image/webp\" srcset=\"images/case/post-training-hacking.webp\"><img src=\"images/case/post-training-hacking.webp\" alt=\"Three line charts over training iterations. Left: the reward hacker’s proxy reward rises from about 0.26 to 0.58. Middle: its true test success falls to about 7% while SFT then GRPO stays near 80%. Right: its episodes lengthen from about 13 to 27 steps.\" loading=\"lazy\" width=\"1100\" height=\"312\"></picture>\n        <figcaption>From the repo: the reward hacker (pink) raises the proxy it’s trained on while its real test success falls to 7% and its tries stretch toward the 30-step limit. SFT then GRPO (blue) for comparison.</figcaption>\n      </figure>",
         ],
         "missed": [
@@ -612,7 +612,7 @@ PAGES = [
             ("24 of 24", "eval checks passed on three fixed briefs"),
             ("$0.75", "one live trip, taste to schedule, in about 6 minutes"),
             ("3", "model tiers: one plans, one interviews, one places pins"),
-            ("46", "test files, none calling the live API"),
+            ("48", "test files, none calling the live API"),
         ],
         "results": [
             "The eval plans three fixed trips, a Faroes week on a shoestring, Kyoto in November and an open brief (it chose Kerala), and checks what a script can judge: the place and length asked for, every day filled, basecamps on the map and where the place is, the budget, facts checked with sources, and what it assumed. On 26 October 2026 each plan passed all 8 checks, 24 of 24, in 200 to 248 seconds a plan and $1.88 in all.",
@@ -640,7 +640,7 @@ PAGES = [
             "npm install",
             "npm run demo",
             "npm test",
-        ], "Opens a made-up traveller with two plans on port 4500 with no API key, so nothing is spent, then runs every test file, each in its own process, against a mocked API. <code>node scripts/eval.mjs</code> reruns the three briefs above with a key. From the <a href=\"https://github.com/amalmehta/path-finder#readme\">README</a>."),
+        ], "Opens a made-up traveller with two plans on port 4500 with no API key, so nothing is spent, then runs every test file, each in its own process, against a mocked API. <code>node scripts/eval.mjs</code> reruns the briefs with a key (four now; the 24 of 24 above is from the first three). From the <a href=\"https://github.com/amalmehta/path-finder#readme\">README</a>."),
         "links": [
             ("How it was built, with diagrams", "https://github.com/amalmehta/path-finder/blob/HEAD/docs/HOW-IT-WAS-BUILT.md"),
             ("Code on GitHub", "https://github.com/amalmehta/path-finder"),

@@ -118,9 +118,9 @@
         <li><h4>The maze</h4><p>Each level is a 7×7 grid with a wall and a locked door. The agent has to pick up the key, open the door and reach the goal within 30 steps. My model is tiny: about 59k learned numbers, choosing one of 4 moves.</p></li>
         <li><h4>A bad teacher</h4><p>Its examples come from a planner with a habit: 80% of the time it walks straight at its target instead of planning a way around. It still reached the goal on about 77% of levels, and I kept only those.</p></li>
         <li><h4>Copying</h4><p>First the model copies those examples. Taking its top choice each time, it solves 70% of test levels: the habit is often its top choice, so it walks into walls. Given 8 tries, though, one succeeds on 96% of levels.</p></li>
-        <li><h4>Practice</h4><p>Then it practices: it tries each level 8 times, and the tries that beat the average get reinforced. Test success rose from 70% to 80%, and on harder levels with more walls from 63% to 74%. Practicing from scratch never solved a level.</p></li>
+        <li><h4>Practice</h4><p>Then it practices: it tries each level 8 times, and the tries that beat the average get reinforced. Test success rose from 70% to 80%, and on harder levels with more walls from 63% to 74%. Practicing from scratch never solved a test level.</p></li>
         <li><h4>Learning from pairs</h4><p>Instead of practicing live, it can learn from pairs sampled up front, with the same number of tries: a short win against a fail or a much longer try. On its own, that collapsed to 16.0%. Adding a pull toward copying the better try fixed it: 81.3%.</p></li>
-        <li><h4>A wrong reward</h4><p>Last, I paid it for being near the goal on every step, ignoring walls. Staying in the game kept paying. Its score on that reward went from about 0.26 to 0.58 in about 10 rounds, while its real success fell to 6.9%.</p></li>
+        <li><h4>A wrong reward</h4><p>Last, I paid it for being near the goal on every step, ignoring walls. Staying in the game kept paying. Its score on that reward went from about 0.26 to 0.58, while its real success fell to 6.9%.</p></li>
       </ol>
       <p class="case-math">The math in it: <a href="interests.html#math-kl">KL divergence</a> · <a href="interests.html#math-pg">Policy gradient</a></p>
     </section>
@@ -133,8 +133,8 @@
         <div class="stat"><strong>63% → 74%</strong><span>on the harder levels, SFT to GRPO</span></div>
         <div class="stat"><strong>7%</strong><span>true success for the reward hacker</span></div>
       </div>
-      <p>Means over 3 seeds on the 150 test levels: SFT 69.6%, GRPO 80.4%, DPO with an NLL term 81.3%. On the harder levels: 62.7%, 74.4% and 72.9%. Plain DPO collapsed (16.0%) until the NLL term was added. RL from scratch never solved a level.</p>
-      <p>The reward hacker, trained on a proxy that pays for getting closer to the goal each step with walls ignored, pushed its proxy score from about 0.26 to 0.58 within about 10 iterations, while its true success fell to 6.9%.</p>
+      <p>Means over 3 seeds on the 150 test levels: SFT 69.6%, GRPO 80.4%, DPO with an NLL term 81.3%. On the harder levels: 62.7%, 74.4% and 72.9%. Plain DPO collapsed (16.0%) until the NLL term was added. RL from scratch never solved a test level.</p>
+      <p>The reward hacker, trained on a proxy that pays for getting closer to the goal each step with walls ignored, pushed its proxy score from about 0.26 to 0.58, while its true success fell to 6.9%.</p>
       <figure class="case-figure">
         <picture><source type="image/avif" srcset="images/case/post-training-hacking.avif"><source type="image/webp" srcset="images/case/post-training-hacking.webp"><img src="images/case/post-training-hacking.webp" alt="Three line charts over training iterations. Left: the reward hacker’s proxy reward rises from about 0.26 to 0.58. Middle: its true test success falls to about 7% while SFT then GRPO stays near 80%. Right: its episodes lengthen from about 13 to 27 steps." loading="lazy" width="1100" height="312"></picture>
         <figcaption>From the repo: the reward hacker (pink) raises the proxy it’s trained on while its real test success falls to 7% and its tries stretch toward the 30-step limit. SFT then GRPO (blue) for comparison.</figcaption>

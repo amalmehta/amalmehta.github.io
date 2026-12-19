@@ -134,7 +134,7 @@
         <div class="stat"><strong>97.8% / 97.9%</strong><span>Gated DeltaNet / linear attention recall at length 64</span></div>
       </div>
       <p>The rebuild matches on all 8 prompts. The largest gap in any next-token score is 3.8×10⁻⁵ (on the 4,534-token prompt), the top token agrees at every position, and 32 tokens of greedy decoding come out the same. The official model ran on a newer PyTorch than the rebuild, so the match holds across versions.</p>
-      <p>At length 64, recall is a tie: Gated DeltaNet 97.8%, linear attention 97.9%, softmax 100%. Gated DeltaNet trails by 0.2 points, well inside the seed spread, so the hypothesis isn’t supported there.</p>
+      <p>At length 64, recall is a tie: Gated DeltaNet 97.8%, linear attention 97.9%, softmax 100%. Gated DeltaNet trails by 0.15 points, well inside the seed spread, so the hypothesis isn’t supported there.</p>
       <figure class="case-figure">
         <picture><source type="image/avif" srcset="images/case/replicate-sota.avif"><source type="image/webp" srcset="images/case/replicate-sota.webp"><img src="images/case/replicate-sota.webp" alt="Recall accuracy at lengths 64 and 128, one dot per seed: a tie at 64, and at 128 seeds that either learned the task or didn’t" loading="lazy" width="1200" height="713"></picture>
         <figcaption>Recall accuracy at lengths 64 and 128, one dot per seed: a tie at 64, and at 128 seeds that either learned the task or didn’t.</figcaption>
