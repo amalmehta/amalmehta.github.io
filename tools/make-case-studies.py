@@ -245,11 +245,11 @@ PAGES = [
     },
     {
         "slug": "replicate-sota", "card": "replicate-sota",
-        "ink": "5.3×10⁻⁵",  # circled in ink in the opening line (case.js)
+        "ink": "3.8×10⁻⁵",  # circled in ink in the opening line (case.js)
         "title": "Replicate SOTA",
         "when": "2026 · Qwen3.5-0.8B, CPU, 3 seeds",
         "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
-        "hook": "Qwen3.5-0.8B rebuilt from scratch matches the official model at every position on 8 test prompts; the largest score gap is 5.3×10⁻⁵.",
+        "hook": "Qwen3.5-0.8B rebuilt from scratch matches the official model at every position on 8 test prompts; the largest score gap is 3.8×10⁻⁵.",
         "question": [
             "Can a current open-weights model be rebuilt from its paper and config alone, and shown to match the official one exactly? And does its key new idea hold up in a small test of its own?",
             "Qwen3.5-0.8B (February 2026) uses ordinary attention in only 6 of its 24 layers. The other 18 are Gated DeltaNet, a linear-attention layer with a fixed-size memory that it corrects: it writes only the part of a new value the memory gets wrong, where plain linear attention adds every new value on top.",
@@ -263,16 +263,16 @@ PAGES = [
             ("The new idea", "Gated DeltaNet’s memory corrects itself. When something new comes in, it first checks what the memory already says about it, then writes only the difference. The plain version just adds every new value on top."),
             ("Rebuilding it", "I wrote every layer myself from the paper and the model’s settings, without using the official code. Then I loaded the official trained weights into it. I also checked that a fast version of the memory gives the same answers as the slow, readable one."),
             ("The test", "At each position in a prompt, a model scores every possible next word piece. I ran mine and the official model on 8 prompts, from 1 to 4,534 word pieces, in English, code, Chinese, emoji and repeated text. A match means every score is within 0.0001."),
-            ("The match", "All 8 prompts matched. The largest gap in any score was 0.000053, on the longest prompt. Both models picked the same top word piece at every position, and when each wrote 32 more, the text came out the same."),
+            ("The match", "All 8 prompts matched. The largest gap in any score was 0.000038, on the longest prompt. Both models picked the same top word piece at every position, and when each wrote 32 more, the text came out the same."),
             ("The recall test", "Then I tested the idea alone. Each sequence lists key–value pairs, then asks for the keys again later. I trained tiny two-layer models with each kind of layer, 3 runs each. I wrote down first that the correcting memory would win at every length."),
             ("What happened", "At 64 word pieces it was a tie: 97.8% for Gated DeltaNet, 97.9% for the plain version and 100% for ordinary attention. At 128, even ordinary attention, which can solve the task, learned it in only 1 of 3 runs, so that length is inconclusive."),
         ],
         "flow": ["Read the paper and config", "Rebuild in plain PyTorch", "Load the official weights",
                  "Compare every score on 8 prompts", "Recall test: three mixers, 3 seeds", "Report against the fixed hypothesis"],
-        "stats": [("8/8", "prompts match the official model"), ("5.3×10⁻⁵", "largest score gap at any position"),
+        "stats": [("8/8", "prompts match the official model"), ("3.8×10⁻⁵", "largest score gap at any position"),
                   ("97.8% / 97.9%", "Gated DeltaNet / linear attention recall at length 64")],  # Saved for later, cut 2026-12-17: ("1 of 3", "softmax seeds that learned length 128"),
         "results": [
-            "The rebuild matches on all 8 prompts. The largest gap in any next-token score is 5.3×10⁻⁵ (on the 4,534-token prompt), the top token agrees at every position, and 32 tokens of greedy decoding come out the same. The official model ran on a newer PyTorch than the rebuild, so the match holds across versions.",
+            "The rebuild matches on all 8 prompts. The largest gap in any next-token score is 3.8×10⁻⁵ (on the 4,534-token prompt), the top token agrees at every position, and 32 tokens of greedy decoding come out the same. The official model ran on a newer PyTorch than the rebuild, so the match holds across versions.",
             "At length 64, recall is a tie: Gated DeltaNet 97.8%, linear attention 97.9%, softmax 100%. Gated DeltaNet trails by 0.2 points, well inside the seed spread, so the hypothesis isn’t supported there.",
         ],
         "missed": [
