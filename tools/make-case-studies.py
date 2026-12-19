@@ -433,13 +433,14 @@ PAGES = [
         ],
         "setup": [
             "Key & Door: a 7×7 grid with a wall and a locked door. The key is on the agent’s side and the goal is across, and the true reward is 1 − 0.01 × steps on success, within 30 steps. The model is a tiny transformer, about 59k parameters (3 layers, 4 heads, width 48), that reads 26 tokens and picks one of 4 moves.",
-            "The demonstrations come from a planner that 80% of the time walks straight at its target instead of planning: the habit to fix. GRPO is online RL, trying each level 8 times and pushing towards the attempts that beat the group’s average. DPO is offline, learning from pairs of a better and a worse attempt. Scoring uses 150 test levels and 150 harder ones with denser walls, all kept out of training.",
+            "Scoring uses 150 test levels and 150 harder ones with denser walls, all kept out of training.",
         ],
+        "setup_saved": "The demonstrations come from a planner that 80% of the time walks straight at its target instead of planning: the habit to fix. GRPO is online RL, trying each level 8 times and pushing towards the attempts that beat the group’s average. DPO is offline, learning from pairs of a better and a worse attempt.",  # cut 2026-12-19: the steps and the video say it
         "walk": [  # How it works, step by step, in plain words; numbers from the entry above and runs/seed*/results.json (3-seed means)
             ("The maze", "Each level is a 7×7 grid with a wall and a locked door. The agent has to pick up the key, open the door and reach the goal within 30 steps. My model is tiny: about 59k learned numbers, choosing one of 4 moves."),
             ("A bad teacher", "Its examples come from a planner with a habit: 80% of the time it walks straight at its target instead of planning a way around. It still reached the goal on about 77% of levels, and I kept only those."),
-            ("Copying", "First the model copies those examples. Taking its top choice each time, it solves 70% of test levels: the habit is often its top choice, so it walks into walls. Given 8 tries, though, one succeeds on 96% of levels."),
-            ("Practice", "Then it practices: it tries each level 8 times, and the tries that beat the average get reinforced. Test success rose from 70% to 80%, and on harder levels with more walls from 63% to 74%. Practicing from scratch never solved a test level."),
+            ("Copying", "First the model copies those examples. Taking its top choice each time, it solves 70% of test levels: the habit is often its top choice, so it walks into walls. Given 8 tries, though, at least one succeeds on 96% of levels."),
+            ("Practice", "Then it practices: it tries each level 8 times, and the tries that beat the average get reinforced. It worked because the wins were already in its samples: practice turned them into its first choice. Test success rose from 70% to 80%, and on harder levels with more walls from 63% to 74%. Practicing from scratch went nowhere: its top choice ended at 0%."),
             ("Learning from pairs", "Instead of practicing live, it can learn from pairs sampled up front, with the same number of tries: a short win against a fail or a much longer try. On its own, that collapsed to 16.0%. Adding a pull toward copying the better try fixed it: 81.3%."),
             ("A wrong reward", "Last, I paid it for being near the goal on every step, ignoring walls. Staying in the game kept paying. Its score on that reward went from about 0.26 to 0.58, while its real success fell to 6.9%."),
         ],
@@ -447,9 +448,9 @@ PAGES = [
                  "DPO on SFT samples, same budget", "Controls: a reward hacker, RL from scratch", "Score on test and harder levels"],
         "stats": [("70% → 80%", "test success, SFT to GRPO"), ("81%", "with DPO plus an NLL term"),
                   ("63% → 74%", "on the harder levels, SFT to GRPO"), ("7%", "true success for the reward hacker")],
+        "results_saved": "The reward hacker, trained on a proxy that pays for getting closer to the goal each step with walls ignored, pushed its proxy score from about 0.26 to 0.58, while its true success fell to 6.9%.",  # cut 2026-12-19: the step and the plot caption say it
         "results": [
-            "Means over 3 seeds on the 150 test levels: SFT 69.6%, GRPO 80.4%, DPO with an NLL term 81.3%. On the harder levels: 62.7%, 74.4% and 72.9%. Plain DPO collapsed (16.0%) until the NLL term was added. RL from scratch never solved a test level.",
-            "The reward hacker, trained on a proxy that pays for getting closer to the goal each step with walls ignored, pushed its proxy score from about 0.26 to 0.58, while its true success fell to 6.9%.",
+            "Means over 3 seeds on the 150 test levels: SFT 69.6%, GRPO 80.4%, DPO with an NLL term 81.3%. On the harder levels: 62.7%, 74.4% and 72.9%. Plain DPO collapsed (16.0%) until the NLL term was added. RL from scratch’s top choice ended at 0%.",
             "      <figure class=\"case-figure wide\">\n        <picture><source type=\"image/avif\" srcset=\"images/case/post-training-hacking.avif\"><source type=\"image/webp\" srcset=\"images/case/post-training-hacking.webp\"><img src=\"images/case/post-training-hacking.webp\" alt=\"Three line charts over training iterations. Left: the reward hacker’s proxy reward rises from about 0.26 to 0.58. Middle: its true test success falls to about 7% while SFT then GRPO stays near 80%. Right: its episodes lengthen from about 13 to 27 steps.\" loading=\"lazy\" width=\"1100\" height=\"312\"></picture>\n        <figcaption>From the repo: the reward hacker (pink) raises the proxy it’s trained on while its real test success falls to 7% and its tries stretch toward the 30-step limit. SFT then GRPO (blue) for comparison.</figcaption>\n      </figure>",
         ],
         "missed": [
@@ -735,7 +736,10 @@ def page(p, i):
     if p.get("walk"):  # How it works, step by step: a short title and a few plain sentences each
         flow_note += ('\n      <h3 class="walk-title">Step by step</h3>\n      <ol class="walk">\n'
                       + "".join(f'        <li><h4>{e(t)}</h4><p>{e(d)}{walk_math(p["slug"], t)}</p></li>\n' for t, d in p["walk"]) + '      </ol>')
-    math = MATH.get(p["slug"])
+    linked = set(WALK_MATH.get(p["slug"], {}).values())
+    math = [(k, n) for k, n in MATH.get(p["slug"], []) if k not in linked]  # only the math no step links already
+    if linked and len(math) < len(MATH.get(p["slug"], [])):
+        flow_note += f'\n      <!-- Saved for later, 2026-12-19: "The math in it" also listed {", ".join(n for k, n in MATH[p["slug"]] if k in linked)}, now linked from the steps -->'
     if math:  # both ways: each scene already links back to the deep dives that use it
         flow_note += '\n      <p class="case-math">The math in it: ' + " · ".join(f'<a href="interests.html#math-{k}">{e(n)}</a>' for k, n in math) + '</p>'
     rerun = ""
