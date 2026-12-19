@@ -55,7 +55,7 @@ PINS = [
     ("been", "Japan", 36.2, 138.3, "place-japan"),
     ("been", "Niseko, Japan", 42.86, 140.70, "place-niseko"),
     ("been", "Whistler, British Columbia", 50.12, -122.95, "place-whistler"),
-    ("been", "Thailand", 15.5, 101.0, None),
+    ("been", "Thailand", 15.5, 101.0, "place-thailand"),
     ("been", "Singapore", 1.35, 103.82, None),
     ("been", "Pakistan", 28.3, 65.0, "place-hunza"),
     ("been", "Baghdad, Iraq", 33.31, 44.37, "place-iraq"),

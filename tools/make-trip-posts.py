@@ -22,7 +22,7 @@ POSTS = [
         "id": "vegas-death-valley",
         "title": "Las Vegas and Death Valley",
         "place": "death-valley",  # its Trip timeline card on Travel, and the drawing at the top
-        "dates": ("2026-11-20", "2026-11-22"),
+        "dates": ("2026-11-20", "2026-11-22"),  # or None to leave them off
         "posted": "2026-12-05",
         # The way there, drawn across the sky of the top drawing: (label or None, latitude, longitude), in order
         "route": [("Las Vegas", 36.17, -115.14), (None, 36.21, -115.98), (None, 36.30, -116.41), ("Death Valley", 36.46, -116.87)],
@@ -36,6 +36,20 @@ POSTS = [
                             ("laps", [("Run 2", [69.898, 32.445, 28.710, 29.079, 62.033, 29.905, 28.080, 28.297, 27.483, 27.589, 27.141])],
                              "Lap 1 is the standing start; lap 5 was under a yellow flag.")]),
             ("Mystère", ["On Sunday night we saw Cirque du Soleil’s Mystère at Treasure Island, where we were staying."]),
+        ],
+    },
+    {
+        "id": "thailand",
+        "title": "Thailand",
+        "place": "thailand",
+        "dates": None,  # left off on purpose
+        "posted": "2026-12-19",
+        "route": [("Bangkok", 13.75, 100.50), ("Chiang Mai", 18.79, 98.98), ("Koh Tao", 10.10, 99.84)],
+        "parts": [
+            (None, ["My first long solo trip: Bangkok, Chiang Mai and Koh Tao."]),
+            ("Bangkok", ["Nights out in Bangkok: rooftop bars and Khao San Road."]),
+            ("Chiang Mai", ["In Chiang Mai I learned to party in the jungle."]),
+            ("Koh Tao", ["On Koh Tao I went diving, down to 130 feet at most."]),
         ],
     },
 ]
@@ -142,7 +156,7 @@ def page(post):
     url, title, about = f"{SITE}trip-{post['id']}.html", f"{post['title']} · Amal Mehta", first_sentence(post)
     img, alt = card(post["place"])
     body = [f'    <article class="writing piece trip-post" id="{post["id"]}">',
-            f'      <p class="when written">{span(*post["dates"])}</p>',
+            *([f'      <p class="when written">{span(*post["dates"])}</p>'] if post["dates"] else []),
             f'      <p class="when posted">Posted <time datetime="{post["posted"]}">{day(post["posted"])}</time></p>',
             f'      <figure class="photo trip-hero"><img src="{img}" alt="{alt}" width="1200" height="800">'
             + (route_overlay(post["route"]) if post.get("route") else "") + "</figure>"]
@@ -176,14 +190,14 @@ def entry(post):
     img, _ = card(post["place"])  # trips.js slides this drawing in beside the entry as you point at it
     return "\n".join([f'        <article class="trip-entry" data-drawing="{img}">',
                       f'          <h3><a href="{href}">{post["title"]}</a></h3>',
-                      f'          <p class="when written">{span(*post["dates"])}</p>',
+                      *([f'          <p class="when written">{span(*post["dates"])}</p>'] if post["dates"] else []),
                       f"          <p>{html.escape(first_sentence(post))}</p>",
                       f'          <p class="more"><a href="{href}">Read →</a></p>',
                       "        </article>"])
 
 
 def main():
-    posts = sorted(POSTS, key=lambda p: p["dates"][0], reverse=True)
+    posts = sorted(POSTS, key=lambda p: p["dates"][0] if p["dates"] else "", reverse=True)  # undated trips last
     for post in posts:
         (ROOT / f"trip-{post['id']}.html").write_text(page(post), encoding="utf-8")
         print(f"wrote trip-{post['id']}.html")
@@ -196,7 +210,7 @@ def main():
         src = src.replace("    <!-- map:end -->\n", "    <!-- map:end -->\n\n" + section + "\n", 1)
     for post in posts:  # each post's timeline card links to it
         link = f' <a class="trip-read" href="trip-{post["id"]}.html">Read the post →</a>'
-        pat = re.compile(rf'(<figure class="photo" id="place-{post["place"]}">[\s\S]*?<span class="trip-dates">[\s\S]*?</span>)( <a class="trip-read" href="[^"]*">Read the post →</a>)?(</figcaption>)')
+        pat = re.compile(rf'(<figure class="photo" id="place-{post["place"]}">[\s\S]*?<figcaption>[\s\S]*?)( <a class="trip-read" href="[^"]*">Read the post →</a>)?(</figcaption>)')
         src = pat.sub(lambda m: m.group(1) + link + m.group(3), src, count=1)
     TRAVEL.write_text(src, encoding="utf-8")
     print("updated photos.html")
