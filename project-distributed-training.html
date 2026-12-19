@@ -117,13 +117,13 @@
       <ol class="walk">
         <li><h4>The model</h4><p>I built a small text model with 817,984 numbers to learn. It guesses the next symbol in made-up text where each symbol depends only on the one before. Its error can’t go below 2.36, and pure guessing scores 4.16.</p></li>
         <li><h4>Same start, same data</h4><p>Up to 4 processes, separate programs running side by side, share the training. They all build the same starting model. Each step’s 32 sequences can be rebuilt anywhere from the step number alone, so no data is sent between them.</p></li>
-        <li><h4>Full copies</h4><p>In the first split, each process holds a full copy of the model and trains on its share of the sequences. Before updating, they average what each one learned, so every copy makes the same change.</p></li>
+        <li><h4>Full copies</h4><p>In the first split, each process holds a full copy of the model and trains on its share of the sequences. Before updating, they average what each one learned, so every copy makes the same change. <a class="quiet-link walk-math" href="interests.html#math-allreduce">Ring all-reduce →</a></p></li>
         <li><h4>Slices</h4><p>In the second, each process keeps only a slice of every layer. It borrows the rest from the others just before it needs a layer, then lets it go. With 4 processes, each holds 3.3 MB against 13.1 MB for a full copy.</p></li>
-        <li><h4>An assembly line</h4><p>In the third, the layers are cut into stages in order, one per process. The sequences go through in 8 small batches, down the line and back. On paper, with 4 stages, 27% of each step is spent waiting while the line fills and empties.</p></li>
+        <li><h4>An assembly line</h4><p>In the third, the layers are cut into stages in order, one per process. The sequences go through in 8 small batches, down the line and back. On paper, with 4 stages, 27% of each step is spent waiting while the line fills and empties. <a class="quiet-link walk-math" href="interests.html#math-pipeline">Pipeline bubble →</a></p></li>
         <li><h4>Checking</h4><p>I ran each split on 2 and 4 processes and compared its error with the single process at all 150 steps. The largest gap was 4.8×10⁻⁷. A run started as 4 copies and finished as slices on 2 stayed within it.</p></li>
         <li><h4>The cost</h4><p>What changes is the cost. Slices send 1.5 times as much data per step as full copies. On one laptop every process shares the same cores, so full copies ran up to 1.72 times as fast, and the other two ran slower than one process.</p></li>
       </ol>
-      <p class="case-math">The math in it: <a href="interests.html#math-allreduce">Ring all-reduce</a></p>
+      <p class="case-math">The math in it: <a href="interests.html#math-allreduce">Ring all-reduce</a> · <a href="interests.html#math-pipeline">Pipeline bubble</a></p>
     </section>
 
     <section class="case-part">

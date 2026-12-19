@@ -115,8 +115,8 @@
       </ol>
       <h3 class="walk-title">Step by step</h3>
       <ol class="walk">
-        <li><h4>The model</h4><p>I picked Qwen3.5-0.8B, a small open model from February 2026. Only 6 of its 24 layers use ordinary attention, which looks back at every earlier word piece. The other 18 keep a fixed-size memory instead, a design called Gated DeltaNet.</p></li>
-        <li><h4>The new idea</h4><p>Gated DeltaNet’s memory corrects itself. When something new comes in, it first checks what the memory already says about it, then writes only the difference. The plain version just adds every new value on top.</p></li>
+        <li><h4>The model</h4><p>I picked Qwen3.5-0.8B, a small open model from February 2026. Only 6 of its 24 layers use ordinary attention, which looks back at every earlier word piece. The other 18 keep a fixed-size memory instead, a design called Gated DeltaNet. <a class="quiet-link walk-math" href="interests.html#math-attention">Softmax attention →</a></p></li>
+        <li><h4>The new idea</h4><p>Gated DeltaNet’s memory corrects itself. When something new comes in, it first checks what the memory already says about it, then writes only the difference. The plain version just adds every new value on top. <a class="quiet-link walk-math" href="interests.html#math-delta">The delta rule →</a></p></li>
         <li><h4>Rebuilding it</h4><p>I wrote every layer myself from the paper and the model’s settings, without using the official code. Then I loaded the official trained weights into it. I also checked that a fast version of the memory gives the same answers as the slow, readable one.</p></li>
         <li><h4>The test</h4><p>At each position in a prompt, a model scores every possible next word piece. I ran mine and the official model on 8 prompts, from 1 to 4,534 word pieces, in English, code, Chinese, emoji and repeated text. A match means every score is within 0.0001.</p></li>
         <li><h4>The match</h4><p>All 8 prompts matched. The largest gap in any score was 0.000038, on the longest prompt. Both models picked the same top word piece at every position, and when each wrote 32 more, the text came out the same.</p></li>

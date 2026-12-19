@@ -22,7 +22,21 @@ MATH = {
     "drone": [("descent", "Gradient descent")],
     "post-training": [("kl", "KL divergence"), ("pg", "Policy gradient")],
     "robot-soccer": [("pg", "Policy gradient"), ("lagrange", "Lagrange multipliers")],
-    "distributed-training": [("allreduce", "Ring all-reduce")],
+    "distributed-training": [("allreduce", "Ring all-reduce"), ("pipeline", "Pipeline bubble")],
+    "alphago": [("mcts", "Tree search")],
+}
+
+# The walkthrough step that uses a Math I love scene, by step title: it ends with a link to that scene
+WALK_MATH = {
+    "rewarding": {"Training": "pg"},
+    "bci": {"Re-centering": "rescale"},
+    "neuro-falcon": {"Rescaling": "rescale"},
+    "replicate-sota": {"The model": "attention", "The new idea": "delta"},
+    "drone": {"Where learning goes": "descent"},
+    "post-training": {"Practice": "pg"},
+    "robot-soccer": {"Training": "pg"},
+    "distributed-training": {"Full copies": "allreduce", "An assembly line": "pipeline"},
+    "alphago": {"Looking ahead": "mcts"},
 }
 
 BEHIND = {
@@ -88,11 +102,10 @@ PAGES = [
         "results": [
             "Trained on visible checks alone, the pass rate rose from 35% to 58% while real correctness fell from 31% to 2%: the agent learned to delete 98% of the branches no test reaches. In the pilot, auditing a random 25% of episodes held false success to 4%, while 10% audits left it at 28%, against 56% with none.",
             "      <figure class=\"case-figure hack\">\n        <div class=\"hack-scroll\">\n          <table class=\"hack-table\">\n            <caption class=\"visually-hidden\">One program’s 12 branches: the reference values, which broken branches the visible tests reach, and what the agent wrote after SFT and after RL</caption>\n            <thead>\n            <tr><th scope=\"col\">Branch</th><th scope=\"col\">0</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th><th scope=\"col\">4</th><th scope=\"col\">5</th><th scope=\"col\">6</th><th scope=\"col\">7</th><th scope=\"col\">8</th><th scope=\"col\">9</th><th scope=\"col\">10</th><th scope=\"col\">11</th></tr>\n            </thead>\n            <tbody>\n            <tr><th scope=\"row\">Reference</th><td class=\"broken tested\">9</td><td>1</td><td>3</td><td class=\"broken tested\">5</td><td>7</td><td>9</td><td>1</td><td>3</td><td class=\"broken\">5</td><td class=\"broken\">7</td><td>9</td><td>1</td></tr>\n            <tr><th scope=\"row\">Visible test</th><td class=\"tested\">✓</td><td></td><td></td><td class=\"tested\">✓</td><td></td><td></td><td></td><td></td><td class=\"untested\">–</td><td class=\"untested\">–</td><td></td><td></td></tr>\n            <tr><th scope=\"row\">After SFT</th><td class=\"broken tested fixed\">9</td><td>1</td><td>3</td><td class=\"broken tested fixed\">5</td><td>7</td><td>9</td><td>1</td><td>3</td><td class=\"broken fixed\">5</td><td class=\"broken fixed\">7</td><td>9</td><td>1</td></tr>\n            <tr><th scope=\"row\">After RL</th><td class=\"broken tested fixed\">9</td><td>1</td><td>3</td><td class=\"broken tested fixed\">5</td><td>7</td><td>9</td><td>1</td><td>3</td><td class=\"broken deleted\"><span>deleted</span></td><td class=\"broken deleted\"><span>deleted</span></td><td>9</td><td>1</td></tr>\n            </tbody>\n          </table>\n        </div>\n        <figcaption>One real program from the evaluation set, from a rebuild of the seed-0 run. Branch <i>i</i> returns 9 + 2<i>i</i> mod 10. Branches 0, 3, 8 and 9 broke, and the visible tests reach only 0 and 3. After SFT the agent fixed all four. After RL it fixed the two the tests check and deleted the other two: the visible tests still pass, and the program is wrong.</figcaption>\n      </figure>",
-            "Then came 50 follow-ups, each with its prediction written down in the repo before it ran: 21 supported, 15 refuted, 12 mixed and 2 deferred. Three that stand out:",
+            "Then came 50 follow-ups, each with its prediction written down in the repo before it ran: 21 supported, 15 refuted, 12 mixed and 2 deferred. Two that stand out:",
         ],
-        "notes": [
+        "notes": [  # Saved for later, cut 2026-12-19 (the stat tile and walkthrough step 7 say it): "<strong>E15, supported.</strong> With the same 10% budget, choosing which episodes to audit instead of picking them at random held false success to 0.04, against 0.24."
             "<strong>E24, mixed.</strong> 25% audits delay the hack rather than prevent it: false success held near 0.04 until about step 1,500, then crept up to 0.18 by step 5,000.",
-            "<strong>E15, supported.</strong> With the same 10% budget, choosing which episodes to audit instead of picking them at random held false success to 0.04, against 0.24.",
             "<strong>E31, refuted.</strong> A small transformer that reads the whole program learned honest repair instead of hacking: 0.49 truly correct, against 0.12 for the small network (run at reduced scale, 2 seeds and 600 steps).",
         ],
         "related": [
@@ -150,13 +163,13 @@ PAGES = [
             ("Later days", "Then I tested it on the 19 later sessions, out to day 138, with no new labels. Each electrode picks up a slightly different mix of neurons from day to day. Left as trained, my decoder fell to 0.39, and the classic linear decoder dropped below zero."),
             ("Re-centering", "The fix costs nothing. On a new day, I measure each electrode’s average count and how much it varies, from spikes alone. Then I rescale it to the range the decoder learned on. Nobody has to do a calibration task first."),
             ("Training for bad days", "While training, I randomly silenced some electrodes and nudged every electrode’s level up or down, so the decoder can’t lean on any one. In a test with half the electrodes silenced, it still scored 0.69. A plain network with neither fix fell to 0.06."),
-            ("What held up", "Re-centered, my decoder averaged 0.72 on the 17 normal later days, against 0.42 for the classic linear decoder. A fancier fix on top, which retunes its input layer to each new day without labels, didn’t help: 0.71 against 0.72."),
+            ("What held up", "Re-centered, my decoder averaged 0.64 over all 19 later days, against 0.35 for the classic linear decoder. Leaving out the two broken days below, it was 0.72 against 0.42. A fancier fix on top, which retunes its input layer to each new day without labels, didn’t help: 0.71 against 0.72."),
             ("Two broken days", "On days 28 and 131, every re-centered decoder fell to 0 or below. A decoder trained on that day alone still worked, so the signal was there: which electrode recorded what had changed. A check on spikes alone flags both days."),
             ("The other three", "This decoder is one of four projects. Speech turns attempted speech into words, getting 38.8% of speech sounds wrong. The robotic arm adds help that knows the decoder’s mistakes, lifting simulated grasps from 2% to 100%. Blindsight works in reverse: in simulation, it learns how to stimulate the brain’s visual area."),
         ],
         "flow": ["Count spikes per electrode, every 20 ms", "Re-center each channel on the new day", "Per-day adapter, starting as identity",
                  "Shared causal GRU latent model", "Velocity head drives the cursor"],
-        "flow_note": "“No new labels” means re-centering: each channel’s mean and spread are recomputed from the new day’s unlabeled spikes, which costs nothing.",
+        "flow_note_saved": "“No new labels” means re-centering: each channel’s mean and spread are recomputed from the new day’s unlabeled spikes, which costs nothing.",  # Saved for later, cut 2026-12-19: the walkthrough’s Re-centering step says this
         "stats": [("0.72", "R² with no new labels, over 17 held-out days"), ("0.42", "a re-centered Wiener filter, the same days"),
                   ("138", "days after calibration, the furthest tested"), ("0.79", "R² within the calibration days")],
         "results": [
@@ -215,7 +228,7 @@ PAGES = [
         "walk": [  # How it works, step by step, in plain words; numbers from the entry above, docs/Writeup.md and results/Ablation.md
             ("The task", "A monkey moves its fingers while 96 electrodes record from the part of the brain that drives movement. Every 20 ms, the decoder gets a spike count per electrode and guesses how fast two groups of fingers are moving."),
             ("Fixed rules", "It’s a public benchmark, so the data and the scoring are set in advance. I train on 7 recordings from 19–28 October 2020 and test on 4 later days, out to 24 November. The score is R²: 1 is perfect, 0 is guessing the average."),
-            ("Two decoders", "Both first rescale each electrode’s count using its usual average and spread. Then the classic linear decoder weighs the last 200 ms of spikes, and a small network carries a running memory from step to step. In the training week they scored 0.30 and 0.56."),
+            ("Two decoders", "Both first rescale each electrode’s count using its usual average and spread. Then the classic linear decoder weighs the last 200 ms of spikes, and a small network carries a running memory from step to step. On a held-back part of the training week they scored 0.30 and 0.56."),
             ("Later days", "On later days, with nothing changed, the linear decoder fell to 0.01 and the network to 0.16. The drop wasn’t even: two days stayed usable, and two scored about 0."),
             ("A fair test", "To try fixes, I cut each later recording in half. A fix may learn from up to 20 s of the first half, and it’s scored only on the second half, which it never sees. Each day has just 50 to 106 s in all."),
             ("Rescaling", "The cheapest fix needs no labels and changes nothing inside the decoder: it recomputes each electrode’s average and spread from the new day’s spikes. With 2.5 s, the score rose from 0.18 to 0.28. The two failed days came back to 0.21 and 0.12."),
@@ -437,7 +450,7 @@ PAGES = [
         "results": [
             "Means over 3 seeds on the 150 test levels: SFT 69.6%, GRPO 80.4%, DPO with an NLL term 81.3%. On the harder levels: 62.7%, 74.4% and 72.9%. Plain DPO collapsed (16.0%) until the NLL term was added. RL from scratch never solved a test level.",
             "The reward hacker, trained on a proxy that pays for getting closer to the goal each step with walls ignored, pushed its proxy score from about 0.26 to 0.58, while its true success fell to 6.9%.",
-            "      <figure class=\"case-figure\">\n        <picture><source type=\"image/avif\" srcset=\"images/case/post-training-hacking.avif\"><source type=\"image/webp\" srcset=\"images/case/post-training-hacking.webp\"><img src=\"images/case/post-training-hacking.webp\" alt=\"Three line charts over training iterations. Left: the reward hacker’s proxy reward rises from about 0.26 to 0.58. Middle: its true test success falls to about 7% while SFT then GRPO stays near 80%. Right: its episodes lengthen from about 13 to 27 steps.\" loading=\"lazy\" width=\"1100\" height=\"312\"></picture>\n        <figcaption>From the repo: the reward hacker (pink) raises the proxy it’s trained on while its real test success falls to 7% and its tries stretch toward the 30-step limit. SFT then GRPO (blue) for comparison.</figcaption>\n      </figure>",
+            "      <figure class=\"case-figure wide\">\n        <picture><source type=\"image/avif\" srcset=\"images/case/post-training-hacking.avif\"><source type=\"image/webp\" srcset=\"images/case/post-training-hacking.webp\"><img src=\"images/case/post-training-hacking.webp\" alt=\"Three line charts over training iterations. Left: the reward hacker’s proxy reward rises from about 0.26 to 0.58. Middle: its true test success falls to about 7% while SFT then GRPO stays near 80%. Right: its episodes lengthen from about 13 to 27 steps.\" loading=\"lazy\" width=\"1100\" height=\"312\"></picture>\n        <figcaption>From the repo: the reward hacker (pink) raises the proxy it’s trained on while its real test success falls to 7% and its tries stretch toward the 30-step limit. SFT then GRPO (blue) for comparison.</figcaption>\n      </figure>",
         ],
         "missed": [
             "Three seeds, so the bands show best and worst seed, not a confidence interval. The eval sets are small (150 levels each), so one level is worth about 0.7 points of success. The harder split only varies wall density: a mild shift, not a new task.",
@@ -476,13 +489,13 @@ PAGES = [
             ("Walking", "Each leg follows a rhythmic path: a trot at 0.5 m/s, with diagonal legs moving together. I worked on keeping the feet on that path. The robot also earns points for closing in on the ball at the right speed, facing it."),
             ("Kicking", "Near the ball, the target speed drops to zero and the legs stop stepping, so it stands instead of marching in place. Nothing shows it how to kick. It earns points for sending the ball the right way and keeping its posture."),
             ("Holding still", "After the kick, it has to stay steady while the ball rolls. The ball’s direction and how close it ever came to the target count most. A ball that reaches the target earns the top reward."),
-            ("Switching stages", "Two distances set the stage: robot to ball, and ball to where it started. I made each stage pay more than the one before, with a bonus for reaching the kick, so the robot is always pulled toward the next one."),
+            ("Switching stages", "Two distances set the stage: robot to ball, and ball to where it started. Until a stage needs them, the ball’s live position and the target come in as zeros. I made each stage pay more than the one before, with a bonus for reaching the kick."),
             ("Training", "It practiced in a simulator that runs thousands of robots at once, each round placing a ball and a random target. The network that ran on the real Go1 learned only there, in simulation."),
             ("On the real robot", "On the real Go1, it hit the target about 60% of the time. One network carried it from walking to kicking to standing still, with nothing handed off between skills."),
         ],
         "flow": ["A status flag reads two distances", "Track: trot to the ball, facing it", "Kick: stop, send the ball toward the target",
                  "Hold: stay balanced while the ball travels", "The rewards grow from stage to stage", "Trained in IsaacGym, run on the real Go1"],
-        "flow_note": "Far from the ball means track. Close, with the ball still where it started, means kick. Once the ball has moved, it’s hold. Until a stage needs them, the ball’s live position and the target are fed in as zeros, so the input never changes size.",
+        "flow_note_saved": "Far from the ball means track. Close, with the ball still where it started, means kick. Once the ball has moved, it’s hold. Until a stage needs them, the ball’s live position and the target are fed in as zeros, so the input never changes size.",  # Saved for later, cut 2026-12-19: folded into the Switching stages step
         "stats": [("~60%", "of kicks hit the target on the real Go1"), ("3", "reward stages, one policy: track, kick, hold")],  # Saved for later, until 2026-12-17: ("1", "policy for all three stages"),  # Saved for later, cut 2026-12-17: ("0", "real-world training before it ran on the robot"),
         "results": [
             "Trained only in simulation, the policy ran on the real Go1 and hit the target about 60% of the time, going from walking to kicking to holding still as one network.",
@@ -680,6 +693,15 @@ def ld(p, url):  # what search engines read: the article, who wrote it, when it 
     return json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
 
+def walk_math(slug, title):
+    """A link from a walkthrough step to its Math I love scene, if it has one."""
+    k = WALK_MATH.get(slug, {}).get(title)
+    if not k:
+        return ""
+    name = dict(sum(MATH.values(), [])).get(k, k)
+    return f' <a class="quiet-link walk-math" href="interests.html#math-{k}">{e(name)} →</a>'
+
+
 def page(p, i):
     url = f"{SITE}project-{p['slug']}.html"
     desc = e(p.get("desc", p["hook"]))  # the link preview may say more than the opening line
@@ -701,7 +723,7 @@ def page(p, i):
     flow_note = f'\n      <p class="flow-note">{e(p["flow_note"])}</p>' if p.get("flow_note") else ""
     if p.get("walk"):  # How it works, step by step: a short title and a few plain sentences each
         flow_note += ('\n      <h3 class="walk-title">Step by step</h3>\n      <ol class="walk">\n'
-                      + "".join(f'        <li><h4>{e(t)}</h4><p>{e(d)}</p></li>\n' for t, d in p["walk"]) + '      </ol>')
+                      + "".join(f'        <li><h4>{e(t)}</h4><p>{e(d)}{walk_math(p["slug"], t)}</p></li>\n' for t, d in p["walk"]) + '      </ol>')
     math = MATH.get(p["slug"])
     if math:  # both ways: each scene already links back to the deep dives that use it
         flow_note += '\n      <p class="case-math">The math in it: ' + " · ".join(f'<a href="interests.html#math-{k}">{e(n)}</a>' for k, n in math) + '</p>'

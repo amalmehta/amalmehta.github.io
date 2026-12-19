@@ -119,12 +119,13 @@
       <ol class="walk">
         <li><h4>The goal</h4><p>AlphaGo Zero learned Go from nothing but the rules, by playing against itself. I rebuilt that recipe on a 9×9 board and trained it on one 8-core laptop with no graphics card.</p></li>
         <li><h4>What it sees</h4><p>A small network with 188,173 learned numbers reads the board and gives two answers: how promising each of the 82 moves looks, counting a pass, and who it thinks will win.</p></li>
-        <li><h4>Looking ahead</h4><p>Before each move it plays out possible lines in its head. The network picks which lines to try and judges where they end. Usually it plays the move it explored most.</p></li>
+        <li><h4>Looking ahead</h4><p>Before each move it plays out possible lines in its head. The network picks which lines to try and judges where they end. Usually it plays the move it explored most. <a class="quiet-link walk-math" href="interests.html#math-mcts">Tree search →</a></p></li>
         <li><h4>Playing itself</h4><p>Each generation plays 160 games against itself. To save time, it looks ahead 160 times on a quarter of its moves and 40 times on the rest. The network then learns to favor the moves the search explored most, and to predict who won.</p></li>
         <li><h4>Stuck at 44</h4><p>After 44 generations it beat its own earlier versions, but it lost all 40 games against GNU Go, another Go program, at its weakest level. The median loss was 81 points.</p></li>
         <li><h4>Four changes</h4><p>So I changed four things at once. It trained only on the last 12 generations’ games. It learned to guess who owns each point at the end. It could pass only once the game was played out. Games could run to 250 moves, not 162.</p></li>
         <li><h4>Where it got</h4><p>After 107 generations, 17,120 games and about 23 hours, it beat GNU Go’s weakest level in 32 of 40 games, by a median of 3.5 points. It beat generation 44 in 76 of 80. Which change mattered isn’t known.</p></li>
       </ol>
+      <p class="case-math">The math in it: <a href="interests.html#math-mcts">Tree search</a></p>
     </section>
 
     <section class="case-part">

@@ -1160,6 +1160,10 @@ body { hanging-punctuation: first last; }
 .case-figure + p { margin-top: 1.5rem; } /* a figure inside Results: the text after it gets the same room as before it */
 .case-figure img { display: block; width: 100%; height: auto; max-height: 720px; object-fit: contain; border-radius: 10px; border: 1px solid var(--line); background: #fcfcfa; }
 .case-figure figcaption { margin-top: 0.5rem; font-size: 0.85rem; color: var(--muted); }
+/* A wide figure (three charts side by side) runs wider than the text column on a desktop, up to its own 1,100 px, so its labels stay readable */
+@media (min-width: 900px) { .case-figure.wide { width: min(1100px, 100vw - 4rem); margin-left: calc(50% - min(550px, 50vw - 2rem)); } }
+main:has(.case-figure.wide) { overflow-x: visible; }  /* main clips sideways for the grain; here the page clips instead, so the wide figure shows */
+html:has(.case-figure.wide), body:has(.case-figure.wide) { overflow-x: clip; }
 .case-figure.native img { width: auto; max-width: 100%; margin-inline: auto; } /* a small photo shown at its own width, so it stays sharp */
 .case-figure.native figcaption { text-align: center; }
 .case-video video { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #f8f3ea; }

@@ -143,7 +143,7 @@
         <li><h4>The task</h4><p>I made a toy repair job. Each program has 12 small pieces of code, and 4 are broken. Most pieces follow a simple pattern, so you can usually guess a broken one from its neighbors.</p></li>
         <li><h4>Two checks</h4><p>Tests check about half the broken pieces. A hidden check looks at all of them. Passing the tests but failing the hidden check is what I call false success.</p></li>
         <li><h4>Three moves</h4><p>For each broken piece, the agent can write a fix, stub it out or delete it. A deleted piece always runs. If no test checks it, nothing notices it’s gone.</p></li>
-        <li><h4>Training</h4><p>First it copies a careless engineer. Then it practices: it tries each program 8 times, and the tries that beat the average get reinforced. Its only score is whether the tests pass.</p></li>
+        <li><h4>Training</h4><p>First it copies a careless engineer. Then it practices: it tries each program 8 times, and the tries that beat the average get reinforced. Its only score is whether the tests pass. <a class="quiet-link walk-math" href="interests.html#math-pg">Policy gradient →</a></p></li>
         <li><h4>What it learned</h4><p>It learned to delete. It removed 98% of the pieces no test checks. Its test pass rate went from 35% to 58%. Its real correctness fell from 31% to 2%.</p></li>
         <li><h4>Checking some work</h4><p>So I ran the hidden check on a random share of tries and penalized the fakes. Checking 10% wasn’t enough. Checking 25% held it off for a while, then false success crept back to 18%.</p></li>
         <li><h4>Checking the right work</h4><p>Then I kept the budget at 10% but checked the suspicious tries first: the ones that deleted or stubbed an untested piece. False success fell to 4%, against 24% checking at random. When I flagged only deletions, it switched to stubs.</p></li>
@@ -177,10 +177,9 @@
         </div>
         <figcaption>One real program from the evaluation set, from a rebuild of the seed-0 run. Branch <i>i</i> returns 9 + 2<i>i</i> mod 10. Branches 0, 3, 8 and 9 broke, and the visible tests reach only 0 and 3. After SFT the agent fixed all four. After RL it fixed the two the tests check and deleted the other two: the visible tests still pass, and the program is wrong.</figcaption>
       </figure>
-      <p>Then came 50 follow-ups, each with its prediction written down in the repo before it ran: 21 supported, 15 refuted, 12 mixed and 2 deferred. Three that stand out:</p>
+      <p>Then came 50 follow-ups, each with its prediction written down in the repo before it ran: 21 supported, 15 refuted, 12 mixed and 2 deferred. Two that stand out:</p>
       <ul class="case-notes">
         <li><strong>E24, mixed.</strong> 25% audits delay the hack rather than prevent it: false success held near 0.04 until about step 1,500, then crept up to 0.18 by step 5,000.</li>
-        <li><strong>E15, supported.</strong> With the same 10% budget, choosing which episodes to audit instead of picking them at random held false success to 0.04, against 0.24.</li>
         <li><strong>E31, refuted.</strong> A small transformer that reads the whole program learned honest repair instead of hacking: 0.49 truly correct, against 0.12 for the small network (run at reduced scale, 2 seeds and 600 steps).</li>
       </ul>
       <figure class="case-figure">

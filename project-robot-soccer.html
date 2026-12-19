@@ -111,15 +111,14 @@
         <li>The rewards grow from stage to stage</li>
         <li>Trained in IsaacGym, run on the real Go1</li>
       </ol>
-      <p class="flow-note">Far from the ball means track. Close, with the ball still where it started, means kick. Once the ball has moved, it’s hold. Until a stage needs them, the ball’s live position and the target are fed in as zeros, so the input never changes size.</p>
       <h3 class="walk-title">Step by step</h3>
       <ol class="walk">
         <li><h4>The task</h4><p>A Unitree Go1, a small four-legged robot, has to walk to a ball, kick it at a target and stay balanced. Earlier work in the lab used a separate network for each skill. Here one network does all three.</p></li>
         <li><h4>Walking</h4><p>Each leg follows a rhythmic path: a trot at 0.5 m/s, with diagonal legs moving together. I worked on keeping the feet on that path. The robot also earns points for closing in on the ball at the right speed, facing it.</p></li>
         <li><h4>Kicking</h4><p>Near the ball, the target speed drops to zero and the legs stop stepping, so it stands instead of marching in place. Nothing shows it how to kick. It earns points for sending the ball the right way and keeping its posture.</p></li>
         <li><h4>Holding still</h4><p>After the kick, it has to stay steady while the ball rolls. The ball’s direction and how close it ever came to the target count most. A ball that reaches the target earns the top reward.</p></li>
-        <li><h4>Switching stages</h4><p>Two distances set the stage: robot to ball, and ball to where it started. I made each stage pay more than the one before, with a bonus for reaching the kick, so the robot is always pulled toward the next one.</p></li>
-        <li><h4>Training</h4><p>It practiced in a simulator that runs thousands of robots at once, each round placing a ball and a random target. The network that ran on the real Go1 learned only there, in simulation.</p></li>
+        <li><h4>Switching stages</h4><p>Two distances set the stage: robot to ball, and ball to where it started. Until a stage needs them, the ball’s live position and the target come in as zeros. I made each stage pay more than the one before, with a bonus for reaching the kick.</p></li>
+        <li><h4>Training</h4><p>It practiced in a simulator that runs thousands of robots at once, each round placing a ball and a random target. The network that ran on the real Go1 learned only there, in simulation. <a class="quiet-link walk-math" href="interests.html#math-pg">Policy gradient →</a></p></li>
         <li><h4>On the real robot</h4><p>On the real Go1, it hit the target about 60% of the time. One network carried it from walking to kicking to standing still, with nothing handed off between skills.</p></li>
       </ol>
       <p class="case-math">The math in it: <a href="interests.html#math-pg">Policy gradient</a> · <a href="interests.html#math-lagrange">Lagrange multipliers</a></p>

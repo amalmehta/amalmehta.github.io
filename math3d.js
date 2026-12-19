@@ -1,4 +1,4 @@
-// Interests, Math I love: one 3D scene with eighteen tabs, in the deep blue-and-yellow style of 3Blue1Brown.
+// Interests, Math I love: one 3D scene with twenty tabs, in the deep blue-and-yellow style of 3Blue1Brown.
 // Drag to turn it; left alone it turns slowly. Each scene frames itself to fit, glides between steps, and
 // has level curves (or cross-section lines) on the surface with their shadow on the floor. Each can be played with:
 //   Gradient descent: a narrow valley; plain steps zigzag across it, momentum glides down it. Click the valley
@@ -35,7 +35,7 @@
 //     The height is the fluid's spin. Click the fluid to stir in a vortex.
 // Every scene can be paused and replayed. Drawn on a plain canvas: a perspective projection and depth-sorted,
 // lit quads, no library. With reduced motion nothing turns or moves on its own, and each scene shows its
-// finished state. Without JS the section is a plain list of the eighteen ideas.
+// finished state. Without JS the section is a plain list of the twenty ideas.
 (() => {
   const root = document.querySelector(".math3d");
   const list = document.querySelector(".math-list");
@@ -679,6 +679,125 @@
         status(st, t) { return label(this.now(st, t)); },
         readout(st, t) { return `average drift from the trained shape: ${off(at(this.now(st, t)).ps).toFixed(2)}`; },
         legend: [["the shape the decoder learned", C.yellow]],
+      };
+    },
+
+    // Pipeline bubble (GPipe): the model is cut into S stages, one per process, and each step's batch into M small
+    // batches. Each small batch goes forward down the line, stage 1 to S, then backward up it, S to 1; a stage works
+    // on one small batch per time slot, so the forward passes form a staircase and the backward passes another.
+    // Each row is a time slot and each column a stage: up means that stage is working in that slot, flat means it's
+    // waiting. With forward and backward taking equal time, the waiting share is (S − 1) / (M + S − 1): 4 stages
+    // and 8 small batches wait 3/11, the 27% Distributed Training reports.
+    pipeline: () => {
+      let S, M, T, busy, m;
+      const SUBU = 3, SUBV = 2;
+      const build = () => {
+        T = 2 * (M + S - 1);
+        busy = Array.from({ length: T }, () => new Array(S).fill(null));
+        for (let i = 0; i < M; i++) for (let s = 0; s < S; s++) {
+          busy[s + i][s] = ["f", i];                                  // forward: batch i reaches stage s at slot s + i
+          busy[M + S - 1 + (S - 1 - s) + i][s] = ["b", i];            // backward: from the last stage back to the first
+        }
+        const col = u => Math.min(S - 1, Math.max(0, Math.floor((u + 1) / 2 * S)));
+        const row = v => Math.min(T - 1, Math.max(0, Math.floor((v + 1) / 2 * T)));
+        m = mesh(S * SUBU + 1, T * SUBV + 1, (u, v) => busy[row(v)][col(u)] ? 0.55 : 0.02);
+      };
+      S = 4; M = 8; build();
+      const xOf = s => -1 + (2 * s + 1) / S, yOf = j => -1 + (2 * j + 1) / T;
+      const idle = () => (S - 1) / (M + S - 1);
+      const now = (st, t) => Math.min(st.row + t, T - 1);
+      return {
+        every: 420, zTop: LIFT + 0.1,
+        get steps() { return T - 1; },
+        hint: "Drag to turn it. Slide to change the stages or how many small batches go down the line.",
+        init: () => ({ row: 0 }),
+        step(st) { st.row = Math.min(st.row + 1, T - 1); },
+        draw(st, t) {
+          const r = now(st, t), j = Math.round(r);
+          floor();
+          drawMesh(m, { glow: (r + 0.5) * SUBV, upTo: Math.max((r + 1) * SUBV, 0.02), rows: SUBV, contours: false });
+          rowSlice(m, (r + 0.5) * SUBV, C.blue);
+          for (let s = 0; s < S; s++) {
+            const b = busy[j][s];
+            if (b) dot(xOf(s), yOf(j), 0.55 * LIFT + 0.04, 3.6, b[0] === "f" ? C.yellow : C.green);
+            text(`stage ${s + 1}`, xOf(s), -1.13, 0, C.faint, "center", S > 5 ? 11 : 13);
+          }
+          text("time", 1.12, 0, 0, C.faint, "left");
+        },
+        controls(ui) {
+          ui.slider("stages", 2, 8, S, v => { S = v; build(); ui.replay(); });
+          ui.slider("small batches", 1, 16, M, v => { M = v; build(); ui.replay(); });
+        },
+        status(st, t) {
+          const j = Math.round(now(st, t)), w = busy[j].filter(Boolean).length;
+          const f = busy[j].some(b => b && b[0] === "f"), b = busy[j].some(b => b && b[0] === "b");
+          return `slot ${j + 1} of ${T}: ${w} of ${S} stages working${f && !b ? ", forward" : b && !f ? ", backward" : ""}`;
+        },
+        readout() { return `${S} stages · ${M} small batches · waiting ${(idle() * 100).toFixed(0)}% of each step`; },
+        legend: [["forward", C.yellow], ["backward", C.green], ["this time slot", C.blue]],
+        view: [-0.3, 1.0],
+      };
+    },
+
+    // Tree search (PUCT, as in AlphaGo Zero): before a move, the engine runs simulations. Each one picks the move with
+    // the highest Q(a) + c·P(a)·√N / (1 + n(a)): Q is how well that move has done so far, P the network's first guess,
+    // N the simulations so far and n(a) this move's share of them. It plays the move it visited most. Here 9 candidate
+    // moves have made-up priors and values: the network likes move 3 best, but move 7 wins more often. Each row adds
+    // 4 simulations, 160 in all, as AlphaGo Lite runs on its full-search moves; height is each move's share of the
+    // visits. A small c trusts the guess; a larger c tries more and finds move 7.
+    mcts: () => {
+      const K = 9, ROWS = 40, PER = 4, SUBU = 4, SUBV = 2;
+      const logit = [0.2, 0.9, 1.9, 0.4, -0.3, 0.6, 1.0, -0.6, 0.1], value = [0.42, 0.50, 0.55, 0.40, 0.30, 0.47, 0.71, 0.25, 0.38];
+      const ez = logit.map(Math.exp), zs = ez.reduce((a, b) => a + b, 0), prior = ez.map(x => x / zs);
+      let c = 1.5, shares, m, picks, best;
+      const run = () => {
+        let s = 11; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+        const n = new Array(K).fill(0), w = new Array(K).fill(0);
+        shares = []; picks = []; let N = 0;
+        for (let r = 0; r < ROWS; r++) {
+          const row = [];
+          for (let k = 0; k < PER; k++) {
+            let a = 0, top = -Infinity;
+            for (let i = 0; i < K; i++) {
+              const q = n[i] ? w[i] / n[i] : 0, u = q + c * prior[i] * Math.sqrt(N + 1) / (1 + n[i]);
+              if (u > top) { top = u; a = i; }
+            }
+            n[a] += 1; w[a] += rnd() < value[a] ? 1 : 0; N += 1; row.push(a);   // a playout from here: a win or a loss
+          }
+          shares.push(n.map(x => x / N)); picks.push(row);
+        }
+        const last = shares[ROWS - 1]; best = last.indexOf(Math.max(...last));
+        const col = u => Math.min(K - 1, Math.max(0, Math.floor((u + 1) / 2 * K)));
+        const rowOf = v => Math.min(ROWS - 1, Math.max(0, Math.floor((v + 1) / 2 * ROWS)));
+        m = mesh(K * SUBU + 1, ROWS * SUBV + 1, (u, v) => Math.min(1, Math.sqrt(shares[rowOf(v)][col(u)]) * 1.15));
+      };
+      run();
+      const xOf = i => -1 + (2 * i + 1) / K, yOf = j => -1 + (2 * j + 1) / ROWS;
+      const now = (st, t) => Math.min(st.row + t, ROWS - 1);
+      return {
+        steps: ROWS - 1, every: 260, zTop: LIFT + 0.1,
+        hint: "Drag to turn it. Slide to trust the network's first guess more or less.",
+        init: () => ({ row: 0 }),
+        step(st) { st.row = Math.min(st.row + 1, ROWS - 1); },
+        draw(st, t) {
+          const r = now(st, t), j = Math.round(r);
+          floor();
+          const guess = []; for (let i = 0; i < K; i++) guess.push([xOf(i), 1.06, Math.min(1, Math.sqrt(prior[i]) * 1.15) * LIFT]);
+          glowLine(guess, C.yellow, 2);   // the network's first guess, standing behind the last row
+          drawMesh(m, { glow: (r + 0.5) * SUBV, upTo: Math.max((r + 1) * SUBV, 0.02), rows: SUBV, contours: false });
+          rowSlice(m, (r + 0.5) * SUBV, C.blue);
+          for (const a of new Set(picks[j])) dot(xOf(a), yOf(j), Math.min(1, Math.sqrt(shares[j][a]) * 1.15) * LIFT + 0.03, 3.4, C.green);
+          for (let i = 0; i < K; i++) text(`${i + 1}`, xOf(i), -1.13, 0, i === best && j === ROWS - 1 ? C.ink : C.faint, "center", 13);
+          text("move", 1.12, -1.13, 0, C.faint, "left"); text("simulations", 1.12, 0, 0, C.faint, "left");
+        },
+        controls(ui) { ui.slider("try new lines (c)", 1, 12, c * 4, v => { c = v / 4; run(); ui.replay(); }); },
+        status(st, t) { const j = Math.round(now(st, t)); return j === ROWS - 1 ? `after ${ROWS * PER} simulations it plays move ${best + 1}` : `${(j + 1) * PER} simulations`; },
+        readout(st, t) {
+          const j = Math.round(now(st, t)), sh = shares[j], top = sh.indexOf(Math.max(...sh));
+          return `c = ${c.toFixed(2)} · most visited: move ${top + 1}, ${(sh[top] * 100).toFixed(0)}% · the network's favorite: move ${prior.indexOf(Math.max(...prior)) + 1}`;
+        },
+        legend: [["the network's first guess", C.yellow], ["moves tried in this row", C.green], ["this row", C.blue]],
+        view: [-0.3, 1.0],
       };
     },
 

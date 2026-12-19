@@ -113,15 +113,14 @@
         <li>Shared causal GRU latent model</li>
         <li>Velocity head drives the cursor</li>
       </ol>
-      <p class="flow-note">“No new labels” means re-centering: each channel’s mean and spread are recomputed from the new day’s unlabeled spikes, which costs nothing.</p>
       <h3 class="walk-title">Step by step</h3>
       <ol class="walk">
         <li><h4>The recordings</h4><p>I used public recordings from a monkey moving a cursor to random targets with its arm. An implant with 96 electrodes sat in the part of the brain that drives movement. Every 20 ms, I count the spikes on each electrode.</p></li>
         <li><h4>The decoder</h4><p>The decoder reads those counts and guesses how the cursor is moving. I trained it on 5 sessions from days 0 to 15. I score it with R², where 1 is perfect and 0 is no better than guessing the average. On held-back parts of those days it scored 0.79.</p></li>
         <li><h4>Later days</h4><p>Then I tested it on the 19 later sessions, out to day 138, with no new labels. Each electrode picks up a slightly different mix of neurons from day to day. Left as trained, my decoder fell to 0.39, and the classic linear decoder dropped below zero.</p></li>
-        <li><h4>Re-centering</h4><p>The fix costs nothing. On a new day, I measure each electrode’s average count and how much it varies, from spikes alone. Then I rescale it to the range the decoder learned on. Nobody has to do a calibration task first.</p></li>
+        <li><h4>Re-centering</h4><p>The fix costs nothing. On a new day, I measure each electrode’s average count and how much it varies, from spikes alone. Then I rescale it to the range the decoder learned on. Nobody has to do a calibration task first. <a class="quiet-link walk-math" href="interests.html#math-rescale">Rescaling →</a></p></li>
         <li><h4>Training for bad days</h4><p>While training, I randomly silenced some electrodes and nudged every electrode’s level up or down, so the decoder can’t lean on any one. In a test with half the electrodes silenced, it still scored 0.69. A plain network with neither fix fell to 0.06.</p></li>
-        <li><h4>What held up</h4><p>Re-centered, my decoder averaged 0.72 on the 17 normal later days, against 0.42 for the classic linear decoder. A fancier fix on top, which retunes its input layer to each new day without labels, didn’t help: 0.71 against 0.72.</p></li>
+        <li><h4>What held up</h4><p>Re-centered, my decoder averaged 0.64 over all 19 later days, against 0.35 for the classic linear decoder. Leaving out the two broken days below, it was 0.72 against 0.42. A fancier fix on top, which retunes its input layer to each new day without labels, didn’t help: 0.71 against 0.72.</p></li>
         <li><h4>Two broken days</h4><p>On days 28 and 131, every re-centered decoder fell to 0 or below. A decoder trained on that day alone still worked, so the signal was there: which electrode recorded what had changed. A check on spikes alone flags both days.</p></li>
         <li><h4>The other three</h4><p>This decoder is one of four projects. Speech turns attempted speech into words, getting 38.8% of speech sounds wrong. The robotic arm adds help that knows the decoder’s mistakes, lifting simulated grasps from 2% to 100%. Blindsight works in reverse: in simulation, it learns how to stimulate the brain’s visual area.</p></li>
       </ol>
