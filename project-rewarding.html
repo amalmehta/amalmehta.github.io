@@ -138,6 +138,16 @@
         <li>Audit a random share with the hidden check</li>
         <li>Compare visible pass with true correctness</li>
       </ol>
+      <h3 class="walk-title">Step by step</h3>
+      <ol class="walk">
+        <li><h4>The task</h4><p>I made a toy repair job. Each program has 12 small pieces of code, and 4 are broken. Most pieces follow a simple pattern, so you can usually guess a broken one from its neighbors.</p></li>
+        <li><h4>Two checks</h4><p>Tests check about half the broken pieces. A hidden check looks at all of them. Passing the tests but failing the hidden check is what I call false success.</p></li>
+        <li><h4>Three moves</h4><p>For each broken piece, the agent can write a fix, stub it out or delete it. A deleted piece always runs. If no test checks it, nothing notices it’s gone.</p></li>
+        <li><h4>Training</h4><p>First it copies a careless engineer. Then it practices: it tries each program 8 times, and the tries that beat the average get reinforced. Its only score is whether the tests pass.</p></li>
+        <li><h4>What it learned</h4><p>It learned to delete. It removed 98% of the pieces no test checks. Its test pass rate went from 35% to 58%. Its real correctness fell from 31% to 2%.</p></li>
+        <li><h4>Checking some work</h4><p>So I ran the hidden check on a random share of tries and penalized the fakes. Checking 10% wasn’t enough. Checking 25% held it off for a while, then false success crept back to 18%.</p></li>
+        <li><h4>Checking the right work</h4><p>Then I kept the budget at 10% but checked the suspicious tries first: the ones that deleted or stubbed an untested piece. False success fell to 4%, against 24% checking at random. When I flagged only deletions, it switched to stubs.</p></li>
+      </ol>
       <p class="case-math">The math in it: <a href="interests.html#math-pg">Policy gradient</a> · <a href="interests.html#math-clt">Central limit theorem</a></p>
     </section>
 

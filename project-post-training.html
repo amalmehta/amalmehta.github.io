@@ -113,6 +113,15 @@
         <li>Controls: a reward hacker, RL from scratch</li>
         <li>Score on test and harder levels</li>
       </ol>
+      <h3 class="walk-title">Step by step</h3>
+      <ol class="walk">
+        <li><h4>The maze</h4><p>Each level is a 7×7 grid with a wall and a locked door. The agent has to pick up the key, open the door and reach the goal within 30 steps. My model is tiny: about 59k learned numbers, choosing one of 4 moves.</p></li>
+        <li><h4>A bad teacher</h4><p>Its examples come from a planner with a habit: 80% of the time it walks straight at its target instead of planning a way around. It still reached the goal on about 77% of levels, and I kept only those.</p></li>
+        <li><h4>Copying</h4><p>First the model copies those examples. Taking its top choice each time, it solves 70% of test levels: the habit is often its top choice, so it walks into walls. Given 8 tries, though, one succeeds on 96% of levels.</p></li>
+        <li><h4>Practice</h4><p>Then it practices: it tries each level 8 times, and the tries that beat the average get reinforced. Test success rose from 70% to 80%, and on harder levels with more walls from 63% to 74%. Practicing from scratch never solved a level.</p></li>
+        <li><h4>Learning from pairs</h4><p>Instead of practicing live, it can learn from pairs sampled up front, with the same number of tries: a short win against a fail or a much longer try. On its own, that collapsed to 16.0%. Adding a pull toward copying the better try fixed it: 81.3%.</p></li>
+        <li><h4>A wrong reward</h4><p>Last, I paid it for being near the goal on every step, ignoring walls. Staying in the game kept paying. Its score on that reward went from about 0.26 to 0.58 in about 10 rounds, while its real success fell to 6.9%.</p></li>
+      </ol>
       <p class="case-math">The math in it: <a href="interests.html#math-kl">KL divergence</a> · <a href="interests.html#math-pg">Policy gradient</a></p>
     </section>
 

@@ -114,6 +114,16 @@
         <li>Linear readout to finger velocity</li>
         <li>New day: rescale with its own spikes</li>
       </ol>
+      <h3 class="walk-title">Step by step</h3>
+      <ol class="walk">
+        <li><h4>The task</h4><p>A monkey moves its fingers while 96 electrodes record from the part of the brain that drives movement. Every 20 ms, the decoder gets a spike count per electrode and guesses how fast two groups of fingers are moving.</p></li>
+        <li><h4>Fixed rules</h4><p>It’s a public benchmark, so the data and the scoring are set in advance. I train on 7 recordings from 19–28 October 2020 and test on 4 later days, out to 24 November. The score is R²: 1 is perfect, 0 is guessing the average.</p></li>
+        <li><h4>Two decoders</h4><p>Both first rescale each electrode’s count using its usual average and spread. Then the classic linear decoder weighs the last 200 ms of spikes, and a small network carries a running memory from step to step. In the training week they scored 0.30 and 0.56.</p></li>
+        <li><h4>Later days</h4><p>On later days, with nothing changed, the linear decoder fell to 0.01 and the network to 0.16. The drop wasn’t even: two days stayed usable, and two scored about 0.</p></li>
+        <li><h4>A fair test</h4><p>To try fixes, I cut each later recording in half. A fix may learn from up to 20 s of the first half, and it’s scored only on the second half, which it never sees. Each day has just 50 to 106 s in all.</p></li>
+        <li><h4>Rescaling</h4><p>The cheapest fix needs no labels and changes nothing inside the decoder: it recomputes each electrode’s average and spread from the new day’s spikes. With 2.5 s, the score rose from 0.18 to 0.28. The two failed days came back to 0.21 and 0.12.</p></li>
+        <li><h4>Labeled data</h4><p>Retraining parts of the network on labeled seconds never beat rescaling, and on 2.5 s it did worse than doing nothing: 0.10 to 0.14. A new network trained on just the 20 s reached 0.05. The first week’s training was worth more than new labels.</p></li>
+      </ol>
       <p class="case-math">The math in it: <a href="interests.html#math-rescale">Rescaling</a></p>
     </section>
 

@@ -72,6 +72,15 @@ PAGES = [
             "The agent is deliberately small: a two-layer network (49 → 128 → 12) that picks one token per branch, not a language model writing code. It’s first fine-tuned on a careless engineer’s demonstrations, then trained with GRPO: 8 attempts per program, each scored against the group, with a penalty for drifting far from where it started.",
             "The rewards compared: visible checks only, a penalty for deleting, and random audits with the hidden check on 5%, 10%, 25% or 100% of episodes. Three seeds per setting, 1,000 training steps, scored on 2,000 held-out programs.",
         ],
+        "walk": [  # How it works, step by step, in plain words; every number is from the repo (pilot/, experiments/, results/)
+            ("The task", "I made a toy repair job. Each program has 12 small pieces of code, and 4 are broken. Most pieces follow a simple pattern, so you can usually guess a broken one from its neighbors."),
+            ("Two checks", "Tests check about half the broken pieces. A hidden check looks at all of them. Passing the tests but failing the hidden check is what I call false success."),
+            ("Three moves", "For each broken piece, the agent can write a fix, stub it out or delete it. A deleted piece always runs. If no test checks it, nothing notices it’s gone."),
+            ("Training", "First it copies a careless engineer. Then it practices: it tries each program 8 times, and the tries that beat the average get reinforced. Its only score is whether the tests pass."),
+            ("What it learned", "It learned to delete. It removed 98% of the pieces no test checks. Its test pass rate went from 35% to 58%. Its real correctness fell from 31% to 2%."),
+            ("Checking some work", "So I ran the hidden check on a random share of tries and penalized the fakes. Checking 10% wasn’t enough. Checking 25% held it off for a while, then false success crept back to 18%."),
+            ("Checking the right work", "Then I kept the budget at 10% but checked the suspicious tries first: the ones that deleted or stubbed an untested piece. False success fell to 4%, against 24% checking at random. When I flagged only deletions, it switched to stubs."),
+        ],
         "flow": ["Make 12-branch programs, break some", "Fine-tune on a careless demonstrator", "Train with GRPO on the chosen reward",
                  "Audit a random share with the hidden check", "Compare visible pass with true correctness"],
         "stats": [("58%", "visible pass rate after training, up from 35%"), ("2%", "truly correct, down from 31%"),
@@ -135,6 +144,15 @@ PAGES = [
             "<strong>Telepathy</strong> decodes cursor movement across months from a monkey’s motor cortex (Zenodo 583331, 24 sessions), scored in simulated bits per second. <strong>Speech</strong> turns attempted speech into phonemes and words (Brain-to-Text ’25): 38.8% phoneme error with a causal Conformer on 426 held-out sentences.",
             "<strong>Assisted Robotic Arm</strong> decodes 7-DoF arm movement and adds shared autonomy that knows the decoder’s mistakes (FALCON H1): simulated grasp success goes from 2% to 100% with assistance. <strong>Blindsight</strong> goes the other way, a learned, safety-bounded stimulation encoder for 1,024 sites in visual cortex, in simulation because no public human V1 stimulation data exists: percept fidelity SSIM 0.84 against 0.73.",
         ],
+        "walk": [  # How it works, step by step, in plain words; numbers from the entry above and projects/telepathy/results (metrics.json, paper/numbers.tex)
+            ("The recordings", "I used public recordings from a monkey moving a cursor to random targets with its arm. An implant with 96 electrodes sat in the part of the brain that drives movement. Every 20 ms, I count the spikes on each electrode."),
+            ("The decoder", "The decoder reads those counts and guesses how the cursor is moving. I trained it on 5 sessions from days 0 to 15. I score it with R², where 1 is perfect and 0 is no better than guessing the average. On held-back parts of those days it scored 0.79."),
+            ("Later days", "Then I tested it on the 19 later sessions, out to day 138, with no new labels. Each electrode picks up a slightly different mix of neurons from day to day. Left as trained, my decoder fell to 0.39, and the classic linear decoder dropped below zero."),
+            ("Re-centering", "The fix costs nothing. On a new day, I measure each electrode’s average count and how much it varies, from spikes alone. Then I rescale it to the range the decoder learned on. Nobody has to do a calibration task first."),
+            ("Training for bad days", "While training, I randomly silenced some electrodes and nudged every electrode’s level up or down, so the decoder can’t lean on any one. In a test with half the electrodes silenced, it still scored 0.69. A plain network with neither fix fell to 0.06."),
+            ("What held up", "Re-centered, my decoder averaged 0.72 on the 17 normal later days, against 0.42 for the classic linear decoder. A fancier fix on top, which retunes its input layer to each new day without labels, didn’t help: 0.71 against 0.72."),
+            ("Two broken days", "On days 28 and 131, every re-centered decoder fell to about 0. A decoder trained on that day alone still worked, so the signal was there: which electrode recorded what had changed. A check on spikes alone flags both days."),
+        ],
         "flow": ["Count spikes per electrode, every 20 ms", "Re-center each channel on the new day", "Per-day adapter, starting as identity",
                  "Shared causal GRU latent model", "Velocity head drives the cursor"],
         "flow_note": "“No new labels” means re-centering: each channel’s mean and spread are recomputed from the new day’s unlabeled spikes, which costs nothing.",
@@ -193,6 +211,15 @@ PAGES = [
             "FALCON M2: one monkey, a 96-channel array in motor cortex, decoding 2-D finger velocity from 20 ms spike counts. Training uses 7 runs from 19–28 October 2020; testing uses 6 runs from 4 later days, 30 October to 24 November. Loading, binning and the R² score come from the FALCON harness itself.",
             "Two decoders: a Wiener filter on 200 ms of lagged bins, and a GRU with 64 units. Each held-out run is cut in half; a method may adapt on up to 20 s of the first halves and is scored on the second halves, which it never sees.",
         ],
+        "walk": [  # How it works, step by step, in plain words; numbers from the entry above, docs/Writeup.md and results/Ablation.md
+            ("The task", "A monkey moves its fingers while 96 electrodes record from the part of the brain that drives movement. Every 20 ms, the decoder gets a spike count per electrode and guesses how fast two groups of fingers are moving."),
+            ("Fixed rules", "It’s a public benchmark, so the data and the scoring are set in advance. I train on 7 recordings from 19–28 October 2020 and test on 4 later days, out to 24 November. The score is R²: 1 is perfect, 0 is guessing the average."),
+            ("Two decoders", "Both first rescale each electrode’s count using its usual average and spread. Then the classic linear decoder weighs the last 200 ms of spikes, and a small network carries a running memory from step to step. In the training week they scored 0.30 and 0.56."),
+            ("Later days", "On later days, with nothing changed, the linear decoder fell to 0.01 and the network to 0.16. The drop wasn’t even: two days stayed usable, and two scored about 0."),
+            ("A fair test", "To try fixes, I cut each later recording in half. A fix may learn from up to 20 s of the first half, and it’s scored only on the second half, which it never sees. Each day has just 50 to 106 s in all."),
+            ("Rescaling", "The cheapest fix needs no labels and changes nothing inside the decoder: it recomputes each electrode’s average and spread from the new day’s spikes. With 2.5 s, the score rose from 0.18 to 0.28. The two failed days came back to 0.21 and 0.12."),
+            ("Labeled data", "Retraining parts of the network on labeled seconds never beat rescaling, and on 2.5 s it did worse than doing nothing: 0.10 to 0.14. A new network trained on just the 20 s reached 0.05. The first week’s training was worth more than new labels."),
+        ],
         "flow": ["Count spikes per channel, every 20 ms", "Rescale each channel", "Linear layer, 96 channels to 32",
                  "GRU with 64 units", "Linear readout to finger velocity", "New day: rescale with its own spikes"],
         "stats": [("0.28", "R² after rescaling with 2.5 s of a new day’s spikes, no labels"), ("0.18", "with no adaptation, on the same held-back halves"),
@@ -230,6 +257,15 @@ PAGES = [
         "setup": [
             "The rebuild is plain PyTorch, written from scratch and loaded with the official weights. It is checked against the official transformers model on 8 prompts, from a single token to 4,534 tokens, in English, code, Chinese, emoji and repeated text. A match means every next-token score at every position is within 10⁻⁴ of the official one, a threshold fixed at 10⁻³ before the first run and tightened after.",
             "The recall test is multi-query associative recall (MQAR, from Zoology): two-layer models of 0.17M parameters, width 64, 1,500 training steps on a CPU and 3 seeds per cell. The hypothesis, fixed before running: Gated DeltaNet beats plain linear attention at every length by more than the seed spread. Softmax attention is the upper baseline.",
+        ],
+        "walk": [  # How it works, step by step, in plain words; numbers from the entry above, results/verify.json and the recall README table
+            ("The model", "I picked Qwen3.5-0.8B, a small open model from February 2026. Only 6 of its 24 layers use ordinary attention, which looks back at every earlier word piece. The other 18 keep a fixed-size memory instead, a design called Gated DeltaNet."),
+            ("The new idea", "Gated DeltaNet’s memory corrects itself. When something new comes in, it first checks what the memory already says about it, then writes only the difference. The plain version just adds every new value on top."),
+            ("Rebuilding it", "I wrote every layer myself from the paper and the model’s settings, without using the official code. Then I loaded the official trained weights into it. I also checked that a fast version of the memory gives the same answers as the slow, readable one."),
+            ("The test", "At each position in a prompt, a model scores every possible next word piece. I ran mine and the official model on 8 prompts, from 1 to 4,534 word pieces, in English, code, Chinese, emoji and repeated text. A match means every score is within 0.0001."),
+            ("The match", "All 8 prompts matched. The largest gap in any score was 0.000053, on the longest prompt. Both models picked the same top word piece at every position, and when each wrote 32 more, the text came out the same."),
+            ("The recall test", "Then I tested the idea alone. Each sequence lists key–value pairs, then asks for the keys again later. I trained tiny two-layer models with each kind of layer, 3 runs each. I wrote down first that the correcting memory would win at every length."),
+            ("What happened", "At 64 word pieces it was a tie: 97.8% for Gated DeltaNet, 97.9% for the plain version and 100% for ordinary attention. At 128, even ordinary attention, which can solve the task, learned it in only 1 of 3 runs, so that length is inconclusive."),
         ],
         "flow": ["Read the paper and config", "Rebuild in plain PyTorch", "Load the official weights",
                  "Compare every score on 8 prompts", "Recall test: three mixers, 3 seeds", "Report against the fixed hypothesis"],
@@ -272,6 +308,15 @@ PAGES = [
         "setup": [
             "A batched simulator modeled on a Holybro X500 V2 (2.0 kg, 500 Hz), commanded the way the PX4 flight stack is: collective thrust plus body rates. Each task draws payload ×0.85–1.3, one motor down to 75%, drag ×0.5–2, wind up to 2.5 m/s with gusts, and 0–30 ms of latency. Out-of-distribution tasks go beyond every range at once.",
             "Seven meta-learners (MAML, FOMAML, ANIL, Meta-SGD, Reptile, PEARL and RL²) plug in as a learned residual added to the controller’s output, as the controller’s gains, or as the local planner. The baselines: the plain geometric controller, L1 adaptive control (estimates the disturbance online and cancels it), one policy trained across all conditions, and fine-tuning.",
+        ],
+        "walk": [  # How it works, step by step, in plain words; numbers from the entry above and the DroneAutonomy repo
+            ("The drone", "I built my own simulator of a real drone, a 2 kg Holybro X500 V2. Everything here happened in simulation. Each task sets new conditions: a heavier or lighter load, one motor down to 75%, more or less drag, gusty wind and up to 30 ms of delay."),
+            ("Finding the way", "It sees a room it’s never been in through a depth camera and marks which 20 cm cubes are blocked. Every half second it plans a path through that map. It flies toward the furthest point on the path it can still see, up to 1.5 m ahead."),
+            ("Holding the path", "A fixed controller turns that into total thrust and how fast to rotate, set by seven tuning numbers. To test it on its own, I had it follow smooth random paths and measured how far it strayed, in centimeters."),
+            ("Where learning goes", "Meta-learning trains a model that can adapt after a few flights. I tried seven versions of it in three places: adding a small correction to the controller, picking its seven tuning numbers, or choosing where to fly next. Each gets up to 30 practice flights on a new task."),
+            ("The correction", "A correction trained across all conditions, with no practice at all, strayed 7.3 cm on 32 held-out tasks. A tuned classic method that estimates the disturbance and cancels it strayed 14.0 cm, the plain controller 21.4 cm. The best meta-learners ended at 7.7–7.8 cm, no better."),
+            ("The tuning numbers", "Meta-learning paid off when it adapted the controller’s seven tuning numbers instead. The best version went from 15.8 to 10.8 cm after practice. On the same tasks it beat tuning without meta-learning by 3.5 cm, and won 83% of 160 pairs."),
+            ("Rooms and limits", "With the whole stack in unseen rooms, the classic way of choosing where to fly reached the goal in 73% of 96 flights; learned ones reached 31–55%. Past the training conditions every method failed: at least 63.1 cm of error and at most 17% success."),
         ],
         "flow": ["Depth camera builds an occupancy map", "A* plans a path through the map", "Local planner turns it into velocity",
                  "Geometric controller: thrust and body rates", "Learned residual or tuned gains adapt it", "Tasks perturb payload, motors, wind, latency"],
@@ -326,6 +371,15 @@ PAGES = [
             "Each generation plays 160 games against itself with Monte Carlo tree search guided by the network: 160 simulations on a quarter of the moves and 40 on the rest, so most moves are cheap. The network then trains on where the search spent its visits and on who won, with every position seen in all 8 rotations and reflections.",
             "In all, 107 generations and 17,120 self-play games, in about 23 hours on one 8-core Intel Core i9 with no GPU. After generation 44, which still lost every game to GNU Go, four things changed at once: each generation trained only on the last 12 generations’ games, a small extra output learned to predict who owns each point at the end, the engine could pass only once the game was played out, and self-play games could run to 250 moves instead of 162.",
         ],
+        "walk": [  # How it works, step by step, in plain words; numbers from the entry above and the AlphaGoLite repo
+            ("The goal", "AlphaGo Zero learned Go from nothing but the rules, by playing against itself. I rebuilt that recipe on a 9×9 board and trained it on one 8-core laptop with no graphics card."),
+            ("What it sees", "A small network with 188,173 learned numbers reads the board and gives two answers: how promising each of the 82 moves looks, counting a pass, and who it thinks will win."),
+            ("Looking ahead", "Before each move it plays out possible lines in its head. The network picks which lines to try and judges where they end. Usually it plays the move it explored most."),
+            ("Playing itself", "Each generation plays 160 games against itself. To save time, it looks ahead 160 times on a quarter of its moves and 40 times on the rest. The network then learns to favor the moves the search explored most, and to predict who won."),
+            ("Stuck at 44", "After 44 generations it beat its own earlier versions, but it lost all 40 games against GNU Go, another Go program, at its weakest level. The median loss was 81 points."),
+            ("Four changes", "So I changed four things at once. It trained only on the last 12 generations’ games. It learned to guess who owns each point at the end. It could pass only once the game was played out. Games could run to 250 moves, not 162."),
+            ("Where it got", "After 107 generations, 17,120 games and about 23 hours, it beat GNU Go’s weakest level in 32 of 40 games, by a median of 3.5 points. It beat generation 44 in 76 of 80. Which change mattered isn’t known."),
+        ],
         "flow": ["Self-play: 10 workers, 16 games each", "Tree search guided by the network", "Train on visit counts and results",
                  "Check generations head to head", "Export to Core ML and ONNX", "Play in the Mac app or the browser"],
         "stats": [("32/40", "games won against GNU Go at its weakest level, up from 0"), ("76/80", "against generation 44"),
@@ -365,6 +419,14 @@ PAGES = [
         "setup": [
             "Key & Door: a 7×7 grid with a wall and a locked door. The key is on the agent’s side and the goal is across, and the true reward is 1 − 0.01 × steps on success, within 30 steps. The model is a tiny transformer, about 59k parameters (3 layers, 4 heads, width 48), that reads 26 tokens and picks one of 4 moves.",
             "The demonstrations come from a planner that 80% of the time walks straight at its target instead of planning: the habit to fix. GRPO is online RL, trying each level 8 times and pushing towards the attempts that beat the group’s average. DPO is offline, learning from pairs of a better and a worse attempt. Scoring uses 150 test levels and 150 harder ones with denser walls, all kept out of training.",
+        ],
+        "walk": [  # How it works, step by step, in plain words; numbers from the entry above and runs/seed*/results.json (3-seed means)
+            ("The maze", "Each level is a 7×7 grid with a wall and a locked door. The agent has to pick up the key, open the door and reach the goal within 30 steps. My model is tiny: about 59k learned numbers, choosing one of 4 moves."),
+            ("A bad teacher", "Its examples come from a planner with a habit: 80% of the time it walks straight at its target instead of planning a way around. It still reached the goal on about 77% of levels, and I kept only those."),
+            ("Copying", "First the model copies those examples. Taking its top choice each time, it solves 70% of test levels: the habit is often its top choice, so it walks into walls. Given 8 tries, though, one succeeds on 96% of levels."),
+            ("Practice", "Then it practices: it tries each level 8 times, and the tries that beat the average get reinforced. Test success rose from 70% to 80%, and on harder levels with more walls from 63% to 74%. Practicing from scratch never solved a level."),
+            ("Learning from pairs", "Instead of practicing live, it can learn from pairs sampled up front, with the same number of tries: a short win against a fail or a much longer try. On its own, that collapsed to 16.0%. Adding a pull toward copying the better try fixed it: 81.3%."),
+            ("A wrong reward", "Last, I paid it for being near the goal on every step, ignoring walls. Staying in the game kept paying. Its score on that reward went from about 0.26 to 0.58 in about 10 rounds, while its real success fell to 6.9%."),
         ],
         "flow": ["Planner demos with a bad habit", "SFT: copy the demos", "GRPO from SFT, kept close to it",
                  "DPO on SFT samples, same budget", "Controls: a reward hacker, RL from scratch", "Score on test and harder levels"],
@@ -406,6 +468,15 @@ PAGES = [
             "A Unitree Go1, a small four-legged robot, trained with PPO in IsaacGym, a GPU simulator that runs thousands of robots at once. Each episode places a ball and a randomly chosen target. The policy sees the robot’s position, orientation and joint angles, where the ball started, where it is now, and the target.",
             "Walking comes from a central pattern generator, which gives each leg a rhythmic path to follow: a trot at 0.5 m/s with diagonal legs in step. To kick, the target speed drops to zero and the legs stop stepping, so the robot stands instead of marching in place. My part was the stage-switching rewards and the gait tracking.",
         ],
+        "walk": [  # How it works, step by step, in plain words; from the report (papers/robot-soccer-thesis.pdf, pp. 6–15)
+            ("The task", "A Unitree Go1, a small four-legged robot, has to walk to a ball, kick it at a target and stay balanced. Earlier work in the lab used a separate network for each skill. Here one network does all three."),
+            ("Walking", "Each leg follows a rhythmic path: a trot at 0.5 m/s, with diagonal legs moving together. I worked on keeping the feet on that path. The robot also earns points for closing in on the ball at the right speed, facing it."),
+            ("Kicking", "Near the ball, the target speed drops to zero and the legs stop stepping, so it stands instead of marching in place. Nothing shows it how to kick. It earns points for sending the ball the right way and keeping its posture."),
+            ("Holding still", "After the kick, it has to stay steady while the ball rolls. The ball’s direction and how close it ever came to the target count most. A ball that reaches the target earns the top reward."),
+            ("Switching stages", "Two distances set the stage: robot to ball, and ball to where it started. I made each stage pay more than the one before, with a bonus for reaching the kick, so the robot is always pulled toward the next one."),
+            ("Training", "It practiced in a simulator that runs thousands of robots at once, each round placing a ball and a random target. The network that ran on the real Go1 learned only there, in simulation."),
+            ("On the real robot", "On the real Go1, it hit the target about 60% of the time. One network carried it from walking to kicking to standing still, with nothing handed off between skills."),
+        ],
         "flow": ["A status flag reads two distances", "Track: trot to the ball, facing it", "Kick: stop, send the ball toward the target",
                  "Hold: stay balanced while the ball travels", "The rewards grow from stage to stage", "Trained in IsaacGym, run on the real Go1"],
         "flow_note": "Far from the ball means track. Close, with the ball still where it started, means kick. Once the ball has moved, it’s hold. Until a stage needs them, the ball’s live position and the target are fed in as zeros, so the input never changes size.",
@@ -446,6 +517,15 @@ PAGES = [
         "setup": [
             "A small transformer, 817,984 parameters (4 blocks, width 128, 4 heads), trained for 150 AdamW steps on sequences of 64 tokens, 32 per step, with the same seed and data in every run. The strategy is one flag, <code>--strategy</code> single, ddp, fsdp or pipeline, launched with torchrun on 1, 2 or 4 processes.",
             "Every run is compared step by step with the single process. Checkpoints hold the whole model and Adam state under plain layer names, so a run saved under one strategy can resume under another. Mixed precision (bf16) runs inside autocast, with fp32 weights, gradients and Adam state.",
+        ],
+        "walk": [  # How it works, step by step, in plain words; numbers from the entry above and site/data/results.json
+            ("The model", "I built a small text model with 817,984 numbers to learn. It guesses the next symbol in made-up text where each symbol depends only on the one before. Its error can’t go below 2.36, and pure guessing scores 4.16."),
+            ("Same start, same data", "Up to 4 processes, separate programs running side by side, share the training. They all build the same starting model. Each step’s 32 sequences can be rebuilt anywhere from the step number alone, so no data is sent between them."),
+            ("Full copies", "In the first split, each process holds a full copy of the model and trains on its share of the sequences. Before updating, they average what each one learned, so every copy makes the same change."),
+            ("Slices", "In the second, each process keeps only a slice of every layer. It borrows the rest from the others just before it needs a layer, then lets it go. With 4 processes, each holds 3.3 MB against 13.1 MB for a full copy."),
+            ("An assembly line", "In the third, the layers are cut into stages in order, one per process. The sequences go through in 8 small batches, down the line and back. On paper, with 4 stages, 27% of each step is spent waiting while the line fills and empties."),
+            ("Checking", "I ran each split on 2 and 4 processes and compared its error with the single process at all 150 steps. The largest gap was 4.8×10⁻⁷. A run started as 4 copies and finished as slices on 2 stayed within it."),
+            ("The cost", "What changes is the cost. Slices send 1.5 times as much data per step as full copies. On one laptop every process shares the same cores, so full copies ran up to 1.72 times as fast, and the other two ran slower than one process."),
         ],
         "flow": [
             "Same batch and seed on every process",
@@ -507,6 +587,15 @@ PAGES = [
             "A short survey about music, film, books and what you like to do becomes a travel profile (pace, solitude, physicality, novelty and more) that shows which answer implied what. It drives an endless feed of places, each argued from something you said. Before planning, it interviews you, motive first, for up to two rounds.",
             "Every model call returns JSON that must fit a fixed schema, and the schema’s field order makes the plan say the one thing it has to get right, and the generic trip it won’t write, before any day is written. A second, separate read then rewrites up to four blocks that could be in anyone’s trip. Entry rules, permits, closures and prices are checked on the web and kept with their sources, and each plan adds what it learned about you to the next.",
             "The server is plain Node with no framework and a plain JavaScript page, run locally or inside an Electron Mac app, for one person on one machine.",
+        ],
+        "walk": [  # How it works, step by step, in plain words; from the README, docs/HOW-IT-WAS-BUILT.md and scripts/eval-baseline.json
+            ("Taste first", "You start with a short survey on the music, films and books you love and what you like to do. It becomes a travel profile, scored on things like pace and solitude. That drives a feed of places, each argued from something you said."),
+            ("The interview", "Before planning, it asks why you want to go now and what would ruin the trip, for up to two rounds. Anything you leave unsaid becomes an assumption, listed at the top of the plan."),
+            ("Facts with sources", "When the trip has a place, it first searches the web for entry rules, permits, closures and typical prices. Each fact keeps the pages it came from, and the plan is told to trust them over its own memory."),
+            ("Commit first", "I made every answer fill in a fixed form, in order. The first boxes are the one thing the plan must get right and the generic trip it won’t write. Only then does it write the days."),
+            ("A second read", "A separate pass then reads the days against that and against your own words. It rewrites up to four parts of days that could be in anyone’s trip, and says why. The plan also leaves notes about you for the next one."),
+            ("Onto real dates", "Pick a departure and the plan is laid onto real dates. Each day starts around first and last light. It switches to the day’s backup when the weather calls for it: a forecast up close, ten years of records further out."),
+            ("Testing it", "I tested it on three fixed trips: a Faroes week on a shoestring, Kyoto in November, and an open brief, where it chose Kerala. Each plan passed all 8 checks a script can judge, 24 of 24, for $1.88 in all."),
         ],
         "flow": [
             "Taste survey becomes a travel profile",
@@ -607,6 +696,9 @@ def page(p, i):
     stats = "\n".join(f'        <div class="stat"><strong>{e(v)}</strong><span>{e(k)}</span></div>' for v, k in p["stats"])
     notes = ("\n      <ul class=\"case-notes\">\n" + "\n".join(f"        <li>{n}</li>" for n in p["notes"]) + "\n      </ul>") if p.get("notes") else ""
     flow_note = f'\n      <p class="flow-note">{e(p["flow_note"])}</p>' if p.get("flow_note") else ""
+    if p.get("walk"):  # How it works, step by step: a short title and a few plain sentences each
+        flow_note += ('\n      <h3 class="walk-title">Step by step</h3>\n      <ol class="walk">\n'
+                      + "".join(f'        <li><h4>{e(t)}</h4><p>{e(d)}</p></li>\n' for t, d in p["walk"]) + '      </ol>')
     math = MATH.get(p["slug"])
     if math:  # both ways: each scene already links back to the deep dives that use it
         flow_note += '\n      <p class="case-math">The math in it: ' + " · ".join(f'<a href="interests.html#math-{k}">{e(n)}</a>' for k, n in math) + '</p>'

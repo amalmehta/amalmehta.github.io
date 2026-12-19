@@ -1139,6 +1139,15 @@ body { hanging-punctuation: first last; }
 .flow li:nth-child(even)::before { background: var(--warm-soft); color: var(--warm); }
 .flow-note { font-size: 0.92rem; color: var(--muted); }
 .case-math { margin-top: 0.6rem; font-size: 0.92rem; color: var(--muted); }
+/* How it works, step by step: numbered like the flow above it, then a few plain sentences each */
+.walk-title { margin: 1.8rem 0 0.8rem; font-family: var(--serif); font-size: 1.15rem; font-weight: 500; }
+.walk { list-style: none; counter-reset: walk; padding: 0; margin: 0; }
+.walk li { counter-increment: walk; position: relative; padding: 0 0 1.1rem 2.4rem; border-left: 1px solid var(--line); margin-left: 0.75rem; }
+.walk li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.walk li::before { content: counter(walk); position: absolute; left: -0.75rem; top: 0; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 0.78rem; font-weight: 600; }
+.walk li:nth-child(even)::before { background: var(--warm-soft); color: var(--warm); }
+.walk h4 { margin: 0.1rem 0 0.3rem; font-size: 1rem; font-weight: 600; }
+.walk p { margin: 0; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; margin: 0 0 1.4rem; }
 .stat { padding: 0.9rem 1rem; border-radius: 10px; background: var(--accent-soft); }
 .stat:nth-child(even) { background: var(--warm-soft); }
