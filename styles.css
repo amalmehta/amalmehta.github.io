@@ -627,6 +627,11 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .inspo { list-style: none; padding: 0; margin: 0; }
 .inspo-item { padding: 0.75rem 0; border-bottom: 1px solid var(--line); color: var(--muted); }
 .inspo-item strong { color: var(--text); font-weight: 600; margin-right: 0.4rem; }
+/* Arriving from a link (Thinking's Reading on this): the paper glows warm, then fades */
+.inspo-item[id^="paper-"] { scroll-margin-top: 6rem; }
+.inspo-item[id^="paper-"]:target { animation: land 2.6s ease-out; border-radius: 6px; }
+@keyframes land { 0%, 35% { background: color-mix(in srgb, var(--warm) 22%, transparent); } 100% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .inspo-item[id^="paper-"]:target { animation: none; background: color-mix(in srgb, var(--warm) 16%, transparent); } }
 .inspo-group { margin-top: 3rem; }
 /* Inspiration: a card per person or thing, with a drawing, in a grid like the photos */
 .inspo:has(.inspo-card) { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
@@ -1133,6 +1138,7 @@ body { hanging-punctuation: first last; }
 .flow li::before { content: counter(flow); display: grid; place-items: center; width: 1.5rem; height: 1.5rem; margin-bottom: 0.45rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 0.78rem; font-weight: 600; }
 .flow li:nth-child(even)::before { background: var(--warm-soft); color: var(--warm); }
 .flow-note { font-size: 0.92rem; color: var(--muted); }
+.case-math { margin-top: 0.6rem; font-size: 0.92rem; color: var(--muted); }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; margin: 0 0 1.4rem; }
 .stat { padding: 0.9rem 1rem; border-radius: 10px; background: var(--accent-soft); }
 .stat:nth-child(even) { background: var(--warm-soft); }
@@ -1145,6 +1151,8 @@ body { hanging-punctuation: first last; }
 .case-figure + p { margin-top: 1.5rem; } /* a figure inside Results: the text after it gets the same room as before it */
 .case-figure img { display: block; width: 100%; height: auto; max-height: 720px; object-fit: contain; border-radius: 10px; border: 1px solid var(--line); background: #fcfcfa; }
 .case-figure figcaption { margin-top: 0.5rem; font-size: 0.85rem; color: var(--muted); }
+.case-figure.native img { width: auto; max-width: 100%; margin-inline: auto; } /* a small photo shown at its own width, so it stays sharp */
+.case-figure.native figcaption { text-align: center; }
 .case-video video { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #f8f3ea; }
 .case-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-weight: 500; }
 /* Wide screens: previous on the left, "Back to the profile" always centred, next on the right */
@@ -1532,6 +1540,10 @@ html.chaos-intro body::after { content: ""; position: fixed; inset: 0; z-index: 
 .paper-line { position: relative; height: 4.2rem; margin: 0.4rem 0.6rem 2.4rem; border-bottom: 1px solid var(--line); }
 .paper-year { position: absolute; bottom: -1.35rem; left: calc(var(--x) * 100%); translate: -50% 0; font-size: 0.7rem; color: var(--faint); font-variant-numeric: tabular-nums; }
 .paper-year::before { content: ""; position: absolute; left: 50%; top: -0.45rem; width: 1px; height: 0.3rem; background: var(--line); }
+@media (max-width: 520px) { .paper-year.minor { color: transparent; } }
+.paper-break { position: absolute; bottom: -0.5rem; left: calc(var(--x) * 100%); width: 0.9rem; height: 1rem; margin-left: -0.45rem; background: var(--bg); } /* a folded gap: the line breaks */
+.paper-break::before, .paper-break::after { content: ""; position: absolute; top: 0.1rem; width: 1px; height: 0.8rem; background: var(--faint); rotate: 25deg; }
+.paper-break::before { left: 0.25rem; } .paper-break::after { right: 0.25rem; }
 .paper-dot { position: absolute; left: calc(var(--x) * 100%); bottom: calc(0.45rem + var(--stack) * 0.85rem); width: 0.6rem; height: 0.6rem; margin-left: -0.3rem; border-radius: 50%; background: var(--warm); cursor: default; opacity: 0; translate: 0 -1.4rem; }
 .paper-line.still .paper-dot { opacity: 0.75; translate: 0 0; }
 .paper-line.dropped .paper-dot { opacity: 0.75; translate: 0 0; transition: translate 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d, 0s), opacity 0.3s ease var(--d, 0s), scale 0.2s, box-shadow 0.2s; }

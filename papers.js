@@ -9,23 +9,44 @@
   const papers = items.map(li => ({ li, year: +((li.textContent.match(/\b(19|20)\d\d\b/) || [])[0]), title: li.querySelector("strong")?.textContent.trim() || "" }))
     .filter(p => p.year);
   if (papers.length < 2) return;
-  const first = Math.min(...papers.map(p => p.year)), last = Math.max(...papers.map(p => p.year)), span = Math.max(last - first, 1);
+  // Years run left to right, but a long gap with no papers (Kalman in 1960, Bloom in 1984, then 2016 on) is folded
+  // to two years' width and marked with a break, so the recent papers keep their room instead of crowding one end.
+  const years = [...new Set(papers.map(p => p.year))].sort((a, b) => a - b), GAP = 6, FOLD = 2;
+  const unit = { [years[0]]: 0 }, breaks = [];
+  for (let k = 1; k < years.length; k++) {
+    const a = years[k - 1], b = years[k], folded = b - a > GAP;
+    for (let y = a + 1; y <= b; y++) unit[y] = unit[a] + (folded ? (y === b ? FOLD : FOLD / 2) : y - a);
+    if (folded) breaks.push(unit[a] + FOLD / 2);
+  }
+  const total = Math.max(unit[years.at(-1)], 1), x = y => (unit[y] / total).toFixed(4);
   const line = document.createElement("div");
   line.className = "paper-line";
   line.setAttribute("aria-hidden", "true");
-  for (let y = first; y <= last; y++) {
-    const tick = document.createElement("span");
-    tick.className = "paper-year";
-    tick.textContent = y;
-    tick.style.setProperty("--x", ((y - first) / span).toFixed(4));
-    line.appendChild(tick);
+  let run = years[0];  // where the current unbroken run of years began
+  for (let k = 0; k < years.length; k++) {  // a tick for every year in a run, and for the years either side of a break
+    const from = years[k], to = years[k + 1] !== undefined && years[k + 1] - from <= GAP ? years[k + 1] - 1 : from;
+    if (k && from - years[k - 1] > GAP) run = from;
+    for (let y = from; y <= to; y++) {
+      const tick = document.createElement("span");
+      tick.className = "paper-year";
+      tick.textContent = y;
+      if ((y - run) % 2) tick.classList.add("minor");  // on a phone only every other year in a run is labelled
+      tick.style.setProperty("--x", x(y));
+      line.appendChild(tick);
+    }
+  }
+  for (const b of breaks) {
+    const mark = document.createElement("span");
+    mark.className = "paper-break";
+    mark.style.setProperty("--x", (b / total).toFixed(4));
+    line.appendChild(mark);
   }
   const stacks = {};
   [...papers].sort((a, b) => a.year - b.year).forEach((p, k) => {
     const dot = document.createElement("span");
     dot.className = "paper-dot";
     dot.title = `${p.title}, ${p.year}`;
-    dot.style.setProperty("--x", ((p.year - first) / span).toFixed(4));
+    dot.style.setProperty("--x", x(p.year));
     dot.style.setProperty("--stack", stacks[p.year] = (stacks[p.year] ?? -1) + 1);
     dot.style.setProperty("--d", `${(k * 0.09).toFixed(2)}s`);
     line.appendChild(dot);

@@ -13,6 +13,18 @@ SITE = "https://amalmehta.com/"
 e = html.escape
 
 # The Thinking question each deep dive feeds, shown under its hook (slug: (anchor on thinking.html, the question))
+# The Math I love scenes each deep dive uses (interests.html#math-<id>), shown under How it works as "The math in it"
+MATH = {
+    "rewarding": [("pg", "Policy gradient"), ("clt", "Central limit theorem")],
+    "bci": [("rescale", "Rescaling")],
+    "neuro-falcon": [("rescale", "Rescaling")],
+    "replicate-sota": [("attention", "Softmax attention"), ("delta", "The delta rule")],
+    "drone": [("descent", "Gradient descent")],
+    "post-training": [("kl", "KL divergence"), ("pg", "Policy gradient")],
+    "robot-soccer": [("pg", "Policy gradient"), ("lagrange", "Lagrange multipliers")],
+    "distributed-training": [("allreduce", "Ring all-reduce")],
+}
+
 BEHIND = {
     "rewarding": ("theory-of-agi", "Should a general intelligence stay unsure of its goal?"),
     "post-training": ("theory-of-agi", "Should a general intelligence stay unsure of its goal?"),
@@ -181,8 +193,8 @@ PAGES = [
             "FALCON M2: one monkey, a 96-channel array in motor cortex, decoding 2-D finger velocity from 20 ms spike counts. Training uses 7 runs from 19–28 October 2020; testing uses 6 runs from 4 later days, 30 October to 24 November. Loading, binning and the R² score come from the FALCON harness itself.",
             "Two decoders: a Wiener filter on 200 ms of lagged bins, and a GRU with 64 units. Each held-out run is cut in half; a method may adapt on up to 20 s of the first halves and is scored on the second halves, which it never sees.",
         ],
-        "flow": ["Count spikes per channel, every 20 ms", "Z-score each channel", "Linear layer, 96 channels to 32",
-                 "GRU with 64 units", "Linear readout to finger velocity", "New day: re-z-score with its own spikes"],
+        "flow": ["Count spikes per channel, every 20 ms", "Rescale each channel", "Linear layer, 96 channels to 32",
+                 "GRU with 64 units", "Linear readout to finger velocity", "New day: rescale with its own spikes"],
         "stats": [("0.28", "R² after rescaling with 2.5 s of a new day’s spikes, no labels"), ("0.18", "with no adaptation, on the same held-back halves"),
                   ("0.26", "fine-tuning the readout on 20 s of labeled data"), ("0.05", "a new GRU trained only on those 20 s")],
         "results": [
@@ -400,7 +412,7 @@ PAGES = [
         "stats": [("~60%", "of kicks hit the target on the real Go1"), ("3", "reward stages, one policy: track, kick, hold")],  # Saved for later, until 2026-12-17: ("1", "policy for all three stages"),  # Saved for later, cut 2026-12-17: ("0", "real-world training before it ran on the robot"),
         "results": [
             "Trained only in simulation, the policy ran on the real Go1 and hit the target about 60% of the time, going from walking to kicking to holding still as one network.",
-            "      <figure class=\"case-figure\">\n        <picture><source type=\"image/avif\" srcset=\"images/case/robot-soccer-go1.avif\"><source type=\"image/webp\" srcset=\"images/case/robot-soccer-go1.webp\"><img src=\"images/case/robot-soccer-go1.webp\" alt=\"A Unitree Go1 robot dog on green artificial turf in a lab, a soccer ball a few feet in front of it\" loading=\"lazy\" width=\"564\" height=\"320\"></picture>\n        <figcaption>From the report: the policy running on the real Go1 in the lab.</figcaption>\n      </figure>",
+            "      <figure class=\"case-figure native\">\n        <picture><source type=\"image/avif\" srcset=\"images/case/robot-soccer-go1.avif\"><source type=\"image/webp\" srcset=\"images/case/robot-soccer-go1.webp\"><img src=\"images/case/robot-soccer-go1.webp\" alt=\"A Unitree Go1 robot dog on green artificial turf in a lab, a soccer ball a few feet in front of it\" loading=\"lazy\" width=\"564\" height=\"320\"></picture>\n        <figcaption>From the report: the policy running on the real Go1 in the lab.</figcaption>\n      </figure>",
             "Each kick was judged on how far the ball ended from the target, the direction it left in, how long it took to get there, and whether the robot stayed steady afterwards.",
             "      <figure class=\"case-figure\">\n        <picture><source type=\"image/avif\" srcset=\"images/case/robot-soccer-reward.avif\"><source type=\"image/webp\" srcset=\"images/case/robot-soccer-reward.webp\"><img src=\"images/case/robot-soccer-reward.webp\" alt=\"A 3D scatter plot of cumulative reward against step, rising from about 0.4 to 1.0, with its points labeled Tracking, Kicking and Post Kicking in turn\" loading=\"lazy\" width=\"769\" height=\"562\"></picture>\n        <figcaption>From the report: cumulative reward over an episode’s steps, climbing as the policy moves from tracking to kicking to post-kicking.</figcaption>\n      </figure>",
         ],
@@ -595,6 +607,9 @@ def page(p, i):
     stats = "\n".join(f'        <div class="stat"><strong>{e(v)}</strong><span>{e(k)}</span></div>' for v, k in p["stats"])
     notes = ("\n      <ul class=\"case-notes\">\n" + "\n".join(f"        <li>{n}</li>" for n in p["notes"]) + "\n      </ul>") if p.get("notes") else ""
     flow_note = f'\n      <p class="flow-note">{e(p["flow_note"])}</p>' if p.get("flow_note") else ""
+    math = MATH.get(p["slug"])
+    if math:  # both ways: each scene already links back to the deep dives that use it
+        flow_note += '\n      <p class="case-math">The math in it: ' + " · ".join(f'<a href="interests.html#math-{k}">{e(n)}</a>' for k, n in math) + '</p>'
     rerun = ""
     if p.get("rerun"):  # the repo's own commands for the main result, and what they give
         cmds, notes_ = p["rerun"]

@@ -112,6 +112,7 @@
         <li>Trained in IsaacGym, run on the real Go1</li>
       </ol>
       <p class="flow-note">Far from the ball means track. Close, with the ball still where it started, means kick. Once the ball has moved, it’s hold. Until a stage needs them, the ball’s live position and the target are fed in as zeros, so the input never changes size.</p>
+      <p class="case-math">The math in it: <a href="interests.html#math-pg">Policy gradient</a> · <a href="interests.html#math-lagrange">Lagrange multipliers</a></p>
     </section>
 
     <section class="case-part">
@@ -121,7 +122,7 @@
         <div class="stat"><strong>3</strong><span>reward stages, one policy: track, kick, hold</span></div>
       </div>
       <p>Trained only in simulation, the policy ran on the real Go1 and hit the target about 60% of the time, going from walking to kicking to holding still as one network.</p>
-      <figure class="case-figure">
+      <figure class="case-figure native">
         <picture><source type="image/avif" srcset="images/case/robot-soccer-go1.avif"><source type="image/webp" srcset="images/case/robot-soccer-go1.webp"><img src="images/case/robot-soccer-go1.webp" alt="A Unitree Go1 robot dog on green artificial turf in a lab, a soccer ball a few feet in front of it" loading="lazy" width="564" height="320"></picture>
         <figcaption>From the report: the policy running on the real Go1 in the lab.</figcaption>
       </figure>

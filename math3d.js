@@ -1,4 +1,4 @@
-// Interests, Math I love: one 3D scene with sixteen tabs, in the deep blue-and-yellow style of 3Blue1Brown.
+// Interests, Math I love: one 3D scene with eighteen tabs, in the deep blue-and-yellow style of 3Blue1Brown.
 // Drag to turn it; left alone it turns slowly. Each scene frames itself to fit, glides between steps, and
 // has level curves (or cross-section lines) on the surface with their shadow on the floor. Each can be played with:
 //   Gradient descent: a narrow valley; plain steps zigzag across it, momentum glides down it. Click the valley
@@ -18,6 +18,10 @@
 //     Click a row to choose the word asking; a slider sets the sharpness.
 //   The delta rule: a memory of key → value pairs, as Gated DeltaNet keeps it; when a key comes back with a new
 //     value, the delta rule replaces the old one, while plain linear attention piles them up. A button switches rule.
+//   Ring all-reduce: processes in a ring pass chunks of their gradients along until every one holds the full sum.
+//     A slider sets how many processes.
+//   Rescaling: twelve channels a decoder learned on one day drift on the next; rescaling each to a few seconds of
+//     the new day's unlabelled data lines them back up. A slider sets the seconds.
 //   Diffusion: noise run backwards into data (three bumps) along the probability-flow ODE. New noise on request.
 //   Control barrier functions: a robot reaches a goal past an obstacle, its safety margin h never below 0; a robot
 //     without the filter drives through. Click to move the start; a slider sets how fast it may near the edge.
@@ -31,7 +35,7 @@
 //     The height is the fluid's spin. Click the fluid to stir in a vortex.
 // Every scene can be paused and replayed. Drawn on a plain canvas: a perspective projection and depth-sorted,
 // lit quads, no library. With reduced motion nothing turns or moves on its own, and each scene shows its
-// finished state. Without JS the section is a plain list of the sixteen ideas.
+// finished state. Without JS the section is a plain list of the eighteen ideas.
 (() => {
   const root = document.querySelector(".math3d");
   const list = document.querySelector(".math-list");
@@ -563,6 +567,118 @@
         status(st, t) { return `${NAME[rule]}: average error ${avg(rule, Math.round(this.row(st, t))).toFixed(2)}`; },
         readout(st, t) { const j = Math.round(this.row(st, t)); return `write ${j + 1} of ${T}, key k${writes[j][0] + 1} · average error: delta rule ${avg("delta", j).toFixed(2)}, plain ${avg("plain", j).toFixed(2)}`; },
         legend: [["the key written now", C.yellow], ["every key's error after it", C.blue]],
+      };
+    },
+
+    // Ring all-reduce: P processes in a ring, each with its own gradient cut into P chunks. Each column is one chunk
+    // on one process; each row is one step. The height is how much of the full sum that chunk holds (1/P to start).
+    // In P − 1 steps of reduce-scatter each process passes one chunk to the next, which adds it to its own, until each
+    // process holds one chunk summed over all P; in P − 1 steps of all-gather the finished chunks go round the ring
+    // until every process has all of them. Each step, every process sends one chunk, 1/P of its data: 2(P − 1)/P in all.
+    allreduce: () => {
+      let P, T, m, rows, sent;
+      const SUBV = 4, SUBU = 3;
+      const build = n => {
+        P = n; T = 2 * (P - 1) + 1;
+        let cnt = Array.from({ length: P }, () => new Array(P).fill(1));
+        rows = [cnt.map(r => r.slice())]; sent = [[]];
+        for (let s = 0; s < 2 * (P - 1); s++) {
+          const next = cnt.map(r => r.slice()), moves = [];
+          for (let p = 0; p < P; p++) {
+            const to = (p + 1) % P;
+            if (s < P - 1) { const c = ((p - s) % P + P) % P; next[to][c] += cnt[p][c]; moves.push([to, c]); }
+            else { const c = ((p + 1 - (s - (P - 1))) % P + P) % P; next[to][c] = P; moves.push([to, c]); }
+          }
+          cnt = next; rows.push(cnt.map(r => r.slice())); sent.push(moves);
+        }
+        const NU = P * P * SUBU + 1, NV = T * SUBV + 1;
+        const col = u => Math.min(P * P - 1, Math.max(0, Math.floor((u + 1) / 2 * P * P)));
+        const row = v => Math.min(T - 1, Math.max(0, Math.floor((v + 1) / 2 * T)));
+        m = mesh(NU, NV, (u, v) => { const k = col(u); return rows[row(v)][Math.floor(k / P)][k % P] / P; });
+      };
+      build(4);
+      const xOf = (p, c) => -1 + (2 * (p * P + c) + 1) / (P * P), yOf = j => -1 + (2 * j + 1) / T;
+      return {
+        every: 700, zTop: LIFT + 0.1,
+        get steps() { return T - 1; },
+        hint: "Drag to turn it. Slide to change how many processes share the ring.",
+        init: () => ({ row: 0 }),
+        step(st) { st.row = Math.min(st.row + 1, T - 1); },
+        row: (st, t) => Math.min(st.row + t, T - 1),
+        draw(st, t) {
+          const r = this.row(st, t), j = Math.round(r);
+          floor();
+          drawMesh(m, { glow: (r + 0.5) * SUBV, upTo: Math.max((r + 1) * SUBV, 0.02), rows: SUBV, contours: false });
+          rowSlice(m, (r + 0.5) * SUBV, C.blue);
+          for (const [p, c] of sent[j]) dot(xOf(p, c), yOf(j), rows[j][p][c] / P * LIFT + 0.03, 3.6, C.yellow);
+          for (let p = 0; p < P; p++) text(`process ${p + 1}`, -1 + (2 * p + 1) / P, -1.13, 0, C.faint, "center", P > 5 ? 11 : 13);
+          text("step", 1.12, 0, 0, C.faint, "left");
+        },
+        controls(ui) { ui.slider("processes", 2, 8, P, v => { build(v); ui.replay(); }); },
+        status(st, t) { const j = Math.round(this.row(st, t)); return j === 0 ? "each process holds its own gradient" : j < P ? `reduce-scatter, step ${j} of ${P - 1}` : `all-gather, step ${j - P + 1} of ${P - 1}`; },
+        readout(st, t) { const j = Math.round(this.row(st, t)); return `${P} processes · each has sent ${(j / P).toFixed(2)} of its data so far, ${(2 * (P - 1) / P).toFixed(2)} by the end`; },
+        legend: [["chunks just received", C.yellow], ["this step", C.blue]],
+        view: [-0.3, 1.0],  // from higher up, so the rising steps aren't hidden behind each other
+      };
+    },
+
+    // Rescaling: a decoder is trained on one day, with each of 12 channels scaled to mean 0 and spread 1. On a new
+    // day the channels drift: each one's mean moves and its spread grows or shrinks. Each row is one channel, and the
+    // surface is the spread of what the decoder sees from it. Rescaling uses the new day's own spikes, no labels:
+    // each channel's mean and spread are estimated from the first few seconds (50 bins a second) and taken out.
+    // With a fraction of a second the estimates are noisy; by a few seconds the rows line up with the trained shape
+    // again. The drift and the data are made up for the picture; the idea is the one Neuro Falcon tests.
+    rescale: () => {
+      const N = 12, SUB = 5, NU = 64, NV = N * SUB + 1, HZ = 50, SPAN = 4.2;
+      let s = 5;
+      const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+      const nrm = () => Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(TAU * rnd());
+      const drift = Array.from({ length: N }, () => [nrm() * 1.1, Math.exp(nrm() * 0.35)]);  // the new day's mean and spread
+      const draws = drift.map(([mu, g]) => Array.from({ length: 20 * HZ }, () => mu + g * nrm()));
+      const SECS = [null, 0, 0.1, 0.25, 0.5, 1, 2.5, 5, 20];  // null: the day it was trained
+      const stats = sec => drift.map(([mu, g], c) => {
+        if (sec === null) return [0, 1];
+        if (sec === 0) return [mu, g];
+        const x = draws[c].slice(0, Math.max(2, Math.round(sec * HZ))), m = x.reduce((a, b) => a + b, 0) / x.length;
+        const sd = Math.sqrt(x.reduce((a, b) => a + (b - m) ** 2, 0) / (x.length - 1)) || 1;
+        return [(mu - m) / sd, g / sd];
+      });
+      const phases = SECS.map(stats);
+      const bell = (z, m, sd) => Math.exp(-((z - m) ** 2) / (2 * sd * sd)) / sd;
+      const top = bell(0, 0, 1) * 1.6;
+      const cell = v => Math.min(N - 1, Math.max(0, Math.floor((v + 1) / 2 * N)));
+      let cache = null;
+      const at = k => {
+        k = Math.round(k * 50) / 50;
+        if (!cache || cache.k !== k) {
+          const a = Math.floor(k), b = Math.min(a + 1, phases.length - 1), f = k - a;
+          const ps = phases[a].map(([m, sd], c) => [lerp(m, phases[b][c][0], f), lerp(sd, phases[b][c][1], f)]);
+          cache = { k, ps, m: mesh(NU, NV, (u, v) => { const [m, sd] = ps[cell(v)]; return Math.min(1, bell(u * SPAN, m, sd) / top); }) };
+        }
+        return cache;
+      };
+      const label = k => { const sec = SECS[Math.round(k)]; return sec === null ? "the day it was trained" : sec === 0 ? "a new day, not rescaled" : `rescaled with ${sec} s of the new day`; };
+      const off = ps => ps.reduce((a, [m, sd]) => a + Math.abs(m) + Math.abs(Math.log(sd)), 0) / N;
+      let slider = null;
+      return {
+        steps: SECS.length - 1, every: 1100, zTop: LIFT + 0.1,
+        hint: "Drag to turn it. Slide to rescale with more or less of the new day's data.",
+        init: () => ({ k: 0 }),
+        step(st) { st.k = Math.min(st.k + 1, SECS.length - 1); },
+        now(st, t) { return st.manual ? st.k : Math.min(st.k + t, SECS.length - 1); },
+        draw(st, t) {
+          const k = this.now(st, t), { m } = at(k);
+          floor();
+          const ref = []; for (let i = 0; i <= 80; i++) { const u = -1 + i / 40; ref.push([u, 1.06, Math.min(1, bell(u * SPAN, 0, 1) / top) * LIFT]); }
+          glowLine(ref, C.yellow, 2);  // the shape the decoder learned, standing behind the last channel
+          drawMesh(m, { rows: SUB, contours: false });
+          text("what the decoder sees", 0, -1.2, 0); text("channel", 1.12, 0, 0, C.faint, "left");
+          if (slider && !st.manual) slider.value = Math.round(k);
+        },
+        controls(ui) { slider = ui.slider("seconds of the new day", 0, SECS.length - 1, 0, v => ui.hold(st => { st.k = v; })); },
+        status(st, t) { return label(this.now(st, t)); },
+        readout(st, t) { return `average drift from the trained shape: ${off(at(this.now(st, t)).ps).toFixed(2)}`; },
+        legend: [["the shape the decoder learned", C.yellow]],
       };
     },
 

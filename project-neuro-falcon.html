@@ -108,12 +108,13 @@
       <h2 class="section-title">How it works</h2>
       <ol class="flow">
         <li>Count spikes per channel, every 20 ms</li>
-        <li>Z-score each channel</li>
+        <li>Rescale each channel</li>
         <li>Linear layer, 96 channels to 32</li>
         <li>GRU with 64 units</li>
         <li>Linear readout to finger velocity</li>
-        <li>New day: re-z-score with its own spikes</li>
+        <li>New day: rescale with its own spikes</li>
       </ol>
+      <p class="case-math">The math in it: <a href="interests.html#math-rescale">Rescaling</a></p>
     </section>
 
     <section class="case-part">
