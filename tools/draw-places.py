@@ -1816,13 +1816,70 @@ def scuba():
     return svg("scuba", "".join(b), ("#3fb1d8", "#06233f"))
 
 
+# ---------------------------------------------------------------- Thailand: a Koh Tao bay at dusk, lanterns in the jungle
+def thailand():
+    rng = random.Random(71)
+    b = []
+    b.append(glow(860, 360, 520, 150, "#ffc98a", 0.7))
+    b.append(clouds(rng, 4, 90, 220, "#ffe2c4", 0.35))
+    # Jungle hills on the far headland, layered and hazy
+    far = ridge(-20, 1220, 500, rng, [(0.15, 0.14, 0.7), (0.4, 0.12, 1.0), (0.72, 0.16, 0.8), (0.95, 0.1, 0.5)], 260, jag=4, step=14)
+    b.append(poly(far, "#5f7a6c", opacity="0.8"))
+    near = ridge(-20, 760, 500, rng, [(0.1, 0.18, 0.9), (0.45, 0.2, 1.0), (0.85, 0.15, 0.55)], 260, jag=6, step=12)
+    b.append(poly(near, "#2f5a3e"))
+    for x, y in near[1:-1:3]:  # treetops bumping along the ridge
+        b.append(f'<circle cx="{x:.0f}" cy="{y + 14:.0f}" r="{rng.uniform(14, 24):.0f}" fill="#2a5238"/>')
+    # Lanterns strung through the jungle on the hillside
+    for k in range(3):
+        x0, y0 = 80 + k * 190, 330 + k * 22
+        d = f"M{x0},{y0} Q{x0 + 90},{y0 + 40} {x0 + 180},{y0 + 6}"
+        b.append(f'<path d="{d}" fill="none" stroke="#1d3626" stroke-width="2"/>')
+        for i in range(1, 7):
+            t = i / 7
+            lx = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * (x0 + 90) + t ** 2 * (x0 + 180)
+            ly = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * (y0 + 40) + t ** 2 * (y0 + 6)
+            col = rng.choice(("#ffb347", "#ff7a59", "#ffd86b", "#f05f8c"))
+            b.append(glow(round(lx), round(ly + 8), 22, 22, col, 0.55))
+            b.append(f'<ellipse cx="{lx:.0f}" cy="{ly + 8:.0f}" rx="6" ry="8" fill="{col}"/>')
+    # Granite boulders at the water's edge, Koh Tao style
+    for cx, cy, rx, ry in ((700, 492, 70, 40), (770, 500, 46, 28), (640, 505, 40, 22)):
+        b.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="#9c8f86"/>')
+        b.append(f'<ellipse cx="{cx - rx * 0.25:.0f}" cy="{cy - ry * 0.35:.0f}" rx="{rx * 0.5:.0f}" ry="{ry * 0.35:.0f}" fill="#c3b6aa" opacity="0.7"/>')
+    # The bay: turquoise shallows fading to deep blue, with the sunset on the water
+    b.append(f'<rect x="0" y="490" width="{W}" height="200" fill="url(#thailand-sea)"/>')
+    b.append(glow(860, 520, 260, 18, "#ffd7a1", 0.7))
+    for k in range(10):
+        y = 515 + k * 16
+        b.append(f'<path d="M{rng.uniform(40, 900):.0f},{y} q30,-5 60,0 t60,0" fill="none" stroke="#e8fbff" stroke-width="2" opacity="0.35"/>')
+    # A longtail boat with its prow ribbons
+    bx, by = 900, 585
+    b.append(f'<path d="M{bx - 120},{by} Q{bx},{by + 30} {bx + 130},{by - 4} L{bx + 170},{by - 46} Q{bx + 150},{by - 10} {bx + 120},{by - 14} L{bx - 110},{by - 14} Z" fill="#7a4a2a"/>')
+    b.append(f'<path d="M{bx - 110},{by - 14} L{bx + 120},{by - 14}" stroke="#c99a5b" stroke-width="5"/>')
+    b.append(f'<rect x="{bx - 70}" y="{by - 52}" width="110" height="38" fill="#3d6f8c" rx="4"/>')
+    for i, col in enumerate(("#e8434b", "#f2c53d", "#2f9e6e")):
+        b.append(f'<path d="M{bx + 168},{by - 44} q-6,{14 + i * 6} {2 - i * 4},{30 + i * 6}" fill="none" stroke="{col}" stroke-width="4" stroke-linecap="round"/>')
+    b.append(f'<line x1="{bx - 120}" y1="{by - 6}" x2="{bx - 175}" y2="{by + 22}" stroke="#2b2b2b" stroke-width="5"/>')
+    # The beach and its leaning palms
+    b.append('<path d="M-20,690 C300,660 800,670 1220,650 L1220,820 L-20,820 Z" fill="#f1dcb3"/>')
+    b.append('<path d="M-20,700 C300,672 800,682 1220,662" fill="none" stroke="#ffffff" stroke-width="5" opacity="0.7"/>')
+    for x, lean, h in ((90, 80, 330), (210, 40, 260), (1110, -70, 300)):
+        tx, ty = x + lean, 720 - h
+        b.append(f'<path d="M{x},{730} Q{x + lean * 0.2:.0f},{720 - h * 0.5:.0f} {tx},{ty}" fill="none" stroke="#6b4a2f" stroke-width="16" stroke-linecap="round"/>')
+        for a in range(7):
+            ang = math.radians(-160 + a * 50 + rng.uniform(-8, 8))
+            ex, ey = tx + math.cos(ang) * 110, ty + math.sin(ang) * 60 + 30
+            b.append(f'<path d="M{tx},{ty} Q{(tx + ex) / 2:.0f},{min(ty, ey) - 30:.0f} {ex:.0f},{ey:.0f}" fill="none" stroke="#2c6b3f" stroke-width="12" stroke-linecap="round"/>')
+        b.append(f'<circle cx="{tx}" cy="{ty + 6}" r="9" fill="#5b3a1e"/>')
+    return svg("thailand", "".join(b), ("#5a5fa8", "#ffb98a"), defs=grad("thailand-sea", "#5fd3d0", "#1c5f8f"))
+
+
 PLACES = (("cerro-torre", cerro_torre),("hokkaido", hokkaido), ("lofoten", lofoten), ("patagonia", patagonia),
           ("bhutan", bhutan), ("samarkand", samarkand), ("pamir-highway", pamir_highway), ("faroe-islands", faroe),
           ("chamonix", chamonix), ("garibaldi", garibaldi), ("glacier-national-park", glacier), ("moorea", moorea),
           ("mexico-city", mexico_city), ("azores", azores), ("tonga", tonga),
           ("machu-picchu", machu_picchu), ("seattle-to-dc", seattle_to_dc), ("hunza", hunza),
           ("yosemite", yosemite), ("japan", japan), ("florence", florence),
-          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu))
+          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand))
 os.makedirs(OUT, exist_ok=True)
 for name, fn in PLACES:
     with open(os.path.join(OUT, f"{name}.svg"), "w") as f:
