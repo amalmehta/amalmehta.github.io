@@ -136,6 +136,10 @@
       <p>Means over 3 seeds on the 150 test levels: SFT 69.6%, GRPO 80.4%, DPO with an NLL term 81.3%. On the harder levels: 62.7%, 74.4% and 72.9%. Plain DPO collapsed (16.0%) until the NLL term was added. RL from scratch never solved a level.</p>
       <p>The reward hacker, trained on a proxy that pays for getting closer to the goal each step with walls ignored, pushed its proxy score from about 0.26 to 0.58 within about 10 iterations, while its true success fell to 6.9%.</p>
       <figure class="case-figure">
+        <picture><source type="image/avif" srcset="images/case/post-training-hacking.avif"><source type="image/webp" srcset="images/case/post-training-hacking.webp"><img src="images/case/post-training-hacking.webp" alt="Three line charts over training iterations. Left: the reward hacker’s proxy reward rises from about 0.26 to 0.58. Middle: its true test success falls to about 7% while SFT then GRPO stays near 80%. Right: its episodes lengthen from about 13 to 27 steps." loading="lazy" width="1100" height="312"></picture>
+        <figcaption>From the repo: the reward hacker (pink) raises the proxy it’s trained on while its real test success falls to 7% and its tries stretch toward the 30-step limit. SFT then GRPO (blue) for comparison.</figcaption>
+      </figure>
+      <figure class="case-figure">
         <picture><source type="image/avif" srcset="images/case/post-training.avif"><source type="image/webp" srcset="images/case/post-training.webp"><img src="images/case/post-training.webp" alt="Training curves across 3 seeds: GRPO climbs from the SFT starting point while RL from scratch stays at zero" loading="lazy" width="1200" height="635"></picture>
         <figcaption>Training curves across 3 seeds: GRPO climbs from the SFT starting point while RL from scratch stays at zero.</figcaption>
       </figure>

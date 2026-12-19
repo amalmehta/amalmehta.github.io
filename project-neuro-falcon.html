@@ -138,6 +138,10 @@
       <p>With no adaptation, the Wiener filter collapses to R² 0.01 on held-out days while the GRU keeps 0.16 (5 seeds). The drop isn’t even: two days stay decodable and two fail.</p>
       <p>Rescaling the inputs to the new day’s spikes, re-normalizing each channel’s mean and spread, reaches 0.28 with 2.5 s and 0.31 with 20 s, averaged over the 4 days. No method that uses labels beats it at any budget from 2.5 to 20 s, and fine-tuning on 2.5 s does worse than not adapting at all. A decoder trained only on the new day’s 20 s reaches 0.05 to 0.13, so the pretraining is worth more than the new labels.</p>
       <figure class="case-figure">
+        <picture><source type="image/avif" srcset="images/case/neuro-falcon-recal.avif"><source type="image/webp" srcset="images/case/neuro-falcon-recal.webp"><img src="images/case/neuro-falcon-recal.webp" alt="A line chart of R² on each held-out day’s unseen half against 2.5, 5, 10 and 20 seconds of new-day data. Rescaling alone stays near 0.27 to 0.31; labeled fixes start lower and rise; refitting the Wiener filter and training from scratch stay below 0.14." loading="lazy" width="1125" height="630"></picture>
+        <figcaption>From the repo: R² on each later day’s unseen half against seconds of that day’s data, averaged over the 4 days. Rescaling alone (orange) leads at 2.5 s and 5 s; adding a retrained readout only ties it at 10 s and 20 s.</figcaption>
+      </figure>
+      <figure class="case-figure">
         <picture><source type="image/avif" srcset="images/case/neuro-falcon.avif"><source type="image/webp" srcset="images/case/neuro-falcon.webp"><img src="images/case/neuro-falcon.webp" alt="Recalibration curve: R² on each day’s held-back half against seconds of new-day data, for rescaling (re-normalizing), fine-tuning parts of the decoder, and training from scratch" loading="lazy" width="1125" height="630"></picture>
         <figcaption>Recalibration curve: R² on each day’s held-back half against seconds of new-day data, for rescaling (re-normalizing), fine-tuning parts of the decoder, and training from scratch.</figcaption>
       </figure>
