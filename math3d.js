@@ -1,4 +1,4 @@
-// Interests, Math I love: one 3D scene with fifteen tabs, in the deep blue-and-yellow style of 3Blue1Brown.
+// Interests, Math I love: one 3D scene with sixteen tabs, in the deep blue-and-yellow style of 3Blue1Brown.
 // Drag to turn it; left alone it turns slowly. Each scene frames itself to fit, glides between steps, and
 // has level curves (or cross-section lines) on the surface with their shadow on the floor. Each can be played with:
 //   Gradient descent: a narrow valley; plain steps zigzag across it, momentum glides down it. Click the valley
@@ -16,6 +16,8 @@
 //     A new run on request.
 //   Softmax attention: one attention head's map for a short sentence, from even to sharp as the softmax sharpens.
 //     Click a row to choose the word asking; a slider sets the sharpness.
+//   The delta rule: a memory of key → value pairs, as Gated DeltaNet keeps it; when a key comes back with a new
+//     value, the delta rule replaces the old one, while plain linear attention piles them up. A button switches rule.
 //   Diffusion: noise run backwards into data (three bumps) along the probability-flow ODE. New noise on request.
 //   Control barrier functions: a robot reaches a goal past an obstacle, its safety margin h never below 0; a robot
 //     without the filter drives through. Click to move the start; a slider sets how fast it may near the edge.
@@ -29,7 +31,7 @@
 //     The height is the fluid's spin. Click the fluid to stir in a vortex.
 // Every scene can be paused and replayed. Drawn on a plain canvas: a perspective projection and depth-sorted,
 // lit quads, no library. With reduced motion nothing turns or moves on its own, and each scene shows its
-// finished state. Without JS the section is a plain list of the fifteen ideas.
+// finished state. Without JS the section is a plain list of the sixteen ideas.
 (() => {
   const root = document.querySelector(".math3d");
   const list = document.querySelector(".math-list");
@@ -502,6 +504,65 @@
           return `“${WORDS[q]}” → ` + w.map((v, k) => [v, k]).filter(([v]) => v >= 0.05).sort((a, b) => b[0] - a[0]).slice(0, 4).map(([v, k]) => `${WORDS[k]} ${Math.round(v * 100)}%`).join(" · ");
         },
         legend: [["the weights of the word asking", C.yellow]],
+      };
+    },
+
+    // The delta rule: a fast-weight memory S (32 × 32) holds 8 keys, each with a value. Each row is one write: the
+    // first 8 store every key once, then a random key comes back with a new value. Plain linear attention adds
+    // v kᵀ on top, so a key's old values stay mixed in; the delta rule writes only what S gets wrong,
+    // S ← S + β (v − S k) kᵀ (β = 1, unit keys), so the key now reads back exactly. The height is how far each
+    // key's read-back S k is from its current value (√ of it, on one scale for both rules); a key not yet written
+    // stays at 0. Keys overlap a little, as real ones do, so the delta rule's error isn't quite zero either.
+    delta: () => {
+      const DIM = 32, N = 8, T = 40, SUB = 6, NU = N * SUB + 1;
+      let s = 11;
+      const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+      const nrm = () => Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(TAU * rnd());
+      const unit = () => { const v = Array.from({ length: DIM }, nrm), n = Math.hypot(...v); return v.map(c => c / n); };
+      const keys = Array.from({ length: N }, unit);
+      const writes = Array.from({ length: T }, (_, t) => [t < N ? t : Math.floor(rnd() * N), unit()]);
+      const run = rule => {  // the error of every key after every write
+        const S = Array.from({ length: DIM }, () => new Array(DIM).fill(0)), cur = new Array(N).fill(null), rows = [];
+        const read = k => S.map(r => r.reduce((a, c, j) => a + c * k[j], 0));
+        for (const [i, v] of writes) {
+          const k = keys[i], add = rule === "delta" ? (r => v.map((c, a) => c - r[a]))(read(k)) : v;
+          for (let a = 0; a < DIM; a++) for (let b = 0; b < DIM; b++) S[a][b] += add[a] * k[b];
+          cur[i] = v;
+          rows.push(keys.map((kk, n) => cur[n] ? Math.hypot(...read(kk).map((c, a) => c - cur[n][a])) : 0));
+        }
+        return rows;
+      };
+      const err = { delta: run("delta"), plain: run("plain") };
+      const top = Math.max(...err.plain.flat());
+      const cell = u => Math.min(N - 1, Math.max(0, Math.floor((u + 1) / 2 * N)));
+      const mid = k => -1 + (2 * k + 1) / N;
+      const meshes = Object.fromEntries(Object.entries(err).map(([r, e]) => [r, mesh(NU, T, (u, v, i, j) => Math.sqrt(e[j][cell(u)] / top))]));
+      const NAME = { delta: "Delta rule", plain: "Plain linear attention" };
+      let rule = "delta", btn = null;
+      const avg = (r, j) => err[r][j].reduce((a, c) => a + c, 0) / Math.min(N, j + 1);
+      return {
+        steps: T - 1, every: 210, zTop: LIFT + 0.1,
+        hint: "Drag to turn it. Switch rule to see the same writes in plain linear attention.",
+        init: () => ({ row: 0 }),
+        step(st) { st.row = Math.min(st.row + 1, T - 1); },
+        row: (st, t) => Math.min(st.row + t, T - 1),
+        draw(st, t) {
+          const r = this.row(st, t), j = Math.round(r), m = meshes[rule], [i] = writes[j];
+          floor();
+          drawMesh(m, { glow: r, upTo: Math.max(r, 0.02), rows: 4, contours: false }); rowSlice(m, r, C.blue);
+          dot(mid(i), gx(T, j), m.z[j][i * SUB + SUB / 2] * LIFT + 0.03, 4, C.yellow);
+          for (let k = 0; k < N; k++) text(`k${k + 1}`, mid(k), -1.13, 0, k === i ? C.yellow : C.faint, "center", 13);
+          text("write", 1.12, 0, 0, C.faint, "left");
+        },
+        controls(ui) {
+          btn = ui.button(rule === "delta" ? "Show plain linear attention" : "Show the delta rule", () => {
+            rule = rule === "delta" ? "plain" : "delta";
+            btn.textContent = rule === "delta" ? "Show plain linear attention" : "Show the delta rule";
+          });
+        },
+        status(st, t) { return `${NAME[rule]}: average error ${avg(rule, Math.round(this.row(st, t))).toFixed(2)}`; },
+        readout(st, t) { const j = Math.round(this.row(st, t)); return `write ${j + 1} of ${T}, key k${writes[j][0] + 1} · average error: delta rule ${avg("delta", j).toFixed(2)}, plain ${avg("plain", j).toFixed(2)}`; },
+        legend: [["the key written now", C.yellow], ["every key's error after it", C.blue]],
       };
     },
 

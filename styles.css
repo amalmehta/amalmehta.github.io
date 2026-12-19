@@ -1142,6 +1142,7 @@ body { hanging-punctuation: first last; }
 .case-notes li { margin-bottom: 0.5rem; color: var(--muted); }
 .case-notes strong { color: var(--text); }
 .case-figure { margin: 1.5rem 0 0; }
+.case-figure + p { margin-top: 1.5rem; } /* a figure inside Results: the text after it gets the same room as before it */
 .case-figure img { display: block; width: 100%; height: auto; max-height: 720px; object-fit: contain; border-radius: 10px; border: 1px solid var(--line); background: #fcfcfa; }
 .case-figure figcaption { margin-top: 0.5rem; font-size: 0.85rem; color: var(--muted); }
 .case-video video { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #f8f3ea; }
@@ -2078,6 +2079,7 @@ img.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 
 /* Thinking: the projects behind a question */
 .thought-work { font-size: 0.9rem; color: var(--muted); margin-top: 0.6rem; }
+.thought-work + .thought-work { margin-top: 0.25rem; } /* Reading on this, right under Work on this */
 
 /* Travel: a trip's own photos (trips.js) */
 .trip-photos { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 0.5rem; padding: 0.2rem 0.6rem 0.2rem 0.2rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font: 600 0.8rem/1 var(--sans); cursor: pointer; }
