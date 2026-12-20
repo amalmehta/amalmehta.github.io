@@ -73,7 +73,7 @@
       <p class="page-updated">Updated <time datetime="2026-12">December 2026</time></p>
     </header>
     <nav class="page-jump" aria-label="On this page">
-      <a href="#now">Now</a><a href="#hobbies">Hobbies</a><a href="#books">Books</a><a href="#papers">Papers</a><a href="#math">Math</a><a href="#media">Films</a><a href="#shows">Shows</a><a href="#artists">Artists</a><a href="#joys">Little joys</a>
+      <a href="#now">Now</a><a href="#hobbies">Hobbies</a><a href="#books">Books</a><a href="#path">Path</a><a href="#papers">Papers</a><a href="#math">Math</a><a href="#media">Films</a><a href="#shows">Shows</a><a href="#artists">Artists</a><a href="#sites">Sites</a><a href="#joys">Little joys</a>
     </nav>
 
     <!-- Now: what I'm doing this month. Keep it to things that are true today; drop a line when it stops being. -->
@@ -192,12 +192,31 @@
     <!-- books:end -->
 
 
+    <section class="path" id="path">
+      <h2 class="section-title">A path into RL and BCI</h2>
+      <!-- Each step: a paper below, then the deep dive that puts it to work. -->
+      <h3 class="paper-group">RL</h3>
+      <ol class="path-steps">
+        <li><a href="#paper-ppo">Proximal Policy Optimization</a></li>
+        <li><a href="#paper-walk-in-minutes">Learning to Walk in Minutes</a>, then <a class="quiet-link paper-work" href="project-robot-soccer.html">Robot Soccer →</a></li>
+        <li><a href="#paper-alphago-zero">Mastering Go without human knowledge</a>, then <a class="quiet-link paper-work" href="project-alphago.html">AlphaGo Lite →</a></li>
+        <li><a href="#paper-deepseekmath">DeepSeekMath, which introduced GRPO</a>, then <a class="quiet-link paper-work" href="project-post-training.html">Post-Training Lab →</a></li>
+        <li><a href="#paper-reward-hacking">Defining and Characterizing Reward Hacking</a>, then <a class="quiet-link paper-work" href="project-rewarding.html">Rewarding What You Can’t Verify →</a></li>
+      </ol>
+      <h3 class="paper-group">BCI</h3>
+      <ol class="path-steps">
+        <li><a href="#paper-kalman">Kalman’s filter, 1960</a></li>
+        <li><a href="#paper-gallego">Stable cortical dynamics</a>, then <a class="quiet-link paper-work" href="project-bci.html">BCI Projects →</a></li>
+        <li><a href="#paper-falcon">The FALCON benchmark</a>, then <a class="quiet-link paper-work" href="project-neuro-falcon.html">Neuro Falcon →</a></li>
+      </ol>
+    </section>
+
     <section class="papers" id="papers">
       <h2 class="section-title">Papers that shaped me</h2>
       <h3 class="paper-group">Robots and control</h3>
       <ul class="inspo">
         <li class="inspo-item" id="paper-alphago-zero"><strong><a href="https://doi.org/10.1038/nature24270">Mastering the game of Go without human knowledge</a></strong> Silver et al., 2017 <span class="paper-gist">Learned Go with no human games and surpassed every earlier version.</span> <a class="quiet-link paper-work" href="project-alphago.html">AlphaGo Lite →</a></li>
-        <li class="inspo-item"><strong><a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms</a></strong> Schulman et al., 2017 <span class="paper-gist">A clipped update that keeps each policy step small, and became the default for RL.</span> <a class="quiet-link paper-math" href="#math-lagrange">Lagrange multipliers →</a> <a class="quiet-link paper-work" href="project-robot-soccer.html">Robot Soccer →</a></li>
+        <li class="inspo-item" id="paper-ppo"><strong><a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms</a></strong> Schulman et al., 2017 <span class="paper-gist">A clipped update that keeps each policy step small, and became the default for RL.</span> <a class="quiet-link paper-math" href="#math-lagrange">Lagrange multipliers →</a> <a class="quiet-link paper-work" href="project-robot-soccer.html">Robot Soccer →</a></li>
         <li class="inspo-item" id="paper-walk-in-minutes"><strong><a href="https://arxiv.org/abs/2109.11978">Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning</a></strong> Rudin et al., 2021 <span class="paper-gist">Thousands of simulated robots on one GPU learn to walk in minutes.</span> <a class="quiet-link paper-work" href="project-robot-soccer.html">Robot Soccer →</a></li>
         <li class="inspo-item" id="paper-agile-soccer"><strong><a href="https://doi.org/10.1126/scirobotics.adi8022">Learning agile soccer skills for a bipedal robot with deep reinforcement learning</a></strong> Haarnoja et al., 2024 <span class="paper-gist">Small humanoid robots learn one-on-one soccer in simulation, then play it for real.</span> <a class="quiet-link paper-work" href="project-robot-soccer.html">Robot Soccer →</a></li>
         <li class="inspo-item" id="paper-maml"><strong><a href="https://arxiv.org/abs/1703.03400">Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks</a></strong> Finn et al., 2017 <span class="paper-gist">Learning to learn: train for how fast a model adapts, not how well it does now.</span> <a class="quiet-link paper-math" href="#math-descent">Gradient descent →</a> <a class="quiet-link paper-work" href="project-drone.html">Drone Autonomy →</a></li>
@@ -222,7 +241,7 @@
         <li class="inspo-item" id="paper-gpipe"><strong><a href="https://arxiv.org/abs/1811.06965">GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism</a></strong> Huang et al., 2019 <span class="paper-gist">Cut the model into stages on different devices and send small batches down the line, so the stages work at once.</span> <a class="quiet-link paper-work" href="project-distributed-training.html">Distributed Training →</a></li><!-- Added 2026-12-19 -->
         <li class="inspo-item"><strong><a href="https://arxiv.org/abs/2203.02155">Training language models to follow instructions with human feedback</a></strong> Ouyang et al., 2022 <span class="paper-gist">The recipe behind chat models: fine-tune, learn a reward from rankings, then RL.</span> <a class="quiet-link paper-math" href="#math-kl">KL divergence →</a> <a class="quiet-link paper-work" href="project-post-training.html">Post-Training Lab →</a></li>
         <li class="inspo-item"><strong><a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a></strong> Rafailov et al., 2023 <span class="paper-gist">Skip the reward model and the RL loop: learn from preferences with one simple loss.</span> <a class="quiet-link paper-math" href="#math-kl">KL divergence →</a> <a class="quiet-link paper-work" href="project-post-training.html">Post-Training Lab →</a></li>
-        <li class="inspo-item"><strong><a href="https://arxiv.org/abs/2402.03300">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a></strong> Shao et al., 2024 <span class="paper-gist">Introduced GRPO: compare a group of answers to each other instead of training a critic.</span> <a class="quiet-link paper-work" href="project-post-training.html">Post-Training Lab →</a> <a class="quiet-link paper-work" href="project-rewarding.html">Rewarding What You Can’t Verify →</a></li>
+        <li class="inspo-item" id="paper-deepseekmath"><strong><a href="https://arxiv.org/abs/2402.03300">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a></strong> Shao et al., 2024 <span class="paper-gist">Introduced GRPO: compare a group of answers to each other instead of training a critic.</span> <a class="quiet-link paper-work" href="project-post-training.html">Post-Training Lab →</a> <a class="quiet-link paper-work" href="project-rewarding.html">Rewarding What You Can’t Verify →</a></li>
         <li class="inspo-item"><strong><a href="https://arxiv.org/abs/2504.13837">Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?</a></strong> Yue et al., 2025 <span class="paper-gist">Given enough tries, the base model solves more problems than its RL-trained version.</span> <a class="quiet-link paper-work" href="project-post-training.html">Post-Training Lab →</a></li>
         <li class="inspo-item" id="paper-concrete-problems"><strong><a href="https://arxiv.org/abs/1606.06565">Concrete Problems in AI Safety</a></strong> Amodei et al., 2016 <span class="paper-gist">Five practical ways learning systems go wrong, reward hacking among them.</span> <a class="quiet-link paper-work" href="project-rewarding.html">Rewarding What You Can’t Verify →</a></li>
         <li class="inspo-item" id="paper-reward-hacking"><strong><a href="https://arxiv.org/abs/2209.13085">Defining and Characterizing Reward Hacking</a></strong> Skalse et al., 2022 <span class="paper-gist">Shows that a proxy reward you can’t game is almost never possible.</span> <a class="quiet-link paper-work" href="project-rewarding.html">Rewarding What You Can’t Verify →</a></li>
@@ -345,6 +364,18 @@
         <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><circle class="fill" cx="13.5" cy="4.5" r="2"/><circle cx="13.5" cy="4.5" r="2"/><path d="M13 7.5 11.5 13.5M5.5 9.5l3 .5 4.5-1.5 4-3.5 2-.5M11.5 13.5 7.5 16.5 6 20.5M11.5 13.5l4 2.5 1 4.5"/></g></svg><h3>Quick Style</h3></li>
         <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><circle class="fill" cx="7" cy="18" r="2.5"/><circle cx="7" cy="18" r="2.5"/><circle class="fill" cx="17" cy="16" r="2.5"/><circle cx="17" cy="16" r="2.5"/><path d="M9.5 18V6l10-2v12"/></g></svg><h3>Faouzia</h3><p>A voice that fills a room.</p></li>
         <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><circle class="fill" cx="7" cy="18" r="2.5"/><circle cx="7" cy="18" r="2.5"/><circle class="fill" cx="17" cy="16" r="2.5"/><circle cx="17" cy="16" r="2.5"/><path d="M9.5 18V6l10-2v12"/></g></svg><h3>Hans Zimmer</h3><p>The scores behind Interstellar and Inception.</p></li>
+      </ul>
+    </section>
+
+    <section class="media" id="sites">
+      <h2 class="section-title">Sites I read</h2>
+      <ul class="tiles">
+        <!-- New sites go here as tiles, a person or project and a line on what you read them for:
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true">…</svg><h3><a href="https://…">The name</a></h3><p>One line.</p></li> -->
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><rect class="fill" x="5" y="3.5" width="14" height="17" rx="2"/><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/></g></svg><h3><a href="https://karpathy.ai/">Andrej Karpathy</a></h3><p>His blog, nanoGPT and nanochat.</p></li>
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><rect class="fill" x="5" y="3.5" width="14" height="17" rx="2"/><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/></g></svg><h3><a href="https://david-abel.github.io/">David Abel</a></h3><p>RL, and what it means for an agent to have a goal.</p></li>
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><rect class="fill" x="5" y="3.5" width="14" height="17" rx="2"/><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/></g></svg><h3><a href="https://www.3blue1brown.com/">3Blue1Brown</a></h3><p>Math made visual.</p></li>
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><rect class="fill" x="5" y="3.5" width="14" height="17" rx="2"/><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/></g></svg><h3><a href="https://blog.comma.ai/">comma.ai blog</a></h3><p>openpilot, and building robots in the open.</p></li>
       </ul>
     </section>
 
