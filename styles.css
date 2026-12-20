@@ -364,6 +364,9 @@ h3 { font-family: var(--serif); font-weight: 600; font-size: 1.55rem; line-heigh
 .footer p { margin: 0; }
 .footer .footer-time { margin-top: 0.35rem; font-size: 0.8rem; color: var(--faint); }
 .lt-icon { display: inline-block; width: 1em; height: 1em; margin-right: 0.35em; vertical-align: -0.15em; fill: var(--warm); opacity: 0.8; }
+.lt-icon .lt-cloud { fill: var(--bg); stroke: var(--muted); stroke-width: 1.3; stroke-linejoin: round; animation: lt-cloud 1.4s cubic-bezier(0.3, 0, 0.2, 1) both; }
+@keyframes lt-cloud { from { opacity: 0; transform: translateX(-5px); } }
+@media (prefers-reduced-motion: reduce) { .lt-icon .lt-cloud { animation: none; } }
 .lt-icon .lt-rays { fill: none; stroke: var(--warm); stroke-width: 1.5; stroke-linecap: round; }
 .footer { text-align: center; }  /* the footer sits centered under the page */
 main.page:not(.photos-page) ~ .footer { max-width: 760px; }  /* line up with the narrower reading column above it */
@@ -1658,6 +1661,16 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 .played .nf-end { opacity: 1; animation: nf-pop 0.4s ease 2.15s both; }
 @keyframes nf-pop { from { scale: 0.2; } 60% { scale: 1.4; } to { scale: 1; } }
 .still .nf-sink, .still .nf-snap { stroke-dashoffset: 0; transition: none; } .still .nf-day { opacity: 0.8; transition: none; } .still .nf-end { opacity: 1; animation: none; }
+.ed-sketch { width: 150px; height: 60px; }
+@media (max-width: 600px) { .ed-sketch { width: 112px; height: 45px; } }
+.ed-doc rect { fill: var(--surface); stroke: var(--muted); stroke-width: 0.8; }
+.ed-doc path { stroke: var(--muted); stroke-width: 0.6; stroke-linecap: round; }
+.ed-doc.t0 rect { stroke: var(--accent); } .ed-doc.t1 rect { stroke: var(--warm); } .ed-doc.t2 rect { stroke: var(--been, var(--muted)); }
+.played .ed-doc { transform: translate(var(--dx), var(--dy)); transition: transform 1.4s cubic-bezier(0.45, 0, 0.3, 1) calc(var(--k) * 1s); }
+.ed-ring { fill: none; stroke-width: 1; stroke-dasharray: 2 2.5; opacity: 0; }
+.ed-ring.t0 { stroke: var(--accent); } .ed-ring.t1 { stroke: var(--warm); } .ed-ring.t2 { stroke: var(--been, var(--muted)); }
+.played .ed-ring { opacity: 0.55; transition: opacity 0.7s ease 1.8s; }
+.still .ed-doc { transform: translate(var(--dx), var(--dy)); transition: none; } .still .ed-ring { opacity: 0.55; transition: none; }
 @media print { .sketch { display: none; } }
 
 /* Interests, Hobbies (hobbies.js): bubbles rise in Scuba diving, snow drifts in Skiing, a shutter flash in Photography,
@@ -2424,6 +2437,10 @@ polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
 .code-fresh { font-size: 0.78rem; color: var(--faint); white-space: nowrap; }
 .now-pushed { color: var(--muted); opacity: 0; transition: opacity 0.6s ease; }
 .now-pushed.shown { opacity: 1; }
+.lab-commit { font-size: 0.85rem; color: var(--muted); opacity: 0; transition: opacity 0.6s ease; }
+.lab-commit.shown { opacity: 1; }
+.col-deploy { color: var(--faint); opacity: 0; transition: opacity 0.6s ease; }
+.col-deploy.shown { opacity: 1; }
 .cited { font-size: 0.78rem; color: var(--faint); white-space: nowrap; opacity: 0; transition: opacity 0.6s ease; }
 .cited.shown { opacity: 1; }
 .search ul.search-starts li { animation: start-in 0.35s ease-out both; }

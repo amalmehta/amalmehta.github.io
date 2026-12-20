@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://api.open-meteo.com https://amalmehta.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://api.github.com https://api.open-meteo.com https://amalmehta.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>The lab · Amal Mehta</title>
   <meta name="theme-color" content="#f8f3ea" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)">
@@ -34,6 +34,7 @@
   <script src="updated.js" defer></script>
   <script src="localtime.js" defer></script>
   <script src="nav.js" defer></script>
+  <script src="github.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#top">Skip to content</a>
@@ -57,9 +58,9 @@
       <p>Experiments as they run.</p>
     </header>
 
-    <section class="lab-run" id="rl-post-training">
+    <section class="lab-run" id="rl-post-training" data-repos="PostTrainingLab long_term_horizon_planning">
       <h2 class="section-title">Now running: RL post-training</h2>
-      <p>How does a model improve when its reward can’t be checked?</p>
+      <p>How does a model improve when its reward can’t be checked?</p><!-- github.js adds the newest commit in data-repos under this line -->
       <p class="more">Work behind it: <a href="project-rewarding.html">Rewarding What You Can’t Verify</a> · <a href="project-post-training.html">Post-Training Lab</a></p>
       <!-- Updates go here, newest first, only in my words:
       <article class="lab-entry">

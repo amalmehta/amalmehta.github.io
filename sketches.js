@@ -11,6 +11,8 @@
 //     Contract extraction: a term in a contract lights up and a check mark ticks beside it.
 //   More projects, Drone Autonomy: a floor plan with a wall in the way; the planned path draws itself from
 //     start to goal around the wall's end, and a tiny quadrotor flies it.
+//   Research & work, Edmodo: thirty scattered documents drift into three topic clusters, and a faint ring
+//     settles round each, like the NLP pulling themes out of 100,000 of them.
 //   More projects, Neuro Falcon: a decoder's accuracy sinks day after day (R² 0.33 on its own week down to 0.16),
 //     then snaps back up (0.31) once the new day's inputs are re-normalised, the README's GRU numbers.
 // Decoration only (hidden from screen readers), added with JavaScript; with reduced motion each shows its
@@ -54,6 +56,28 @@
     el("path", { class: "seg-outline", d: tumour, pathLength: 1 }, svg);
     paper.prepend(svg);
     paper.classList.add("has-sketch");
+    playOnView(svg, () => {});
+  }
+
+  // ---------------------------------------------------------------- Edmodo: documents drifting into topics
+  const edmodo = document.querySelector("#edmodo > div");
+  if (edmodo) {
+    const svg = el("svg", { class: "sketch ed-sketch", viewBox: "0 0 160 64", "aria-hidden": "true" });
+    const topics = [[32, 34], [80, 24], [128, 40]];
+    for (const [k, [cx, cy]] of topics.entries()) el("circle", { class: `ed-ring t${k}`, cx, cy, r: 17 }, svg);
+    for (let n = 0; n < 30; n++) {
+      const k = n % 3, [cx, cy] = topics[k];
+      const x = 6 + rand() * 144, y = 6 + rand() * 48;              // where it starts
+      const a = rand() * Math.PI * 2, d = 4 + rand() * 9;           // where it lands, near its topic
+      const tx = cx + Math.cos(a) * d - 2.5, ty = cy + Math.sin(a) * d * 0.8 - 3;
+      const doc = el("g", { class: `ed-doc t${k}` }, svg);
+      el("rect", { x: x.toFixed(1), y: y.toFixed(1), width: 5, height: 6, rx: 0.7 }, doc);
+      el("path", { d: `M${(x + 1.2).toFixed(1)},${(y + 2.2).toFixed(1)} h2.6 M${(x + 1.2).toFixed(1)},${(y + 3.8).toFixed(1)} h1.8` }, doc);
+      doc.style.setProperty("--dx", `${(tx - x).toFixed(1)}px`);
+      doc.style.setProperty("--dy", `${(ty - y).toFixed(1)}px`);
+      doc.style.setProperty("--k", (rand() * 0.5).toFixed(2));
+    }
+    edmodo.prepend(svg);
     playOnView(svg, () => {});
   }
 

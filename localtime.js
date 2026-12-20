@@ -3,7 +3,8 @@
 // the sun gives way to the moon at 6 pm, without any motion.
 // After the time, the weather there now ("58° and foggy"), from Open-Meteo's free forecast API (no key, no cookies;
 // nothing about the visitor is sent). Kept for this tab's session (sessionStorage "bay-weather") for half an hour.
-// If it doesn't answer, the line is just the time.
+// If it doesn't answer, the line is just the time. When it's cloudy, foggy or wet there, a small cloud drifts in
+// once over the sun or moon.
 // Without JavaScript the footer reads as before.
 (() => {
   const first = document.querySelector(".footer p");
@@ -12,7 +13,7 @@
   const NS = "http://www.w3.org/2000/svg";
   const p = document.createElement("p");
   p.className = "footer-time";
-  let shownDay = null, weather = "";
+  let shownDay = null, weather = "", cloudy = false;
   const render = () => {
     const now = new Date();
     let time, hour;
@@ -39,6 +40,7 @@
       } else {
         add("path", { d: "M13.6,3.4 A7,7 0 1 0 16.8,13.2 A5.6,5.6 0 1 1 13.6,3.4 Z" });
       }
+      if (cloudy) add("path", { class: "lt-cloud", d: "M6.5,18.5 H16 A3,3 0 0 0 16,12.5 A4.2,4.2 0 0 0 8.2,11.6 A3.5,3.5 0 0 0 6.5,18.5 Z" });
       p.replaceChildren(svg, label);
     } else {
       p.lastChild.textContent = label;
@@ -55,6 +57,8 @@
     const word = WORDS.find(([top]) => w.code <= top)?.[1];
     if (!(typeof w.temp === "number") || !word || w.code < 0) return;
     weather = `, ${Math.round(w.temp)}°F and ${word}`;
+    cloudy = w.code >= 2;
+    if (cloudy) shownDay = null;  // redraw the icon with its cloud
     render();
   };
   try {

@@ -2,6 +2,8 @@
 //  1. Type: a slider sets both specimens' weight anywhere from 400 to 600 (the fonts are variable).
 //  2. Colour: each swatch shows its value in the theme you're looking at, and for inks, its contrast on the
 //     paper. Both follow the light and dark switch, and the evening paper.
+//  3. Tested: when the site last went live and whether that push's tests passed, from GitHub's public Actions API
+//     ("Last deployed 12 minutes ago, after its tests passed."). If GitHub doesn't answer, nothing is added.
 // Without JavaScript the specimens rest at their own weights and the swatches show their colours by name.
 (() => {
   const slider = document.querySelector("#spec-w");
@@ -34,4 +36,30 @@
   fill();
   addEventListener("themechange", () => requestAnimationFrame(fill));
   new MutationObserver(() => requestAnimationFrame(fill)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-evening", "data-theme"] });
+})();
+
+// 3. Tested: the last deploy, live from GitHub Actions
+(() => {
+  const li = [...document.querySelectorAll("main .inspo-item")].find(l => l.querySelector("strong")?.textContent.trim() === "Tested");
+  if (!li || !("RelativeTimeFormat" in Intl)) return;
+  const rtf = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+  const ago = iso => {
+    const s = (Date.now() - Date.parse(iso)) / 1000;
+    return s < 60 ? "just now" : s < 3600 ? rtf.format(-Math.round(s / 60), "minute") : s < 86400 ? rtf.format(-Math.round(s / 3600), "hour") : rtf.format(-Math.round(s / 86400), "day");
+  };
+  fetch("https://api.github.com/repos/amalmehta/amalmehta.github.io/actions/runs?branch=main&per_page=20", { headers: { Accept: "application/vnd.github+json" } })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      const runs = d?.workflow_runs || [];
+      const deploy = runs.find(r => r.name === "pages build and deployment" && r.status === "completed" && r.conclusion === "success");
+      if (!deploy) return;
+      const tests = runs.find(r => r.name === "Tests" && r.head_sha === deploy.head_sha && r.status === "completed");
+      const span = document.createElement("span");
+      span.className = "col-deploy";
+      span.title = new Date(deploy.updated_at).toLocaleString();
+      span.textContent = `Last deployed ${ago(deploy.updated_at)}${tests?.conclusion === "success" ? ", after its tests passed" : ""}.`;
+      li.append(" ", span);
+      requestAnimationFrame(() => span.classList.add("shown"));
+    })
+    .catch(() => {});
 })();

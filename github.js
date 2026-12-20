@@ -7,13 +7,16 @@
 //  2. Interests, Now: under "Building.", the repo I last pushed to, when, and what it is, from the repo's own GitHub
 //     description ("Last pushed to path-finder, 3 hours ago: a travel planner that reads your taste.").
 //     The site's own repo is left out; What changed covers it.
+//  3. The lab: under what's running, when I last committed to its repos (the section's data-repos):
+//     "Last commit 3 hours ago, in PostTrainingLab." Commit messages are left out; they're often housekeeping.
 // If GitHub doesn't answer, nothing is added. Public repos only; nothing about the visitor is sent.
 (() => {
   const USER = "amalmehta", SITE = "amalmehta.github.io", KEY = "gh-repos", FRESH = 30 * 60000;
   const codeLinks = [...document.querySelectorAll(`main a[href^="https://github.com/${USER}/"]`)]
     .filter(a => /GitHub|^Code/.test(a.textContent.trim()) && !a.closest(".app-meta"));
   const now = document.querySelector("#now li[data-github]");
-  if (!codeLinks.length && !now) return;
+  const lab = document.querySelector(".lab-run[data-repos]");
+  if (!codeLinks.length && !now && !lab) return;
   const repos = () => {
     try {
       const kept = JSON.parse(sessionStorage.getItem(KEY) || "null");
@@ -67,21 +70,37 @@
     span.title = new Date(iso).toLocaleString();
     a.after(" ", span);
   };
-  const newest = name => {  // a deep dive's repo: my newest commit there
+  const commit = name => {  // my newest commit in a repo: { when, msg }, or null
     let kept = {};
     try { kept = JSON.parse(sessionStorage.getItem("gh-commits") || "{}"); } catch (e) { /* none */ }
-    if (kept[name] && Date.now() - kept[name].t < FRESH) return Promise.resolve(kept[name].when);
+    if (kept[name] && "msg" in kept[name] && Date.now() - kept[name].t < FRESH) return Promise.resolve(kept[name].when ? kept[name] : null);
     return fetch(`https://api.github.com/repos/${USER}/${name}/commits?author=${USER}&per_page=1`, { headers: { Accept: "application/vnd.github+json" } })
       .then(r => r.ok ? r.json() : [])
       .then(c => {
         const when = Array.isArray(c) && c[0]?.commit?.committer?.date || null;
-        try { kept[name] = { t: Date.now(), when }; sessionStorage.setItem("gh-commits", JSON.stringify(kept)); } catch (e) { /* none */ }
-        return when;
+        const msg = when ? (c[0].commit.message || "").split("\n")[0].trim() : "";
+        try { kept[name] = { t: Date.now(), when, msg }; sessionStorage.setItem("gh-commits", JSON.stringify(kept)); } catch (e) { /* none */ }
+        return when ? { when, msg } : null;
       })
       .catch(() => null);
   };
+  const newest = name => commit(name).then(c => c && c.when);  // a deep dive's repo: when I last committed there
   const deepDive = !!document.querySelector("main .case-hook");
-  repos().then(list => {
+  if (lab) {
+    const names = lab.dataset.repos.split(/\s+/).filter(Boolean);
+    Promise.all(names.map(n => commit(n).then(c => c && { ...c, name: n }))).then(found => {
+      const last = found.filter(Boolean).sort((a, b) => Date.parse(b.when) - Date.parse(a.when))[0];
+      const when = last && ago(last.when);
+      if (!when) return;
+      const p = document.createElement("p");
+      p.className = "lab-commit";
+      const link = Object.assign(document.createElement("a"), { href: `https://github.com/${USER}/${last.name}/commits`, textContent: last.name });
+      p.append(`Last commit ${when}, in `, link, ".");
+      lab.querySelector("p")?.after(p);
+      requestAnimationFrame(() => p.classList.add("shown"));
+    });
+  }
+  (codeLinks.length || now ? repos() : Promise.resolve([])).then(list => {  // the lab needs only its commits
     const by = new Map(list.map(r => [r[0], r]));
     for (const a of codeLinks) {
       const name = new URL(a.href).pathname.split("/")[2];
