@@ -2859,3 +2859,12 @@ html.redline .rl-badge { display: flex; }
 /* Values, Kobe's drawing: the lights come on and the shot plays once, on a copy laid over the picture (gym.js) */
 .gym-host { position: relative; }
 .inspo-card .photo .gym-play { position: absolute; display: block; pointer-events: none; transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform 0.25s ease-out; }
+
+/* Footer: a quiet "Take care." above the credits, on every page; late at night, a gentle line under it (oasis.js) */
+.footer .take-care, .footer .late-note { margin: 1.3rem 0 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--muted); }
+.footer .late-note { margin-top: 0.3rem; font-size: 0.95rem; color: var(--warm); }
+
+/* "Welcome back." on a return visit (oasis.js): a small note under the header that fades in, rests and fades away */
+.welcome-back { position: fixed; left: 50%; z-index: 60; translate: -50% -6px; padding: 0.35rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); box-shadow: 0 8px 24px -14px rgb(0 0 0 / 0.35); font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--text); opacity: 0; pointer-events: none; transition: opacity 0.8s ease, translate 0.8s ease; }
+.welcome-back.in { opacity: 1; translate: -50% 0; }
+@media (prefers-reduced-motion: reduce) { .welcome-back { transition: none; translate: -50% 0; } }

@@ -15,6 +15,7 @@ const navScriptAt = f => new URL(f, document.currentScript.src).href;  // beside
 { const s = document.createElement("script"); s.src = navScriptAt("labnew.js"); s.defer = true; document.head.append(s); }  // a dot on The lab when it has an update since your last visit
 { const s = document.createElement("script"); s.src = navScriptAt("somewhere.js"); s.defer = true; document.head.append(s); }  // the footer's "Somewhere new →": a deep dive or piece you haven't read
 { const s = document.createElement("script"); s.src = navScriptAt("wave.js"); s.defer = true; document.head.append(s); }  // the footer's "Say hi": a small ink hand waves once
+{ const s = document.createElement("script"); s.src = navScriptAt("oasis.js"); s.defer = true; document.head.append(s); }  // "Welcome back." on a return visit, and a gentle line late at night
 if (document.querySelector("article.writing.piece, main.case")) { const s = document.createElement("script"); s.src = navScriptAt("resume.js"); s.defer = true; document.head.append(s); }  // pick up where you left off
 if (document.querySelector("article.writing.piece")) { const s = document.createElement("script"); s.src = navScriptAt("initial.js"); s.defer = true; document.head.append(s); }  // the ink initial that opens a piece
 
