@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://amalmehta.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://api.github.com https://amalmehta.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>Live interests · Amal Mehta</title>
   <meta name="theme-color" content="#f8f3ea" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)">
@@ -48,6 +48,7 @@
   <script src="letterboxd.js" defer></script>
   <script src="joys.js" defer></script>
   <script src="deep-peek.js" defer></script>
+  <script src="github.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#top">Skip to content</a>
@@ -78,7 +79,7 @@
     <section class="now" id="now">
       <h2 class="section-title">Now</h2>
       <ul class="now-list">
-        <li>Building.</li><!-- Back 2026-12-15, to match the profile’s Now chip (building something of my own) -->
+        <li data-github>Building.</li><!-- github.js adds the repo I last pushed to. Back 2026-12-15, to match the profile’s Now chip (building something of my own) -->
         <li>Researching how RL post-training goes wrong when rewards can’t be checked (<a href="project-rewarding.html">the project</a>).</li><!-- Back 2026-12-14, to match the profile’s Now chip -->
         <li>Thinking about <a href="thinking.html#long-horizon-multi-agent-rl">long-horizon multi-agent RL</a>, <a href="thinking.html#touch-as-an-interface">haptics and human–computer interaction</a> and <a href="thinking.html#integrative-cancer-research">integrative cancer research</a>.</li>
         <!-- Saved for later, until 2026-11-27 the line also had ", revamping the education system," after multi-agent RL -->

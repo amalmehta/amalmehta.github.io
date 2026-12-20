@@ -1,0 +1,76 @@
+// Live from GitHub, two quiet lines, from GitHub's public API: my own recent pushes (public activity, its last 300
+// events, so a repo's daily bot commits don't count), and my public repos for anything older than that reaches. Kept for this tab's session
+// (sessionStorage "gh-repos") so moving between pages doesn't ask again for half an hour.
+//  1. Profile: each "Source on GitHub →" or "Code →" link to one of my repos gets a faint "updated 2 days ago" after it.
+//  2. Interests, Now: under "Building.", the repo I last pushed to and when ("Last pushed to path-finder, 3 hours ago").
+//     The site's own repo is left out; What changed covers it.
+// If GitHub doesn't answer, nothing is added. Public repos only; nothing about the visitor is sent.
+(() => {
+  const USER = "amalmehta", SITE = "amalmehta.github.io", KEY = "gh-repos", FRESH = 30 * 60000;
+  const codeLinks = [...document.querySelectorAll(`main a[href^="https://github.com/${USER}/"]`)]
+    .filter(a => /GitHub|^Code/.test(a.textContent.trim()) && !a.closest(".app-meta"));
+  const now = document.querySelector("#now li[data-github]");
+  if (!codeLinks.length && !now) return;
+  const repos = () => {
+    try {
+      const kept = JSON.parse(sessionStorage.getItem(KEY) || "null");
+      if (kept && Date.now() - kept.t < FRESH) return Promise.resolve(kept.repos);
+    } catch (e) { /* private mode: ask each time */ }
+    const get = path => fetch(`https://api.github.com/${path}`, { headers: { Accept: "application/vnd.github+json" } }).then(r => r.ok ? r.json() : []);
+    const pages = [1, 2, 3].map(n => get(`users/${USER}/events/public?per_page=100&page=${n}`));  // GitHub keeps at most 300
+    return Promise.all([Promise.all(pages).then(p => p.flat()), get(`users/${USER}/repos?per_page=100&sort=pushed`)])
+      .then(([events, list]) => {
+        const mine = new Map();  // repo -> my newest push that the activity still shows (newest first)
+        for (const e of events) {
+          const name = e.type === "PushEvent" && e.repo?.name?.split("/")[1];
+          if (name && !mine.has(name.toLowerCase())) mine.set(name.toLowerCase(), e.created_at);
+        }
+        const reach = Math.min(Date.now(), ...events.map(e => Date.parse(e.created_at)).filter(Boolean));  // how far back the activity goes
+        const out = [];
+        for (const r of list) {
+          if (r.private || r.fork) continue;
+          const key = r.name.toLowerCase(), old = Date.parse(r.pushed_at) < reach;
+          const when = mine.get(key) || (old ? r.pushed_at : null);  // a recent push that isn't mine is a bot's: say nothing
+          if (when) out.push([key, r.name, when, r.html_url]);
+        }
+        out.sort((a, b) => Date.parse(b[2]) - Date.parse(a[2]));
+        try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), repos: out })); } catch (e) { /* none */ }
+        return out;
+      })
+      .catch(() => []);
+  };
+  const rtf = "RelativeTimeFormat" in Intl && new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+  const ago = iso => {
+    const s = (Date.now() - Date.parse(iso)) / 1000;
+    if (!rtf || !(s >= 0)) return "";
+    return s < 3600 ? "just now"
+      : s < 86400 ? rtf.format(-Math.round(s / 3600), "hour")
+      : s < 30 * 86400 ? rtf.format(-Math.round(s / 86400), "day")
+      : s < 365 * 86400 ? rtf.format(-Math.round(s / (30 * 86400)), "month")
+      : rtf.format(-Math.round(s / (365 * 86400)), "year");
+  };
+  repos().then(list => {
+    if (!list.length) return;
+    const by = new Map(list.map(r => [r[0], r]));
+    for (const a of codeLinks) {
+      const name = new URL(a.href).pathname.split("/")[2]?.toLowerCase();
+      const repo = name && by.get(name), when = repo && ago(repo[2]);
+      if (!when) continue;
+      const span = document.createElement("span");
+      span.className = "code-fresh";
+      span.textContent = `updated ${when}`;
+      span.title = new Date(repo[2]).toLocaleString();
+      a.after(" ", span);
+    }
+    if (now) {
+      const last = list.find(r => r[0] !== SITE && Date.now() - Date.parse(r[2]) < 30 * 86400000);
+      if (!last) return;
+      const p = document.createElement("span");
+      p.className = "now-pushed";
+      const link = Object.assign(document.createElement("a"), { href: last[3], textContent: last[1] });
+      p.append("Last pushed to ", link, `, ${ago(last[2])}.`);
+      now.append(" ", p);
+      requestAnimationFrame(() => p.classList.add("shown"));
+    }
+  });
+})();

@@ -1,6 +1,8 @@
 // Site search: ⌘K (Ctrl+K), or / when you're not typing, or the Search button in the top menu, opens a box that
 // looks through every page, project, role, paper, math scene, book and note (search.json, built by
 // tools/make-search.py). Arrow keys move, Enter goes, Escape closes. Loaded by nav.js; without JS there's no button.
+// Before you type, it offers a few places to start: the newest piece and the newest question (from feed.xml) and the
+// latest change (from changes.xml).
 (() => {
   const base = new URL(".", document.currentScript.src);  // the site root, even from the 404 page at any depth
   const links = document.querySelector(".nav-links");
@@ -23,6 +25,21 @@
   let data = null, hits = [], at = 0;
 
   const load = () => data || (data = fetch(new URL("search.json", base)).then(r => r.json()).catch(() => []));
+  let starts = null;
+  const startHere = () => starts || (starts = Promise.all(["feed.xml", "changes.xml"].map(f =>
+    fetch(new URL(f, base)).then(r => r.ok ? r.text() : "").then(x => [...new DOMParser().parseFromString(x, "application/xml").querySelectorAll("item")].map(i => ({
+      t: i.querySelector("title")?.textContent.trim() || "", link: i.querySelector("link")?.textContent.trim() || "",
+      when: Date.parse(i.querySelector("pubDate")?.textContent || "") || 0, x: i.querySelector("description")?.textContent.trim() || "",
+    }))).catch(() => []))).then(([feed, changes]) => {
+      const newest = test => feed.filter(i => test.test(i.link)).sort((a, b) => b.when - a.when)[0];
+      const local = link => link.replace(/^https:\/\/amalmehta\.com\//, "") || "index.html";
+      const out = [];
+      const piece = newest(/\/writing-[\w-]+\.html$/), question = newest(/\/thinking\.html#/), change = changes[0];
+      if (piece) out.push({ t: piece.t, u: local(piece.link), p: "Newest piece", x: "" });
+      if (question) out.push({ t: question.t, u: local(question.link), p: "Newest question", x: "" });
+      if (change) out.push({ t: change.x.split(/(?<=\.)\s/)[0] || change.t, u: local(change.link), p: "Latest change", x: change.t.replace(/^Site changes, /, "") });
+      return out;
+    }));
   const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   const score = (e, words) => {
     const t = norm(e.t), all = `${t} ${norm(e.x)} ${norm(e.p)}`;
@@ -49,7 +66,9 @@
   const run = async () => {
     const q = input.value, words = norm(q).split(/\s+/).filter(Boolean), all = await load();
     if (q !== input.value) return;  // typed on while it loaded
-    hits = words.length ? all.map(e => [score(e, words), e]).filter(([s]) => s).sort((a, b) => b[0] - a[0]).slice(0, 8).map(([, e]) => e) : [];
+    hits = words.length ? all.map(e => [score(e, words), e]).filter(([s]) => s).sort((a, b) => b[0] - a[0]).slice(0, 8).map(([, e]) => e) : await startHere();
+    if (q !== input.value) return;
+    list.classList.toggle("search-starts", !words.length);
     at = 0; show();
   };
   const open = () => { if (box.open) return; load(); box.showModal(); input.select(); run(); };

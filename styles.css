@@ -2411,6 +2411,18 @@ polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
 /* Profile, Interests and Thinking: the card a link to a deep dive shows while you point at it (deep-peek.js) */
 .deep-peek { position: absolute; z-index: 40; width: 20rem; padding: 0.8rem 0.9rem 0.9rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--lift), 0 18px 40px -24px rgb(60 40 20 / 0.35); pointer-events: none; opacity: 0; translate: 0 4px; transition: opacity 0.18s ease, translate 0.18s ease; }
 .deep-peek.shown { opacity: 1; translate: 0 0; }
+/* Header (latest.js): the last three changes, under "Evolving site"; fixed, since the header stays put */
+.latest-peek { position: fixed; z-index: 60; width: 19rem; }
+.latest-peek ul { margin: 0.2rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.45rem; font-size: 0.86rem; line-height: 1.4; color: var(--text); }
+.code-fresh { font-size: 0.78rem; color: var(--faint); white-space: nowrap; }
+.now-pushed { color: var(--muted); opacity: 0; transition: opacity 0.6s ease; }
+.now-pushed.shown { opacity: 1; }
+.search ul.search-starts li { animation: start-in 0.35s ease-out both; }
+.search ul.search-starts li:nth-child(2) { animation-delay: 0.06s; }
+.search ul.search-starts li:nth-child(3) { animation-delay: 0.12s; }
+@keyframes start-in { from { opacity: 0; translate: 0 4px; } }
+@media (prefers-reduced-motion: reduce) { .search ul.search-starts li { animation: none; } }
+.latest-day { display: inline-block; min-width: 3.6rem; color: var(--faint); font-size: 0.78rem; }
 .deep-peek img { display: block; width: 100%; height: auto; max-height: 10rem; object-fit: contain; margin: 0 0 0.6rem; border-radius: 6px; background: var(--bg); }
 .deep-peek p { margin: 0; }
 .deep-peek-when { font-size: 0.75rem; color: var(--faint); }
