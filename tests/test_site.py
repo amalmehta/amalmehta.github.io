@@ -1234,11 +1234,13 @@ class PolishTest(unittest.TestCase):
         # A content security policy: no inline scripts, plugins or forms, and no outside scripts but GoatCounter's
         # visit counter (visits.js loads it from gc.zgo.at and it reports to amalmehta.goatcounter.com).
         # The 404 page loads its files by full address (it's served at any depth), so it names the site too.
-        # The profile and Interests may also read GitHub's public API (github.js: when my repos were last pushed).
+        # The profile and Interests may also read GitHub's public API (github.js: when my repos were last pushed) and
+        # OpenAlex's (cited.js: citation counts); every page reads Open-Meteo's (localtime.js: the Bay Area's weather).
         for name in self.PAGES:
             html = (ROOT / name).read_text(encoding="utf-8")
             source = "'self' https://amalmehta.com" if name == "404.html" else "'self'"
-            github = " https://api.github.com" if name in ("index.html", "interests.html") else ""
+            github = " https://api.github.com https://api.openalex.org" if name in ("index.html", "interests.html") else ""
+            github += " https://api.open-meteo.com"
             policy = (f'<meta http-equiv="Content-Security-Policy" content="default-src {source}; '
                       f'script-src {source} https://gc.zgo.at; connect-src {source}{github} https://amalmehta.goatcounter.com; '
                       f'object-src \'none\'; base-uri \'self\'; form-action \'none\'">')

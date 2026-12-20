@@ -2417,6 +2417,8 @@ polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
 .code-fresh { font-size: 0.78rem; color: var(--faint); white-space: nowrap; }
 .now-pushed { color: var(--muted); opacity: 0; transition: opacity 0.6s ease; }
 .now-pushed.shown { opacity: 1; }
+.cited { font-size: 0.78rem; color: var(--faint); white-space: nowrap; opacity: 0; transition: opacity 0.6s ease; }
+.cited.shown { opacity: 1; }
 .search ul.search-starts li { animation: start-in 0.35s ease-out both; }
 .search ul.search-starts li:nth-child(2) { animation-delay: 0.06s; }
 .search ul.search-starts li:nth-child(3) { animation-delay: 0.12s; }

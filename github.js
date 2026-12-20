@@ -2,6 +2,8 @@
 // events, so a repo's daily bot commits don't count), and my public repos for anything older than that reaches. Kept for this tab's session
 // (sessionStorage "gh-repos") so moving between pages doesn't ask again for half an hour.
 //  1. Profile: each "Source on GitHub →" or "Code →" link to one of my repos gets a faint "updated 2 days ago" after it.
+//     Deep dives too: their "Code and write-ups on GitHub →" links. A repo the activity doesn't reach is asked for
+//     my own newest commit there instead (one small request per repo, kept as "gh-commits" for half an hour).
 //  2. Interests, Now: under "Building.", the repo I last pushed to and when ("Last pushed to path-finder, 3 hours ago").
 //     The site's own repo is left out; What changed covers it.
 // If GitHub doesn't answer, nothing is added. Public repos only; nothing about the visitor is sent.
@@ -49,19 +51,38 @@
       : s < 365 * 86400 ? rtf.format(-Math.round(s / (30 * 86400)), "month")
       : rtf.format(-Math.round(s / (365 * 86400)), "year");
   };
+  const fresh = (a, iso) => {
+    const when = ago(iso);
+    if (!when) return;
+    const span = document.createElement("span");
+    span.className = "code-fresh";
+    span.textContent = `updated ${when}`;
+    span.title = new Date(iso).toLocaleString();
+    a.after(" ", span);
+  };
+  const newest = name => {  // a deep dive's repo: my newest commit there
+    let kept = {};
+    try { kept = JSON.parse(sessionStorage.getItem("gh-commits") || "{}"); } catch (e) { /* none */ }
+    if (kept[name] && Date.now() - kept[name].t < FRESH) return Promise.resolve(kept[name].when);
+    return fetch(`https://api.github.com/repos/${USER}/${name}/commits?author=${USER}&per_page=1`, { headers: { Accept: "application/vnd.github+json" } })
+      .then(r => r.ok ? r.json() : [])
+      .then(c => {
+        const when = Array.isArray(c) && c[0]?.commit?.committer?.date || null;
+        try { kept[name] = { t: Date.now(), when }; sessionStorage.setItem("gh-commits", JSON.stringify(kept)); } catch (e) { /* none */ }
+        return when;
+      })
+      .catch(() => null);
+  };
+  const deepDive = !!document.querySelector("main .case-hook");
   repos().then(list => {
-    if (!list.length) return;
     const by = new Map(list.map(r => [r[0], r]));
     for (const a of codeLinks) {
-      const name = new URL(a.href).pathname.split("/")[2]?.toLowerCase();
-      const repo = name && by.get(name), when = repo && ago(repo[2]);
-      if (!when) continue;
-      const span = document.createElement("span");
-      span.className = "code-fresh";
-      span.textContent = `updated ${when}`;
-      span.title = new Date(repo[2]).toLocaleString();
-      a.after(" ", span);
+      const name = new URL(a.href).pathname.split("/")[2];
+      const repo = name && by.get(name.toLowerCase());
+      if (repo) fresh(a, repo[2]);
+      else if (name && deepDive) newest(name).then(when => when && fresh(a, when));
     }
+    if (!list.length) return;
     if (now) {
       const last = list.find(r => r[0] !== SITE && Date.now() - Date.parse(r[2]) < 30 * 86400000);
       if (!last) return;

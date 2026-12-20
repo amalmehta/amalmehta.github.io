@@ -1,6 +1,9 @@
 // Every page's footer: under the contact line, what time it is for me ("3:12 pm for me in the Bay Area"), with a
 // small ink sun by day (6 am to 6 pm Pacific) or a moon by night. It changes quietly as each minute turns, and
 // the sun gives way to the moon at 6 pm, without any motion.
+// After the time, the weather there now ("58° and foggy"), from Open-Meteo's free forecast API (no key, no cookies;
+// nothing about the visitor is sent). Kept for this tab's session (sessionStorage "bay-weather") for half an hour.
+// If it doesn't answer, the line is just the time.
 // Without JavaScript the footer reads as before.
 (() => {
   const first = document.querySelector(".footer p");
@@ -9,7 +12,7 @@
   const NS = "http://www.w3.org/2000/svg";
   const p = document.createElement("p");
   p.className = "footer-time";
-  let shownDay = null;
+  let shownDay = null, weather = "";
   const render = () => {
     const now = new Date();
     let time, hour;
@@ -18,7 +21,7 @@
       hour = +new Intl.DateTimeFormat("en-US", { timeZone: zone, hour: "numeric", hourCycle: "h23" }).format(now);
     } catch { return false; }
     const day = hour >= 6 && hour < 18;
-    const label = `${time.replace(/\s?([AP]M)$/, (_, m) => " " + m.toLowerCase())} for me in the Bay Area`;
+    const label = `${time.replace(/\s?([AP]M)$/, (_, m) => " " + m.toLowerCase())} for me in the Bay Area${weather}`;
     if (day !== shownDay) {
       shownDay = day;
       const svg = document.createElementNS(NS, "svg");
@@ -46,4 +49,25 @@
   const tick = () => { render(); setTimeout(tick, 60000 - (Date.now() % 60000) + 50); };  // just after each minute turns
   setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
   first.after(p);
+  const WORDS = [[0, "clear"], [1, "mostly clear"], [2, "partly cloudy"], [3, "cloudy"], [48, "foggy"], [57, "drizzly"],
+    [67, "rainy"], [77, "snowy"], [82, "showery"], [86, "snowy"], [99, "stormy"]];  // WMO weather codes, up to each
+  const show = w => {
+    const word = WORDS.find(([top]) => w.code <= top)?.[1];
+    if (!(typeof w.temp === "number") || !word || w.code < 0) return;
+    weather = `, ${Math.round(w.temp)}°F and ${word}`;
+    render();
+  };
+  try {
+    const kept = JSON.parse(sessionStorage.getItem("bay-weather") || "null");
+    if (kept && Date.now() - kept.t < 30 * 60000) return show(kept);
+  } catch (e) { /* private mode: ask */ }
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=37.77&longitude=-122.42&current=temperature_2m,weather_code&temperature_unit=fahrenheit")
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      const w = { t: Date.now(), temp: d?.current?.temperature_2m, code: d?.current?.weather_code };
+      if (typeof w.temp !== "number" || typeof w.code !== "number") return;
+      try { sessionStorage.setItem("bay-weather", JSON.stringify(w)); } catch (e) { /* none */ }
+      show(w);
+    })
+    .catch(() => {});
 })();
