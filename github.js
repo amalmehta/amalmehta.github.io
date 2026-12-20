@@ -4,7 +4,8 @@
 //  1. Profile: each "Source on GitHub →" or "Code →" link to one of my repos gets a faint "updated 2 days ago" after it.
 //     Deep dives too: their "Code and write-ups on GitHub →" links. A repo the activity doesn't reach is asked for
 //     my own newest commit there instead (one small request per repo, kept as "gh-commits" for half an hour).
-//  2. Interests, Now: under "Building.", the repo I last pushed to and when ("Last pushed to path-finder, 3 hours ago").
+//  2. Interests, Now: under "Building.", the repo I last pushed to, when, and what it is, from the repo's own GitHub
+//     description ("Last pushed to path-finder, 3 hours ago: a travel planner that reads your taste.").
 //     The site's own repo is left out; What changed covers it.
 // If GitHub doesn't answer, nothing is added. Public repos only; nothing about the visitor is sent.
 (() => {
@@ -33,7 +34,7 @@
           if (r.private || r.fork) continue;
           const key = r.name.toLowerCase(), old = Date.parse(r.pushed_at) < reach;
           const when = mine.get(key) || (old ? r.pushed_at : null);  // a recent push that isn't mine is a bot's: say nothing
-          if (when) out.push([key, r.name, when, r.html_url]);
+          if (when) out.push([key, r.name, when, r.html_url, r.description || ""]);
         }
         out.sort((a, b) => Date.parse(b[2]) - Date.parse(a[2]));
         try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), repos: out })); } catch (e) { /* none */ }
@@ -50,6 +51,12 @@
       : s < 30 * 86400 ? rtf.format(-Math.round(s / 86400), "day")
       : s < 365 * 86400 ? rtf.format(-Math.round(s / (30 * 86400)), "month")
       : rtf.format(-Math.round(s / (365 * 86400)), "year");
+  };
+  const what = (name, text) => {  // a repo's description, short: no leading "Name — ", up to its first ". " or ", and", lower-case start
+    let d = (text || "").trim().replace(new RegExp(`^${name.replace(/[^A-Za-z0-9]/g, ".?")}\\s*(—|–|-|:)\\s*`, "i"), "");
+    d = d.split(/[.;]\s|, and | — | – /)[0].replace(/[.,;]$/, "").trim();
+    if (/^[A-Z][a-z]/.test(d)) d = d[0].toLowerCase() + d.slice(1);
+    return d.length > 3 ? d : "";
   };
   const fresh = (a, iso) => {
     const when = ago(iso);
@@ -89,7 +96,8 @@
       const p = document.createElement("span");
       p.className = "now-pushed";
       const link = Object.assign(document.createElement("a"), { href: last[3], textContent: last[1] });
-      p.append("Last pushed to ", link, `, ${ago(last[2])}.`);
+      const about = what(last[1], last[4]);
+      p.append("Last pushed to ", link, `, ${ago(last[2])}${about ? ": " + about : ""}.`);
       now.append(" ", p);
       requestAnimationFrame(() => p.classList.add("shown"));
     }
