@@ -1,8 +1,8 @@
 // Interests, Hobbies: ten tiles do a little of what they're about when you point at them (or tap them):
 // Scuba diving lets a few bubbles rise, Skiing lets snow drift down, Photojournalism goes off like a shutter,
 // Mountain biking kicks up dust behind a passing wheel, Ice climbing sheds a few ice chips, and Whitewater
-// throws spray that arcs up and falls back. Endurance traces a heartbeat beside its icon, Sports rolls a soccer ball
-// across, F1 leaves speed streaks past its flag, and steam rises off the Cooking and cuisines pot. Each plays once per point or tap.
+// throws spray that arcs up and falls back. Endurance traces a heartbeat beside its icon, Sports takes its sports in
+// turn (a soccer ball rolls across, then a tennis ball bounces, then a shuttlecock arcs over a net), F1 leaves speed streaks past its flag, and steam rises off the Cooking and cuisines pot. Each plays once per point or tap.
 // Added only with JavaScript; reduced motion leaves the tiles still.
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -52,7 +52,20 @@
     s.addEventListener("animationend", e => { if (e.target === s) s.remove(); });  // not when the line finishes drawing
     tile.appendChild(s);
   };
-  effects["sports"] = tile => bit(tile, "ball", {});  // a soccer ball rolls
+  let sport = 0;  // soccer, tennis, badminton, in turn
+  effects["sports"] = tile => {
+    const k = sport++ % 3;
+    if (k === 0) return bit(tile, "ball", {});  // a soccer ball rolls
+    if (k === 1) return bit(tile, "tennis", {});  // a tennis ball bounces across
+    bit(tile, "net", {});  // a shuttlecock arcs over a net
+    const s = document.createElementNS(NS, "svg");
+    s.setAttribute("class", "fx shuttle");
+    s.setAttribute("viewBox", "0 0 20 12");
+    s.setAttribute("aria-hidden", "true");
+    s.innerHTML = '<path d="M7 2 L19 0.5 M7 6 L19 6 M7 10 L19 11.5 M7 2 L7 10 M19 0.5 L19 11.5"/><circle cx="4.5" cy="6" r="3.5"/>';
+    s.addEventListener("animationend", () => s.remove());
+    tile.appendChild(s);
+  };
   effects["f1"] = tile => {
     for (let k = 0; k < 6; k++) bit(tile, "streak", { top: `${(14 + k * 7 + rand(-2, 2)).toFixed(0)}px`, "--w": `${rand(40, 90).toFixed(0)}px`, "--t": `${rand(0.45, 0.7).toFixed(2)}s`, "--d": `${(k * 0.05 + rand(0, 0.08)).toFixed(2)}s` });
   };

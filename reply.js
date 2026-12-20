@@ -1,6 +1,20 @@
-// Writings pieces and trip posts: point at "Reply by email →" and a small ink paper plane folds itself in beside
-// the arrow and glides off, up and to the right, once each time you point at it. Mouse only; with reduced motion
-// nothing moves. Decoration, hidden from screen readers.
+// Writings pieces and trip posts, two touches at the end:
+//  1. "Thanks for reading." writes itself in, left to right like a pen, the first time you reach it (phones too).
+//  2. Point at "Reply by email →" and a small ink paper plane folds itself in beside the arrow and glides off, up
+//     and to the right, once each time you point at it. Mouse only. Decoration, hidden from screen readers.
+// With reduced motion, or without JavaScript, nothing moves and the words are simply there.
+(() => {
+  const t = document.querySelector(".reply .thanks");
+  if (!t || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  t.classList.add("ink-ready");
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    t.classList.add("inked");
+  }, { threshold: 1, rootMargin: "0px 0px -12% 0px" });
+  io.observe(t.parentNode);  // its paragraph: the line itself is clipped to nothing until it writes in
+})();
+
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(hover: hover)").matches) return;
   const NS = "http://www.w3.org/2000/svg";
