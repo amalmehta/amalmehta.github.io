@@ -430,13 +430,14 @@ picture { display: contents; }
    the intro while Research is screens further down, so Projects gives way; on the other pages Profile
    already leads to the projects. Of Profile, Interests, Writings and Resume, the page you're on gives way
    (Profile on the profile, Interests on Interests and its pages, Writings on Writings); on a page that's
-   none of those, Interests does. Until 2026-12-14 Writings showed only on its own page. */
+   none of those, Interests does (The lab counts as none of those). The lab stays out of the phone menu (since
+   2026-12-20). Until 2026-12-14 Writings showed only on its own page. */
 @media (max-width: 600px) {
   .nav-links { gap: 0.5rem; }
   .nav-links a { font-size: 0.86rem; }
-  .nav-links a[href$="#featured"], .nav-links .file { display: none; }
+  .nav-links a[href$="#featured"], .nav-links a[href$="lab.html"], .nav-links .file { display: none; }
   .nav-links a[href="#top"], .nav-links a[aria-current]:not([href$="#featured"]) { display: none; }
-  .nav-links:not(:has(a[href="#top"], a[aria-current]:not([href$="#featured"]))) a[href$="interests.html"] { display: none; }
+  .nav-links:not(:has(a[href="#top"], a[aria-current]:not([href$="#featured"], [href$="lab.html"]))) a[href$="interests.html"] { display: none; }
 }
 @media (max-width: 360px) { .nav-name { font-size: 1.02rem; } }
 /* Phones: the intro leaves out its closing sentence on connecting fields and the Bay Area line (since 2026-12-14) */
@@ -2736,3 +2737,8 @@ html.redline .rl-badge { display: flex; }
 /* Profile (deep-peek.js): pointing at a PDF link shows its first page */
 .deep-peek.is-pdf { width: 13rem; }
 .deep-peek.is-pdf img { max-height: 15rem; background: #fff; border: 1px solid var(--line); box-shadow: 0 6px 16px -10px rgb(0 0 0 / 0.35); }
+
+/* The lab: dated updates under the run they belong to, newest first */
+.lab-entry { margin: 1.6rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.lab-entry .when { margin: 0; font-size: 0.85rem; }
+.lab-entry h3 { margin: 0.25rem 0 0.4rem; }
