@@ -2,17 +2,40 @@
 // title, its year line, its opening line and its key figure, read from the deep dive's own page the first time.
 // Mouse and keyboard only; phones follow the link as written. The card is decoration (aria-hidden): the link
 // itself says where it goes. Without JavaScript nothing changes.
+// The "Latest writing" chip does the same for its piece: the title, when it was posted and its first lines.
+// A PDF link (the resume, the thesis, the paper draft, class reports) shows a picture of the PDF's first page
+// (images/pdf-peeks, made by tools/make-pdf-peeks.sh) under what it is.
 // A deep dive you've read to the end (noted by case.js in this browser) gets a small hand-drawn tick after its
 // link, drawn in once as the link comes into view.
 (() => {
   if (!matchMedia("(hover: hover)").matches) return;
-  const links = [...document.querySelectorAll('main a[href^="project-"][href$=".html"]')].filter(a => /Deep dive/.test(a.textContent));
+  const links = [...document.querySelectorAll('main a[href^="project-"][href$=".html"]')].filter(a => /Deep dive/.test(a.textContent))
+    .concat([...document.querySelectorAll("main a.latest-writing")])
+    .concat([...document.querySelectorAll('main a[href$=".pdf"]')]);
+  const PDFS = new Set(["amal-mehta-resume", "robot-soccer-thesis", "drone-meta-learning-quadrotor", "aa273-pose-graph-optimization", "cs285-defensive-iterative-retraining", "cs330-few-shot-imitation-learning"]);
+  const pdfParts = a => {  // what the link is, from the entry it sits in, and its first page
+    const name = a.getAttribute("href").split("/").pop().replace(/\.pdf$/, "");
+    if (!PDFS.has(name)) return null;
+    const entry = a.closest("article, li, .role, .project");
+    const heading = entry?.querySelector("h3");
+    const title = heading ? [...heading.childNodes].filter(n => !(n.nodeType === 1 && n.matches("a.anchor, a.try-badge, button, svg"))).map(n => n.textContent).join("").trim() : "";
+    return { pdf: true, title: title || a.textContent.replace(/\s*\(.*$/, "").replace("→", "").trim(), when: a.textContent.replace("→", "").trim(), hook: "",
+             img: { src: `images/pdf-peeks/${name}.jpg`, w: 320, h: 414 } };
+  };
   if (!links.length) return;
   const cache = new Map();  // href -> Promise of the card's parts, or null
   const read = href => {
     if (!cache.has(href)) cache.set(href, fetch(href).then(r => r.ok ? r.text() : "").then(html => {
       if (!html) return null;
       const doc = new DOMParser().parseFromString(html, "text/html");
+      const piece = doc.querySelector("article.writing.piece");
+      if (piece) {  // a Writings piece: its title, when it was posted, and its first lines
+        const lines = [...piece.querySelectorAll(":scope > p:not(.when):not(.more)")].map(p => p.textContent.trim()).filter(Boolean);
+        let hook = "";
+        for (const l of lines) { if (/:$/.test(l) || (hook && (hook + " " + l).length > 260)) break; hook = hook ? hook + " " + l : l; }  // stop before a line that leads into a list
+        if (hook.length > 300) hook = hook.slice(0, 280).replace(/\s+\S*$/, "") + "…";
+        return { title: doc.querySelector("main .page-head h1")?.textContent.trim() || "", when: piece.querySelector(".when.posted")?.textContent.trim() || "", hook, img: null };
+      }
       const head = doc.querySelector("main .page-head");
       const img = doc.querySelector("main .case-figure img");
       return head && {
@@ -40,9 +63,10 @@
   };
   const show = async a => {
     current = a;
-    const parts = await read(a.getAttribute("href"));
+    const parts = /\.pdf$/.test(a.getAttribute("href")) ? pdfParts(a) : await read(a.getAttribute("href"));
     if (current !== a || !parts) return;
     card.replaceChildren();
+    card.classList.toggle("is-pdf", !!parts.pdf);
     if (parts.img) {
       const im = document.createElement("img");
       im.src = parts.img.src; im.alt = "";

@@ -1380,3 +1380,19 @@ class ThemeTest(unittest.TestCase):
                     self.assertIn(f':not([data-theme="{other}"])', sel, f"{sel} ignores a picked {other} theme")
                 self.assertRegex(after, rf'^(:root:where\(|html:where\(|:where\(:root)\[data-theme="{mode}"\]',
                                  f"no [data-theme={mode}] copy after this block")
+
+
+class PdfPeeksTest(unittest.TestCase):
+    """Every PDF the profile links to has a page-one picture, and deep-peek.js knows about it."""
+
+    def test_each_profile_pdf_has_a_picture(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        html = re.sub(r"<!--.*?-->", "", html, flags=re.S)
+        js = (ROOT / "deep-peek.js").read_text(encoding="utf-8")
+        listed = set(re.findall(r'"([a-z0-9-]+)"', re.search(r"const PDFS = new Set\(\[(.*?)\]\)", js).group(1)))
+        for href in sorted(set(re.findall(r'href="([^"#]+\.pdf)"', html))):
+            name = Path(href).stem
+            with self.subTest(pdf=href):
+                self.assertTrue((ROOT / "images" / "pdf-peeks" / f"{name}.jpg").exists(),
+                                f"no page-one picture for {href}: run tools/make-pdf-peeks.sh")
+                self.assertIn(name, listed, f"{name} isn't in deep-peek.js's PDFS list")
