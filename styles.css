@@ -2902,3 +2902,27 @@ html.redline .rl-badge { display: flex; }
 /* Interests, Recently watched: the stars fill in one by one the first time the row is seen (letterboxd.js) */
 .watched.stars-ready .watched-stars .star { opacity: 0.18; transition: opacity 0.35s ease, color 0.35s ease; transition-delay: calc(var(--i, 0) * 0.11s); }
 .watched.stars-in .watched-stars .star { opacity: 1; }
+
+/* Thinking, Ideas I won't get to: a paper boat sets off under an idea you point at (boat.js) */
+#ideas .inspo-item { position: relative; }
+.idea-boat { position: absolute; left: 0.2rem; bottom: -0.55rem; width: 22px; height: 14px; overflow: visible; pointer-events: none; animation: boat-sail 4.2s cubic-bezier(0.4, 0, 0.6, 1) both; }
+.idea-boat path { fill: color-mix(in srgb, var(--bg) 70%, var(--warm)); stroke: var(--warm); stroke-width: 1.1; stroke-linejoin: round; }
+.idea-boat .wake { fill: none; stroke-width: 0.8; opacity: 0.6; }
+@keyframes boat-sail {
+  0% { opacity: 0; translate: 0 0; rotate: 0deg; }
+  10% { opacity: 1; }
+  30% { rotate: -4deg; translate: calc(var(--dist) * 0.28) -1px; }
+  55% { rotate: 3deg; translate: calc(var(--dist) * 0.55) 1px; }
+  80% { rotate: -2deg; opacity: 0.9; }
+  100% { opacity: 0; translate: var(--dist) 0; rotate: 0deg; }
+}
+
+/* Travel, Expeditions: a small ink Cerro Torre whose dotted route climbs partway and stops, for someday (someday.js) */
+.someday { display: inline-block; width: 2.3em; height: 1.6em; margin-left: 0.4em; vertical-align: -0.35em; overflow: visible; }
+.someday .peak { fill: none; stroke: var(--text); stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; opacity: 0.75; }
+.someday .step { fill: var(--muted); }
+.someday .here { fill: var(--accent); }
+.someday.to-draw .peak { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.someday.to-draw .step, .someday.to-draw .here { opacity: 0; }
+.someday.to-draw.drawn .peak { stroke-dashoffset: 0; transition: stroke-dashoffset 1.2s ease-in-out; }
+.someday.to-draw.drawn .step, .someday.to-draw.drawn .here { opacity: 1; transition: opacity 0.3s ease; transition-delay: calc(1.2s + var(--i, 0) * 0.22s); }
