@@ -1,6 +1,6 @@
 // Header: a small sun or moon beside Search (on phones, a "Dark" or "Light" button in the footer, where the menu has
-// no room) switches the whole site between light and dark, with a slow
-// cross-fade where the browser can (view transitions). The choice is kept in this browser (localStorage "theme")
+// no room) switches the whole site between light and dark. Where the browser can (view transitions), the new
+// theme spreads out in a circle from the button you pressed. The choice is kept in this browser (localStorage "theme")
 // and put on before the first paint by paper.js; until you pick, the site follows your system. Loaded by nav.js.
 (() => {
   const links = document.querySelector(".nav-links");
@@ -33,16 +33,23 @@
     show();
     dispatchEvent(new Event("themechange"));  // canvases that read the colors (enso.js, pong.js) redraw
   };
-  const toggle = () => {
+  const toggle = (e) => {
     const next = current() === "dark" ? "light" : "dark";
     try { localStorage.setItem("theme", next); } catch (e) { /* private mode: this page only */ }
     // Everything flips at once (no element fades on its own, like the 4 s evening paper), and the view
-    // transition cross-fades the whole page from old to new
+    // transition reveals the new page in a growing circle centred on the button
     root.classList.add("theme-switching");
-    const done = () => requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theme-switching")));
-    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches)
-      document.startViewTransition(() => apply(next)).finished.finally(done);
-    else { apply(next); done(); }
+    const done = () => requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theme-switching", "theme-spread")));
+    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const r = (e?.currentTarget || btn).getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.classList.add("theme-spread");  // before the old snapshot, so the header is part of the one picture
+      const vt = document.startViewTransition(() => apply(next));
+      vt.ready.then(() => root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+        { duration: 750, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" })).catch(() => {});
+      vt.finished.finally(done);
+    } else { apply(next); done(); }
   };
   btn.addEventListener("click", toggle);
   foot.addEventListener("click", toggle);

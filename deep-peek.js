@@ -9,10 +9,14 @@
 // link, drawn in once as the link comes into view.
 // Interests and Things I'm thinking about load this too: there, every link to a deep dive ("Robot Soccer →",
 // "the project") shows the same card, since none of them says "Deep dive".
+// A link to a paper on Interests (Thinking's "Reading on this") shows that paper: its title, authors and year,
+// and its gist. A link to a question on Thinking (from Interests, and each deep dive's "The question behind it",
+// which loads this too) shows the question, how long it's been open and its first line.
 (() => {
   if (!matchMedia("(hover: hover)").matches) return;
-  const profile = !!document.getElementById("featured");
-  const links = [...document.querySelectorAll('main a[href^="project-"]')].filter(a => /^project-[a-z-]+\.html(#[\w-]*)?$/.test(a.getAttribute("href")) && (!profile || /Deep dive/.test(a.textContent)))
+  const profile = !!document.getElementById("featured"), caseStudy = !!document.querySelector("main .case-hook");
+  const links = [...document.querySelectorAll('main a[href^="project-"]')].filter(a => !caseStudy && /^project-[a-z-]+\.html(#[\w-]*)?$/.test(a.getAttribute("href")) && (!profile || /Deep dive/.test(a.textContent)))
+    .concat([...document.querySelectorAll('main a[href^="interests.html#paper-"], main a[href^="thinking.html#"]')])
     .concat([...document.querySelectorAll("main a.latest-writing")])
     .concat([...document.querySelectorAll('main a[href$=".pdf"]')]);
   const PDFS = new Set(["amal-mehta-resume", "robot-soccer-thesis", "drone-meta-learning-quadrotor", "aa273-pose-graph-optimization", "cs285-defensive-iterative-retraining", "cs330-few-shot-imitation-learning"]);
@@ -26,11 +30,40 @@
              img: { src: `images/pdf-peeks/${name}.jpg`, w: 320, h: 414 } };
   };
   if (!links.length) return;
+  const pages = new Map();  // page -> Promise of its parsed document, or null
+  const page = path => {
+    if (!pages.has(path)) pages.set(path, fetch(path).then(r => r.ok ? r.text() : "").then(html => html ? new DOMParser().parseFromString(html, "text/html") : null).catch(() => null));
+    return pages.get(path);
+  };
+  const DAY = 86400000;
+  const short = text => {  // whole sentences up to about 200 characters, so the card stays small
+    let out = "";
+    for (const sentence of text.match(/[^.!?]+[.!?]+(\s|$)/g) || [text]) { if ((out + sentence).length > 200) break; out += sentence; }
+    return out.trim() || text.slice(0, 180).replace(/\s+\S*$/, "") + "…";
+  };
+  const spot = (doc, id) => {  // a paper on Interests, or a question on Thinking
+    const el = doc.getElementById(id);
+    if (!el) return null;
+    if (el.matches(".inspo-item")) {
+      const strong = el.querySelector("strong");
+      const by = strong?.nextSibling?.nodeType === 3 ? strong.nextSibling.textContent.trim() : "";
+      return { title: strong?.textContent.trim() || "", when: by, hook: el.querySelector(".paper-gist")?.textContent.trim() || "", img: null };
+    }
+    if (el.matches(".thought")) {
+      const added = el.querySelector(".when time[datetime]")?.getAttribute("datetime");
+      const [y, m, d] = (added || "").split("-").map(Number);  // counted as Thinking counts it (ticking.js)
+      const days = added ? Math.max(0, Math.floor((new Date() - new Date(y, (m || 1) - 1, d || 1)) / DAY)) : null;
+      return { title: el.querySelector("h2")?.textContent.trim() || "", when: days == null ? "" : days === 0 ? "Opened today" : `Open ${days} day${days === 1 ? "" : "s"}`,
+               hook: short(el.querySelector(":scope > p:not(.bet):not(.thought-work):not(.when)")?.textContent.trim() || ""), img: null };
+    }
+    return null;
+  };
   const cache = new Map();  // href -> Promise of the card's parts, or null
   const read = href => {
-    if (!cache.has(href)) cache.set(href, fetch(href).then(r => r.ok ? r.text() : "").then(html => {
-      if (!html) return null;
-      const doc = new DOMParser().parseFromString(html, "text/html");
+    if (!cache.has(href)) cache.set(href, page(href.split("#")[0]).then(doc => {
+      if (!doc) return null;
+      const id = href.split("#")[1];
+      if (id && /^(interests|thinking)\.html$/.test(href.split("#")[0])) return spot(doc, decodeURIComponent(id));
       const piece = doc.querySelector("article.writing.piece");
       if (piece) {  // a Writings piece: its title, when it was posted, and its first lines
         const lines = [...piece.querySelectorAll(":scope > p:not(.when):not(.more)")].map(p => p.textContent.trim()).filter(Boolean);
@@ -66,7 +99,8 @@
   };
   const show = async a => {
     current = a;
-    const parts = /\.pdf$/.test(a.getAttribute("href")) ? pdfParts(a) : await read(a.getAttribute("href").split("#")[0]);
+    const href = a.getAttribute("href");
+    const parts = /\.pdf$/.test(href) ? pdfParts(a) : await read(/^(interests|thinking)\.html#/.test(href) ? href : href.split("#")[0]);
     if (current !== a || !parts) return;
     card.replaceChildren();
     card.classList.toggle("is-pdf", !!parts.pdf);

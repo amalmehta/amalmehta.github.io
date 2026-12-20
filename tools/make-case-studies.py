@@ -835,6 +835,7 @@ def page(p, i):
   <script src="anchors.js" defer></script>
   <script src="steps.js" defer></script>
   <script src="related.js" defer></script>
+  <script src="deep-peek.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#top">Skip to content</a>

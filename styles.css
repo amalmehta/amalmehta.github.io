@@ -1654,7 +1654,8 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 @media print { .sketch { display: none; } }
 
 /* Interests, Hobbies (hobbies.js): bubbles rise in Scuba diving, snow drifts in Skiing, a shutter flash in Photography,
-   dust in Mountain biking, ice chips in Ice climbing, spray in Whitewater */
+   dust in Mountain biking, ice chips in Ice climbing, spray in Whitewater, a heartbeat in Endurance, a ball in Soccer,
+   streaks in F1, steam in Cooking and cuisines */
 .fx-tile { overflow: hidden; }
 .fx { position: absolute; pointer-events: none; z-index: 2; }
 .fx.bubble { bottom: -12px; width: var(--s); height: var(--s); border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--accent) 70%, transparent); background: radial-gradient(circle at 35% 35%, rgb(255 255 255 / 0.7), transparent 55%); opacity: 0; animation: fx-rise var(--t) ease-out var(--d) both; }
@@ -1667,6 +1668,16 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 .fx.dust { bottom: 6px; width: var(--s); height: var(--s); border-radius: 50%; background: color-mix(in srgb, #b08d64 55%, transparent); filter: blur(1.5px); opacity: 0; animation: fx-dust var(--t) ease-out var(--d) both; }
 .fx.chip { top: -6px; width: var(--s); height: calc(var(--s) * 1.4); clip-path: polygon(50% 0, 100% 40%, 70% 100%, 0 70%); background: color-mix(in srgb, var(--accent) 30%, #fff); opacity: 0; animation: fx-chip var(--t) cubic-bezier(0.5, 0, 0.9, 0.6) var(--d) both; }
 .fx.spray { bottom: -4px; width: var(--s); height: var(--s); border-radius: 50%; background: color-mix(in srgb, var(--accent) 55%, #fff); opacity: 0; animation: fx-spray-x var(--t) linear var(--d) both, fx-spray-y var(--t) linear var(--d) both; }
+.fx.beat { left: 32%; top: 14px; width: 62%; height: 30px; overflow: visible; animation: fx-fade 1.9s ease-out both; }
+.fx.beat path { fill: none; stroke: var(--warm); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: fx-draw 1.1s cubic-bezier(.4,.1,.3,1) both; }
+.fx.ball { bottom: 10px; left: -20px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, var(--text) 0 2px, transparent 2.5px), conic-gradient(from 0deg, color-mix(in srgb, var(--text) 85%, transparent) 0 25%, #f3ede2 0 50%, color-mix(in srgb, var(--text) 85%, transparent) 0 75%, #f3ede2 0); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 50%, transparent); animation: fx-roll 1.5s cubic-bezier(.3,.1,.4,1) both; }
+.fx.streak { right: -100px; width: var(--w); height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 70%, transparent)); opacity: 0; animation: fx-streak var(--t) linear var(--d) both; }
+.fx.steam { top: 14px; width: 6px; height: 22px; border-radius: 50%; background: color-mix(in srgb, var(--text) 18%, transparent); filter: blur(3px); opacity: 0; animation: fx-steam var(--t) ease-out var(--d) both; }
+@keyframes fx-draw { to { stroke-dashoffset: 0; } }
+@keyframes fx-fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fx-roll { 0% { opacity: 0; left: -20px; rotate: 0deg; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; left: calc(100% + 4px); rotate: 720deg; } }
+@keyframes fx-streak { 0% { opacity: 0; translate: 0 0; } 20% { opacity: 1; } 100% { opacity: 0; translate: -420px 0; } }
+@keyframes fx-steam { 0% { opacity: 0; translate: 0 0; scale: 0.6 1; } 25% { opacity: 0.8; } 100% { opacity: 0; translate: var(--dx) -44px; scale: 1.6 1.4; } }
 @keyframes fx-dust { 0% { opacity: 0; transform: translate(0, 0) scale(0.4); } 20% { opacity: 0.8; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.8); } }
 @keyframes fx-chip { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 10% { opacity: 0.95; } 100% { opacity: 0; transform: translate(var(--dx), 150px) rotate(var(--r)); } }
 @keyframes fx-spray-x { from { translate: 0 0; } to { translate: var(--dx) 0; } }
@@ -2465,6 +2476,9 @@ polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
 .nav-theme svg { width: 0.95rem; height: 0.95rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
 html.theme-switching::view-transition-old(root), html.theme-switching::view-transition-new(root) { animation-duration: 0.6s; }
+/* The theme switch spreads in a circle from its button (theme.js): no cross-fade, and everything is one picture */
+html.theme-spread * { view-transition-name: none !important; }  /* the header and deep-dive titles too */
+html.theme-spread::view-transition-old(root), html.theme-spread::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 @media print { .nav-theme { display: none; } }
 .footer-theme { display: none; margin: 0.4rem 0 0; }
 .footer-theme button { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); font: 500 0.78rem/1 var(--sans); cursor: pointer; }
