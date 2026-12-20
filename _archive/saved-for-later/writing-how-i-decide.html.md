@@ -56,3 +56,13 @@ After: “…ive by · Uses · Colophon · How this site is built · RSS Written
 ```html
 <!-- Saved for later, the footer notes: <p class="footer-note">No trackers, no cookies.</p> <p class="footer-note">Plain HTML and CSS, tested on every push. <a href="https://github.com/amalmehta/PortfolioWebsite">Source on GitHub</a>.</p> -->
 ```
+
+## Moved 2026-12-20
+
+### Near #how-i-decide (was line 94)
+
+After: “…o from accumulated skill. When two options look even, pick the one you’ll learn more from.”
+
+```html
+<!-- Saved for later, until 2026-12-20: When two options look even, pick the harder one. -->
+```

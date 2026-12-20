@@ -582,3 +582,21 @@ After: “…he lab · Uses · Colophon · How this site is built · RSS Written
 ```html
 <!-- Saved for later, the footer notes: <p class="footer-note">No trackers, no cookies.</p> <p class="footer-note">Plain HTML and CSS, tested on every push. <a href="https://github.com/amalmehta/PortfolioWebsite">Source on GitHub</a>.</p> -->
 ```
+
+## Moved 2026-12-20
+
+### Near #top (was line 91)
+
+After: “…PDF What I try to live by Values High agency Deep curiosity Courage Rigor Clarity Optimism”
+
+```html
+<!-- Saved for later, until 2026-12-20: Relentless optimism -->
+```
+
+### Near #beliefs-current (was line 115)
+
+After: “…skill. Intuition over analysis. The world is a malleable place. Adventure is the antidote.”
+
+```html
+<!-- Saved for later, cut 2026-12-20: <li class="inspo-item"><strong>Be a heat-seeking missile for pain.</strong></li> <li class="inspo-item"><strong>Do hard things.</strong></li> -->
+```

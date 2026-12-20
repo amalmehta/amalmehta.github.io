@@ -1,6 +1,6 @@
-// Writings, How I decide: beside "When two options look even, pick the harder one", a small ink path comes to a
-// fork. The first time the line comes into view, the path draws itself up to the split; the flat branch stays
-// faint and the steep one inks in to a dot at the top, then it rests. With reduced motion it's simply there.
+// Writings, How I decide: beside "When two options look even, pick the one you'll learn more from", a small ink
+// path comes to a fork. The first time the line comes into view, the path draws itself up to the split; the flat
+// branch stays faint and the climbing one inks in to a dot at the top, then it rests. With reduced motion it's simply there.
 // Decoration only (hidden from screen readers); the line reads the same without it.
 (() => {
   const li = document.querySelector("[data-fork]");
