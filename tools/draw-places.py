@@ -1873,13 +1873,72 @@ def thailand():
     return svg("thailand", "".join(b), ("#5a5fa8", "#ffb98a"), defs=grad("thailand-sea", "#5fd3d0", "#1c5f8f"))
 
 
+# ---------------------------------------------------------------- Kyoto: the torii tunnel at Fushimi Inari
+def kyoto():
+    rng = random.Random(794)
+    b = []
+    vx, vy = 600, 430  # where the tunnel vanishes up the hill
+    # The cedar wood on Mount Inari, dark and close on both sides
+    b.append(glow(vx, vy, 360, 260, "#ffe2b0", 0.75))
+    for _ in range(60):
+        x = rng.choice((rng.uniform(-40, 420), rng.uniform(780, W + 40)))
+        w = rng.uniform(14, 34)
+        b.append(f'<rect x="{x - w / 2:.0f}" y="-10" width="{w:.0f}" height="{H}" fill="{rng.choice(("#2c3a2e", "#34453a", "#26332a"))}"/>')
+    for _ in range(70):
+        x = rng.choice((rng.uniform(-60, 460), rng.uniform(740, W + 60)))
+        y = rng.uniform(-40, 380)
+        b.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rng.uniform(40, 90):.0f}" fill="{rng.choice(("#2f4434", "#3a5240", "#27382c"))}" opacity="0.92"/>')
+    # Light through the gaps, then the stone path climbing into the gates
+    b.append('<g class="shafts">' + poly([(520, -10), (600, -10), (640, 430), (590, 430)], "#fff1cf", opacity="0.18")
+             + poly([(700, -10), (760, -10), (650, 430), (620, 430)], "#fff1cf", opacity="0.14") + "</g>")
+    b.append(poly([(vx - 14, vy + 40), (vx + 14, vy + 40), (900, H), (300, H)], "#a99b84"))
+    for k in range(14):
+        t = (k / 14) ** 1.6
+        y = vy + 40 + (H - vy - 40) * t
+        half = 14 + (300 - 14) * t
+        b.append(f'<path d="M{vx - half:.0f} {y:.0f} H{vx + half:.0f}" stroke="#8d806b" stroke-width="{1 + 3 * t:.1f}"/>')
+    # The gates, far to near: each a pair of posts, a tie beam and the curved top beam with black caps
+    for k in range(26, -1, -1):
+        t = 1 / (1.05 + 0.5 * k)  # perspective: each gate a step further up the path
+        half = 440 * t
+        base = vy + 40 + (H - 30 - vy - 40) * t
+        top = vy - 30 - (vy - 110) * t
+        post = 30 * t + 1.5
+        shade = 1 - 0.5 * (1 - t) ** 3
+        red = f"#{int(0xd0 * shade):02x}{int(0x45 * shade):02x}{int(0x24 * shade):02x}"
+        for side in (-1, 1):
+            x = vx + side * half
+            b.append(f'<rect x="{x - post / 2:.1f}" y="{top:.1f}" width="{post:.1f}" height="{base - top:.1f}" fill="{red}"/>')
+            b.append(f'<rect x="{x - post / 2 - 1:.1f}" y="{base - post * 1.1:.1f}" width="{post + 2:.1f}" height="{post * 1.1:.1f}" fill="#1f1d1b"/>')
+        beam = 3 + 22 * t
+        b.append(f'<rect x="{vx - half - post:.1f}" y="{top + beam * 2.2:.1f}" width="{2 * (half + post):.1f}" height="{beam * 0.8:.1f}" fill="{red}"/>')
+        over = post * 1.6
+        b.append(f'<path d="M{vx - half - over:.1f} {top + beam * 0.4:.1f} Q{vx:.1f} {top - beam * 0.6:.1f} {vx + half + over:.1f} {top + beam * 0.4:.1f} '
+                 f'L{vx + half + over:.1f} {top + beam * 1.2:.1f} Q{vx:.1f} {top + beam * 0.2:.1f} {vx - half - over:.1f} {top + beam * 1.2:.1f} Z" fill="{red}"/>')
+        b.append(f'<path d="M{vx - half - over:.1f} {top + beam * 0.4:.1f} Q{vx:.1f} {top - beam * 0.6:.1f} {vx + half + over:.1f} {top + beam * 0.4:.1f} '
+                 f'L{vx + half + over:.1f} {top - beam * 0.1:.1f} Q{vx:.1f} {top - beam * 1.1:.1f} {vx - half - over:.1f} {top - beam * 0.1:.1f} Z" fill="#1f1d1b"/>')
+        if t > 0.35:  # the donor's name in ink down the near posts
+            for side in (-1, 1):
+                x = vx + side * half
+                for j in range(5):
+                    b.append(f'<rect x="{x - post * 0.12:.1f}" y="{top + beam * 4 + j * post * 0.7:.1f}" width="{post * 0.24:.1f}" height="{post * 0.4:.1f}" fill="#1f1d1b" opacity="0.7"/>')
+    # A stone fox on its plinth by the path, and a stone lantern on the other side
+    b.append('<rect x="150" y="660" width="90" height="140" fill="#7c776c"/><path d="M168 660 q6 -60 28 -84 l6 -34 l10 26 l10 -26 l4 38 q20 30 12 80 Z" fill="#9b958a"/>')
+    b.append('<path d="M232 650 q40 -10 30 -60 q-10 30 -30 40 Z" fill="#9b958a"/><rect x="186" y="610" width="22" height="12" fill="#c8402f"/>')
+    b.append('<rect x="1000" y="600" width="70" height="200" fill="#7c776c"/><rect x="980" y="560" width="110" height="44" fill="#8d887d"/>')
+    b.append('<rect x="1004" y="514" width="62" height="46" fill="#8d887d"/><rect x="1016" y="524" width="38" height="26" fill="#ffd98e"/>')
+    b.append('<path d="M970 516 L1035 470 L1100 516 Z" fill="#6f6a60"/>')
+    b.append(glow(1035, 537, 70, 50, "#ffd98e", 0.6))
+    return svg("kyoto", "".join(b), ("#e9c58f", "#f6e2bf"))
+
+
 PLACES = (("cerro-torre", cerro_torre),("hokkaido", hokkaido), ("lofoten", lofoten), ("patagonia", patagonia),
           ("bhutan", bhutan), ("samarkand", samarkand), ("pamir-highway", pamir_highway), ("faroe-islands", faroe),
           ("chamonix", chamonix), ("garibaldi", garibaldi), ("glacier-national-park", glacier), ("moorea", moorea),
           ("mexico-city", mexico_city), ("azores", azores), ("tonga", tonga),
           ("machu-picchu", machu_picchu), ("seattle-to-dc", seattle_to_dc), ("hunza", hunza),
           ("yosemite", yosemite), ("japan", japan), ("florence", florence),
-          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand))
+          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto))
 os.makedirs(OUT, exist_ok=True)
 for name, fn in PLACES:
     with open(os.path.join(OUT, f"{name}.svg"), "w") as f:

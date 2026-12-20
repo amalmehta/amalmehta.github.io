@@ -38,6 +38,7 @@ PINS = [
     ("want", "Edinburgh, Scotland", 55.95, -3.19, "place-edinburgh"),
     ("want", "Taipei, Taiwan", 25.03, 121.56, "place-taipei"),
     ("want", "Acatenango, Guatemala", 14.50, -90.88, "place-acatenango"),  # the summit camp facing Fuego
+    ("want", "Kyoto, Japan", 34.97, 135.77, "place-kyoto"),  # Fushimi Inari
     # Saved for later, archived 2026-12-15: ("want", "Volcán Chimborazo, Ecuador", -1.47, -78.82, "place-chimborazo"),  # the Whymper refuge side
     # Saved for later, archived 2026-12-15: ("want", "Kathmandu, Nepal", 27.72, 85.36, "place-kathmandu"),  # Boudhanath Stupa
     ("been", "London", 51.51, -0.13, None),
