@@ -29,3 +29,13 @@ After: “…ive by · Uses · Colophon · How this site is built · RSS Written
 ```html
 <!-- Saved for later, the footer notes: <p class="footer-note">No trackers, no cookies.</p> <p class="footer-note">Plain HTML and CSS, tested on every push. <a href="https://github.com/amalmehta/PortfolioWebsite">Source on GitHub</a>.</p> -->
 ```
+
+## Moved 2026-12-20
+
+### Near #machine (was line 68)
+
+After: “…Machine 16-inch MacBook Pro Intel Core i9, 32 GB. Everything on this site was built on it.”
+
+```html
+<!-- Saved for later, until 2026-12-20:: <span class="built-count" data-n="748"><span class="built-n">748</span> changes so far</span>. -->
+```

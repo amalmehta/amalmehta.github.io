@@ -103,7 +103,7 @@
 
     <section class="case-part">
       <h2 class="section-title">Setup</h2>
-      <p>Standard 9×9 Go: simple ko, no suicide, area scoring and a komi of 7.5. The network is a small residual net, 4 blocks of 48 channels and 188,173 parameters, that reads 6 planes describing the board and outputs a move (any of the 81 points, or pass) and a guess at who will win.</p>
+      <p>Standard 9×9 Go: simple ko, no self-capture, area scoring and a komi of 7.5. The network is a small residual net, 4 blocks of 48 channels and 188,173 parameters, that reads 6 planes describing the board and outputs a move (any of the 81 points, or pass) and a guess at who will win.</p>
       <p>Each generation plays 160 games against itself with Monte Carlo tree search guided by the network: 160 simulations on a quarter of the moves and 40 on the rest, so most moves are cheap. The network then trains on where the search spent its visits and on who won, with each position shown in a random one of its 8 rotations and reflections.</p>
     </section>
 

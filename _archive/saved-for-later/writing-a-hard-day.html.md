@@ -29,3 +29,21 @@ After: “…ive by · Uses · Colophon · How this site is built · RSS Written
 ```html
 <!-- Saved for later, the footer notes: <p class="footer-note">No trackers, no cookies.</p> <p class="footer-note">Plain HTML and CSS, tested on every push. <a href="https://github.com/amalmehta/PortfolioWebsite">Source on GitHub</a>.</p> -->
 ```
+
+## Moved 2026-12-20
+
+### Near #a-hard-day (was line 89)
+
+After: “… WY. That day I was riding 120 miles and climbing 6000 feet. The problem was damn obvious.”
+
+```html
+<!-- Saved for later, until 2026-12-20: The previous night I ate a rice and chicken Thai dinner, plus chocolate milks, ice cream and pizza from the KOA in Sheridan, WY. That day I was riding 120 miles and climbing 6000 feet. -->
+```
+
+### Near #a-hard-day (was line 91)
+
+After: “…. Ultimately I made it to our stay for the night, but I didn’t even feel like I was there.”
+
+```html
+<!-- Saved for later, until 2026-12-20: The short 9% grade hill near the end killed me. -->
+```

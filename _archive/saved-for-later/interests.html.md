@@ -504,3 +504,9 @@ After: “… baths. Sports Semi-pro soccer tournaments and Saturday pickup, plu
 ```html
 <!-- Saved for later, until 2026-12-20: <h3>Soccer</h3><p>Semi-pro tournaments, and Saturday pickup.</p> -->
 ```
+
+### Books, Paul Kalanithi's review in books.json (reworded 2026-12-20)
+
+```text
+A neurosurgeon facing his own death asks what makes a life worth living.
+```

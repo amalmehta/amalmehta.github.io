@@ -600,3 +600,13 @@ After: “…skill. Intuition over analysis. The world is a malleable place. Adv
 ```html
 <!-- Saved for later, cut 2026-12-20: <li class="inspo-item"><strong>Be a heat-seeking missile for pain.</strong></li> <li class="inspo-item"><strong>Do hard things.</strong></li> -->
 ```
+
+## Moved 2026-12-20
+
+### Near #how-i-lead (was line 218)
+
+After: “…old Fear shrinks with preparation. Carlos Alcaraz Joy on court. Kobe Bryant Love the work.”
+
+```html
+<!-- Saved for later, until 2026-12-20: Mamba mentality. -->
+```

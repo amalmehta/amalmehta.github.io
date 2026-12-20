@@ -1255,8 +1255,8 @@ def hamming():
     return wrap(defs, body)
 
 def kobe():
-    """Kobe Bryant alone in a dark gym at 4 a.m., one row of lights on, rising into a jumper in
-    purple and gold, the wall clock reading 4:00."""
+    """Kobe Bryant alone in a gym after evening practice, one row of lights on, rising into a jumper
+    in purple and gold, the wall clock reading 6:00. (Until 2026-12-20 the clock read 4:00, for 4 a.m.)"""
     rng = random.Random(24)
     defs = ('<radialGradient id="kcone" cx="0.5" cy="0" r="1">'
             '<stop offset="0" stop-color="#fff1cf" stop-opacity="0.42"/><stop offset="1" stop-color="#fff1cf" stop-opacity="0"/></radialGradient>'
@@ -1283,12 +1283,12 @@ def kobe():
         body.append(f'<rect x="{x - 26}" y="40" width="52" height="12" rx="3" fill="#fff4d6"/>')
     for x in (140, 280, 980, 1120):  # the rest are off
         body.append(f'<rect x="{x - 26}" y="40" width="52" height="12" rx="3" fill="#2a2932"/>')
-    # The wall clock: 4:00
+    # The wall clock: 6:00
     body.append('<circle cx="200" cy="170" r="44" fill="#e9e4d8" stroke="#2a2932" stroke-width="6"/>')
     for h in range(12):
         a = math.radians(h * 30)
         body.append(f'<line x1="{200 + 34 * math.sin(a):.1f}" y1="{170 - 34 * math.cos(a):.1f}" x2="{200 + 39 * math.sin(a):.1f}" y2="{170 - 39 * math.cos(a):.1f}" stroke="#2a2932" stroke-width="3"/>')
-    a = math.radians(120)
+    a = math.radians(180)
     body.append(f'<line x1="200" y1="170" x2="{200 + 22 * math.sin(a):.1f}" y2="{170 - 22 * math.cos(a):.1f}" stroke="#1c1b22" stroke-width="6" stroke-linecap="round"/>')
     body.append('<line x1="200" y1="170" x2="200" y2="138" stroke="#1c1b22" stroke-width="4" stroke-linecap="round"/><circle cx="200" cy="170" r="4" fill="#1c1b22"/>')
     # The hoop on the right: the arm from the wall, the backboard, the rim and the net
