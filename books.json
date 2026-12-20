@@ -27,7 +27,7 @@
     {
       "title": "Dune",
       "author": "Frank Herbert",
-      "why": "Frank Herbert’s desert epic about power, ecology and prophecy."
+      "why": "A desert epic about power, ecology and prophecy."
     },
     {
       "title": "The Alchemist",
@@ -36,6 +36,13 @@
     }
   ],
   "saved_for_later": [
+    {
+      "title": "Dune",
+      "author": "Frank Herbert",
+      "why": "Frank Herbert’s desert epic about power, ecology and prophecy.",
+      "was": "want (the old line, before its author was cut from it)",
+      "saved": "2026-12-19"
+    },
     {
       "title": "Children of Time",
       "author": "Adrian Tchaikovsky",

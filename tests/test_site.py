@@ -336,7 +336,7 @@ class SearchTest(unittest.TestCase):
             with self.subTest(app=item["name"]):
                 self.assertEqual(item["name"], htmllib.unescape(re.search(r"<h3>(.*?)</h3>", card).group(1)))
                 self.assertEqual(item["description"], htmllib.unescape(re.search(r"</h3>\s*<p>(.*?)</p>", card, re.S).group(1)))
-                self.assertIn(item["operatingSystem"], card)
+                self.assertIn(item["operatingSystem"], card + sec[:sec.index("<ul")])  # said once, in the apps intro
                 self.assertIn(f'<a class="download" href="{item["downloadUrl"]}">', card)
                 self.assertEqual(item["offers"]["price"], "0")
 
@@ -536,7 +536,10 @@ class ProjectsTest(unittest.TestCase):
                     self.assertIn('<p class="app-note apps-note">Not notarized yet: open it once from System Settings', sec)
                 else:
                     self.assertRegex(app, r'<span class="soon">Coming soon( · free)?</span>')
-                self.assertRegex(app, r'<p class="app-meta">(Mac · macOS \d+ or later|Web · coming soon)')
+                meta = re.search(r'<p class="app-meta">(.*?)</p>', app)
+                if meta:
+                    self.assertRegex(meta.group(1), r'^(Mac · macOS \d+ or later|Web · coming soon)')
+        self.assertRegex(sec, r'<p class="apps-intro">[^<]*macOS \d+ or later', "the Mac requirement is said once, in the intro")
 
     def test_every_project_has_public_code(self):
         # Only vetted, checkable work is on the profile: every Featured card and More projects line links its public code.
