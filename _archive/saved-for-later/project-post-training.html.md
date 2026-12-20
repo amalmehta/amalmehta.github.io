@@ -1,0 +1,39 @@
+# Saved for later: project-post-training.html
+
+Words, sections and old versions cut from `project-post-training.html`, newest run last. Each entry gives the nearest `id` before it,
+the text just before it on the page, and the comment as it was. To bring one back, paste it in at that spot and
+remove the comment marks. Moved here by `tools/archive-comments.py`.
+
+## Moved 2026-12-20
+
+### Near #video (was line 147)
+
+After: “…ts score on that reward went from about 0.26 to 0.58, while its real success fell to 6.9%.”
+
+```html
+<!-- Saved for later, 2026-12-19: "The math in it" also listed Policy gradient, now linked from the steps -->
+```
+
+### Near #built-on (was line 208)
+
+After: “…ests · Writings · The lab · What I try to live by · RSS Written and directed by Amal Mehta”
+
+```html
+<!-- Saved for later, until 2026-12-15 two more credits: Drawings / tools/draw-places.py and Tested / on every push -->
+```
+
+### Near #built-on (was line 208)
+
+After: “…ests · Writings · The lab · What I try to live by · RSS Written and directed by Amal Mehta”
+
+```html
+<!-- Saved for later, the sign-off before the credits: <p class="signoff">Thanks for stopping by.</p> -->
+```
+
+### Near #built-on (was line 210)
+
+After: “…ests · Writings · The lab · What I try to live by · RSS Written and directed by Amal Mehta”
+
+```html
+<!-- Saved for later, the footer notes: <p class="footer-note">No trackers, no cookies.</p> <p class="footer-note">Plain HTML and CSS, tested on every push. <a href="https://github.com/amalmehta/PortfolioWebsite">Source on GitHub</a>.</p> -->
+```

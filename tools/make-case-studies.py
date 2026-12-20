@@ -724,7 +724,7 @@ def page(p, i):
     behind = f'\n      <p class="case-behind">The question behind it: <a href="thinking.html#{q[0]}">{e(q[1])} →</a></p>' if q else ""
     extra_scripts = "".join(f'  <script src="{js}" defer></script>\n' for js in p.get("scripts", []))
     ink_attr = f' data-ink="{e(p["ink"])}"' if p.get("ink") and p["ink"] in p["hook"] else ""
-    hook_saved = f'<!-- Saved for later, until 2026-11-26: {p["hook_saved"]} -->' if p.get("hook_saved") else ""
+    # "hook_saved" and "flow_note_saved" stay here as the archive; the pages no longer carry them (tools/archive-comments.py)
     name, w, h, alt = p["figure"]
     if name.endswith(".svg"):  # a drawing already on the site: no AVIF/WebP variants needed
         figure_img = f'<img src="images/{name}" alt="{e(alt)}" loading="lazy" width="{w}" height="{h}">'
@@ -741,8 +741,6 @@ def page(p, i):
                       + "".join(f'        <li><h4>{e(t)}</h4><p>{e(d)}{walk_math(p["slug"], t)}</p></li>\n' for t, d in p["walk"]) + '      </ol>')
     linked = set(WALK_MATH.get(p["slug"], {}).values())
     math = [(k, n) for k, n in MATH.get(p["slug"], []) if k not in linked]  # only the math no step links already
-    if linked and len(math) < len(MATH.get(p["slug"], [])):
-        flow_note += f'\n      <!-- Saved for later, 2026-12-19: "The math in it" also listed {", ".join(n for k, n in MATH[p["slug"]] if k in linked)}, now linked from the steps -->'
     if math:  # both ways: each scene already links back to the deep dives that use it
         flow_note += '\n      <p class="case-math">The math in it: ' + " · ".join(f'<a href="interests.html#math-{k}">{e(n)}</a>' for k, n in math) + '</p>'
     rerun = ""
@@ -860,7 +858,7 @@ def page(p, i):
       <p class="card-when">{e(p["when"])}</p>
       <p class="case-updated">Updated <time datetime="{p["updated"]}">{month(p["updated"])}</time></p>
       <h1>{e(p["title"])}</h1>
-      <p class="case-hook"{ink_attr}>{e(p["hook"])}</p>{hook_saved}{behind}
+      <p class="case-hook"{ink_attr}>{e(p["hook"])}</p>{behind}
       <p class="links">{links}</p>
     </header>
 {video}{spine}
@@ -908,9 +906,8 @@ def page(p, i):
 
   <footer class="wrap footer">
     <p>Amal Mehta · <a href="https://reachouts.me/?u=amal">Get in touch</a> · <a class="email" href="https://reachouts.me/?u=amal" data-u="amal.mehta" data-d="gmail.com">amal.mehta [at] gmail.com</a> · <a rel="me" href="https://www.linkedin.com/in/amal-mehta-264413a9/">LinkedIn</a> · <a rel="me" href="https://github.com/amalmehta">GitHub</a> · <a href="thinking.html">Things I’m thinking about</a> · <a href="photos.html">Travel</a> · <a href="interests.html">Interests</a> · <a href="writings.html">Writings</a> · <a href="lab.html">The lab</a> · <a href="values.html">What I try to live by</a> · <a href="feed.xml">RSS</a></p>
-    <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl><!-- Saved for later, until 2026-12-15 two more credits: Drawings / tools/draw-places.py and Tested / on every push --><!-- Saved for later, the sign-off before the credits: <p class="signoff">Thanks for stopping by.</p> -->
+    <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl>
     <!-- Saved for later, once beside the sign-off: <span class="secrets">There are eight secrets here.</span> -->
-    <!-- Saved for later, the footer notes: <p class="footer-note">No trackers, no cookies.</p> <p class="footer-note">Plain HTML and CSS, tested on every push. <a href="https://github.com/amalmehta/PortfolioWebsite">Source on GitHub</a>.</p> -->
   </footer>
 </body>
 </html>

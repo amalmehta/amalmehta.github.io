@@ -1,0 +1,496 @@
+# Saved for later: interests.html
+
+Words, sections and old versions cut from `interests.html`, newest run last. Each entry gives the nearest `id` before it,
+the text just before it on the page, and the comment as it was. To bring one back, paste it in at that spot and
+remove the comment marks. Moved here by `tools/archive-comments.py`.
+
+## Moved 2026-12-20
+
+### Near #top (was line 73)
+
+After: “…ving site · Dec 2026 Profile Projects Interests Writings The lab Resume PDF Live interests”
+
+```html
+<!-- Saved for later: <p>What I’m into right now: what I do for fun and what I’m reading.</p> (once: what I do for fun, what I’m reading and who I’m watching.) -->
+```
+
+### Near #now (was line 87)
+
+After: “… multi-agent RL , haptics and human–computer interaction and integrative cancer research .”
+
+```html
+<!-- Saved for later, until 2026-11-27 the line also had ", revamping the education system," after multi-agent RL -->
+```
+
+### Near #now (was line 88)
+
+After: “… multi-agent RL , haptics and human–computer interaction and integrative cancer research .”
+
+```html
+<!-- Saved for later, the four lines until 2026-11-25:
+        <li>Thinking about <a href="thinking.html#long-horizon-multi-agent-rl">long-horizon multi-agent RL</a>.</li>
+        <li>Thinking about <a href="thinking.html#revamping-education">revamping the education system</a>.</li>
+        <li>Thinking about <a href="thinking.html#touch-as-an-interface">haptics and human–computer interaction</a>.</li>
+        <li>Thinking about <a href="thinking.html#integrative-cancer-research">integrative cancer research</a>.</li>
+        -->
+```
+
+### Near #now (was line 94)
+
+After: “… multi-agent RL , haptics and human–computer interaction and integrative cancer research .”
+
+```html
+<!-- Saved for later, with its Thinking question: <li>Thinking about <a href="thinking.html#starting-a-company">what company to start</a>.</li> -->
+```
+
+### Near #now (was line 95)
+
+After: “… multi-agent RL , haptics and human–computer interaction and integrative cancer research .”
+
+```html
+<!-- Saved for later, with its Thinking question: <li>Thinking about <a href="thinking.html#backing-strong-ideas">the new age accelerator</a>.</li> -->
+```
+
+### Near #now (was line 97)
+
+After: “…apers DeepSeek-R1 and Natural Emergent Misalignment from Reward Hacking in Production RL .”
+
+```html
+<!-- Saved for later, until 2026-12-14 the line began: Reading Children of Time, and the papers … -->
+```
+
+### Near #now (was line 98)
+
+After: “…apers DeepSeek-R1 and Natural Emergent Misalignment from Reward Hacking in Production RL .”
+
+```html
+<!-- Saved for later, until 2026-11-29 these were two lines: Reading Children of Time. / Reading the papers DeepSeek-R1 and Natural Emergent Misalignment from Reward Hacking in Production RL. -->
+```
+
+### Near #now (was line 99)
+
+After: “…apers DeepSeek-R1 and Natural Emergent Misalignment from Reward Hacking in Production RL .”
+
+```html
+<!-- Saved for later: <li>Skiing in <a href="photos.html#place-chamonix">Chamonix</a> in January.</li> -->
+```
+
+### Near #hobbies (was line 113)
+
+After: “…on RL . Events I’m attending Hans Zimmer Chase Center, San Francisco April 4, 2027 Hobbies”
+
+```html
+<!-- Saved for later: <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><circle class="fill" cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="7"/><path d="M5 12h14M12 5c1.9 2 2.9 4.4 2.9 7s-1 5-2.9 7c-1.9-2-2.9-4.4-2.9-7s1-5 2.9-7z"/><ellipse class="orbit" cx="12" cy="12" rx="10.6" ry="3.4" transform="rotate(-22 12 12)"/></svg><h3><span class="world-plain">Building worlds</span><button type="button" class="world-egg" data-script="world.js" aria-label="Building worlds (opens a generated world)" hidden>Building worlds</button></h3><p>Fictional worlds, with maps, histories and characters.</p></li> -->
+```
+
+### Near #hobbies (was line 114)
+
+After: “…on RL . Events I’m attending Hans Zimmer Chase Center, San Francisco April 4, 2027 Hobbies”
+
+```html
+<!-- Saved for later: <li class="tile"><h3>Astrophotography</h3><p>Exploring the cosmos.</p></li> -->
+```
+
+### Near #hobbies (was line 115)
+
+After: “…on RL . Events I’m attending Hans Zimmer Chase Center, San Francisco April 4, 2027 Hobbies”
+
+```html
+<!-- Saved for later: <li class="tile"><h3><a class="tile-link" href="index.html#alphago-lite">Apps for fun</a></h3><p>Side apps and games, like a Go engine that taught itself.</p></li> -->
+```
+
+### Near #hobbies (was line 116)
+
+After: “…, inspiring, and intricate. A Go engine that taught itself , and the apps on my homepage .”
+
+```html
+<!-- Saved for later, until 2026-12-15: <h3>Making things from scratch</h3> -->
+```
+
+### Near #hobbies (was line 117)
+
+After: “…, inspiring, and intricate. A Go engine that taught itself , and the apps on my homepage .”
+
+```html
+<!-- Saved for later, cut 2026-12-15 (no longer true): <li class="tile" id="teaching"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><rect class="fill" x="3" y="4" width="18" height="12" rx="2"/><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l2-4M16 20l-2-4"/><path class="write" d="M6.5 12.5l3-3 2.5 2 5.5-5"/><circle class="solid play" cx="17.5" cy="6.5" r="1.3"/></svg><h3>Teaching and mentoring</h3><p>The undergraduate researchers I get to mentor at Berkeley, cheering them on as they find their own questions.</p></li><!~~ Saved for later, until 2026-12-10: Mentoring undergraduate researchers at Berkeley, and happy to help anyone getting started in RL. ~~> -->
+```
+
+### Near #teaching (was line 118)
+
+After: “…, inspiring, and intricate. A Go engine that taught itself , and the apps on my homepage .”
+
+```html
+<!-- Saved for later, cut 2026-11-19 (~~ marks an old inner comment): <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M5 17l1-4L15.5 3.5l3 3L9 16z"/><path d="M5 17l1-4L15.5 3.5l3 3L9 16z"/><path d="M13.5 5.5l3 3"/><path class="write" d="M4 21h11"/></svg><h3>Storyteller</h3><!~~ once titled: Writing and storytelling ~~><p>Writing things down, and telling the stories out loud.</p></li> -->
+```
+
+### Near #teaching (was line 119)
+
+After: “…, inspiring, and intricate. A Go engine that taught itself , and the apps on my homepage .”
+
+```html
+<!-- Saved for later: <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M3 5h6a3 3 0 013 3v12a2 2 0 00-2-2H3z"/><path d="M3 5h6a3 3 0 013 3v12a2 2 0 00-2-2H3z"/><g class="page"><path class="fill" d="M21 5h-6a3 3 0 00-3 3v12a2 2 0 012-2h7z"/><path d="M21 5h-6a3 3 0 00-3 3v12a2 2 0 012-2h7z"/></g></svg><h3><a class="tile-link" href="#media">Reading, film and games</a></h3><p>Especially the ones with a strong story.</p></li> -->
+```
+
+### Near #teaching (was line 120)
+
+After: “…, inspiring, and intricate. A Go engine that taught itself , and the apps on my homepage .”
+
+```html
+<!-- Saved for later: <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="steam" d="M8 7.5c-1-1.2 1-2.2 0-3.5M11.5 7.5c-1-1.2 1-2.2 0-3.5"/><circle class="fill" cx="10" cy="15" r="5.5"/><circle cx="10" cy="15" r="5.5"/><path d="M15 12.5l6-4"/></svg><h3>Cooking and cuisines</h3><p>Cooking at home, and seeking out food wherever I am.</p></li> -->
+```
+
+### Near #teaching (was line 121)
+
+After: “…, inspiring, and intricate. A Go engine that taught itself , and the apps on my homepage .”
+
+```html
+<!-- Saved for later: <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="trail" d="M3 21c3-1.6 5.5-.4 8.5-1.6"/><g class="bounce"><path class="fill" d="M15 16.5s5-4.4 5-8.3a5 5 0 00-10 0c0 3.9 5 8.3 5 8.3z"/><path d="M15 16.5s5-4.4 5-8.3a5 5 0 00-10 0c0 3.9 5 8.3 5 8.3z"/><circle cx="15" cy="8.2" r="1.8"/></g></svg><h3><a class="tile-link" href="photos.html">Planning trips</a></h3><p>Ever since biking from Seattle to DC: researching the next place, then meeting the people there.</p></li> -->
+```
+
+### Near #teaching (was line 121)
+
+After: “…, inspiring, and intricate. A Go engine that taught itself , and the apps on my homepage .”
+
+```html
+<!-- Saved for later, at the end of Planning trips: <span class="next-trip">Next: Chamonix in January.</span> -->
+```
+
+### Near #teaching (was line 122)
+
+After: “…, inspiring, and intricate. A Go engine that taught itself , and the apps on my homepage .”
+
+```html
+<!-- Saved for later, cut 2026-11-29 until Travel has photos: <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M3.5 8.5a2 2 0 012-2h2.2l1.4-2h5.8l1.4 2h2.2a2 2 0 012 2v9a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/><path d="M3.5 8.5a2 2 0 012-2h2.2l1.4-2h5.8l1.4 2h2.2a2 2 0 012 2v9a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/><g class="bounce"><circle cx="12" cy="13" r="3.6"/></g><path d="M17.5 9.5h.01"/></svg><h3>Photography</h3><p>What I shoot with: a Sony a7R II and an iPhone 17 Pro Max.</p></li> -->
+```
+
+### Near #teaching (was line 124)
+
+After: “…amonix in January. Scuba diving Caves, wrecks and past 130 feet. Sipadan and Palau so far.”
+
+```html
+<!-- once: Seeing what’s underwater. -->
+```
+
+### Near #teaching (was line 124)
+
+After: “…amonix in January. Scuba diving Caves, wrecks and past 130 feet. Sipadan and Palau so far.”
+
+```html
+<!-- Saved for later, until 2026-12-10: Sipadan and Palau so far. -->
+```
+
+### Near #teaching (was line 127)
+
+After: “…ab so far. Mountaineering Kilimanjaro and the Salkantay trail so far. Cerro Torre someday.”
+
+```html
+<!-- Saved for later: <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M2.5 20 9 8.5l4 6.5 2.5-3.5L21.5 20z"/><path d="M2.5 20 9 8.5l4 6.5 2.5-3.5L21.5 20z"/><path d="M7 12l2-1.4 2 1.4"/><path d="M9 8.5V3.5"/><path class="bounce solid" d="M9 3.5h3.6L11.5 5l1.1 1.5H9z"/></svg><h3>Mountains</h3><p>Kilimanjaro, the Salkantay trail to Machu Picchu, and Half Dome.</p></li> -->
+```
+
+### Near #teaching (was line 128)
+
+After: “…ab so far. Mountaineering Kilimanjaro and the Salkantay trail so far. Cerro Torre someday.”
+
+```html
+<!-- Saved for later: <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M3 3.5h11l-1.4 4-1.4-3-1.6 4.5-1.5-4.5-1.5 3.2L5 4.6 4 6.2z"/><path d="M3 3.5h11"/><path d="M4 3.5 4 6.2M6.6 3.5 6.6 7.7M9.6 3.5 9.6 8.9M12.6 3.5 12.6 7.5"/><g class="swing"><path d="M5.5 20.5 16.5 8.5"/><path d="M13.6 7.8c2.2-1.4 4.8-1.5 7.2-.3l-2.4 1.6"/><path d="M16.5 8.5l1.3 1.6"/></g></svg><h3>Ice climbing</h3><p>Climbing frozen waterfalls.</p></li> -->
+```
+
+### Near #teaching (was line 131)
+
+After: “…co Ultra (a double marathon) twice in high school, the Death Ride and a sub-5-minute mile.”
+
+```html
+<!-- Saved for later, until 2026-12-13: …, the San Francisco Ultra, the Death Ride and a sub-5-minute mile. -->
+```
+
+### Near #teaching (was line 131)
+
+After: “…co Ultra (a double marathon) twice in high school, the Death Ride and a sub-5-minute mile.”
+
+```html
+<!-- once ended: …, the Death Ride and Seattle to DC by bike. -->
+```
+
+### Near #teaching (was line 135)
+
+After: “…t. Cooking and cuisines Cooking for the people I love, and seeking out food wherever I am.”
+
+```html
+<!-- Saved for later, until 2026-12-10: Cooking at home, and seeking out food wherever I am. -->
+```
+
+### Near #teaching (was line 136)
+
+After: “…t. Cooking and cuisines Cooking for the people I love, and seeking out food wherever I am.”
+
+```html
+<!-- once, after "the Death Ride": (five Sierra passes, about 15,000 feet of climbing in a day) -->
+```
+
+### Near #teaching (was line 137)
+
+After: “…t. Cooking and cuisines Cooking for the people I love, and seeking out food wherever I am.”
+
+```html
+<!-- Saved for later: <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="roll"><circle class="fill" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="8.5"/><path class="solid" d="M12 8.6l3.2 2.3-1.2 3.7h-4l-1.2-3.7z"/><path d="M12 8.6V3.5M15.2 10.9l4.6-1.6M14 14.6l2.8 4.1M10 14.6l-2.8 4.1M8.8 10.9 4.2 9.3"/></g></svg><h3>Soccer</h3><p>Playing in tournaments.[once: Playing in tournaments, and watching Messi.]</p></li> -->
+```
+
+### Near #teaching (was line 138)
+
+After: “…t. Cooking and cuisines Cooking for the people I love, and seeking out food wherever I am.”
+
+```html
+<!-- Saved for later: <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><path class="fill" d="M6.5 13.5a5.5 5.5 0 0011 0c0-2-1.1-3.7-2.7-4.6H9.2c-1.6.9-2.7 2.6-2.7 4.6z"/><path d="M6.5 13.5a5.5 5.5 0 0011 0c0-2-1.1-3.7-2.7-4.6H9.2c-1.6.9-2.7 2.6-2.7 4.6z"/><path d="M9.2 8.9 8.6 6.2a2.4 2.4 0 012.3-2.7h2.2a2.4 2.4 0 012.3 2.7l-.6 2.7"/></g><path d="M5 21h14"/></svg><h3>Functional fitness</h3><p>Training for strength that carries over to the mountains and the pitch.</p></li> -->
+```
+
+### Near #teaching (was line 139)
+
+After: “…t. Cooking and cuisines Cooking for the people I love, and seeking out food wherever I am.”
+
+```html
+<!-- Saved for later: <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><circle class="fill" cx="7" cy="18" r="2.5"/><circle cx="7" cy="18" r="2.5"/><circle class="fill" cx="17" cy="16" r="2.5"/><circle cx="17" cy="16" r="2.5"/><path d="M9.5 18V6l10-2v12"/></g></svg><h3>Live music</h3><p>Seeing Hans Zimmer at Chase Center in April.</p></li> -->
+```
+
+### Near #teaching (was line 140)
+
+After: “…t. Cooking and cuisines Cooking for the people I love, and seeking out food wherever I am.”
+
+```html
+<!-- Saved for later: <li class="tile" id="teaching"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><rect class="fill" x="3" y="4" width="18" height="12" rx="2"/><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l2-4M16 20l-2-4"/><path class="write" d="M6.5 12.5l3-3 2.5 2 5.5-5"/><circle class="solid play" cx="17.5" cy="6.5" r="1.3"/></svg><h3>Teaching and mentoring</h3><p>Mentoring undergraduate researchers at Berkeley, and happy to help anyone getting started in RL.</p></li> -->
+```
+
+### Near #teaching (was line 143)
+
+After: “…t. Cooking and cuisines Cooking for the people I love, and seeking out food wherever I am.”
+
+```html
+<!-- Saved for later:
+    <section class="learn" id="learn">
+      <h2 class="section-title">Want to learn</h2>
+      <ul class="now-list">
+        <li>Keyboard</li>
+        <li>Tabla</li>
+        <li>Hindustani classical</li>
+      </ul>
+    </section>
+    -->
+```
+
+### Near #books (was line 231)
+
+After: “…lchemist Paulo Coelho A young shepherd learns to follow what he calls his Personal Legend.”
+
+```html
+<!-- Saved for later, want-to-read books off the shelf (add back to books.json, then run tools/make-books.py):
+     The Inner Game of Tennis, W. Timothy Gallwey: For performing freely instead of supervising myself: in dance, piano, boxing and chess.
+     A Mind at Play, Jimmy Soni & Rob Goodman: Shannon did serious work and played seriously too, which is how I’d like to work.
+     The Rider, Tim Krabbé: A short novel set entirely inside one road race.
+     Stoner, John Williams: A quiet novel about a life lived on its own terms.
+     The Brothers Karamazov, Fyodor Dostoevsky, translated by Richard Pevear and Larissa Volokhonsky: Free will, faith, fathers and sons.
+     High Output Management, Andy Grove: How to run a team, for when I do.
+     Range, David Epstein: Why breadth and a fast learning rate can beat an early head start.
+    -->
+```
+
+### Near #books (was line 241)
+
+After: “…lchemist Paulo Coelho A young shepherd learns to follow what he calls his Personal Legend.”
+
+```html
+<!-- Saved for later, Curious about (it repeated the Thinking page); ~~ marks an old inner comment:
+    <h2 class="section-title">Curious about</h2>
+    <ul class="tiles pair">
+      <!~~ New curiosities go here as tiles, like the hobbies above:
+      <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true">…</svg><h3>The question</h3><p>One line on what draws you to it.</p></li> ~~>
+      <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="think"><path class="fill" d="M12 5.5a3.5 3.5 0 00-6.6 1.6A3.3 3.3 0 004 13a3.3 3.3 0 003 5 3 3 0 005-.6zM12 5.5a3.5 3.5 0 016.6 1.6A3.3 3.3 0 0120 13a3.3 3.3 0 01-3 5 3 3 0 01-5-.6z"/><path d="M12 5.5a3.5 3.5 0 00-6.6 1.6A3.3 3.3 0 004 13a3.3 3.3 0 003 5 3 3 0 005-.6V5.5zM12 5.5a3.5 3.5 0 016.6 1.6A3.3 3.3 0 0120 13a3.3 3.3 0 01-3 5 3 3 0 01-5-.6"/><path d="M8.5 10.5c1 .3 1.6 1 1.8 2M15.5 10.5c-1 .3-1.6 1-1.8 2"/></g></svg><h3><a class="tile-link" href="index.html#ucsf">How the brain learns</a></h3><p>A long-standing interest, from neuroimaging research at UCSF to the Sensorimotor AI journal club at Berkeley’s Redwood Center.</p></li>
+      <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="antenna" d="M12 3.5v3"/><circle class="solid antenna" cx="12" cy="3" r="1.1"/><rect class="fill" x="5" y="6.5" width="14" height="11" rx="3"/><rect x="5" y="6.5" width="14" height="11" rx="3"/><g class="eyes"><circle class="solid" cx="9.3" cy="11.5" r="1.3"/><circle class="solid" cx="14.7" cy="11.5" r="1.3"/></g><path d="M9.5 14.8h5M3 11v3M21 11v3"/><path d="M8.5 17.5v3M15.5 17.5v3"/></svg><h3><a class="tile-link" href="index.html#hybrid-robotics">Robots that learn from experience</a></h3><p>Agents trained in simulation that still hold up in the real world.</p></li>
+      <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="think"><circle class="fill" cx="12" cy="5" r="2.5"/><circle cx="12" cy="5" r="2.5"/><circle class="fill" cx="5" cy="18" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle class="fill" cx="19" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"/></g></svg><h3><a class="tile-link" href="thinking.html">Many agents, long horizons</a></h3><p>How groups of agents learn to work together over long horizons.</p></li>
+      <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="swing"><path class="fill" d="M14.5 3.5a4.5 4.5 0 00-4.2 6.1L3.5 16.4a2.1 2.1 0 003 3l6.8-6.8a4.5 4.5 0 006.1-4.2l-2.7 2.7-2.6-.5-.5-2.6z"/><path d="M14.5 3.5a4.5 4.5 0 00-4.2 6.1L3.5 16.4a2.1 2.1 0 003 3l6.8-6.8a4.5 4.5 0 006.1-4.2l-2.7 2.7-2.6-.5-.5-2.6z"/></g></svg><h3><a class="tile-link" href="thinking.html">Tools for everyone</a></h3><p>Tools that let anyone do anything they want, including people shut out by cost.</p></li>
+      <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M3 20.5h8v-2.5H3z"/><path d="M3 20.5h8v-2.5H3zM7 18v-4.5"/><circle class="solid" cx="7" cy="13.5" r="1.2"/><g class="reach"><path d="M7 13.5l6-6 4 3"/><circle class="solid" cx="13" cy="7.5" r="1.2"/><path d="M17 10.5l2.5-1.5M17 10.5l1.5 2.5"/></g></svg><h3><a class="tile-link" href="thinking.html">VLAs and physical AI</a></h3><p>Where vision-language-action models meet robot skill.</p></li>
+    </ul>
+    -->
+```
+
+### Near #paper-kalman (was line 265)
+
+After: “…ering and Prediction Problems Kalman, 1960 Blend a prediction with each noisy measurement.”
+
+```html
+<!-- Saved for later, cut 2026-12-19 (the math card says it): Blend a prediction with each noisy measurement, weighted by how much you trust each, and the estimate tightens step by step. -->
+```
+
+### Near #math-navier (was line 355)
+
+After: “…still open: no one knows if smooth flows always stay smooth. ∂u/∂t + (u·∇)u = −∇p/ρ + ν∇²u”
+
+```html
+<!-- Saved for later, the five 2D cards Math I love had before the 3D scene (drawn by math.js, kept in the repo):
+    <section class="math" id="math">
+      <h2 class="section-title">Math I love</h2>
+      [ Drawn live by math.js; click a canvas to replay it. A new one needs a scene in math.js and a card here. ]
+      <ul class="math-grid">
+        <li class="math-card"><canvas data-math="clt" role="img" aria-label="Animation: sums of five rolls of a lopsided die pile up into a bell curve, with the matching normal curve drawn over them"></canvas><h3>Central limit theorem</h3><p>Add up enough rolls of a lopsided die and the sums still pile into a bell.</p></li>
+        <li class="math-card"><canvas data-math="bayes" role="img" aria-label="Animation: a belief about a coin’s bias, drawn as a curve, starts flat and sharpens around the true bias of 0.7 with each flip"></canvas><h3>Bayesian updating</h3><p>Each flip of a coin reshapes the belief about its bias, from flat to a sharp peak.</p></li>
+        <li class="math-card"><canvas data-math="descent" role="img" aria-label="Animation: on a contour map of a narrow valley, plain gradient steps zigzag while steps with momentum glide to the bottom"></canvas><h3>Gradient descent</h3><p>Plain steps zigzag down a narrow valley; momentum glides to the bottom.</p></li>
+        <li class="math-card"><canvas data-math="lagrange" role="img" aria-label="Animation: circles grow around a point until one just touches a constraint circle, where the two gradients line up"></canvas><h3>Lagrange multipliers</h3><p>The best point on a constraint is where a level curve just touches it, and the gradients line up.</p></li>
+        <li class="math-card"><canvas data-math="walk" role="img" aria-label="Animation: many coin-flip walks fan out within a √t envelope, and where they end piles into a bell"></canvas><h3>Random walks</h3><p>Coin-flip walks spread out like √t, and where they end piles into a bell.</p></li>
+      </ul>
+    </section>
+    -->
+```
+
+### Near #media (was line 370)
+
+After: “…o one knows if smooth flows always stay smooth. ∂u/∂t + (u·∇)u = −∇p/ρ + ν∇²u Films I love”
+
+```html
+<!-- Saved for later, the heading 2026-12-05 to 2026-12-14, while shows shared it: Movies and shows -->
+```
+
+### Near #media (was line 375)
+
+After: “…film about cooking that’s really about craft. The Lord of the Rings A tale of two friends.”
+
+```html
+<!-- Saved for later, cut 2026-11-19: <p>A story about a fellowship.</p> (once: A story about a fellowship: lead from the front, leave no one behind.) -->
+```
+
+### Near #media (was line 377)
+
+After: “…ception A dream within a dream within a dream. Interstellar Transcending time &amp; space.”
+
+```html
+<!-- Saved for later, cut 2026-11-19: <p>Some things transcend time &amp; space.</p> -->
+```
+
+### Near #media (was line 379)
+
+After: “… dream within a dream. Interstellar Transcending time &amp; space. The Matrix Red or blue.”
+
+```html
+<!-- Saved for later, archived 2026-12-14: <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><ellipse class="fill" cx="12" cy="16" rx="7" ry="2.5"/><path d="M5 16v2.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V16"/><ellipse cx="12" cy="16" rx="7" ry="2.5"/><ellipse class="fill" cx="12" cy="8" rx="7" ry="2.5"/><path d="M5 8v2.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V8"/><ellipse cx="12" cy="8" rx="7" ry="2.5"/></g></svg><h3>The Altruists</h3><p>Make sure you know why you’re doing what you’re doing before doing it. Don’t run on autopilot.</p></li> -->
+```
+
+### Near #films-watched (was line 384)
+
+After: “…am. Interstellar Transcending time &amp; space. The Matrix Red or blue. Films I’ve watched”
+
+```html
+<!-- Saved for later, the section 2026-12-05 to 2026-12-20, until Dune: Part Three came out: Films I’m looking forward to (tiles soonest first, each with <p class="release"><time datetime="…">…</time></p>, which events.js turns into "Out now") -->
+```
+
+### Near #shows (was line 405)
+
+After: “…ree Shows I’ve loved Avatar: The Last Airbender The Buried Life Yes Theory Community Psych”
+
+```html
+<!-- Saved for later: delete "hidden" and add a tile to show Shows I’m watching now. -->
+```
+
+### Near #artists (was line 425)
+
+After: “…ouzia A voice that fills a room. Hans Zimmer The scores behind Interstellar and Inception.”
+
+```html
+<!-- Saved for later: delete "hidden" to show People I’m watching again, and put "and who I’m watching" back in the intro. -->
+```
+
+### Near #joys (was line 439)
+
+After: “…ette that started the Clásico winner, October 2026. Little joys It’s in the little things.”
+
+```html
+<!-- Saved for later, cut 2026-11-18: <p class="joys-intro">Life exists in the little things.</p> -->
+```
+
+### Near #joys (was line 447)
+
+After: “…e else. Sunrise from a summit. A long ride with no plan. Hot showers after a cold day out.”
+
+```html
+<!-- Saved for later, until 2026-11-29: <li class="inspo-empty">Coming soon.</li> -->
+```
+
+### Near #joys (was line 448)
+
+After: “…e else. Sunrise from a summit. A long ride with no plan. Hot showers after a cold day out.”
+
+```html
+<!-- Saved for later, hidden 2026-11-19 with the section:
+        <li class="inspo-card">
+          <figure class="photo">
+            <img src="images/joys/rainy-day.svg" alt="Drawing: rain falling past a window onto soft grey hills, droplets running down the glass, a steaming mug and two books on the sill" loading="lazy" width="1200" height="800">
+            <figcaption><strong>A rainy day</strong></figcaption>
+          </figure>
+        </li>
+        <li class="inspo-card">
+          <figure class="photo">
+            <img src="images/joys/taken-apart.svg" alt="Drawing: an old mantel clock opened up on a workbench, one gear still turning inside, its dial lifted off and its gears, screws and springs laid out in rows on a cutting mat, beside a screwdriver and a notebook sketch of the gear train" loading="lazy" width="1200" height="800">
+            <figcaption><strong>Figuring things out on my own</strong></figcaption>
+          </figure>
+        </li>
+        -->
+```
+
+### Near #joys (was line 462)
+
+After: “…e else. Sunrise from a summit. A long ride with no plan. Hot showers after a cold day out.”
+
+```html
+<!-- Saved for later:
+        <li class="inspo-card">
+          <figure class="photo">
+            <img src="images/joys/exploring.svg" alt="Drawing: a winding trail across green hills toward a small village under snowy peaks at golden hour, a signpost at the bend, and an open map with a dotted route beside a compass in the grass" loading="lazy" width="1200" height="800">
+            <figcaption><strong>Exploring new places</strong></figcaption>
+          </figure>
+        </li>
+        -->
+```
+
+### Near #joys (was line 486)
+
+After: “… Sunrise from a summit. A long ride with no plan. Hot showers after a cold day out. My art”
+
+```html
+<!-- Saved for later, the Ideas link: <h2 class="section-title">Ideas</h2> <p class="page-link"><a href="thinking.html">Things I’m thinking about →</a></p> -->
+```
+
+### Near #joys (was line 488)
+
+After: “… Sunrise from a summit. A long ride with no plan. Hot showers after a cold day out. My art”
+
+```html
+<!-- Saved for later, the Travel link: <h2 class="section-title">Travel</h2> <p class="page-link"><a href="photos.html">Where I’m going, and places I’d like to go →</a></p> -->
+```
+
+### Near #joys (was line 490)
+
+After: “… Sunrise from a summit. A long ride with no plan. Hot showers after a cold day out. My art”
+
+```html
+<!-- Saved for later, cut 2026-11-19: <p class="more"><a href="index.html">← Back to the profile</a></p> -->
+```
+
+### Near #joys (was line 496)
+
+After: “…ive by · Uses · Colophon · How this site is built · RSS Written and directed by Amal Mehta”
+
+```html
+<!-- Saved for later, two credits: Drawings / tools/draw-places.py and Tested / on every push -->
+```
+
+### Near #joys (was line 496)
+
+After: “…ive by · Uses · Colophon · How this site is built · RSS Written and directed by Amal Mehta”
+
+```html
+<!-- Saved for later, the sign-off before the credits: <p class="signoff">Thanks for stopping by.</p> -->
+```
+
+### Near #joys (was line 498)
+
+After: “…ive by · Uses · Colophon · How this site is built · RSS Written and directed by Amal Mehta”
+
+```html
+<!-- Saved for later, the footer notes: <p class="footer-note">No trackers, no cookies.</p> <p class="footer-note">Plain HTML and CSS, tested on every push. <a href="https://github.com/amalmehta/PortfolioWebsite">Source on GitHub</a>.</p> -->
+```

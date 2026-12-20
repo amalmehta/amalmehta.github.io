@@ -144,7 +144,6 @@
         <li><h4>Learning from pairs</h4><p>Instead of practicing live, it can learn from pairs sampled up front, with the same number of tries: a short win against a fail or a much longer try. On its own, that collapsed to 16.0%. Adding a pull toward copying the better try fixed it: 81.3%.</p></li>
         <li><h4>A wrong reward</h4><p>Last, I paid it for being near the goal on every step, ignoring walls. Staying in the game kept paying. Its score on that reward went from about 0.26 to 0.58, while its real success fell to 6.9%.</p></li>
       </ol>
-      <!-- Saved for later, 2026-12-19: "The math in it" also listed Policy gradient, now linked from the steps -->
       <p class="case-math">The math in it: <a href="interests.html#math-kl">KL divergence</a></p>
     </section>
 
@@ -205,9 +204,8 @@ for s in 0 1 2; do .venv/bin/python train.py --seed $s --threads 2 &gt; runs/tra
 
   <footer class="wrap footer">
     <p>Amal Mehta · <a href="https://reachouts.me/?u=amal">Get in touch</a> · <a class="email" href="https://reachouts.me/?u=amal" data-u="amal.mehta" data-d="gmail.com">amal.mehta [at] gmail.com</a> · <a rel="me" href="https://www.linkedin.com/in/amal-mehta-264413a9/">LinkedIn</a> · <a rel="me" href="https://github.com/amalmehta">GitHub</a> · <a href="thinking.html">Things I’m thinking about</a> · <a href="photos.html">Travel</a> · <a href="interests.html">Interests</a> · <a href="writings.html">Writings</a> · <a href="lab.html">The lab</a> · <a href="values.html">What I try to live by</a> · <a href="feed.xml">RSS</a></p>
-    <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl><!-- Saved for later, until 2026-12-15 two more credits: Drawings / tools/draw-places.py and Tested / on every push --><!-- Saved for later, the sign-off before the credits: <p class="signoff">Thanks for stopping by.</p> -->
+    <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl>
     <!-- Saved for later, once beside the sign-off: <span class="secrets">There are eight secrets here.</span> -->
-    <!-- Saved for later, the footer notes: <p class="footer-note">No trackers, no cookies.</p> <p class="footer-note">Plain HTML and CSS, tested on every push. <a href="https://github.com/amalmehta/PortfolioWebsite">Source on GitHub</a>.</p> -->
   </footer>
 </body>
 </html>

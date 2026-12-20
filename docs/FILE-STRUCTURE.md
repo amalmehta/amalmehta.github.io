@@ -41,6 +41,7 @@ tiles.js                      Plays the Live interests tile icons once on scroll
 pong.js                       Hidden Pong game behind the skier on the Hokkaido drawing (photos.html)
 fonts/                        Self-hosted Newsreader and Inter (WOFF2) and their OFL licences
 _archive/                     Archived blog (not published; see its README)
+_archive/saved-for-later/      Everything cut from each page, one file per page (moved there by tools/archive-comments.py)
 _drafts/                      Unpublished drafts (Pages skips _ folders); values.md holds draft values
 assets/media/                 Looping project clips (MP4) once recorded; empty for now
   README.md                   Which files to supply, and what each should show
@@ -64,6 +65,7 @@ tools/
   draw-research-art.py        Draws the research-entry SVGs in images/
   draw-places.py              Draws the Travel page's place drawings in images/places/
   check-links.py              Checks the site's external links (run weekly on GitHub)
+  archive-comments.py         Moves "Saved for later" comments out of the pages into _archive/saved-for-later/
   make-feed.py                Builds feed.xml (RSS for Things I'm thinking about) from thinking.html
   make-search.py              Builds search.json, the site search's index, from the public pages
   make-sitemap.py             Builds sitemap.xml from the public pages, with the date each last changed

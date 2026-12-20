@@ -125,6 +125,10 @@ The tests fail if a clip or poster is over 2 MB or a poster's size doesn't match
 
 PhysicsAI, Hybrid Robotics Lab, the Video & Image Processing Lab, the Abbasi-Asl Lab, the Berkeley Institute for Data Science and the Perlmutter Cosmology Group each show a drawing (`images/physicsai.svg`, `robot-soccer.svg`, `vip-lab.svg`, `brain-emd.svg`, `particles.svg`, `supernova.svg`), not a photo or clip. They're illustrations, not real results: the detection scores, settings, tumour outline, decomposition layers, sky and detector hits in them are made up. `tools/draw-research-art.py` draws all six; edit it and run `python3 tools/draw-research-art.py` to redraw them.
 
+## Cuts (saved for later)
+
+Nothing cut from a page is deleted. Wrap it in a `<!-- Saved for later, cut <date>: … -->` comment where it was, then run `python3 tools/archive-comments.py`: it moves every "Saved for later" (and "once", "Until …") comment out of the published pages into `_archive/saved-for-later/<page>.md`, with the nearest `id` and the text just before it, so visitors don't download it and View Source doesn't show it. To bring one back, paste it in at that spot and remove the comment marks. Comments inside built regions, notes for editors ("New films go here…") and the footer's secret count stay in place.
+
 ## Writing (archived)
 
 The blog is archived in `_archive/` and not published. Follow `_archive/README.md` to bring it back.

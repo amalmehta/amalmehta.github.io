@@ -680,6 +680,9 @@ class SubpagesTest(unittest.TestCase):
         for page, name in (("index.html", "maze"), ("interests.html", "world"), ("thinking.html", "swarm")):
             with self.subTest(name):
                 html = (ROOT / page).read_text(encoding="utf-8")
+                saved = ROOT / "_archive" / "saved-for-later" / f"{page}.md"  # Building worlds is saved for later there
+                if name == "world":
+                    html += saved.read_text(encoding="utf-8")
                 self.assertRegex(html, rf'<span class="{name}-plain">([^<]+)</span><button type="button" class="{name}-egg" data-script="{name}.js" aria-label="\1 \(opens [^"]+\)" hidden>\1</button>')
                 self.assertIn('<script src="eggs.js" defer></script>', html)
                 self.assertNotIn(f'<script src="{name}.js"', html)

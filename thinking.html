@@ -66,17 +66,6 @@
       <p class="page-updated">Newest question <time datetime="2026-11">November 2026</time> · <a href="feed.xml">Follow by RSS</a></p>
     </header>
 
-    <!-- Saved for later:
-    <section class="other-thoughts" aria-labelledby="other-thoughts">
-      <h2 class="section-title" id="other-thoughts">Other things I’m thinking about</h2>
-      <ul class="topics">
-        <li class="topic"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg><strong>Sustainability</strong></li>
-        <li class="topic"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-2.5 6a2.5 2.5 0 005 0zM19 7l-2.5 6a2.5 2.5 0 005 0z"/></svg><strong>Inequity</strong></li>
-        <li class="topic"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4c1.5 1.5 3.5 2 5.5 2s4-.5 5.5-2v-4M21.5 9.5V15"/></svg><strong>Education</strong></li>
-        <li class="topic"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.5-7.5-10A4.2 4.2 0 0112 7.5 4.2 4.2 0 0119.5 10c0 5.5-7.5 10-7.5 10z"/><path d="M7 12.5h3l1-2 2 4 1-2h3"/></svg><strong>Healthcare</strong></li>
-      </ul>
-    </section>
-    -->
 
 
     <ol class="thoughts">
@@ -98,7 +87,7 @@
         <p class="when" data-shown="2026-12-13">Added <time datetime="2026-11-19">November 19, 2026</time></p>
       </li>
       <li class="thought" id="theory-of-agi">
-        <h2>Should a general intelligence stay unsure of its goal?</h2><!-- Saved for later, the heading until 2026-11-25: Theory of AGI -->
+        <h2>Should a general intelligence stay unsure of its goal?</h2>
         <p>Most definitions of general intelligence take the goal as given. In practice goals arrive second-hand: a written reward, a typed instruction, a vague spec. My claim is that general intelligence is reliably reaching the intended goal across environments, and that the way there is a world model that <a class="quiet-link" href="interests.html#math-bayes">stays uncertain</a> about the goal itself. In three small tests, with predictions written down first, an agent that kept that uncertainty gamed a proxy reward less, recovered faster when the goal moved, and asked when an instruction was ambiguous. It only helped when its uncertainty was calibrated: when the stated reward was 90% right, the cautious agent lost to the literal one.</p>
         <p class="bet"><span>Where I’d bet right now</span> Reward hacking, goal drift and ambiguous instructions are one problem: an agent too sure of its goal.</p>
         <p class="thought-work">Work on this: <a href="project-rewarding.html">Rewarding What You Can’t Verify</a> · <a href="project-post-training.html">Post-Training Lab</a></p>
@@ -112,20 +101,6 @@
         <p class="thought-work">Work on this: <a href="index.html#vip-lab">Melanoma segmentation</a> · <a href="index.html#spie-2023">SPIE Medical Imaging 2023</a></p>
         <p class="when" hidden>Added <time datetime="2026-11-07">November 7, 2026</time></p>
       </li>
-      <!-- Saved for later, cut 2026-12-15:
-      <li class="thought" id="starting-a-company">
-        <h2>What company do I want to start?</h2>
-        <p>I want to start a company. I’m still working out which one.</p>
-        <p class="when" hidden>Added <time datetime="2026-10-31">October 31, 2026</time></p>
-      </li>
-      -->
-      <!-- Saved for later:
-      <li class="thought" id="backing-strong-ideas">
-        <h2>How do we back people with strong ideas?</h2>
-        <p>I want to start a fund for folks with strong ideas: the new age accelerator.</p>
-        <p class="when" hidden>Added <time datetime="2026-10-30">October 30, 2026</time></p>
-      </li>
-      -->
       <li class="thought" id="touch-as-an-interface">
         <h2>How do we make touch a first-class part of how people use computers?</h2>
         <p>Almost everything we do with computers runs through our eyes and a fingertip on glass. Touch is how people learn to handle objects, feel a grip start to slip, and correct themselves without looking, and most interfaces throw it away. The gap shows up wherever people act through a machine: someone steering or teaching a robot can’t feel what it’s touching, and someone using a brain–computer interface moves a cursor or a prosthetic hand with no sense of contact at all. I want to know what feedback people actually need to act through a machine as naturally as through their own hands, and how to give it to them.</p>
@@ -136,7 +111,7 @@
       </li>
       <li class="thought" id="long-horizon-multi-agent-rl">
         <h2>How do we train many agents to work together over long horizons?</h2>
-        <p>Most reinforcement learning still rewards one agent for what happens in the next few steps. The problems I care about look different: <span class="nowrap"><span class="swarm-plain">many agents</span><button type="button" class="swarm-egg" data-script="swarm.js" aria-label="many agents (opens a swarm reaching a shared goal)" hidden>many agents</button>,</span> some cooperating and some competing, working toward something that only pays off hours or weeks later. That’s where credit assignment breaks down (whose choice, made when, actually mattered?) and where reward hacking gets easiest, because the checks you can run are much narrower than the outcome you want. <!-- once: My work on <a href="index.html#unverifiable-rewards">rewarding long-horizon code agents</a> is one corner of this, and <a href="index.html#defensive-retraining">training agents to resist adversarial policies</a> is another. -->I want to know what it takes for a group of agents to stay honest, keep learning from each other, and still get the long job done.</p>
+        <p>Most reinforcement learning still rewards one agent for what happens in the next few steps. The problems I care about look different: <span class="nowrap"><span class="swarm-plain">many agents</span><button type="button" class="swarm-egg" data-script="swarm.js" aria-label="many agents (opens a swarm reaching a shared goal)" hidden>many agents</button>,</span> some cooperating and some competing, working toward something that only pays off hours or weeks later. That’s where credit assignment breaks down (whose choice, made when, actually mattered?) and where reward hacking gets easiest, because the checks you can run are much narrower than the outcome you want. I want to know what it takes for a group of agents to stay honest, keep learning from each other, and still get the long job done.</p>
         <p class="bet"><span>Where I’d bet right now</span> Intermediate checkpoints and well-chosen audits will matter more than better final rewards.</p>
         <p class="thought-work">Work on this: <a href="project-alphago.html">AlphaGo Lite</a> · <a href="project-rewarding.html">Rewarding What You Can’t Verify</a></p>
         <p class="thought-work">Reading on this: <a href="interests.html#paper-alphago-zero">Mastering Go without human knowledge</a> · <a href="interests.html#paper-reward-hacking">Defining reward hacking</a></p>
@@ -144,21 +119,11 @@
       </li>
       <li class="thought" id="tools-for-anyone">
         <h2>How do we build tools so anyone can do anything they want?</h2>
-        <p>The best tools shrink the distance between wanting to do something and being able to. AI and robots could close that distance for almost anything, from writing software to running an experiment to making a physical thing. The hard parts are keeping people in charge of what they’re making, having the tool understand what they mean rather than only what they said, and making it work the first time for someone who isn’t an expert.<!-- once: A few of my projects are small tries at this, like <a href="https://amalmehta.com/take-it-apart-site/">a 3D viewer that takes any object apart</a> and <a href="https://amalmehta.com/LLMUnderstander/">a course on how language models are trained</a>.</p> --></p>
-        <!-- Saved for later, cut while the repo is private: …and a webcam coach for sport technique. -->
-        <!-- Saved for later: <p class="bet"><span>Where I’d bet right now</span> The winners will understand what people mean, not add more buttons.</p> -->
+        <p>The best tools shrink the distance between wanting to do something and being able to. AI and robots could close that distance for almost anything, from writing software to running an experiment to making a physical thing. The hard parts are keeping people in charge of what they’re making, having the tool understand what they mean rather than only what they said, and making it work the first time for someone who isn’t an expert.</p>
         <p class="bet"><span>Where I’d bet right now</span> The biggest jump will come when AI tools can make physical things, not just software.</p>
         <p class="thought-work">Work on this: <a href="index.html#llm-understander">LLM Understander</a> · <a href="index.html#ai-advances">AI Advances</a> · <a href="project-path-finder.html">Path Finder</a></p>
         <p class="when" hidden>Added <time datetime="2026-10-11">October 11, 2026</time></p>
       </li>
-      <!-- Saved for later:
-      <li class="thought" id="tools-against-inequity">
-        <h2>How do we build tools that help people escape inequity?</h2>
-        <p>Some of the most useful technology lowers the cost of something that used to take money, connections or the right zip code: a tutor, a coach, a clinic, a second opinion. AI could widen that access or concentrate it further. I keep asking what it takes to build tools that reach the people who need them most: cheap enough to run, simple enough to trust.[once: …simple enough to trust, and designed with them rather than for them.] And how to tell whether a tool actually changed someone’s odds, not just looked helpful.</p>
-        <p class="bet"><span>Where I’d bet right now</span> Usability, accessibility and likeability, not model quality, will decide who these tools reach.</p>
-        <p class="when" hidden>Added <time datetime="2026-10-11">October 11, 2026</time></p>
-      </li>
-      -->
       <li class="thought" id="brains-and-robots">
         <h2>What can brains teach robots about learning to move?</h2>
         <p>Animals pick up new movements from a handful of tries, keep perceiving while they act, and correct themselves mid-motion. Most robot learning still leans on huge amounts of data and separate stages for seeing, planning and moving. Sensorimotor AI asks what changes if perception and action are learned together, as one loop. It’s the thread running through the Sensorimotor AI journal club at Berkeley’s Redwood Center and through my own work <a href="index.html#bci-projects">building brain–computer interfaces</a>, such as decoding hand movement from motor-cortex spikes. I want to know which of the brain’s tricks (prediction, fast feedback, learning from little) actually carry over to agents, and which are just biology.</p>
@@ -170,7 +135,6 @@
       <li class="thought" id="vla-and-physical-intelligence">
         <h2>Where do vision-language-action models meet physical intelligence?</h2>
         <p>VLAs bring internet-scale pretraining to robot control: one model that sees, reads an instruction and outputs actions. What I keep wondering is how much of the hard part that covers (contact, balance, recovering when the world doesn’t match the plan) and how much still needs reinforcement learning, simulation and real-world experience. <a href="index.html#hybrid-robotics">Training a robot dog in simulation</a> that then hit its target about 60% of the time on hardware made that gap concrete for me.</p>
-        <!-- Saved for later, cut as a repeat of the bet below: I’m curious where the two approaches meet: VLAs for breadth, RL for the last stretch of skill. -->
         <p class="bet"><span>Where I’d bet right now</span> VLAs for breadth, then RL in simulation and the real world for the last stretch of skill.</p>
         <p class="thought-work">Work on this: <a href="project-drone.html">Drone Autonomy</a> · <a href="project-robot-soccer.html">Robot Soccer</a></p>
         <p class="thought-work">Reading on this: <a href="interests.html#paper-pi0">π0</a> · <a href="interests.html#paper-walk-in-minutes">Learning to walk in minutes</a> · <a href="interests.html#paper-agile-soccer">Agile soccer skills</a></p>
@@ -178,27 +142,14 @@
       </li>
     </ol>
 
-    <!-- Saved for later, cut 2026-12-15:
-    <section class="other-thoughts" aria-labelledby="explore-further">
-      <h2 class="section-title" id="explore-further">Things I want to explore further</h2>
-      <ul class="topics">
-        <li class="topic"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></svg><strong><a href="index.html#earlier-research">Physics</a></strong></li>
-        <li class="topic"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5M10.5 3.5v6L5 18.5A1.5 1.5 0 006.3 21h11.4a1.5 1.5 0 001.3-2.5L13.5 9.5v-6"/><path d="M7.8 15h8.4"/></svg><strong>Chemistry</strong></li>
-        <li class="topic"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 7V4.5h-11L12.5 12l-6 7.5h11V17"/></svg><strong><a href="interests.html#math">Math</a></strong></li>
-        <li class="topic"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3c0 6 8 6 8 9s-8 3-8 9M16 3c0 6-8 6-8 9s8 3 8 9"/><path d="M9.2 6h5.6M9.2 18h5.6"/></svg><strong><a href="#integrative-cancer-research">Biology</a></strong></li>
-      </ul>
-    </section>
-    -->
 
-    <!-- Saved for later, cut 2026-11-19: <p class="more"><a href="index.html">← Back to the profile</a></p> -->
   </main>
 
   <footer class="wrap footer">
     <p>Amal Mehta · <a href="https://reachouts.me/?u=amal">Get in touch</a> · <a class="email" href="https://reachouts.me/?u=amal" data-u="amal.mehta" data-d="gmail.com">amal.mehta [at] gmail.com</a> · <a rel="me" href="https://www.linkedin.com/in/amal-mehta-264413a9/">LinkedIn</a> · <a rel="me" href="https://github.com/amalmehta">GitHub</a></p>
     <p class="footer-pages"><a href="photos.html">Travel</a> · <a href="interests.html">Interests</a> · <a href="writings.html">Writings</a> · <a href="lab.html">The lab</a> · <a href="values.html">What I try to live by</a> · <a href="uses.html">Uses</a> · <a href="colophon.html">Colophon</a> · <a href="https://github.com/amalmehta/amalmehta.github.io/blob/main/docs/HOW-IT-WAS-BUILT.md">How this site is built</a> · <a href="feed.xml">RSS</a></p>
-    <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl><!-- Saved for later, two credits: Drawings / tools/draw-places.py and Tested / on every push --><!-- Saved for later, the sign-off before the credits: <p class="signoff">Thanks for stopping by.</p> -->
+    <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl>
     <!-- Saved for later, once beside the sign-off: <span class="secrets">There are eight secrets here.</span> -->
-    <!-- Saved for later, the footer notes: <p class="footer-note">No trackers, no cookies.</p> <p class="footer-note">Plain HTML and CSS, tested on every push. <a href="https://github.com/amalmehta/PortfolioWebsite">Source on GitHub</a>.</p> -->
   </footer>
 </body>
 </html>
