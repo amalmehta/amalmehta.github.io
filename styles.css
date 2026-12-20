@@ -2787,6 +2787,23 @@ html.redline .rl-badge { display: flex; }
 .path-steps li { padding: 0.45rem 0; }
 .path-steps li::marker { color: var(--faint); font-variant-numeric: tabular-nums; }
 .path-steps .paper-work { display: inline; }
+/* path.js: the line runs down each list and the steps light up in turn; a tick marks a paper read */
+.path-steps { position: relative; }
+.path-steps.animated::before { content: ""; position: absolute; left: -0.3rem; top: 0.7rem; bottom: 0.7rem; width: 1.5px; border-radius: 2px; background: var(--warm); opacity: 0.6; transform: scaleY(0); transform-origin: top; }
+.path-steps.animated.play::before { transform: scaleY(1); transition: transform calc(var(--n) * 0.28s + 0.3s) cubic-bezier(0.4, 0, 0.3, 1); }
+.path-steps.animated > li { opacity: 0.3; }
+.path-steps.animated.play > li { opacity: 1; transition: opacity 0.5s ease calc(var(--i) * 0.28s + 0.15s); }
+.path-count { margin: -0.2rem 0 0; font-size: 0.82rem; color: var(--faint); }
+.path-tick { display: inline-grid; place-items: center; width: 1.1rem; height: 1.25rem; margin: 0 -0.05rem 0 0; padding: 0; border: 0; background: none; color: var(--faint); cursor: pointer; vertical-align: -0.2rem; }
+.path-tick svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.path-tick path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.path-tick:hover, .path-tick:focus-visible { color: var(--muted); }
+.path-tick[aria-pressed="true"] { color: var(--accent); }
+.path-tick[aria-pressed="true"] circle { fill: color-mix(in srgb, var(--accent) 12%, transparent); }
+.path-tick[aria-pressed="true"] path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.35s ease; }
+@media (prefers-reduced-motion: reduce) { .path-tick path { transition: none !important; } }
+/* labnew.js: The lab has an update since your last visit */
+.lab-dot { display: inline-block; width: 6px; height: 6px; margin-left: 0.3em; border-radius: 50%; background: var(--warm); vertical-align: 0.45em; box-shadow: 0 0 0 3px color-mix(in srgb, var(--warm) 20%, transparent); }
 /* Uses: What each project cost */
 .cost-scroll { overflow-x: auto; margin: 0 0 0.6rem; }
 .cost-table { width: 100%; min-width: 34rem; border-collapse: collapse; font: 0.9rem/1.45 var(--sans); }

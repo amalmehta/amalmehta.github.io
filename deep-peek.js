@@ -16,7 +16,7 @@
   if (!matchMedia("(hover: hover)").matches) return;
   const profile = !!document.getElementById("featured"), caseStudy = !!document.querySelector("main .case-hook");
   const links = [...document.querySelectorAll('main a[href^="project-"]')].filter(a => !caseStudy && /^project-[a-z-]+\.html(#[\w-]*)?$/.test(a.getAttribute("href")) && (!profile || /Deep dive/.test(a.textContent)))
-    .concat([...document.querySelectorAll('main a[href^="interests.html#paper-"], main a[href^="thinking.html#"]')])
+    .concat([...document.querySelectorAll('main a[href^="interests.html#paper-"], main a[href^="thinking.html#"], main .path-steps a[href^="#paper-"]')])
     .concat([...document.querySelectorAll("main a.latest-writing")])
     .concat([...document.querySelectorAll('main a[href$=".pdf"]')]);
   const PDFS = new Set(["amal-mehta-resume", "robot-soccer-thesis", "drone-meta-learning-quadrotor", "aa273-pose-graph-optimization", "cs285-defensive-iterative-retraining", "cs330-few-shot-imitation-learning"]);
@@ -46,7 +46,8 @@
     if (!el) return null;
     if (el.matches(".inspo-item")) {
       const strong = el.querySelector("strong");
-      const by = strong?.nextSibling?.nodeType === 3 ? strong.nextSibling.textContent.trim() : "";
+      const next = strong?.nextSibling;  // the authors and year, with the citation count once cited.js has added it
+      const by = next?.nodeType === 3 ? next.textContent.trim() : next?.matches?.(".paper-by") ? next.textContent.trim() : "";
       return { title: strong?.textContent.trim() || "", when: by, hook: el.querySelector(".paper-gist")?.textContent.trim() || "", img: null };
     }
     if (el.matches(".thought")) {
@@ -100,7 +101,9 @@
   const show = async a => {
     current = a;
     const href = a.getAttribute("href");
-    const parts = /\.pdf$/.test(href) ? pdfParts(a) : await read(/^(interests|thinking)\.html#/.test(href) ? href : href.split("#")[0]);
+    const parts = /\.pdf$/.test(href) ? pdfParts(a)
+      : href.startsWith("#") ? spot(document, decodeURIComponent(href.slice(1)))  // a paper further down this page (A path into RL and BCI)
+      : await read(/^(interests|thinking)\.html#/.test(href) ? href : href.split("#")[0]);
     if (current !== a || !parts) return;
     card.replaceChildren();
     card.classList.toggle("is-pdf", !!parts.pdf);
