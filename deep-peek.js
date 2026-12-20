@@ -7,7 +7,7 @@
 // (images/pdf-peeks, made by tools/make-pdf-peeks.sh) under what it is.
 // A deep dive you've read to the end (noted by case.js in this browser) gets a small hand-drawn tick after its
 // link, drawn in once as the link comes into view.
-// Interests and Things I'm thinking about load this too: there, every link to a deep dive ("Robot Soccer →",
+// Interests, Things I'm thinking about and Uses (its cost table) load this too: there, every link to a deep dive ("Robot Soccer →",
 // "the project") shows the same card, since none of them says "Deep dive".
 // A link to a paper on Interests (Thinking's "Reading on this") shows that paper: its title, authors and year,
 // and its gist. A link to a question on Thinking (from Interests, and each deep dive's "The question behind it",

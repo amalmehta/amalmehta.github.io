@@ -2803,6 +2803,7 @@ html.redline .rl-badge { display: flex; }
 .path-tick[aria-pressed="true"] path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.35s ease; }
 @media (prefers-reduced-motion: reduce) { .path-tick path { transition: none !important; } }
 /* labnew.js: The lab has an update since your last visit */
+.read-time { color: var(--faint); }
 .lab-dot { display: inline-block; width: 6px; height: 6px; margin-left: 0.3em; border-radius: 50%; background: var(--warm); vertical-align: 0.45em; box-shadow: 0 0 0 3px color-mix(in srgb, var(--warm) 20%, transparent); }
 /* Uses: What each project cost */
 .cost-scroll { overflow-x: auto; margin: 0 0 0.6rem; }

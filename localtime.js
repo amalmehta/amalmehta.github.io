@@ -1,6 +1,7 @@
 // Every page's footer: under the contact line, what time it is for me ("3:12 pm for me in the Bay Area"), with a
-// small ink sun by day (6 am to 6 pm Pacific) or a moon by night. It changes quietly as each minute turns, and
-// the sun gives way to the moon at 6 pm, without any motion.
+// small ink sun by day or a moon by night. It changes quietly as each minute turns, and the sun gives way to the
+// moon at the Bay Area's real sunset (and back at sunrise), without any motion; in the last hour before sunset the
+// line says so ("sunset in 20 min"). Until the sunrise and sunset arrive, or if they don't, day is 6 am to 6 pm.
 // After the time, the weather there now ("58° and foggy"), from Open-Meteo's free forecast API (no key, no cookies;
 // nothing about the visitor is sent). Kept for this tab's session (sessionStorage "bay-weather") for half an hour.
 // If it doesn't answer, the line is just the time. When it's cloudy, foggy or wet there, a small cloud drifts in
@@ -13,7 +14,8 @@
   const NS = "http://www.w3.org/2000/svg";
   const p = document.createElement("p");
   p.className = "footer-time";
-  let shownDay = null, weather = "", cloudy = false;
+  let shownDay = null, weather = "", cloudy = false, sun = null;  // sun: today's { rise, set }, local "2026-12-20T07:21"
+  const minutes = s => { const [d, t] = s.split("T"), [y, mo, da] = d.split("-").map(Number), [h, mi] = t.split(":").map(Number); return Date.UTC(y, mo - 1, da, h, mi) / 60000; };
   const render = () => {
     const now = new Date();
     let time, hour;
@@ -21,8 +23,18 @@
       time = new Intl.DateTimeFormat("en-US", { timeZone: zone, hour: "numeric", minute: "2-digit" }).format(now);
       hour = +new Intl.DateTimeFormat("en-US", { timeZone: zone, hour: "numeric", hourCycle: "h23" }).format(now);
     } catch { return false; }
-    const day = hour >= 6 && hour < 18;
-    const label = `${time.replace(/\s?([AP]M)$/, (_, m) => " " + m.toLowerCase())} for me in the Bay Area${weather}`;
+    let day = hour >= 6 && hour < 18, soon = "";
+    if (sun) {
+      const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(now).map(x => [x.type, x.value]));
+      const here = minutes(`${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`);
+      const rise = minutes(sun.rise), set = minutes(sun.set);
+      if (set - rise > 0 && Math.abs(here - rise) < 24 * 60) {
+        day = here >= rise && here < set;
+        const left = set - here;
+        if (day && left <= 60) soon = `, sunset in ${left} min`;
+      }
+    }
+    const label = `${time.replace(/\s?([AP]M)$/, (_, m) => " " + m.toLowerCase())} for me in the Bay Area${weather}${soon}`;
     if (day !== shownDay) {
       shownDay = day;
       const svg = document.createElementNS(NS, "svg");
@@ -54,6 +66,7 @@
   const WORDS = [[0, "clear"], [1, "mostly clear"], [2, "partly cloudy"], [3, "cloudy"], [48, "foggy"], [57, "drizzly"],
     [67, "rainy"], [77, "snowy"], [82, "showery"], [86, "snowy"], [99, "stormy"]];  // WMO weather codes, up to each
   const show = w => {
+    if (w.rise && w.set) sun = { rise: w.rise, set: w.set };
     const word = WORDS.find(([top]) => w.code <= top)?.[1];
     if (!(typeof w.temp === "number") || !word || w.code < 0) return;
     weather = `, ${Math.round(w.temp)}°F and ${word}`;
@@ -63,12 +76,12 @@
   };
   try {
     const kept = JSON.parse(sessionStorage.getItem("bay-weather") || "null");
-    if (kept && Date.now() - kept.t < 30 * 60000) return show(kept);
+    if (kept && kept.set && Date.now() - kept.t < 30 * 60000) return show(kept);
   } catch (e) { /* private mode: ask */ }
-  fetch("https://api.open-meteo.com/v1/forecast?latitude=37.77&longitude=-122.42&current=temperature_2m,weather_code&temperature_unit=fahrenheit")
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=37.77&longitude=-122.42&current=temperature_2m,weather_code&daily=sunrise,sunset&timezone=America%2FLos_Angeles&forecast_days=1&temperature_unit=fahrenheit")
     .then(r => r.ok ? r.json() : null)
     .then(d => {
-      const w = { t: Date.now(), temp: d?.current?.temperature_2m, code: d?.current?.weather_code };
+      const w = { t: Date.now(), temp: d?.current?.temperature_2m, code: d?.current?.weather_code, rise: d?.daily?.sunrise?.[0], set: d?.daily?.sunset?.[0] };
       if (typeof w.temp !== "number" || typeof w.code !== "number") return;
       try { sessionStorage.setItem("bay-weather", JSON.stringify(w)); } catch (e) { /* none */ }
       show(w);

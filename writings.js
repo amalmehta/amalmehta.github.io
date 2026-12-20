@@ -5,6 +5,8 @@
 //     title, which draws itself once.
 //  3. A piece posted since your last visit (this browser remembers the day, localStorage "writings-seen") says
 //     "new since your last visit" in warm ink after its date. The first visit marks nothing.
+//  4. Each piece says how long it takes to read ("4 min read"), counted from the piece's own page at 230 words a
+//     minute, so it stays right when a piece changes.
 // Without JavaScript the list reads as written.
 (() => {
   const entries = [...document.querySelectorAll(".writings > .writing[id]")];
@@ -46,6 +48,22 @@
     n.className = "new-since";
     n.textContent = "new since your last visit";
     line.append(n);
+  }
+
+  // 4. Reading time
+  for (const piece of entries) {
+    const href = piece.querySelector("h2 a")?.getAttribute("href"), line = piece.querySelector("p.when.posted");
+    if (!href || !line || !/^writing-[\w-]+\.html$/.test(href)) continue;
+    fetch(href).then(r => r.ok ? r.text() : "").then(html => {
+      if (!html) return;
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const words = [...doc.querySelectorAll("article.piece > p:not(.when):not(.reply), article.piece > ul > li, article.piece > ol > li")].map(p => p.textContent.trim().split(/\s+/).filter(Boolean).length).reduce((s, n) => s + n, 0);
+      if (!words) return;
+      const span = document.createElement("span");
+      span.className = "read-time";
+      span.textContent = ` · ${Math.max(1, Math.round(words / 230))} min read`;
+      line.querySelector(".new-since") ? line.querySelector(".new-since").before(span) : line.append(span);
+    }).catch(() => {});
   }
 
   // 1. Previews
