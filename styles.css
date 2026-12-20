@@ -2868,3 +2868,21 @@ html.redline .rl-badge { display: flex; }
 .welcome-back { position: fixed; left: 50%; z-index: 60; translate: -50% -6px; padding: 0.35rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); box-shadow: 0 8px 24px -14px rgb(0 0 0 / 0.35); font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--text); opacity: 0; pointer-events: none; transition: opacity 0.8s ease, translate 0.8s ease; }
 .welcome-back.in { opacity: 1; translate: -50% 0; }
 @media (prefers-reduced-motion: reduce) { .welcome-back { transition: none; translate: -50% 0; } }
+.footer .take-care .ink { display: inline-block; }
+.footer .take-care.ink-ready .ink { clip-path: inset(0 100% 0 0); }
+.footer .take-care.inked .ink { animation: brush 1.2s cubic-bezier(0.55, 0.1, 0.35, 1) forwards; }
+
+/* The lab: an ink beaker beside "Now running" that bubbles once in view and again on hover (beaker.js) */
+.beaker { display: inline-block; width: 0.85em; height: 1em; margin-left: 0.45em; vertical-align: -0.08em; overflow: visible; }
+.beaker .glass { fill: none; stroke: var(--text); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.8; }
+.beaker .liquid { fill: var(--accent); opacity: 0.3; }
+.beaker circle { fill: none; stroke: var(--accent); stroke-width: 0.8; opacity: 0; }
+.beaker.bubbling circle { animation: beaker-bubble 1.5s ease-out both; animation-delay: var(--d, 0s); }
+@keyframes beaker-bubble { 0% { opacity: 0; translate: 0 0; } 15% { opacity: 0.9; } 70% { opacity: 0.7; } 100% { opacity: 0; translate: 0 -15px; } }
+
+/* Colophon, Thanks to: each name opens a small card saying what it's doing for the site right now (colophon.js) */
+.footer .credits .thank { position: relative; text-decoration: underline dotted color-mix(in srgb, var(--muted) 60%, transparent); text-underline-offset: 0.2em; cursor: default; }
+.footer .credits .thank:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.thank-card { position: absolute; left: 0; top: calc(100% + 0.4rem); z-index: 5; width: max-content; max-width: min(17rem, 70vw); padding: 0.4rem 0.65rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); box-shadow: 0 10px 24px -16px rgb(0 0 0 / 0.4); font-family: var(--sans, inherit); font-style: normal; font-size: 0.8rem; line-height: 1.4; color: var(--text); opacity: 0; translate: 0 -4px; pointer-events: none; transition: opacity 0.25s ease, translate 0.25s ease; }
+.thank.open .thank-card { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .thank-card { transition: none; translate: 0 0; } }

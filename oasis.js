@@ -1,9 +1,11 @@
-// Every page with the menu, two gentle touches. Loaded by nav.js.
+// Every page with the menu, three gentle touches. Loaded by nav.js.
 //  1. Welcome back: coming back after a while (more than half an hour since your last page here), a small
 //     "Welcome back." fades in under the header once, rests a few seconds, and fades away. This browser keeps
 //     only when you last opened a page (localStorage "last-visit"); nothing is sent anywhere.
 //  2. Late at night: between midnight and 5 am by your own clock, the footer adds "It's late. Be gentle with
 //     yourself." under "Take care."
+//  3. "Take care." writes itself in, left to right like a pen, the first time you reach the footer. With reduced
+//     motion, or without JavaScript, it's simply there.
 (() => {
   // 2. Late at night
   const hour = new Date().getHours();
@@ -13,6 +15,21 @@
     p.className = "late-note";
     p.textContent = "It’s late. Be gentle with yourself.";
     care.after(p);
+  }
+
+  // 3. Take care writes itself in (the words go in an inner span, so the line itself stays visible to watch for)
+  if (care && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const ink = document.createElement("span");
+    ink.className = "ink";
+    ink.textContent = care.textContent;
+    care.replaceChildren(ink);
+    care.classList.add("ink-ready");
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      care.classList.add("inked");
+    }, { threshold: 1, rootMargin: "0px 0px -6% 0px" });
+    io.observe(care);
   }
 
   // 1. Welcome back

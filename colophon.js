@@ -4,6 +4,9 @@
 //     paper. Both follow the light and dark switch, and the evening paper.
 //  3. Tested: when the site last went live and whether that push's tests passed, from GitHub's public Actions API
 //     ("Last deployed 12 minutes ago, after its tests passed."). If GitHub doesn't answer, nothing is added.
+//  4. Thanks to: point at (or tab to) a name in the credits and a small card under it says what it's doing for the
+//     site right now: Open-Meteo, today's Bay Area weather (read from the footer clock); GitHub Pages, the last
+//     deploy (from 3); OpenAlex and GoatCounter, what they count. Without JavaScript the names are plain text.
 // Without JavaScript the specimens rest at their own weights and the swatches show their colours by name.
 (() => {
   const slider = document.querySelector("#spec-w");
@@ -62,4 +65,45 @@
       requestAnimationFrame(() => span.classList.add("shown"));
     })
     .catch(() => {});
+})();
+
+// 4. Thanks to: what each one is doing right now
+(() => {
+  const dd = [...document.querySelectorAll(".footer .credits div")].find(d => d.querySelector("dt")?.textContent.trim() === "Thanks to")?.querySelector("dd");
+  if (!dd) return;
+  const says = {
+    "Open-Meteo": () => {
+      const w = document.querySelector(".footer-time")?.textContent.match(/(\d+°F and [a-z ]+?)(?=[.,]|\s*$|\s+sunset)/);
+      return w ? `Right now: ${w[1]} in the Bay Area, for the footer clock.` : "Brings the Bay Area weather to the footer clock.";
+    },
+    "OpenAlex": () => "Counts how often the papers on this site are cited, fresh each visit.",
+    "GoatCounter": () => "Counts visits, with no cookies and nothing personal.",
+    "GitHub Pages": () => {
+      const d = document.querySelector(".col-deploy")?.textContent;
+      return d ? d.replace(/^Last deployed/, "Put this site live") : "Serves every page of this site.";
+    },
+  };
+  const names = Object.keys(says);
+  const text = dd.textContent;
+  const parts = text.split(new RegExp(`(${names.join("|")})`));
+  if (parts.length < 2) return;
+  dd.replaceChildren(...parts.map(part => {
+    if (!says[part]) return document.createTextNode(part);
+    const n = document.createElement("span");
+    n.className = "thank";
+    n.tabIndex = 0;
+    n.textContent = part;
+    const card = document.createElement("span");
+    card.className = "thank-card";
+    card.setAttribute("role", "tooltip");
+    n.appendChild(card);
+    const show = () => { card.textContent = says[part](); n.classList.add("open"); };
+    const hide = () => n.classList.remove("open");
+    n.addEventListener("pointerenter", show);
+    n.addEventListener("pointerleave", hide);
+    n.addEventListener("focus", show);
+    n.addEventListener("blur", hide);
+    n.addEventListener("click", () => n.classList.contains("open") ? hide() : show());  // touch screens
+    return n;
+  }));
 })();
