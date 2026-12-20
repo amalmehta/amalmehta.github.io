@@ -1,5 +1,5 @@
 // Interests, Hobbies: ten tiles do a little of what they're about when you point at them (or tap them):
-// Scuba diving lets a few bubbles rise, Skiing lets snow drift down, Photography goes off like a shutter,
+// Scuba diving lets a few bubbles rise, Skiing lets snow drift down, Photojournalism goes off like a shutter,
 // Mountain biking kicks up dust behind a passing wheel, Ice climbing sheds a few ice chips, and Whitewater
 // throws spray that arcs up and falls back. Endurance traces a heartbeat beside its icon, Sports rolls a soccer ball
 // across, F1 leaves speed streaks past its flag, and steam rises off the Cooking and cuisines pot. Each plays once per point or tap.
@@ -27,7 +27,7 @@
     "skiing": tile => {
       for (let k = 0; k < 16; k++) bit(tile, "flake", { left: `${rand(2, 98).toFixed(1)}%`, "--s": `${rand(2.5, 5).toFixed(1)}px`, "--dx": `${rand(-24, 24).toFixed(0)}px`, "--t": `${rand(1.6, 2.8).toFixed(2)}s`, "--d": `${rand(0, 0.9).toFixed(2)}s` });
     },
-    "photography": tile => bit(tile, "flash", {}),
+    "photojournalism": tile => bit(tile, "flash", {}),
     "mountain biking": tile => {
       for (let k = 0; k < 8; k++) bit(tile, "dust", { left: `${(10 + k * 9 + rand(-3, 3)).toFixed(1)}%`, "--s": `${rand(8, 16).toFixed(1)}px`, "--dx": `${rand(-30, -12).toFixed(0)}px`, "--dy": `${rand(-22, -8).toFixed(0)}px`, "--t": `${rand(0.9, 1.4).toFixed(2)}s`, "--d": `${(k * 0.07).toFixed(2)}s` });
     },
