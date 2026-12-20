@@ -1,7 +1,7 @@
 // Interests, Hobbies: ten tiles do a little of what they're about when you point at them (or tap them):
 // Scuba diving lets a few bubbles rise, Skiing lets snow drift down, Photography goes off like a shutter,
 // Mountain biking kicks up dust behind a passing wheel, Ice climbing sheds a few ice chips, and Whitewater
-// throws spray that arcs up and falls back. Endurance traces a heartbeat beside its icon, Soccer rolls a ball
+// throws spray that arcs up and falls back. Endurance traces a heartbeat beside its icon, Sports rolls a soccer ball
 // across, F1 leaves speed streaks past its flag, and steam rises off the Cooking and cuisines pot. Each plays once per point or tap.
 // Added only with JavaScript; reduced motion leaves the tiles still.
 (() => {
@@ -52,7 +52,7 @@
     s.addEventListener("animationend", e => { if (e.target === s) s.remove(); });  // not when the line finishes drawing
     tile.appendChild(s);
   };
-  effects["soccer"] = tile => bit(tile, "ball", {});
+  effects["sports"] = tile => bit(tile, "ball", {});  // a soccer ball rolls
   effects["f1"] = tile => {
     for (let k = 0; k < 6; k++) bit(tile, "streak", { top: `${(14 + k * 7 + rand(-2, 2)).toFixed(0)}px`, "--w": `${rand(40, 90).toFixed(0)}px`, "--t": `${rand(0.45, 0.7).toFixed(2)}s`, "--d": `${(k * 0.05 + rand(0, 0.08)).toFixed(2)}s` });
   };

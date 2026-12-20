@@ -494,3 +494,13 @@ After: “…ive by · Uses · Colophon · How this site is built · RSS Written
 ```html
 <!-- Saved for later, the footer notes: <p class="footer-note">No trackers, no cookies.</p> <p class="footer-note">Plain HTML and CSS, tested on every push. <a href="https://github.com/amalmehta/PortfolioWebsite">Source on GitHub</a>.</p> -->
 ```
+
+## Moved 2026-12-20
+
+### Near #hobbies (was line 111)
+
+After: “… baths. Sports Semi-pro soccer tournaments and Saturday pickup, plus tennis and badminton.”
+
+```html
+<!-- Saved for later, until 2026-12-20: <h3>Soccer</h3><p>Semi-pro tournaments, and Saturday pickup.</p> -->
+```
