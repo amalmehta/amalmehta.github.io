@@ -1,8 +1,9 @@
 // Every page's footer: "Somewhere new →" at the end of the page links opens a deep dive or Writings piece picked
 // at random, from those this browser hasn't read to the end yet (the read marks deep-peek.js and writings.js
 // already show: localStorage "read-case:<page>" and "read-writing:<id>"); once everything's been read, any of
-// them. The list comes from the site's search index (search.json), fetched on the first click. Loaded by nav.js.
-// Without JavaScript the footer reads as before.
+// them. The list comes from the site's search index (search.json). Pointing at the link (or tabbing to it) picks
+// where it'll go and shows that page's title in a small card above it first, so you know before you go; a click
+// goes there. Loaded by nav.js. Without JavaScript the footer reads as before.
 (() => {
   const pages = document.querySelector(".footer .footer-pages");
   if (!pages) return;
@@ -19,18 +20,41 @@
   a.href = new URL("writings.html", base).href;  // where it goes if the index can't be read
   a.textContent = "Somewhere new →";
   a.title = "A deep dive or piece you haven’t read yet";
+  let pick = null;  // { u, t }: chosen once per page, on the first point, focus or click
+  const choose = () => pick || (pick = fetch(new URL("search.json", base))
+    .then(r => r.ok ? r.json() : [])
+    .then(index => {
+      const docs = index.filter(x => !x.p && /^(project|writing)-[a-z0-9-]+\.html$/.test(x.u) && x.u !== here);
+      const all = [...new Map(docs.map(x => [x.u, x])).values()];
+      const fresh = all.filter(x => !read(x.u));
+      const pool = fresh.length ? fresh : all;
+      const one = pool[Math.floor(Math.random() * pool.length)];
+      if (one) a.href = new URL(one.u, base).href;
+      return one || null;
+    })
+    .catch(() => null));
+  const wrap = document.createElement("span");
+  wrap.className = "somewhere-wrap";
+  const card = document.createElement("span");
+  card.className = "somewhere-card";
+  card.setAttribute("aria-hidden", "true");  // the link's own name says where it goes once picked
+  const peek = () => choose().then(one => {
+    if (!one) return;
+    card.replaceChildren(Object.assign(document.createElement("span"), { className: "somewhere-kind", textContent: one.u.startsWith("project-") ? "A deep dive" : "A piece" }),
+      Object.assign(document.createElement("strong"), { textContent: one.t }));
+    a.setAttribute("aria-label", `Somewhere new: ${one.t}`);
+    wrap.classList.add("open");
+  });
+  const hide = () => wrap.classList.remove("open");
+  a.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") peek(); });
+  a.addEventListener("pointerleave", hide);
+  a.addEventListener("focus", peek);
+  a.addEventListener("blur", hide);
   a.addEventListener("click", e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     e.preventDefault();
-    fetch(new URL("search.json", base))
-      .then(r => r.ok ? r.json() : [])
-      .then(index => {
-        const all = [...new Set(index.map(x => x.u).filter(u => /^(project|writing)-[a-z0-9-]+\.html$/.test(u) && u !== here))];
-        const fresh = all.filter(u => !read(u));
-        const pool = fresh.length ? fresh : all;
-        location.href = pool.length ? new URL(pool[Math.floor(Math.random() * pool.length)], base).href : a.href;
-      })
-      .catch(() => { location.href = a.href; });
+    choose().then(() => { location.href = a.href; });
   });
-  pages.append(" · ", a);
+  wrap.append(a, card);
+  pages.append(" · ", wrap);
 })();

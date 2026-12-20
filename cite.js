@@ -71,7 +71,8 @@
       if (!open) { btn.textContent = "Cite"; return; }
       try {
         await navigator.clipboard.writeText(bib);
-        btn.textContent = "Copied BibTeX ✓";
+        btn.textContent = "Copied BibTeX";
+        btn.insertAdjacentHTML("afterbegin", '<svg class="copy-tick" viewBox="0 0 12 10" aria-hidden="true"><path pathLength="1" d="M1.5 5.5 L4.6 8.4 L10.5 1.6"/></svg>');  // an ink tick draws itself, like the email's Copy
       } catch {
         btn.textContent = "BibTeX below";
       }

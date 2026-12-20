@@ -6,6 +6,9 @@
 // nothing about the visitor is sent). Kept for this tab's session (sessionStorage "bay-weather") for half an hour.
 // If it doesn't answer, the line is just the time. When it's cloudy, foggy or wet there, a small cloud drifts in
 // once over the sun or moon.
+// The moon is tonight's real phase, worked out in the browser from the length of a lunar month, and pointing at
+// it names it ("Waxing gibbous"). On the two solstices and two equinoxes (by Meeus's formulas, as the Bay Area's
+// calendar has them) the line adds a short note, such as "winter solstice, the longest night of the year".
 // Without JavaScript the footer reads as before.
 (() => {
   const first = document.querySelector(".footer p");
@@ -15,6 +18,33 @@
   const p = document.createElement("p");
   p.className = "footer-time";
   let shownDay = null, weather = "", cloudy = false, sun = null;  // sun: today's { rise, set }, local "2026-12-20T07:21"
+  // The moon's phase: 0 new, 0.5 full, from a known new moon (January 6, 2000, 18:14 UTC)
+  const LUNAR = 29.530588853;
+  const phase = now => ((((now - Date.UTC(2000, 0, 6, 18, 14)) / 86400000) % LUNAR + LUNAR) % LUNAR) / LUNAR;
+  const phaseName = f => {
+    const near = (x, c) => Math.abs(x - c) < 0.034;
+    if (f < 0.034 || f > 0.966) return "New moon";
+    if (near(f, 0.25)) return "First quarter moon";
+    if (near(f, 0.5)) return "Full moon";
+    if (near(f, 0.75)) return "Last quarter moon";
+    return (f < 0.5 ? "Waxing " : "Waning ") + (f < 0.25 || f > 0.75 ? "crescent" : "gibbous");
+  };
+  const moonPath = f => {  // the lit part: the bright half's rim, then the terminator back as half an ellipse
+    const rx = (7 * Math.abs(Math.cos(2 * Math.PI * f))).toFixed(2), wax = f < 0.5, thin = f < 0.25 || f > 0.75;
+    return `M10,3 A7,7 0 0 ${wax ? 1 : 0} 10,17 A${rx},7 0 0 ${wax === thin ? 0 : 1} 10,3 Z`;
+  };
+  // Solstices and equinoxes (Meeus, Astronomical Algorithms, ch. 27: mean values, within minutes this century)
+  const SEASONS = ["spring equinox, when day and night are even", "summer solstice, the longest day of the year",
+    "autumn equinox, when day and night are even", "winter solstice, the longest night of the year"];
+  const seasonDays = year => {
+    const Y = (year - 2000) / 1000;
+    return [
+      2451623.80984 + 365242.37404 * Y + 0.05169 * Y ** 2 - 0.00411 * Y ** 3 - 0.00057 * Y ** 4,
+      2451716.56767 + 365241.62603 * Y + 0.00325 * Y ** 2 + 0.00888 * Y ** 3 - 0.00030 * Y ** 4,
+      2451810.21715 + 365242.01767 * Y - 0.11575 * Y ** 2 + 0.00337 * Y ** 3 + 0.00078 * Y ** 4,
+      2451900.05952 + 365242.74049 * Y - 0.06223 * Y ** 2 - 0.00823 * Y ** 3 + 0.00032 * Y ** 4,
+    ].map(j => new Intl.DateTimeFormat("en-CA", { timeZone: zone }).format(new Date((j - 2440587.5) * 86400000)));
+  };
   const minutes = s => { const [d, t] = s.split("T"), [y, mo, da] = d.split("-").map(Number), [h, mi] = t.split(":").map(Number); return Date.UTC(y, mo - 1, da, h, mi) / 60000; };
   const render = () => {
     const now = new Date();
@@ -34,9 +64,12 @@
         if (day && left <= 60) soon = `, sunset in ${left} min`;
       }
     }
-    const label = `${time.replace(/\s?([AP]M)$/, (_, m) => " " + m.toLowerCase())} for me in the Bay Area${weather}${soon}`;
-    if (day !== shownDay) {
-      shownDay = day;
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: zone }).format(now);
+    const season = seasonDays(+today.slice(0, 4)).indexOf(today);
+    const label = `${time.replace(/\s?([AP]M)$/, (_, m) => " " + m.toLowerCase())} for me in the Bay Area${weather}${soon}${season >= 0 ? ` · ${SEASONS[season]}` : ""}`;
+    const f = phase(now), moonKey = day ? "sun" : moonPath(Math.round(f * 60) / 60);  // redrawn about every 12 hours, not each minute
+    if (moonKey !== shownDay) {
+      shownDay = moonKey;
       const svg = document.createElementNS(NS, "svg");
       svg.setAttribute("class", "lt-icon");
       svg.setAttribute("viewBox", "0 0 20 20");
@@ -50,7 +83,10 @@
         }).join(" ");
         add("path", { d: rays, class: "lt-rays" });
       } else {
-        add("path", { d: "M13.6,3.4 A7,7 0 1 0 16.8,13.2 A5.6,5.6 0 1 1 13.6,3.4 Z" });
+        add("title", {});
+        svg.lastChild.textContent = phaseName(f);
+        add("circle", { cx: 10, cy: 10, r: 7, class: "lt-moon-dark" });
+        add("path", { d: moonKey });
       }
       if (cloudy) add("path", { class: "lt-cloud", d: "M6.5,18.5 H16 A3,3 0 0 0 16,12.5 A4.2,4.2 0 0 0 8.2,11.6 A3.5,3.5 0 0 0 6.5,18.5 Z" });
       p.replaceChildren(svg, label);
