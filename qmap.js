@@ -1,0 +1,30 @@
+// Thinking's question map (built by tools/make-question-map.py): pointing at or focusing a node lights its lines
+// and the nodes at their other ends, and fades the rest. A question lights its work and reading; a piece of work
+// or reading lights the questions it serves.
+(() => {
+  const map = document.querySelector(".qmap");
+  if (!map) return;
+  const edges = [...map.querySelectorAll(".qe")];
+  const nodes = new Map([...map.querySelectorAll(".qn")].map(n => [n.dataset.key, n]));
+  const clear = () => {
+    map.classList.remove("hl");
+    for (const el of map.querySelectorAll(".on")) el.classList.remove("on");
+  };
+  const light = key => {
+    clear();
+    const mine = edges.filter(e => e.dataset.a === key || e.dataset.b === key);
+    if (!mine.length) return;
+    map.classList.add("hl");
+    nodes.get(key)?.classList.add("on");
+    for (const e of mine) {
+      e.classList.add("on");
+      nodes.get(e.dataset.a === key ? e.dataset.b : e.dataset.a)?.classList.add("on");
+    }
+  };
+  for (const [key, node] of nodes) {
+    node.addEventListener("pointerenter", () => light(key));
+    node.addEventListener("focus", () => light(key));
+    node.addEventListener("pointerleave", clear);
+    node.addEventListener("blur", clear);
+  }
+})();

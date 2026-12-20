@@ -838,6 +838,29 @@ class TripPhotosTest(unittest.TestCase):
                 self.assertLessEqual(max(p["w"], p["h"]), 1600)
 
 
+class QuestionMapTest(unittest.TestCase):
+    """Thinking's question map, built by tools/make-question-map.py from each question's own links."""
+
+    def make(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("make_question_map", ROOT / "tools/make-question-map.py")
+        module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+        return module
+
+    def test_page_matches_script(self):
+        qm = self.make()
+        html = THINKING.read_text(encoding="utf-8")
+        self.assertEqual(qm.update(html, qm.build(html)), html, "the question map is out of date: run python3 tools/make-question-map.py")
+
+    def test_every_question_is_on_the_map(self):
+        html = THINKING.read_text(encoding="utf-8")
+        shown = re.sub(r"<!--.*?-->", "", html, flags=re.S)
+        for qid in re.findall(r'<li class="thought" id="([^"]+)">', shown):
+            with self.subTest(qid):
+                self.assertIn(f'<a class="qn qn-q" href="#{qid}"', html)
+        self.assertIn('<script src="qmap.js" defer></script>', html)
+
+
 class TravelMapTest(unittest.TestCase):
     """Travel's map, built by tools/make-map.py: a pin for every place, each card's pin linking to it."""
 
