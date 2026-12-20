@@ -2770,3 +2770,11 @@ html.redline .rl-badge { display: flex; }
 .path-steps li { padding: 0.45rem 0; }
 .path-steps li::marker { color: var(--faint); font-variant-numeric: tabular-nums; }
 .path-steps .paper-work { display: inline; }
+/* Uses: What each project cost */
+.cost-scroll { overflow-x: auto; margin: 0 0 0.6rem; }
+.cost-table { width: 100%; min-width: 34rem; border-collapse: collapse; font: 0.9rem/1.45 var(--sans); }
+.cost-table th, .cost-table td { padding: 0.55rem 0.8rem 0.55rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; color: var(--muted); }
+.cost-table thead th { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+.cost-table tbody th { font-weight: 600; }
+.cost-table tbody th a { color: var(--text); }
+.cost-table td.none { color: var(--faint); }
