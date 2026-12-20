@@ -7,9 +7,12 @@
 // (images/pdf-peeks, made by tools/make-pdf-peeks.sh) under what it is.
 // A deep dive you've read to the end (noted by case.js in this browser) gets a small hand-drawn tick after its
 // link, drawn in once as the link comes into view.
+// Interests and Things I'm thinking about load this too: there, every link to a deep dive ("Robot Soccer →",
+// "the project") shows the same card, since none of them says "Deep dive".
 (() => {
   if (!matchMedia("(hover: hover)").matches) return;
-  const links = [...document.querySelectorAll('main a[href^="project-"][href$=".html"]')].filter(a => /Deep dive/.test(a.textContent))
+  const profile = !!document.getElementById("featured");
+  const links = [...document.querySelectorAll('main a[href^="project-"]')].filter(a => /^project-[a-z-]+\.html(#[\w-]*)?$/.test(a.getAttribute("href")) && (!profile || /Deep dive/.test(a.textContent)))
     .concat([...document.querySelectorAll("main a.latest-writing")])
     .concat([...document.querySelectorAll('main a[href$=".pdf"]')]);
   const PDFS = new Set(["amal-mehta-resume", "robot-soccer-thesis", "drone-meta-learning-quadrotor", "aa273-pose-graph-optimization", "cs285-defensive-iterative-retraining", "cs330-few-shot-imitation-learning"]);
@@ -63,7 +66,7 @@
   };
   const show = async a => {
     current = a;
-    const parts = /\.pdf$/.test(a.getAttribute("href")) ? pdfParts(a) : await read(a.getAttribute("href"));
+    const parts = /\.pdf$/.test(a.getAttribute("href")) ? pdfParts(a) : await read(a.getAttribute("href").split("#")[0]);
     if (current !== a || !parts) return;
     card.replaceChildren();
     card.classList.toggle("is-pdf", !!parts.pdf);

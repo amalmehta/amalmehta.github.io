@@ -632,6 +632,11 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .inspo-item[id^="paper-"]:target { animation: land 2.6s ease-out; border-radius: 6px; }
 @keyframes land { 0%, 35% { background: color-mix(in srgb, var(--warm) 22%, transparent); } 100% { background: transparent; } }
 @media (prefers-reduced-motion: reduce) { .inspo-item[id^="paper-"]:target { animation: none; background: color-mix(in srgb, var(--warm) 16%, transparent); } }
+/* Arriving from a link at a profile entry, a Thinking question or a Math I love tab (math3d.js adds .landed):
+   a warm ring rests on it for a moment, then fades. An outline, so a card keeps its own background and shadow. */
+:is(article.project, article.role, li.mini, li.thought)[id]:target, .math3d.landed { outline: 2px solid transparent; outline-offset: 6px; border-radius: 10px; animation: land-ring 3s ease-out; }
+@keyframes land-ring { 0%, 40% { outline-color: color-mix(in srgb, var(--warm) 60%, transparent); } 100% { outline-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { :is(article.project, article.role, li.mini, li.thought)[id]:target, .math3d.landed { animation: none; outline-color: color-mix(in srgb, var(--warm) 45%, transparent); } }
 .inspo-group { margin-top: 3rem; }
 /* Inspiration: a card per person or thing, with a drawing, in a grid like the photos */
 .inspo:has(.inspo-card) { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
@@ -1389,6 +1394,14 @@ body:has(#grateful-for) .footer .credits dd { color: #f6ecd4; }
 .ink-live-chart .ink-true { stroke: var(--warm); }
 .ink-live.drawn path { stroke-dashoffset: 0; }
 .ink-live figcaption { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; font-size: 0.86rem; color: var(--muted); }
+.ink-bars { display: grid; gap: 0.35rem; margin: 0.3rem 0 0.5rem; max-width: 400px; }
+.ink-bar-row { display: grid; grid-template-columns: 7rem 1fr; white-space: nowrap; align-items: center; gap: 0.7rem; font-size: 0.86rem; color: var(--muted); }
+.ink-bar { height: 7px; width: var(--w); border-radius: 4px 6px 5px 3px; transform-origin: left; transform: scaleX(0); transition: transform 1.3s cubic-bezier(.2,.7,.3,1); }
+.ink-bar-mine .ink-bar { background: var(--warm); }
+.ink-bar-base .ink-bar { background: color-mix(in srgb, var(--muted) 55%, transparent); }
+.ink-bars.drawn .ink-bar { transform: scaleX(1); }
+.ink-bar-key b { font-family: var(--serif); font-size: 1.1rem; font-weight: 500; color: var(--text); margin-right: 0.2rem; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .ink-bar { transition: none; } }
 .ink-live figcaption b { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; margin-right: 0.25rem; font-variant-numeric: tabular-nums; }
 .ink-pass-key b { color: var(--accent); }
 .ink-true-key b { color: var(--warm); }
@@ -1640,7 +1653,8 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 .still .nf-sink, .still .nf-snap { stroke-dashoffset: 0; transition: none; } .still .nf-day { opacity: 0.8; transition: none; } .still .nf-end { opacity: 1; animation: none; }
 @media print { .sketch { display: none; } }
 
-/* Interests, Hobbies (hobbies.js): bubbles rise in Scuba diving, snow drifts in Skiing, a shutter flash in Photography */
+/* Interests, Hobbies (hobbies.js): bubbles rise in Scuba diving, snow drifts in Skiing, a shutter flash in Photography,
+   dust in Mountain biking, ice chips in Ice climbing, spray in Whitewater */
 .fx-tile { overflow: hidden; }
 .fx { position: absolute; pointer-events: none; z-index: 2; }
 .fx.bubble { bottom: -12px; width: var(--s); height: var(--s); border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--accent) 70%, transparent); background: radial-gradient(circle at 35% 35%, rgb(255 255 255 / 0.7), transparent 55%); opacity: 0; animation: fx-rise var(--t) ease-out var(--d) both; }
@@ -1650,6 +1664,13 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 @keyframes fx-rise { 0% { opacity: 0; translate: 0 0; } 15% { opacity: 0.9; } 100% { opacity: 0; translate: var(--dx) -150px; } }
 @keyframes fx-fall { 0% { opacity: 0; translate: 0 0; } 10% { opacity: 0.95; } 85% { opacity: 0.9; } 100% { opacity: 0; translate: var(--dx) 170px; } }
 @keyframes fx-flash { 0% { opacity: 0; } 12% { opacity: 0.85; } 100% { opacity: 0; } }
+.fx.dust { bottom: 6px; width: var(--s); height: var(--s); border-radius: 50%; background: color-mix(in srgb, #b08d64 55%, transparent); filter: blur(1.5px); opacity: 0; animation: fx-dust var(--t) ease-out var(--d) both; }
+.fx.chip { top: -6px; width: var(--s); height: calc(var(--s) * 1.4); clip-path: polygon(50% 0, 100% 40%, 70% 100%, 0 70%); background: color-mix(in srgb, var(--accent) 30%, #fff); opacity: 0; animation: fx-chip var(--t) cubic-bezier(0.5, 0, 0.9, 0.6) var(--d) both; }
+.fx.spray { bottom: -4px; width: var(--s); height: var(--s); border-radius: 50%; background: color-mix(in srgb, var(--accent) 55%, #fff); opacity: 0; animation: fx-spray-x var(--t) linear var(--d) both, fx-spray-y var(--t) linear var(--d) both; }
+@keyframes fx-dust { 0% { opacity: 0; transform: translate(0, 0) scale(0.4); } 20% { opacity: 0.8; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.8); } }
+@keyframes fx-chip { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 10% { opacity: 0.95; } 100% { opacity: 0; transform: translate(var(--dx), 150px) rotate(var(--r)); } }
+@keyframes fx-spray-x { from { translate: 0 0; } to { translate: var(--dx) 0; } }
+@keyframes fx-spray-y { 0% { opacity: 0; transform: translateY(0); animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1); } 12% { opacity: 0.9; } 50% { transform: translateY(var(--h)); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.3); } 100% { opacity: 0; transform: translateY(0); } }
 @media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) .fx.flash { background: #f6efe2; } }
 :where(:root[data-theme="dark"]) .fx.flash { background: #f6efe2; }
 
@@ -2376,7 +2397,7 @@ polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
 .fold-toggle:hover, .fold-toggle:focus-visible { border-color: var(--accent); }
 .fold-toggle[hidden], .folded, .folded ~ .apps-note { display: none !important; }
 @media print { .fold-toggle { display: none; } .folded, .folded ~ .apps-note { display: revert !important; } }
-/* Profile: the card a "Deep dive →" link shows while you point at it (deep-peek.js) */
+/* Profile, Interests and Thinking: the card a link to a deep dive shows while you point at it (deep-peek.js) */
 .deep-peek { position: absolute; z-index: 40; width: 20rem; padding: 0.8rem 0.9rem 0.9rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--lift), 0 18px 40px -24px rgb(60 40 20 / 0.35); pointer-events: none; opacity: 0; translate: 0 4px; transition: opacity 0.18s ease, translate 0.18s ease; }
 .deep-peek.shown { opacity: 1; translate: 0 0; }
 .deep-peek img { display: block; width: 100%; height: auto; max-height: 10rem; object-fit: contain; margin: 0 0 0.6rem; border-radius: 6px; background: var(--bg); }

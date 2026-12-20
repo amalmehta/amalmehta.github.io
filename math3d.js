@@ -1339,6 +1339,7 @@
     if (!tab) return false;
     choose(tab);
     requestAnimationFrame(() => root.scrollIntoView({ block: "start" }));
+    root.classList.remove("landed"); void root.offsetWidth; root.classList.add("landed");  // a warm ring, as other landings get
     return true;
   };
   size();

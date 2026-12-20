@@ -3,6 +3,8 @@
 //     handwritten note in its corner, joined by an arrow; they ink themselves in when the card comes into view.
 //  2. Result drawn live: a card with data-ink-live="a0,a1,b0,b1" gets a small chart whose two lines draw
 //     themselves (visible tests passed a0→a1%, actually correct b0→b1%) while the numbers count.
+//  2b. Comparison drawn: a card with data-ink-bars="mine|what it is|baseline|what it is" gets two ink bars that grow
+//     once in view while their numbers count (R² 0.64 against 0.35; 7.3 cm against 14.0 cm). Bars share one scale.
 //  3. Ink thread: one pen line runs down the page's left margin, looping past each section title, and draws
 //     itself as you scroll. Wide screens only; with reduced motion everything is simply shown, already drawn.
 (() => {
@@ -122,6 +124,48 @@
       requestAnimationFrame(tick);
     }, 0.6);
     void pass; void truth;
+  }
+
+  // 2b. Comparison drawn
+  for (const card of document.querySelectorAll("[data-ink-bars]")) {
+    const [m, mText, b, bText] = card.dataset.inkBars.split("|");
+    const hook = card.querySelector("h3 + p");
+    if (!hook) continue;
+    const rows = [[m, mText, "ink-bar-mine"], [b, bText, "ink-bar-base"]].map(([v, text, cls]) => {
+      const num = parseFloat(v), unit = v.replace(/^[\d.]+/, ""), dec = (v.match(/\.(\d+)/) || ["", ""])[1].length;
+      return { num, unit, dec, text, cls };
+    });
+    const max = Math.max(...rows.map(r => r.num));
+    const fig = document.createElement("figure");
+    fig.className = "ink-bars";
+    fig.setAttribute("aria-hidden", "true");  // the hook already says it in words
+    for (const r of rows) {
+      const row = document.createElement("div");
+      row.className = `ink-bar-row ${r.cls}`;
+      const bar = document.createElement("span");
+      bar.className = "ink-bar";
+      bar.style.setProperty("--w", `${(100 * r.num / max).toFixed(1)}%`);
+      const key = document.createElement("span");
+      key.className = "ink-bar-key";
+      const bold = document.createElement("b");
+      bold.textContent = r.num.toFixed(r.dec) + r.unit;
+      key.append(bold, " " + r.text);
+      row.append(bar, key);
+      fig.append(row);
+      r.bold = bold;
+    }
+    hook.after(fig);
+    onView(fig, () => {
+      fig.classList.add("drawn");
+      if (reduce) return;
+      const t0 = performance.now(), dur = 1300;
+      const tick = (now) => {
+        const k = Math.min(1, (now - t0) / dur), e = 1 - (1 - k) ** 3;
+        for (const r of rows) r.bold.textContent = (r.num * e).toFixed(r.dec) + r.unit;
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, 0.6);
   }
 
   // 3. Ink thread

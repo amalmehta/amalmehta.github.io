@@ -1,5 +1,7 @@
-// Interests, Hobbies: three tiles do a little of what they're about when you point at them (or tap them):
-// Scuba diving lets a few bubbles rise, Skiing lets snow drift down, and Photography goes off like a shutter.
+// Interests, Hobbies: six tiles do a little of what they're about when you point at them (or tap them):
+// Scuba diving lets a few bubbles rise, Skiing lets snow drift down, Photography goes off like a shutter,
+// Mountain biking kicks up dust behind a passing wheel, Ice climbing sheds a few ice chips, and Whitewater
+// throws spray that arcs up and falls back. Each plays once per point or tap.
 // Added only with JavaScript; reduced motion leaves the tiles still.
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -25,6 +27,15 @@
       for (let k = 0; k < 16; k++) bit(tile, "flake", { left: `${rand(2, 98).toFixed(1)}%`, "--s": `${rand(2.5, 5).toFixed(1)}px`, "--dx": `${rand(-24, 24).toFixed(0)}px`, "--t": `${rand(1.6, 2.8).toFixed(2)}s`, "--d": `${rand(0, 0.9).toFixed(2)}s` });
     },
     "photography": tile => bit(tile, "flash", {}),
+    "mountain biking": tile => {
+      for (let k = 0; k < 8; k++) bit(tile, "dust", { left: `${(10 + k * 9 + rand(-3, 3)).toFixed(1)}%`, "--s": `${rand(8, 16).toFixed(1)}px`, "--dx": `${rand(-30, -12).toFixed(0)}px`, "--dy": `${rand(-22, -8).toFixed(0)}px`, "--t": `${rand(0.9, 1.4).toFixed(2)}s`, "--d": `${(k * 0.07).toFixed(2)}s` });
+    },
+    "ice climbing": tile => {
+      for (let k = 0; k < 7; k++) bit(tile, "chip", { left: `${rand(30, 70).toFixed(1)}%`, "--s": `${rand(3, 6).toFixed(1)}px`, "--dx": `${rand(-26, 26).toFixed(0)}px`, "--r": `${rand(180, 540).toFixed(0)}deg`, "--t": `${rand(0.8, 1.3).toFixed(2)}s`, "--d": `${rand(0, 0.35).toFixed(2)}s` });
+    },
+    "whitewater": tile => {
+      for (let k = 0; k < 12; k++) bit(tile, "spray", { left: `${rand(15, 85).toFixed(1)}%`, "--s": `${rand(2.5, 5).toFixed(1)}px`, "--dx": `${rand(-34, 34).toFixed(0)}px`, "--h": `${rand(-70, -35).toFixed(0)}px`, "--t": `${rand(0.9, 1.4).toFixed(2)}s`, "--d": `${rand(0, 0.3).toFixed(2)}s` });
+    },
   };
   for (const [name, run] of Object.entries(effects)) {
     const tile = tiles[name];
