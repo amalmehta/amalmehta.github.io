@@ -1932,13 +1932,82 @@ def kyoto():
     return svg("kyoto", "".join(b), ("#e9c58f", "#f6e2bf"))
 
 
+# ---------------------------------------------------------------- Austin: swimming in Barton Springs
+def austin():
+    rng = random.Random(512)
+    b = []
+    b.append(glow(820, 250, 520, 180, "#fff1c8", 0.7))
+    b.append(clouds(rng, 3, 70, 170, colour="#ffffff", opacity=0.6))
+    # The far bank: a line of live oaks and pecans across the end of the pool
+    far = ridge(-20, 1220, 440, rng, [(0.1, 0.12, 0.8), (0.35, 0.1, 1.0), (0.6, 0.14, 0.85), (0.88, 0.1, 0.95)], 120, jag=6, step=16)
+    b.append(poly(far, "#5d7f4c"))
+    for x, y in far[1:-1:2]:
+        b.append(f'<circle cx="{x:.0f}" cy="{y + 10:.0f}" r="{rng.uniform(16, 28):.0f}" fill="{rng.choice(("#557a45", "#4c6f3e", "#62874f"))}"/>')
+    # The grassy hill on the left, where people lie out on towels
+    b.append('<path d="M-20,400 C160,390 360,420 560,450 L300,820 L-20,820 Z" fill="#86b257"/>')
+    b.append('<path d="M-20,520 C120,500 260,520 420,560 L300,820 L-20,820 Z" fill="#7aa64c"/>')
+    for _ in range(40):  # dappled shade under the trees
+        x, y = rng.uniform(0, 380), rng.uniform(440, 780)
+        b.append(f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{rng.uniform(18, 46):.0f}" ry="{rng.uniform(6, 14):.0f}" fill="#5f8a3c" opacity="0.45"/>')
+    for x, y, col, ang in ((110, 520, "#e8434b", -8), (230, 560, "#f2c53d", -4), (70, 640, "#3d8fd0", -10), (320, 610, "#f08a5b", -2)):
+        b.append(f'<rect x="{x - 34}" y="{y - 10}" width="68" height="20" rx="3" fill="{col}" transform="rotate({ang} {x} {y})"/>')
+        b.append(f'<circle cx="{x - 24}" cy="{y - 4}" r="6" fill="#7a4e33" transform="rotate({ang} {x} {y})"/>')
+        b.append(f'<rect x="{x - 18}" y="{y - 8}" width="40" height="9" rx="4" fill="#3c4a5e" transform="rotate({ang} {x} {y})"/>')
+    # The limestone walk along the right side, and the pool between: clear spring water over a pale rock bed
+    b.append(poly([(900, 440), (1220, 440), (1220, 820), (1060, 820)], "#e7ddc6"))
+    b.append(poly([(900, 440), (930, 440), (1120, 820), (1060, 820)], "#cfc3a8"))
+    pool = [(560, 440), (900, 440), (1080, 820), (280, 820)]
+    b.append(poly(pool, "url(#austin-water)"))
+    for _ in range(26):
+        t = rng.uniform(0.05, 1)
+        y = 440 + 380 * t
+        x = rng.uniform(560 - 280 * t + 30, 900 + 180 * t - 30)
+        b.append(f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{(20 + 60 * t) * rng.uniform(0.6, 1.2):.0f}" ry="{(4 + 14 * t):.0f}" fill="#d9f2e4" opacity="0.22"/>')
+    for _ in range(10):  # waving eelgrass on the bottom
+        t = rng.uniform(0.3, 1)
+        x, y = rng.uniform(560 - 280 * t + 40, 900 + 180 * t - 40), 440 + 380 * t
+        b.append(f'<path d="M{x:.0f},{y:.0f} q{rng.uniform(-14, 14):.0f},{-18 * t:.0f} {rng.uniform(-6, 6):.0f},{-36 * t:.0f}" fill="none" stroke="#3f8a6e" stroke-width="{2 + 2 * t:.1f}" opacity="0.6"/>')
+    # Sun glints breathing on the water
+    glints = []
+    for _ in range(40):
+        t = rng.uniform(0, 1)
+        x, y = rng.uniform(560 - 280 * t + 20, 900 + 180 * t - 20), 440 + 380 * t
+        glints.append(f'<path d="M{x:.0f},{y:.0f} l{8 + 24 * t:.0f},0" stroke="#ffffff" stroke-width="{1.5 + 2 * t:.1f}" stroke-linecap="round"/>')
+    b.append('<g class="shafts" opacity="0.8">' + "".join(glints) + "</g>")
+    # Swimmers, each with a ring of ripples
+    for x, y, s, cap in ((690, 520, 0.6, "#2b2b2b"), (780, 600, 0.8, "#c8402f"), (600, 680, 1.0, "#4a3426"), (860, 720, 1.1, "#f2c53d")):
+        b.append(f'<ellipse cx="{x}" cy="{y + 6 * s:.0f}" rx="{30 * s:.0f}" ry="{8 * s:.0f}" fill="none" stroke="#e8fbff" stroke-width="2" opacity="0.7"/>')
+        b.append(f'<ellipse cx="{x}" cy="{y + 6 * s:.0f}" rx="{48 * s:.0f}" ry="{13 * s:.0f}" fill="none" stroke="#e8fbff" stroke-width="1.5" opacity="0.4"/>')
+        b.append(f'<circle cx="{x}" cy="{y:.0f}" r="{10 * s:.1f}" fill="#b98463"/>')
+        b.append(f'<path d="M{x - 10 * s:.1f},{y - 1:.0f} a{10 * s:.1f},{10 * s:.1f} 0 0 1 {20 * s:.1f},0 Z" fill="{cap}"/>')
+    # The diving board, off the limestone walk
+    b.append('<rect x="990" y="596" width="34" height="34" fill="#9aa4ab"/>')
+    b.append(poly([(1024, 596), (880, 604), (880, 614), (1024, 610)], "#f4f6f7"))
+    b.append(poly([(880, 614), (1024, 610), (1024, 614), (880, 618)], "#b9c3c9"))
+    b.append(f'<ellipse cx="930" cy="640" rx="70" ry="10" fill="#1d6f78" opacity="0.35"/>')
+    # Big pecans framing the scene: trunks on both sides, canopy across the top
+    for x0, lean, w in ((60, 50, 34), (1150, -40, 30)):
+        b.append(f'<path d="M{x0 - w},{H + 10} Q{x0 + lean * 0.3:.0f},{H - 300} {x0 + lean},{120} L{x0 + lean + w * 0.6:.0f},{120} Q{x0 + lean * 0.3 + w:.0f},{H - 300} {x0 + w},{H + 10} Z" fill="#4a3a2c"/>')
+        b.append(f'<path d="M{x0 + lean * 0.6:.0f},{360} Q{x0 + lean * 2:.0f},{260} {x0 + lean * 4:.0f},{230}" fill="none" stroke="#4a3a2c" stroke-width="14" stroke-linecap="round"/>')
+    for _ in range(90):
+        side = rng.random()
+        x = rng.uniform(-60, 420) if side < 0.55 else rng.uniform(900, W + 60)
+        y = rng.uniform(-50, 260 - abs(x - (180 if side < 0.55 else 1100)) * 0.35)
+        b.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rng.uniform(36, 80):.0f}" fill="{rng.choice(("#3f6b34", "#4b7a3c", "#36602e", "#5a8a45"))}" opacity="0.95"/>')
+    for _ in range(40):  # sunlit leaves on the canopy's edge
+        x = rng.choice((rng.uniform(0, 340), rng.uniform(900, W)))
+        y = rng.uniform(40, 220)
+        b.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rng.uniform(6, 16):.0f}" fill="#9cc46a" opacity="0.6"/>')
+    return svg("austin", "".join(b), ("#7fbfe6", "#eef6ea"), defs=grad("austin-water", "#79d6c6", "#1f8a96"))
+
+
 PLACES = (("cerro-torre", cerro_torre),("hokkaido", hokkaido), ("lofoten", lofoten), ("patagonia", patagonia),
           ("bhutan", bhutan), ("samarkand", samarkand), ("pamir-highway", pamir_highway), ("faroe-islands", faroe),
           ("chamonix", chamonix), ("garibaldi", garibaldi), ("glacier-national-park", glacier), ("moorea", moorea),
           ("mexico-city", mexico_city), ("azores", azores), ("tonga", tonga),
           ("machu-picchu", machu_picchu), ("seattle-to-dc", seattle_to_dc), ("hunza", hunza),
           ("yosemite", yosemite), ("japan", japan), ("florence", florence),
-          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto))
+          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin))
 os.makedirs(OUT, exist_ok=True)
 for name, fn in PLACES:
     with open(os.path.join(OUT, f"{name}.svg"), "w") as f:
