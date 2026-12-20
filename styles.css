@@ -132,11 +132,12 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .hero { flex-direction: row-reverse; justify-content: space-between; align-items: center; gap: 3rem; }
   .portrait { width: 220px; height: 220px; flex-shrink: 0; }
 }
-/* Under the portrait, shown only while you point at it: INFP */
+/* Under the portrait, shown only while you point at it (or, on phones, after a tap: portrait.js): INFP */
 .portrait-box { position: relative; width: fit-content; flex-shrink: 0; line-height: 0; }
 .mbti { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 0.8rem); line-height: 1; font-size: 0.72rem;
   letter-spacing: 0.22em; color: var(--faint); opacity: 0; transition: opacity 0.5s ease; pointer-events: none; }
-.portrait-box:hover .mbti { opacity: 1; }
+.portrait-box:hover .mbti, .portrait-box.tapped .mbti { opacity: 1; }
+@media (max-width: 819px) { .mbti { transform: translate(-50%, 0.55rem); } }
 .lede { font-family: var(--serif); font-size: clamp(1.25rem, 2.6vw, 1.6rem); line-height: 1.4; max-width: 38ch; margin: 0 0 1rem; }
 .hero-sub { color: var(--muted); max-width: 52ch; margin: 0 0 1.75rem; }
 .hello { margin: 0 0 0.6rem; font-weight: 500; }
