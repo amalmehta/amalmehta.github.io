@@ -1,6 +1,7 @@
 // Interests → Films I love: a "Recently watched" row with my last few Letterboxd diary entries and their stars,
 // each linking to its entry, plus a link to all my reviews. The entries come from data/letterboxd.json, which the
 // Letterboxd workflow refreshes daily (tools/fetch-letterboxd.py). With no username or no entries, nothing shows.
+// The first time the row comes into view, the stars fill in one by one, film after film (not with reduced motion).
 (() => {
   const section = document.getElementById("media");
   if (!section || !window.fetch) return;
@@ -20,7 +21,7 @@
       a.querySelector("strong").textContent = f.title;
       a.querySelector(".watched-year").textContent = f.year;
       const s = a.querySelector(".watched-stars");
-      s.textContent = stars(f.rating);
+      for (const ch of stars(f.rating)) s.append(Object.assign(document.createElement("span"), { className: "star", textContent: ch }));
       if (f.rating != null) s.setAttribute("aria-label", `${f.rating} out of 5`);
       if (f.review) a.append(Object.assign(document.createElement("span"), { className: "watched-review", textContent: "Review →" }));
       li.append(a);
@@ -32,5 +33,15 @@
     all.textContent = "All my reviews on Letterboxd →";
     box.append(title, list, all);
     section.append(box);
+    // The stars fill in one by one, the first time the row comes into view
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    box.querySelectorAll(".watched-stars .star").forEach((st, i) => st.style.setProperty("--i", i));
+    box.classList.add("stars-ready");
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      box.classList.add("stars-in");
+    }, { threshold: 0.6 });
+    io.observe(box);
   }).catch(() => {});
 })();

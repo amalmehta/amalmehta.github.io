@@ -2,7 +2,8 @@
 // looks through every page, project, role, paper, math scene, book and note (search.json, built by
 // tools/make-search.py). Arrow keys move, Enter goes, Escape closes. Loaded by nav.js; without JS there's no button.
 // Before you type, it offers a few places to start: the newest piece and the newest question (from feed.xml) and the
-// latest change (from changes.xml).
+// latest change (from changes.xml). And its empty box types out one thing to try ("Try: robot soccer"), a different
+// one each time it opens; typing stops it. With reduced motion the suggestion is simply there.
 (() => {
   const base = new URL(".", document.currentScript.src);  // the site root, even from the 404 page at any depth
   const links = document.querySelector(".nav-links");
@@ -71,7 +72,25 @@
     list.classList.toggle("search-starts", !words.length);
     at = 0; show();
   };
-  const open = () => { if (box.open) return; load(); box.showModal(); input.select(); run(); };
+  // One thing to try, typed into the empty box's placeholder
+  const TRY = ["robot soccer", "Ramanujan", "reward hacking", "Kilimanjaro", "Feynman", "BCI", "Dune"];
+  const PLAIN = input.placeholder;
+  let tryAt = Math.floor(Math.random() * TRY.length), typing = 0;
+  const suggest = () => {
+    clearInterval(typing);
+    if (input.value) return;
+    const text = `Try: ${TRY[tryAt++ % TRY.length]}`;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { input.placeholder = text; return; }
+    let n = 0;
+    input.placeholder = "";
+    typing = setInterval(() => {
+      if (input.value || !box.open) { clearInterval(typing); input.placeholder = text; return; }  // whole, if they clear it again
+      input.placeholder = text.slice(0, ++n);
+      if (n >= text.length) clearInterval(typing);
+    }, 70);
+  };
+  box.addEventListener("close", () => { clearInterval(typing); input.placeholder = PLAIN; });
+  const open = () => { if (box.open) return; load(); box.showModal(); input.select(); run(); setTimeout(suggest, 350); };
   input.addEventListener("input", run);
   input.addEventListener("keydown", e => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (hits.length) { at = (at + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length; mark(); } }

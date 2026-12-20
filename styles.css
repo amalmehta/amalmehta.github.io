@@ -2886,3 +2886,19 @@ html.redline .rl-badge { display: flex; }
 .thank-card { position: absolute; left: 0; top: calc(100% + 0.4rem); z-index: 5; width: max-content; max-width: min(17rem, 70vw); padding: 0.4rem 0.65rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); box-shadow: 0 10px 24px -16px rgb(0 0 0 / 0.4); font-family: var(--sans, inherit); font-style: normal; font-size: 0.8rem; line-height: 1.4; color: var(--text); opacity: 0; translate: 0 -4px; pointer-events: none; transition: opacity 0.25s ease, translate 0.25s ease; }
 .thank.open .thank-card { opacity: 1; translate: 0 0; }
 @media (prefers-reduced-motion: reduce) { .thank-card { transition: none; translate: 0 0; } }
+
+/* Values, "Lead with love.": an ink heart draws itself once beside it (care.js) */
+.love-heart { display: inline-block; width: 1em; height: 0.9em; margin-left: 0.45em; vertical-align: -0.08em; overflow: visible; }
+.love-heart path { fill: var(--warm); fill-opacity: 0.25; stroke: var(--warm); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.love-heart.to-draw path { stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0; }
+.love-heart.to-draw.drawn path { stroke-dashoffset: 0; fill-opacity: 0.25; transition: stroke-dashoffset 1.3s ease-in-out, fill-opacity 0.8s ease 1.1s; }
+
+/* Profile, Copy beside the email: "Copied" with a small ink tick that draws itself (email.js) */
+.copy-tick { display: inline-block; width: 0.75em; height: 0.65em; margin-right: 0.3em; vertical-align: -0.02em; overflow: visible; }
+.copy-tick path { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: tick-draw 0.45s ease-out 0.05s forwards; }
+@keyframes tick-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .copy-tick path { animation: none; stroke-dashoffset: 0; } }
+
+/* Interests, Recently watched: the stars fill in one by one the first time the row is seen (letterboxd.js) */
+.watched.stars-ready .watched-stars .star { opacity: 0.18; transition: opacity 0.35s ease, color 0.35s ease; transition-delay: calc(var(--i, 0) * 0.11s); }
+.watched.stars-in .watched-stars .star { opacity: 1; }

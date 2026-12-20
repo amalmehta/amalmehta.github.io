@@ -10,7 +10,7 @@ document.querySelectorAll("a.email").forEach(a => {
   a.textContent = address;
 
   // In the intro's contact list, a Copy button too: many people have no mail app set up,
-  // so a mailto link does nothing for them.
+  // so a mailto link does nothing for them. Pressed, it says "Copied" with a small ink tick that draws itself.
   if (!a.closest(".contact")) return;
   // The older way, for browsers that block the clipboard API.
   const fallback = () => {
@@ -32,6 +32,7 @@ document.querySelectorAll("a.email").forEach(a => {
     try {
       try { await navigator.clipboard.writeText(address); } catch { fallback(); }
       copy.textContent = "Copied";
+      copy.insertAdjacentHTML("afterbegin", '<svg class="copy-tick" viewBox="0 0 12 10" aria-hidden="true"><path pathLength="1" d="M1.5 5.5 L4.6 8.4 L10.5 1.6"/></svg>');  // a small ink tick draws itself
     } catch { copy.textContent = "Couldn’t copy"; }
     clearTimeout(reset);
     reset = setTimeout(() => { copy.textContent = "Copy"; }, 1800);
