@@ -1512,7 +1512,9 @@ html.chaos-intro body::after { content: ""; position: fixed; inset: 0; z-index: 
 .to-top-track { stroke: var(--line); stroke-width: 2; }
 .to-top-ring { stroke: var(--warm); stroke-width: 2.2; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--read, 0)); transform: rotate(-90deg); transform-origin: center; }
 .to-top path { stroke: currentColor; stroke-width: 2; }
-@media (prefers-reduced-motion: reduce) { .to-top { transition: none; transform: none; } }
+.to-top.lift path { animation: top-lift 0.75s cubic-bezier(.4,0,.3,1); }
+@keyframes top-lift { 0% { transform: none; opacity: 1; } 18% { transform: translateY(-5px); opacity: 1; } 40% { transform: translateY(-13px); opacity: 0; } 41% { transform: translateY(9px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; transform: none; } .to-top.lift path { animation: none; } }
 @media print { .to-top { display: none; } }
 
 /* Featured cards: the green dot in each "Try it live" badge breathes, like the Now dot */
@@ -2426,6 +2428,12 @@ polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
 .hack-table td.untested { color: var(--faint); }
 .hack-table td.deleted { color: var(--warm); }
 .hack-table td.deleted span { font-size: 0.74rem; text-decoration: line-through; }
+.hack-wait tbody tr { opacity: 0; }
+.hack-play tbody tr { animation: hack-row 0.5s ease var(--d, 0s) both; }
+.hack-wait td.deleted span { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 55% / 0 1px no-repeat; }
+.hack-play td.deleted span { animation: hack-strike 0.5s ease var(--s, 2.4s) forwards; }
+@keyframes hack-row { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@keyframes hack-strike { to { background-size: 100% 1px; } }
 
 /* Trip posts (trip.js): the way there across the top drawing, and the lap chart, each drawing itself once */
 .trip-post .trip-hero { position: relative; }
@@ -2491,6 +2499,12 @@ polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
 .sketching .use-sketch path { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 0.9s ease, opacity 0.2s ease; }
 .built-count { white-space: nowrap; }
 .built-count .built-n { font-variant-numeric: tabular-nums; }
+.use-glow { fill: var(--warm); stroke: none; opacity: 0; }
+.use-lid { transform-box: fill-box; transform-origin: 50% 100%; }
+.waking .use-lid { animation: lid-open 0.8s cubic-bezier(.3,.7,.3,1) 0.35s both; }
+.waking .use-glow { animation: screen-glow 1.6s ease 1.05s both; }
+@keyframes lid-open { from { transform: scaleY(0.12); } to { transform: none; } }
+@keyframes screen-glow { 0% { opacity: 0; } 35% { opacity: 0.45; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .use-sketch path { transition: none; } }
 
 /* What changed (changes.js): each change since your last visit turns its dot warm, once, and the count above */
@@ -2706,6 +2720,9 @@ html.redline .lamp { display: none; }
 .keys-then { font-size: 0.7rem; color: var(--faint); }
 .keys-what { color: var(--muted); }
 .keys-sheet kbd, .keys-chip kbd, .colophon kbd { display: inline-block; min-width: 1.55rem; padding: 0.12rem 0.4rem 0.16rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; background: var(--bg); color: var(--text); font: 500 0.78rem/1.2 var(--sans); text-align: center; }
+.colophon kbd.kbd-press { animation: kbd-press 0.32s ease; }
+@keyframes kbd-press { 40% { transform: translateY(1.5px); border-bottom-width: 1px; margin-bottom: 1px; background: var(--surface); } }
+@media (prefers-reduced-motion: reduce) { .colophon kbd.kbd-press { animation: none; } }
 .keys-chip { position: fixed; left: 1rem; bottom: 1rem; z-index: 95; display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.7rem 0.4rem 0.45rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--muted); font-size: 0.8rem; box-shadow: 0 12px 30px -18px rgb(0 0 0 / 0.45); opacity: 0; transform: translateY(6px); transition: opacity 0.18s ease, transform 0.18s ease; pointer-events: none; }
 .keys-chip.on { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .keys-sheet[open] { animation: none; } .keys-chip { transform: none; } }

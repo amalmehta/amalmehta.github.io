@@ -141,3 +141,22 @@
   }, { threshold: 1, rootMargin: "0px 0px -15% 0px" });
   io.observe(s);
 })();
+
+// Rewarding What You Can't Verify: the first time the 12-branch table comes into view, its rows come in one after
+// another (Reference, Visible test, After SFT, After RL), so the hack plays out in order, and the RL row's two
+// "deleted" branches are struck through last. Plays once; with reduced motion, or without JS, the table is just there.
+(() => {
+  const t = document.querySelector(".hack-table");
+  if (!t || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const rows = [...t.tBodies[0].rows];
+  rows.forEach((r, i) => r.style.setProperty("--d", `${(i * 0.55).toFixed(2)}s`));
+  t.style.setProperty("--s", `${(rows.length * 0.55 + 0.2).toFixed(2)}s`);
+  t.classList.add("hack-wait");
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    t.classList.add("hack-play");
+    setTimeout(() => t.classList.remove("hack-wait", "hack-play"), (rows.length * 0.55 + 1) * 1000);
+  }, { threshold: 0.3 });
+  io.observe(t);
+})();

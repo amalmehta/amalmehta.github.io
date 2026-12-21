@@ -1,10 +1,12 @@
-// Uses, two quiet touches:
+// Uses, four quiet touches:
 //  1. Point at an item and a small ink sketch of it draws itself at the end of its row (a laptop, an editor's caret, a
 //     terminal, shipping boxes, a hammer, a gem, a notebook…), and fades when you move on. Mouse only.
 //  2. "Everything on this site was built on it": the count of changes after it counts up once, the first time it
 //     comes into view (tools/make-changes.py keeps the number true after every commit).
 //  3. What each project cost: the first time the table comes into view, the Paid column writes itself in, row by
 //     row, left to right like a pen ("Nothing", "Nothing", … "$0.75 a trip").
+//  4. Machine: the first time the laptop comes into view, its sketch draws itself, the lid opens and the screen
+//     glows once (any pointer, not only a mouse).
 // Without JavaScript, or with reduced motion, the page reads as written. Decoration only.
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -52,9 +54,9 @@
   }
 
   // 1. Sketches, on a 24 × 24 grid, one stroke each where it can be
-  if (!matchMedia("(hover: hover)").matches) return;
+  const hover = matchMedia("(hover: hover)").matches;
   const SKETCH = {
-    "16-inch MacBook Pro": "M5,6.5 H19 V15.5 H5 Z M2.5,17.5 H21.5 L20.5,19 H3.5 Z M10.5,17.5 H13.5",
+    "16-inch MacBook Pro": "M2.5,17.5 H21.5 L20.5,19 H3.5 Z M10.5,17.5 H13.5",
     "Cursor": "M9,5 C10.5,5 11.5,5.5 12,6.5 C12.5,5.5 13.5,5 15,5 M12,6.5 V17.5 M9,19 C10.5,19 11.5,18.5 12,17.5 C12.5,18.5 13.5,19 15,19",
     "Claude Code": "M12,3.5 V8.5 M12,15.5 V20.5 M3.5,12 H8.5 M15.5,12 H20.5 M6,6 L9.2,9.2 M14.8,14.8 L18,18 M18,6 L14.8,9.2 M9.2,14.8 L6,18",
     "iTerm": "M3.5,5 H20.5 V19 H3.5 Z M3.5,8 H20.5 M6.5,11.5 L9.5,13.5 L6.5,15.5 M11,16 H15",
@@ -65,8 +67,8 @@
   };
   for (const li of document.querySelectorAll(".uses .inspo-item")) {
     const name = li.querySelector("strong")?.textContent.trim();
-    const d = SKETCH[name];
-    if (!d) continue;
+    const d = SKETCH[name], laptop = name === "16-inch MacBook Pro";
+    if (!d || (!hover && !(laptop && !reduce))) continue;
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("class", "use-sketch");
     svg.setAttribute("viewBox", "0 0 24 24");
@@ -76,6 +78,27 @@
     p.setAttribute("pathLength", "1");
     svg.appendChild(p);
     li.appendChild(svg);
+    if (laptop) {  // 4. the lid on its own path, so it can open, and a screen that can glow
+      const lid = document.createElementNS(NS, "path");
+      lid.setAttribute("class", "use-lid");
+      lid.setAttribute("d", "M5,6.5 H19 V15.5 H5 Z");
+      lid.setAttribute("pathLength", "1");
+      const glow = document.createElementNS(NS, "rect");
+      glow.setAttribute("class", "use-glow");
+      for (const [k, v] of Object.entries({ x: 6, y: 7.5, width: 12, height: 7, rx: 0.6 })) glow.setAttribute(k, v);
+      svg.prepend(glow);
+      svg.appendChild(lid);
+      if (!reduce && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(([e]) => {
+          if (!e.isIntersecting) return;
+          io.disconnect();
+          li.classList.add("sketching", "waking");
+          setTimeout(() => { li.classList.remove("waking"); if (!li.matches(":hover")) li.classList.remove("sketching"); }, 3000);
+        }, { threshold: 1, rootMargin: "0px 0px -10% 0px" });
+        io.observe(li);
+      }
+      if (!hover) continue;
+    }
     li.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") li.classList.add("sketching"); });
     li.addEventListener("pointerleave", () => li.classList.remove("sketching"));
   }

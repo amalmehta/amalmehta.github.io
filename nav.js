@@ -47,7 +47,8 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
 })();
 
 // Long pages: once you're well down, a small round button shows in the corner. A warm ring around it fills
-// as you read, and a tap takes you back to the top (gliding, unless reduced motion is on).
+// as you read, and a tap takes you back to the top (gliding, unless reduced motion is on). The tap sends its arrow
+// up and out of the ring, and it settles back in from below.
 (() => {
   const NS = "http://www.w3.org/2000/svg";
   const btn = document.createElement("button");
@@ -57,7 +58,11 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
   btn.innerHTML = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle class="to-top-track" cx="20" cy="20" r="17"/>'
     + '<circle class="to-top-ring" cx="20" cy="20" r="17" pathLength="1"/><path d="M20 26V14M14.5 19.5 20 14l5.5 5.5"/></svg>';
   document.body.appendChild(btn);
+  btn.addEventListener("animationend", () => btn.classList.remove("lift"));
   btn.addEventListener("click", () => {
+    btn.classList.remove("lift");
+    void btn.offsetWidth;
+    btn.classList.add("lift");
     scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     document.querySelector(".skip")?.focus({ preventScroll: true });
   });

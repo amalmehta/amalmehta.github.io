@@ -11,6 +11,7 @@
 //  4. Thanks to: point at (or tab to) a name in the credits and a small card under it says what it's doing for the
 //     site right now: Open-Meteo, today's Bay Area weather (read from the footer clock); GitHub Pages, the last
 //     deploy (from 3); OpenAlex and GoatCounter, what they count. Without JavaScript the names are plain text.
+//  5. Keys: pressing d, r, ? or g dips the matching key printed on the page, like a real key going down.
 // Without JavaScript the specimens rest at their own weights and the swatches show their colours by name.
 (() => {
   const slider = document.querySelector("#spec-w");
@@ -48,6 +49,21 @@
     }
   }
   document.querySelector(".col-d")?.removeAttribute("hidden");
+
+  // 5. Keys press with you
+  const keycaps = [...document.querySelectorAll(".colophon kbd")];
+  addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    const el = document.activeElement;
+    if (el && (el.matches("input, textarea, select") || el.isContentEditable)) return;
+    const k = e.key.toLowerCase();
+    for (const cap of keycaps) if (cap.textContent.trim().toLowerCase() === k) {
+      cap.classList.remove("kbd-press");
+      void cap.offsetWidth;
+      cap.classList.add("kbd-press");
+    }
+  });
+  for (const cap of keycaps) cap.addEventListener("animationend", () => cap.classList.remove("kbd-press"));
 
   const INKS = new Set(["text", "muted", "faint", "accent", "warm", "been", "redline"]);
   const rgb = c => (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
