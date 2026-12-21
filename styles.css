@@ -3083,3 +3083,35 @@ html.redline .rl-badge { display: flex; }
 .next-arrow:not(.drawn) .na-trail { clip-path: inset(0 100% 0 0); }
 .next-arrow.drawn .na-trail { clip-path: inset(0 0 0 0); transition: clip-path 1.1s ease-out 0.2s; }
 .next-arrow.drawn .na-head { opacity: 1; transition: opacity 0.4s ease 1.2s; }
+
+/* Profile, Open to: pointing at a line plays its icon once (opento.js) */
+.ot .skill-icon * { transform-box: view-box; }
+.ot-role .skill-icon path:last-of-type { transform-origin: 14px 10px; }
+.ot-role.ot-play .skill-icon path:last-of-type { animation: ot-reach 1.2s ease-in-out both; }
+@keyframes ot-reach { 0%, 100% { rotate: 0deg; } 40% { rotate: -22deg; } 65% { rotate: 6deg; } }
+.ot-bci.ot-play .skill-icon path:last-of-type { stroke-dasharray: 16 16; animation: ot-trace 1s ease-out both; }
+@keyframes ot-trace { from { stroke-dashoffset: 16; } to { stroke-dashoffset: 0; } }
+.ot-collab.ot-play .skill-icon circle:first-of-type { animation: ot-left 1.3s ease-in-out both; }
+.ot-collab.ot-play .skill-icon circle:last-of-type { animation: ot-right 1.3s ease-in-out both; }
+@keyframes ot-left { 0%, 100% { translate: 0 0; } 45%, 60% { translate: 2.4px 0; } }
+@keyframes ot-right { 0%, 100% { translate: 0 0; } 45%, 60% { translate: -2.4px 0; } }
+.ot-mentor .skill-icon path:nth-of-type(2) { transform-origin: 16.5px 7.2px; }
+.ot-mentor.ot-play .skill-icon path:nth-of-type(2) { animation: ot-twinkle 1.1s ease-in-out both; }
+@keyframes ot-twinkle { 0%, 100% { scale: 1; rotate: 0deg; } 35% { scale: 1.45; rotate: 45deg; } 60% { scale: 0.85; } }
+.ot-ask .ot-dots circle { fill: currentColor; stroke: none; opacity: 0; }
+.ot-ask.ot-play .ot-dots circle { animation: ot-dot 1.6s ease-in-out both; }
+.ot-ask.ot-play .ot-dots circle:nth-child(2) { animation-delay: 0.18s; }
+.ot-ask.ot-play .ot-dots circle:nth-child(3) { animation-delay: 0.36s; }
+@keyframes ot-dot { 0%, 100% { opacity: 0; translate: 0 0; } 20%, 70% { opacity: 1; } 35% { translate: 0 -0.8px; } 50% { translate: 0 0; } }
+.ot-ask.ot-play .skill-icon > path:not(:first-of-type) { animation: ot-hide 2s ease-in-out both; }
+@keyframes ot-hide { 0%, 100% { opacity: 1; } 10%, 85% { opacity: 0; } }
+
+/* Colophon, Colour: a swatch's chip copies its value, and ripples once when it does (colophon.js) */
+.sw-chip[role="button"] { cursor: copy; }
+.sw-chip[role="button"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sw-chip.sw-ripple { animation: sw-ripple 0.8s ease-out; }
+@keyframes sw-ripple { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--warm) 55%, transparent); } to { box-shadow: 0 0 0 14px color-mix(in srgb, var(--warm) 0%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .sw-chip.sw-ripple { animation: none; } }
+
+/* Live citation counts wait, unseen, until they count up into view (cited.js) */
+.cited.cited-wait { visibility: hidden; }

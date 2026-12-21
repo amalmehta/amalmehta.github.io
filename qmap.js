@@ -1,6 +1,7 @@
 // Thinking's question map (built by tools/make-question-map.py): pointing at or focusing a node lights its lines
 // and the nodes at their other ends, and fades the rest. A question lights its work and reading; a piece of work
-// or reading lights the questions it serves.
+// or reading lights the questions it serves. Pointing at a question's own heading further down lights it in the
+// map the same way (mouse only).
 // The first time the map comes into view, its lines draw out from each question, top to bottom, to its work on
 // the left and its reading on the right, then rest (not with reduced motion).
 (() => {
@@ -45,5 +46,13 @@
     node.addEventListener("focus", () => light(key));
     node.addEventListener("pointerleave", clear);
     node.addEventListener("blur", clear);
+  }
+  // A question's heading in the list lights the same question in the map
+  for (const [key, node] of nodes) {
+    if (!node.classList.contains("qn-q")) continue;
+    const h = document.getElementById((node.getAttribute("href") || "").slice(1))?.querySelector("h2");
+    if (!h) continue;
+    h.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") light(key); });
+    h.addEventListener("pointerleave", clear);
   }
 })();

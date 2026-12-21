@@ -3,7 +3,8 @@
 //     the specimens come into view they breathe once, up to 600, down to 400 and back, with the slider following,
 //     then rest (not with reduced motion, and never once you've touched the slider).
 //  2. Colour: each swatch shows its value in the theme you're looking at, and for inks, its contrast on the
-//     paper. Both follow the light and dark switch, and the evening paper.
+//     paper. Both follow the light and dark switch, and the evening paper. Clicking (or pressing Enter on) a
+//     swatch's chip copies its value as you see it; the chip ripples once and a small ink tick says it's copied.
 //  3. Tested: when the site last went live and whether that push's tests passed, from GitHub's public Actions API
 //     ("Last deployed 12 minutes ago, after its tests passed."). If GitHub doesn't answer, nothing is added.
 //     The first time the line comes into view, a small ink tick draws after each thing it checks, one after another.
@@ -66,6 +67,28 @@
     }
   };
   fill();
+  // Copy a colour
+  if (navigator.clipboard) for (const sw of document.querySelectorAll(".sw")) {
+    const chip = sw.querySelector(".sw-chip"), out = sw.querySelector(".sw-hex");
+    chip.setAttribute("role", "button");
+    chip.tabIndex = 0;
+    chip.setAttribute("aria-label", `Copy ${sw.querySelector("code").textContent}`);
+    let timer = 0;
+    const copy = () => {
+      const value = hex(token(sw.dataset.t));
+      navigator.clipboard.writeText(value).then(() => {
+        chip.classList.remove("sw-ripple");
+        void chip.offsetWidth;
+        chip.classList.add("sw-ripple");
+        out.innerHTML = '<svg class="copy-tick" viewBox="0 0 12 10" aria-hidden="true"><path pathLength="1" d="M1.5 5.5 L4.6 8.4 L10.5 1.6"/></svg>';
+        out.append(`Copied ${value}`);
+        clearTimeout(timer);
+        timer = setTimeout(fill, 1800);
+      }, () => {});
+    };
+    chip.addEventListener("click", copy);
+    chip.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copy(); } });
+  }
   addEventListener("themechange", () => requestAnimationFrame(fill));
   new MutationObserver(() => requestAnimationFrame(fill)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-evening", "data-theme"] });
 })();

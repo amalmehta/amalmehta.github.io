@@ -5,6 +5,7 @@
 // published version, and keeps the arXiv id with it), or failing those by title (a preprint's DOI can be lost).
 // Kept for this tab's session (sessionStorage "cited") so moving between pages doesn't ask again for half an hour.
 // If OpenAlex doesn't answer, or doesn't know a paper, nothing is added. Nothing about the visitor is sent.
+// The first time each count comes into view, it counts up to its number (not with reduced motion).
 (() => {
   const KEY = "cited", FRESH = 30 * 60000;
   const keyOf = href => {  // "doi:10.1038/nature24270" or "arxiv:1707.06347"
@@ -70,6 +71,31 @@
         span.textContent = ` · cited ${times(n)}`;
       }
       requestAnimationFrame(() => span.classList.add("shown"));
+      if (n > 2 && countUp) {  // counted up when it comes into view (below)
+        span.dataset.n = n;
+        span.dataset.pre = kind === "mine" ? "cited " : " · cited ";
+        span.classList.add("cited-wait");  // hidden until it starts counting, so the full number doesn't flash first
+        countUp.observe(span);
+      }
     }
   });
+  // Counting up, once each
+  const countUp = matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window) ? null
+    : new IntersectionObserver(es => {
+      for (const e of es) {
+        if (!e.isIntersecting) continue;
+        countUp.unobserve(e.target);
+        const span = e.target, n = +span.dataset.n, pre = span.dataset.pre;
+        const dur = Math.min(1800, 700 + Math.log10(n) * 250);
+        let t0 = 0;
+        const step = now => {
+          t0 ||= now;
+          const k = Math.min(1, (now - t0) / dur), x = Math.max(1, Math.round(n * (1 - (1 - k) ** 3)));
+          span.textContent = k < 1 ? `${pre}${x.toLocaleString("en-US")} times` : `${pre}${times(n)}`;
+          span.classList.remove("cited-wait");
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+    }, { threshold: 1 });
 })();
