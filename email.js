@@ -39,3 +39,25 @@ document.querySelectorAll("a.email").forEach(a => {
   });
   a.after(copy);
 });
+
+// Sending (2026-12-20): clicking an email link folds a small ink envelope shut beside it, which then slides off up
+// and to the right and fades. It takes no room in the line, so nothing shifts. Reduced motion: no envelope.
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (const a of document.querySelectorAll("a.email")) {
+    let last = -Infinity;
+    a.addEventListener("click", () => {
+      if (!a.href.startsWith("mailto:")) return;
+      const now = performance.now();
+      if (now - last < 1600) return;
+      last = now;
+      const box = document.createElement("span");
+      box.className = "env-box";
+      box.setAttribute("aria-hidden", "true");
+      box.innerHTML = '<svg viewBox="0 0 20 14"><rect x="1" y="3" width="18" height="10" rx="1.2"/><path class="env-flap" d="M1.5 3.6 L10 9 L18.5 3.6"/></svg>';
+      const svg = box.firstChild;
+      svg.addEventListener("animationend", e => { if (e.animationName === "env-off") box.remove(); });
+      a.after(box);
+    });
+  }
+})();

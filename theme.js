@@ -2,6 +2,7 @@
 // no room) switches the whole site between light and dark. Where the browser can (view transitions), the new
 // theme spreads out in a circle from the button you pressed. The choice is kept in this browser (localStorage "theme")
 // and put on before the first paint by paper.js; until you pick, the site follows your system. Loaded by nav.js.
+// Pressed, the new icon turns in: the sun's rays a quarter turn, or the moon rocks once (reduced motion: no turn).
 (() => {
   const links = document.querySelector(".nav-links");
   if (!links) return;
@@ -33,6 +34,7 @@
     show();
     dispatchEvent(new Event("themechange"));  // canvases that read the colors (enso.js, pong.js) redraw
   };
+  const turn = () => { for (const b of [btn, foot]) b.querySelector("svg")?.classList.add("theme-turn"); };
   const toggle = (e) => {
     const next = current() === "dark" ? "light" : "dark";
     try { localStorage.setItem("theme", next); } catch (e) { /* private mode: this page only */ }
@@ -45,11 +47,11 @@
       const x = r.left + r.width / 2, y = r.top + r.height / 2;
       const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
       root.classList.add("theme-spread");  // before the old snapshot, so the header is part of the one picture
-      const vt = document.startViewTransition(() => apply(next));
+      const vt = document.startViewTransition(() => { apply(next); turn(); });
       vt.ready.then(() => root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
         { duration: 750, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" })).catch(() => {});
       vt.finished.finally(done);
-    } else { apply(next); done(); }
+    } else { apply(next); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) turn(); done(); }
   };
   btn.addEventListener("click", toggle);
   foot.addEventListener("click", toggle);

@@ -17,6 +17,7 @@ const navScriptAt = f => new URL(f, document.currentScript.src).href;  // beside
 { const s = document.createElement("script"); s.src = navScriptAt("wave.js"); s.defer = true; document.head.append(s); }  // the footer's "Say hi": a small ink hand waves once
 { const s = document.createElement("script"); s.src = navScriptAt("oasis.js"); s.defer = true; document.head.append(s); }  // "Welcome back." on a return visit, and a gentle line late at night
 { const s = document.createElement("script"); s.src = navScriptAt("lean.js"); s.defer = true; document.head.append(s); }  // a link's "→" leans onward when you point at it
+{ const s = document.createElement("script"); s.src = navScriptAt("leave.js"); s.defer = true; document.head.append(s); }  // an ink line runs under the header on the way to another page
 if (document.querySelector("article.writing.piece, main.case")) { const s = document.createElement("script"); s.src = navScriptAt("resume.js"); s.defer = true; document.head.append(s); }  // pick up where you left off
 if (document.querySelector("article.writing.piece")) { const s = document.createElement("script"); s.src = navScriptAt("initial.js"); s.defer = true; document.head.append(s); }  // the ink initial that opens a piece
 
@@ -247,6 +248,23 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
   const root = icon ? icon.getAttribute("href").replace(/favicon[^/]*\.svg$/, "") : "";
   place();
   setInterval(place, 60000);
+  // Shooting star (2026-12-20): at night, once a visit, a faint streak crosses the header sky a moment after the
+  // page opens, then it's gone. Reduced motion skips it.
+  let seen = true;
+  try { seen = sessionStorage.getItem("shooting-star") === "1"; } catch (e) { /* private mode: none */ }
+  if (!seen && sky.classList.contains("moon") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    try { sessionStorage.setItem("shooting-star", "1"); } catch (e) { /* fine */ }
+    setTimeout(() => {
+      const star = document.createElement("span");
+      star.className = "sky-star";
+      const x = parseFloat(sky.style.getPropertyValue("--sky-x")) || 50;
+      const left = x > 50 ? 12 + Math.random() * 25 : 55 + Math.random() * 25;   // across the sky from the moon
+      star.style.setProperty("left", `${left.toFixed(1)}%`);
+      star.style.setProperty("top", `${(10 + Math.random() * 25).toFixed(1)}%`);
+      star.addEventListener("animationend", () => star.remove());
+      sky.appendChild(star);
+    }, 2200);
+  }
 })();
 
 // Every page, calm (2026-11-30): every longer CSS animation and transition (anything over 0.4 s: reveals,
