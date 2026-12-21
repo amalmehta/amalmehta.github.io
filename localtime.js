@@ -10,6 +10,8 @@
 // The moon is tonight's real phase, worked out in the browser from the length of a lunar month, and pointing at
 // it names it ("Waxing gibbous"). On the two solstices and two equinoxes (by Meeus's formulas, as the Bay Area's
 // calendar has them) the line adds a short note, such as "winter solstice, the longest night of the year".
+// When the minute turns, the digits that changed roll up into place ("3:12" to "3:13"). On January 1 the line
+// says "Happy New Year", and a small ink firework bursts once beside the clock (once a session).
 // Without JavaScript the footer reads as before.
 (() => {
   const first = document.querySelector(".footer p");
@@ -18,7 +20,21 @@
   const NS = "http://www.w3.org/2000/svg";
   const p = document.createElement("p");
   p.className = "footer-time";
-  let shownDay = null, weather = "", cloudy = false, wet = false, sun = null;  // sun: today's { rise, set }, local "2026-12-20T07:21"
+  let shownDay = null, weather = "", cloudy = false, wet = false, sun = null;
+  const clock = document.createElement("span"), rest = document.createTextNode("");
+  clock.className = "lt-clock";
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const setClock = t => {  // one span per character; those that changed roll up (not on the first draw)
+    const old = [...clock.children].map(c => c.textContent).join("");
+    if (old === t) return;
+    const roll = old !== "" && !still;
+    clock.replaceChildren(...[...t].map((ch, i) => {
+      const c = document.createElement("span");
+      c.textContent = ch;
+      if (roll && (old.length !== t.length || old[i] !== ch)) c.className = "lt-roll";
+      return c;
+    }));
+  };  // sun: today's { rise, set }, local "2026-12-20T07:21"
   // The moon's phase: 0 new, 0.5 full, from a known new moon (January 6, 2000, 18:14 UTC)
   const LUNAR = 29.530588853;
   const phase = now => ((((now - Date.UTC(2000, 0, 6, 18, 14)) / 86400000) % LUNAR + LUNAR) % LUNAR) / LUNAR;
@@ -47,6 +63,23 @@
     ].map(j => new Intl.DateTimeFormat("en-CA", { timeZone: zone }).format(new Date((j - 2440587.5) * 86400000)));
   };
   const minutes = s => { const [d, t] = s.split("T"), [y, mo, da] = d.split("-").map(Number), [h, mi] = t.split(":").map(Number); return Date.UTC(y, mo - 1, da, h, mi) / 60000; };
+  // January 1: a small ink firework bursts once beside the clock, once a session
+  const firework = icon => {
+    try { if (sessionStorage.getItem("new-year")) return; sessionStorage.setItem("new-year", "1"); } catch (e) { return; }
+    const f = document.createElementNS(NS, "svg");
+    f.setAttribute("class", "lt-firework");
+    f.setAttribute("viewBox", "0 0 24 24");
+    f.setAttribute("aria-hidden", "true");
+    f.innerHTML = [0, 45, 90, 135, 180, 225, 270, 315].map(a => {  // eight rays (no inline styles: the CSP allows none)
+      const r = a * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+      return `<path d="M${(12 + 3 * c).toFixed(1)} ${(12 + 3 * s).toFixed(1)}L${(12 + 9 * c).toFixed(1)} ${(12 + 9 * s).toFixed(1)}"/>`;
+    }).join("") + '<circle cx="12" cy="12" r="1.4"/>';
+    const box = document.createElement("span");  // takes no room, so the line doesn't shift
+    box.className = "lt-fw-box";
+    box.append(f);
+    f.addEventListener("animationend", e => { if (e.target === f) box.remove(); });
+    icon.before(box);
+  };
   const render = () => {
     const now = new Date();
     let time, hour;
@@ -67,7 +100,9 @@
     }
     const today = new Intl.DateTimeFormat("en-CA", { timeZone: zone }).format(now);
     const season = seasonDays(+today.slice(0, 4)).indexOf(today);
-    const label = `${time.replace(/\s?([AP]M)$/, (_, m) => " " + m.toLowerCase())} for me in the Bay Area${weather}${soon}${season >= 0 ? ` · ${SEASONS[season]}` : ""}`;
+    const newYear = today.endsWith("-01-01");
+    setClock(time.replace(/\s?([AP]M)$/, (_, m) => " " + m.toLowerCase()));
+    rest.data = ` for me in the Bay Area${weather}${soon}${season >= 0 ? ` · ${SEASONS[season]}` : ""}${newYear ? " · Happy New Year" : ""}`;
     const f = phase(now), moonKey = day ? "sun" : moonPath(Math.round(f * 60) / 60);  // redrawn about every 12 hours, not each minute
     if (moonKey !== shownDay) {
       shownDay = moonKey;
@@ -94,9 +129,9 @@
         add("path", { class: "lt-drop", d: `M${x},19.6 l-0.5,1.6` });
         svg.lastChild.style.setProperty("--d", `${1.2 + d}s`);
       });
-      p.replaceChildren(svg, label);
-    } else {
-      p.lastChild.textContent = label;
+      const fw = p.querySelector(".lt-fw-box");  // a firework still bursting stays when the weather redraws the icon
+      p.replaceChildren(...(fw ? [fw] : []), svg, clock, rest);
+      if (newYear && !still) firework(svg);
     }
     return true;
   };
