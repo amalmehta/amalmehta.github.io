@@ -1,21 +1,30 @@
 // Every page's footer: pointing at (or tabbing to) "Say hi" makes a small ink hand wave once beside it, then fade.
 // Loaded by nav.js. The hand takes no room in the line, so nothing shifts. Mouse and keyboard only; reduced
 // motion leaves the link as it is. Decoration only (hidden from screen readers).
+// "RSS" does the same with a signal: a dot, then three small ink waves going out from it one after another, then fade.
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const NS = "http://www.w3.org/2000/svg";
   for (const a of document.querySelectorAll("footer a")) {
-    if (a.textContent.trim() !== "Say hi") continue;
+    const rss = a.textContent.trim() === "RSS";
+    if (a.textContent.trim() !== "Say hi" && !rss) continue;
     let last = 0;
     const wave = () => {
       const now = performance.now();
       if (now - last < 1600) return;
       last = now;
       const box = document.createElement("span");
-      box.className = "wave-hand";
+      box.className = rss ? "wave-hand rss-waves" : "wave-hand";
       box.setAttribute("aria-hidden", "true");
       const s = document.createElementNS(NS, "svg");
       s.setAttribute("viewBox", "0 0 16 18");
+      if (rss) {
+        s.innerHTML = '<circle cx="3" cy="15" r="1.6"/><path d="M3 10a5 5 0 0 1 5 5"/><path d="M3 6a9 9 0 0 1 9 9"/><path d="M3 2a13 13 0 0 1 13 13"/>';
+        s.lastChild.addEventListener("animationend", () => box.remove());
+        box.appendChild(s);
+        a.after(box);
+        return;
+      }
       s.innerHTML = '<path d="M5 10 V4 a1 1 0 0 1 2 0 V8.5 M7 8 V2.8 a1 1 0 0 1 2 0 V8.5 M9 8.5 V3.8 a1 1 0 0 1 2 0 V9 M11 9.2 V5.8 a1 1 0 0 1 2 0 V11 c0 3.6 -2.1 6 -5 6 c-2 0 -3.1 -1 -4 -2.6 L1.9 11.2 a1 1 0 0 1 1.6 -1.2 L5 12 V10"/>';
       s.addEventListener("animationend", () => box.remove());
       box.appendChild(s);
