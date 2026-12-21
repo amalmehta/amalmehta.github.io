@@ -4,6 +4,7 @@
 // Before you type, it offers a few places to start: the newest piece and the newest question (from feed.xml) and the
 // latest change (from changes.xml). And its empty box types out one thing to try ("Try: robot soccer"), a different
 // one each time it opens; typing stops it. With reduced motion the suggestion is simply there.
+// When nothing matches, a small ink lens sweeps once across "Nothing yet. Try fewer words." (not with reduced motion).
 (() => {
   const base = new URL(".", document.currentScript.src);  // the site root, even from the 404 page at any depth
   const links = document.querySelector(".nav-links");
@@ -20,7 +21,7 @@
   const box = document.createElement("dialog");
   box.className = "search";
   box.setAttribute("aria-label", "Search the site");
-  box.innerHTML = '<input type="search" placeholder="Search projects, papers, math, books…" aria-label="Search the site" autocomplete="off" spellcheck="false"><ul role="listbox" aria-label="Results"></ul><p class="search-empty" hidden>Nothing yet. Try fewer words.</p>';
+  box.innerHTML = '<input type="search" placeholder="Search projects, papers, math, books…" aria-label="Search the site" autocomplete="off" spellcheck="false"><ul role="listbox" aria-label="Results"></ul><p class="search-empty" hidden><span>Nothing yet. Try fewer words.</span><svg class="search-lens" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l4 4"/></svg></p>';
   document.body.append(box);
   const input = box.querySelector("input"), list = box.querySelector("ul"), empty = box.querySelector(".search-empty");
   let data = null, hits = [], at = 0;
@@ -61,7 +62,14 @@
       li.append(a);
       return li;
     }));
+    const was = empty.hidden;
     empty.hidden = !!hits.length || !input.value.trim();
+    if (was && !empty.hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches) {  // the lens sweeps once
+      empty.style.setProperty("--w", `${empty.firstChild.offsetWidth}px`);
+      empty.classList.remove("sweep");
+      void empty.offsetWidth;
+      empty.classList.add("sweep");
+    }
   };
   const mark = () => [...list.children].forEach((li, k) => { li.setAttribute("aria-selected", k === at); if (k === at) li.scrollIntoView({ block: "nearest" }); });
   const run = async () => {

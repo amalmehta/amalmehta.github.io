@@ -1290,7 +1290,10 @@ html:has(.case-figure.wide), body:has(.case-figure.wide) { overflow-x: clip; }
 .narration { margin-top: 0.6rem; }
 .narration > summary { font-size: 0.88rem; color: var(--accent); cursor: pointer; width: fit-content; padding-block: 0.6rem; }
 .narration > summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-.narration p { color: var(--muted); }
+.narration p { color: var(--muted); transition: opacity 0.5s ease, color 0.5s ease; }
+.narration.narr-on p { opacity: 0.5; }
+.narration.narr-on p.narr-now { opacity: 1; color: var(--text); }
+@media (prefers-reduced-motion: reduce) { .narration p { transition: none; } }
 /* Saved for later, 2026-12-10 to 2026-12-13, while the profile folded detail under "More" (a link to something inside opened it):
 .more-detail > summary { margin-top: 0.5rem; font-size: 0.88rem; color: var(--accent); cursor: pointer; width: fit-content; list-style: none; min-height: 44px; display: flex; align-items: center; }
 .more-detail > summary::-webkit-details-marker { display: none; }
@@ -2104,6 +2107,12 @@ img.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 .rw-name { font: 500 10px/1 var(--sans); fill: var(--muted); }
 .rw-me circle { fill: var(--accent); stroke: color-mix(in srgb, var(--accent) 35%, transparent); stroke-width: 5; }
 .rw-me .rw-name { fill: var(--accent); font-weight: 600; }
+.rw-dot circle, .rw-dot .rw-name { transition: transform 0.3s cubic-bezier(.3,1.4,.5,1), fill 0.2s ease, opacity 0.2s ease; }
+.rw-dot circle { transform-box: fill-box; transform-origin: center; }
+.rw-focus .rw-dot:not(.rw-hit) :is(circle, .rw-name) { opacity: 0.35; }
+.rw-hit circle { fill: var(--warm); transform: translateY(-4px) scale(1.4); }
+.rw-hit .rw-name { fill: var(--text); }
+@media (prefers-reduced-motion: reduce) { .rw-dot circle, .rw-dot .rw-name { transition: none; } .rw-hit circle { transform: scale(1.4); } }
 .rw-line:not(.rw-shown):not(.rw-play) .rw-dot { opacity: 0; }
 .rw-play .rw-dot { animation: rw-drop 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) calc(0.1s + var(--k) * 0.16s) both; }
 .rw-play .rw-me { animation-duration: 0.7s; animation-delay: calc(0.4s + var(--k) * 0.16s); }
@@ -2411,7 +2420,10 @@ polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
 .search li strong { font-weight: 600; }
 .search-where { margin-left: 0.5rem; font-size: 0.75rem; color: var(--faint); }
 .search-text { display: block; margin-top: 0.15rem; font-size: 0.82rem; line-height: 1.4; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.search-empty { margin: 0; padding: 0.9rem 1.2rem; font-size: 0.9rem; color: var(--muted); }
+.search-empty { position: relative; margin: 0; padding: 0.9rem 1.2rem; font-size: 0.9rem; color: var(--muted); }
+.search-lens { position: absolute; left: 1.1rem; top: 50%; width: 1.05rem; height: 1.05rem; margin-top: -0.55rem; fill: none; stroke: var(--warm); stroke-width: 1.6; stroke-linecap: round; opacity: 0; pointer-events: none; }
+.search-empty.sweep .search-lens { animation: lens-sweep 1.3s ease-in-out 0.1s; }
+@keyframes lens-sweep { 0% { opacity: 0; transform: translateX(0); } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateX(var(--w, 12rem)); } }
 @media print { .nav-search { display: none; } }
 .math-eq sub, .math-eq sup { font-size: 0.7em; line-height: 0; }
 

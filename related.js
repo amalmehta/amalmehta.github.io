@@ -3,6 +3,8 @@
 // The first time it comes into view the dots drop in, oldest first, and this work lands last. Built from the page's
 // own reference list, so it follows any edit to it. Decoration only (the list below says the same in words);
 // with reduced motion it simply shows.
+// Pointing at (or tabbing to) a paper in the list lifts its dot on the line and softens the rest, so you can see
+// where it sits.
 (() => {
   const part = document.getElementById("related-work");
   const refs = part ? [...part.querySelectorAll("ol.refs > li")] : [];
@@ -12,7 +14,7 @@
   const papers = refs.map(li => {
     const text = li.textContent;
     const years = text.match(/\b(19|20)\d{2}\b/g);
-    return { name: text.split(",")[0].trim(), year: years ? +years[years.length - 1] : null };
+    return { li, name: text.split(",")[0].trim(), year: years ? +years[years.length - 1] : null };
   }).filter(p => p.year && p.name);
   const own = +(document.querySelector(".page-head .card-when")?.textContent.match(/\b20\d{2}\b/) || [new Date().getFullYear()])[0];
   papers.sort((a, b) => a.year - b.year);
@@ -34,6 +36,12 @@
     el("circle", { cx: cx.toFixed(1), cy, r: 4.5 }, g);
     el("text", { class: "rw-name", x: (cx + 6).toFixed(1), y: cy - 6, transform: `rotate(-32 ${(cx + 6).toFixed(1)} ${cy - 6})` }, g).textContent = p.name;
     dots.push(g);
+    const on = () => { svg.classList.add("rw-focus"); g.classList.add("rw-hit"); };
+    const off = () => { svg.classList.remove("rw-focus"); g.classList.remove("rw-hit"); };
+    p.li.addEventListener("pointerenter", on);
+    p.li.addEventListener("pointerleave", off);
+    p.li.addEventListener("focusin", on);
+    p.li.addEventListener("focusout", off);
   });
   const me = el("g", { class: "rw-dot rw-me" }, svg);
   el("circle", { cx: x(own).toFixed(1), cy: base - 10, r: 6 }, me);

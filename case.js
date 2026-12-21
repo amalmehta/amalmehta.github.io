@@ -160,3 +160,33 @@
   }, { threshold: 0.3 });
   io.observe(t);
 })();
+
+// Deep dives with a video: while it plays with "Read the narration" open, the paragraph being spoken stays full ink
+// and the others soften, moving on with the voice. There are no timed captions to read, so each paragraph's turn is
+// estimated from its share of the words over the video's length. Pausing or closing the narration clears it.
+(() => {
+  for (const det of document.querySelectorAll("details.narration")) {
+    let fig = det.previousElementSibling;
+    while (fig && !fig.matches(".case-video")) fig = fig.previousElementSibling;
+    const video = fig && fig.querySelector("video");
+    const ps = [...det.querySelectorAll("p")];
+    if (!video || ps.length < 2) continue;
+    const words = ps.map(p => p.textContent.trim().split(/\s+/).length);
+    const total = words.reduce((a, b) => a + b, 0);
+    let acc = 0;
+    const ends = words.map(w => (acc += w) / total);
+    let now = -1;
+    const clear = () => { det.classList.remove("narr-on"); ps.forEach(p => p.classList.remove("narr-now")); now = -1; };
+    const follow = () => {
+      if (!det.open || video.paused || !video.duration) return clear();
+      const f = video.currentTime / video.duration;
+      const k = Math.max(0, ends.findIndex(e => f < e));
+      if (k === now) return;
+      det.classList.add("narr-on");
+      ps.forEach((p, i) => p.classList.toggle("narr-now", i === k));
+      now = k;
+    };
+    for (const ev of ["timeupdate", "play", "pause", "ended", "seeked"]) video.addEventListener(ev, follow);
+    det.addEventListener("toggle", follow);
+  }
+})();

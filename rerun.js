@@ -1,5 +1,6 @@
 // Case studies, Rerun it: the first time the box comes into view, its commands type themselves in line by line
-// behind a caret, then rest. A small "Copy" in its corner copies them all and says "Copied" for a moment.
+// behind a caret, then rest. A small "Copy" in its corner copies them all and says "Copied" for a moment, with a
+// small ink tick that draws itself (the same tick as the email's Copy).
 // Without JavaScript the commands are simply there; with reduced motion they're there and Copy still works.
 (() => {
   const pre = document.querySelector(".rerun pre");
@@ -20,7 +21,11 @@
   box.appendChild(copy);
   let reset = 0;
   copy.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(text); copy.textContent = "Copied ✓"; }
+    try {
+      await navigator.clipboard.writeText(text);
+      copy.textContent = "Copied";
+      copy.insertAdjacentHTML("afterbegin", '<svg class="copy-tick" viewBox="0 0 12 10" aria-hidden="true"><path pathLength="1" d="M1.5 5.5 L4.6 8.4 L10.5 1.6"/></svg>');
+    }
     catch { getSelection().selectAllChildren(code); copy.textContent = "Selected"; }
     clearTimeout(reset);
     reset = setTimeout(() => { copy.textContent = "Copy"; }, 1800);
