@@ -3192,3 +3192,31 @@ a:is(:hover, :focus-visible) > .lean-arrow { translate: 0.2em 0; }
 @keyframes lt-bell-rock { 0% { rotate: 0deg; opacity: 0; } 10% { opacity: 1; } 22% { rotate: 18deg; } 42% { rotate: -14deg; } 62% { rotate: 8deg; } 80% { rotate: -4deg; } 100% { rotate: 0deg; opacity: 1; } }
 @keyframes lt-bell-out { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce), print { .lt-bell-box { display: none; } .lt-rays.lt-turn { animation: none; } }
+
+/* Profile: a small ink redwood grows above "Redwood Center" (wave.js) */
+.redwood-box { position: relative; display: inline-block; width: 0; height: 1em; vertical-align: -0.15em; pointer-events: none; }
+.redwood-box svg { position: absolute; left: 1.4em; top: -0.35em; width: 0.75em; height: 1.25em; overflow: visible; fill: none; stroke: var(--accent); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; animation: redwood-out 0.6s ease 1.9s forwards; }
+.redwood-box path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: redwood-draw 0.45s ease-out forwards; }
+.redwood-box path:nth-of-type(2) { animation-delay: 0.3s; }
+.redwood-box path:nth-of-type(3) { animation-delay: 0.55s; }
+.redwood-box path:nth-of-type(4) { animation-delay: 0.8s; }
+@keyframes redwood-draw { to { stroke-dashoffset: 0; } }
+@keyframes redwood-out { to { opacity: 0; } }
+@media print { .redwood-box { display: none; } }
+
+/* Apps you can use: pressing Download drops its ↓ into a small tray (wave.js) */
+.download { position: relative; }
+.download::before { display: inline-block; }
+.download.dl-drop::before { animation: dl-drop 0.7s cubic-bezier(0.5, 0, 0.6, 1.4) both; }
+.download.dl-drop::after { content: ""; position: absolute; left: 0.82rem; bottom: 0.3rem; width: 0.62em; height: 1.5px; border-radius: 1px; background: currentColor; transform-origin: center; animation: dl-tray 1.3s ease both; }
+@keyframes dl-drop { 0% { translate: 0 0; opacity: 1; } 35% { translate: 0 0.4em; opacity: 0; } 36% { translate: 0 -0.5em; opacity: 0; } 100% { translate: 0 0; opacity: 1; } }
+@keyframes dl-tray { 0% { scale: 0 1; opacity: 0; } 25% { scale: 1 1; opacity: 0.9; } 70% { opacity: 0.9; } 100% { scale: 1 1; opacity: 0; } }
+
+/* The lab: a commit node beside "Last commit …" draws itself in (github.js) */
+.commit-node { display: inline-block; width: 0.55em; height: 1em; margin-right: 0.45em; vertical-align: -0.2em; }
+.commit-node svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--warm); stroke-width: 1.3; stroke-linecap: round; }
+.commit-node path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: redwood-draw 0.35s ease-out forwards; }
+.commit-node path:last-of-type { animation-delay: 0.55s; }
+.commit-node circle { fill: var(--warm); stroke: none; transform-box: fill-box; transform-origin: center; animation: commit-pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) 0.3s both; }
+@keyframes commit-pop { from { scale: 0; } to { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .commit-node path { stroke-dashoffset: 0; animation: none; } .commit-node circle { animation: none; } }

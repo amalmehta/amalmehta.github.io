@@ -9,6 +9,7 @@
 //     The site's own repo is left out; What changed covers it.
 //  3. The lab: under what's running, when I last committed to its repos (the section's data-repos):
 //     "Last commit 3 hours ago, in PostTrainingLab." Commit messages are left out; they're often housekeeping.
+//     A small commit node (a dot on a line, like a git graph) draws itself in beside it as it arrives.
 // If GitHub doesn't answer, nothing is added. Public repos only; nothing about the visitor is sent.
 (() => {
   const USER = "amalmehta", SITE = "amalmehta.github.io", KEY = "gh-repos", FRESH = 30 * 60000;
@@ -95,7 +96,11 @@
       const p = document.createElement("p");
       p.className = "lab-commit";
       const link = Object.assign(document.createElement("a"), { href: `https://github.com/${USER}/${last.name}/commits`, textContent: last.name });
-      p.append(`Last commit ${when}, in `, link, ".");
+      const node = document.createElement("span");  // a commit node, like a git graph's, that draws itself in once
+      node.className = "commit-node";
+      node.setAttribute("aria-hidden", "true");
+      node.innerHTML = '<svg viewBox="0 0 10 16"><path pathLength="1" d="M5 0V5.4"/><circle cx="5" cy="8" r="2.4"/><path pathLength="1" d="M5 10.6V16"/></svg>';
+      p.append(node, `Last commit ${when}, in `, link, ".");
       lab.querySelector("p")?.after(p);
       requestAnimationFrame(() => p.classList.add("shown"));
     });
