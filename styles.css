@@ -2935,3 +2935,13 @@ html.redline .rl-badge { display: flex; }
 .somewhere-kind { display: block; color: var(--muted); font-size: 0.72rem; }
 .somewhere-wrap.open .somewhere-card { opacity: 1; translate: -50% 0; }
 @media (prefers-reduced-motion: reduce) { .somewhere-card { transition: none; translate: -50% 0; } }
+
+/* Travel, place cards: pointing at one shows how far it is from home (far.js) */
+.far-host figcaption { position: relative; }
+.far { position: absolute; right: 0.6rem; bottom: calc(100% + 0.6rem); padding: 0.2rem 0.6rem; border-radius: 999px; background: color-mix(in srgb, var(--bg) 88%, transparent); font-size: 0.78rem; font-style: normal; color: var(--text); opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.far-shown .far:not(:empty) { opacity: 1; }
+
+/* Thinking, the question map: its lines draw out from each question the first time it's seen (qmap.js) */
+.qmap.qdraw-ready .qe { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.qmap.qdraw-ready .qe.qe-in { stroke-dashoffset: -1; }
+.qmap.qdraw-ready.qdrawn .qe { stroke-dashoffset: 0; transition: stroke-dashoffset 0.7s ease-out var(--d, 0s), stroke 0.25s ease, opacity 0.25s ease; }

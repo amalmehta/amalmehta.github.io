@@ -1,6 +1,8 @@
 // Thinking's question map (built by tools/make-question-map.py): pointing at or focusing a node lights its lines
 // and the nodes at their other ends, and fades the rest. A question lights its work and reading; a piece of work
 // or reading lights the questions it serves.
+// The first time the map comes into view, its lines draw out from each question, top to bottom, to its work on
+// the left and its reading on the right, then rest (not with reduced motion).
 (() => {
   const map = document.querySelector(".qmap");
   if (!map) return;
@@ -21,6 +23,23 @@
       nodes.get(e.dataset.a === key ? e.dataset.b : e.dataset.a)?.classList.add("on");
     }
   };
+  // The lines draw out from the questions, once
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (const e of edges) {
+      const q = [e.dataset.a, e.dataset.b].find(k => /^q\d+$/.test(k));
+      e.setAttribute("pathLength", "1");
+      e.style.setProperty("--d", `${(+(q || "q0").slice(1) * 0.14).toFixed(2)}s`);
+      if ([e.dataset.a, e.dataset.b].some(k => /^w/.test(k))) e.classList.add("qe-in");  // work lines end at the question: draw them from that end
+    }
+    map.classList.add("qdraw-ready");
+    const io = new IntersectionObserver(([en]) => {
+      if (!en.isIntersecting) return;
+      io.disconnect();
+      map.classList.add("qdrawn");
+      setTimeout(() => map.classList.remove("qdraw-ready", "qdrawn"), 2400);  // back to plain lines
+    }, { threshold: 0.35 });
+    io.observe(map);
+  }
   for (const [key, node] of nodes) {
     node.addEventListener("pointerenter", () => light(key));
     node.addEventListener("focus", () => light(key));

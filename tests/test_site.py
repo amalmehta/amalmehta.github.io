@@ -881,7 +881,7 @@ class TravelMapTest(unittest.TestCase):
         html = re.sub(r"<!--.*?-->", "", (ROOT / "photos.html").read_text(encoding="utf-8"), flags=re.S)
         cards = re.findall(r'<figure class="photo" id="(place-[a-z-]+)">', html)
         self.assertEqual(len(cards), html.count('src="images/places/'), "a place card without an id")
-        linked = re.findall(r'<a href="#(place-[a-z-]+)"><g class="pin pin-(?:expedition|going|want|been)">', html)
+        linked = re.findall(r'<a href="#(place-[a-z-]+)"><g class="pin pin-(?:expedition|going|want|been)"(?: data-ll="-?[\d.]+,-?[\d.]+")?>', html)
         self.assertEqual(sorted(linked), sorted(cards))
 
 
