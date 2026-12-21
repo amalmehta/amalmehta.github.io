@@ -5,7 +5,8 @@
 // After the time, the weather there now ("58° and foggy"), from Open-Meteo's free forecast API (no key, no cookies;
 // nothing about the visitor is sent). Kept for this tab's session (sessionStorage "bay-weather") for half an hour.
 // If it doesn't answer, the line is just the time. When it's cloudy, foggy or wet there, a small cloud drifts in
-// once over the sun or moon.
+// once over the sun or moon, and when it's raining (drizzle, rain, showers or a storm) a few drops fall from it
+// once, then rest.
 // The moon is tonight's real phase, worked out in the browser from the length of a lunar month, and pointing at
 // it names it ("Waxing gibbous"). On the two solstices and two equinoxes (by Meeus's formulas, as the Bay Area's
 // calendar has them) the line adds a short note, such as "winter solstice, the longest night of the year".
@@ -17,7 +18,7 @@
   const NS = "http://www.w3.org/2000/svg";
   const p = document.createElement("p");
   p.className = "footer-time";
-  let shownDay = null, weather = "", cloudy = false, sun = null;  // sun: today's { rise, set }, local "2026-12-20T07:21"
+  let shownDay = null, weather = "", cloudy = false, wet = false, sun = null;  // sun: today's { rise, set }, local "2026-12-20T07:21"
   // The moon's phase: 0 new, 0.5 full, from a known new moon (January 6, 2000, 18:14 UTC)
   const LUNAR = 29.530588853;
   const phase = now => ((((now - Date.UTC(2000, 0, 6, 18, 14)) / 86400000) % LUNAR + LUNAR) % LUNAR) / LUNAR;
@@ -89,6 +90,10 @@
         add("path", { d: moonKey });
       }
       if (cloudy) add("path", { class: "lt-cloud", d: "M6.5,18.5 H16 A3,3 0 0 0 16,12.5 A4.2,4.2 0 0 0 8.2,11.6 A3.5,3.5 0 0 0 6.5,18.5 Z" });
+      if (cloudy && wet) [[8.5, 0], [12, 0.35], [15, 0.15], [10.3, 0.6], [13.6, 0.8]].forEach(([x, d]) => {
+        add("path", { class: "lt-drop", d: `M${x},19.6 l-0.5,1.6` });
+        svg.lastChild.style.setProperty("--d", `${1.2 + d}s`);
+      });
       p.replaceChildren(svg, label);
     } else {
       p.lastChild.textContent = label;
@@ -107,6 +112,7 @@
     if (!(typeof w.temp === "number") || !word || w.code < 0) return;
     weather = `, ${Math.round(w.temp)}°F and ${word}`;
     cloudy = w.code >= 2;
+    wet = (w.code >= 51 && w.code <= 67) || (w.code >= 80 && w.code <= 82) || w.code >= 95;
     if (cloudy) shownDay = null;  // redraw the icon with its cloud
     render();
   };

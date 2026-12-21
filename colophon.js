@@ -4,6 +4,7 @@
 //     paper. Both follow the light and dark switch, and the evening paper.
 //  3. Tested: when the site last went live and whether that push's tests passed, from GitHub's public Actions API
 //     ("Last deployed 12 minutes ago, after its tests passed."). If GitHub doesn't answer, nothing is added.
+//     The first time the line comes into view, a small ink tick draws after each thing it checks, one after another.
 //  4. Thanks to: point at (or tab to) a name in the credits and a small card under it says what it's doing for the
 //     site right now: Open-Meteo, today's Bay Area weather (read from the footer clock); GitHub Pages, the last
 //     deploy (from 3); OpenAlex and GoatCounter, what they count. Without JavaScript the names are plain text.
@@ -65,6 +66,37 @@
       requestAnimationFrame(() => span.classList.add("shown"));
     })
     .catch(() => {});
+})();
+
+// 3b. Tested: a tick draws after each thing checked, one after another
+(() => {
+  const li = [...document.querySelectorAll("main .inspo-item")].find(l => l.querySelector("strong")?.textContent.trim() === "Tested");
+  const text = li?.querySelector("strong")?.nextSibling;
+  if (!text || text.nodeType !== 3 || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const m = text.data.match(/^(\s*[^:]+:\s*)(.+?)( and more\.\s*)$/);
+  if (!m) return;
+  const items = m[2].split(", ");
+  const frag = document.createDocumentFragment();
+  frag.append(m[1]);
+  items.forEach((item, i) => {
+    frag.append(item);
+    const tick = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    tick.setAttribute("class", "test-tick");
+    tick.setAttribute("viewBox", "0 0 12 12");
+    tick.setAttribute("aria-hidden", "true");
+    tick.innerHTML = '<path d="M2 6.6 4.8 9.4 10.4 2.8" pathLength="1"/>';
+    tick.style.setProperty("--d", `${(0.2 + i * 0.35).toFixed(2)}s`);
+    frag.append(tick);
+    if (i < items.length - 1) frag.append(", ");
+  });
+  frag.append(m[3]);
+  text.replaceWith(frag);
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    li.classList.add("ticked");
+  }, { threshold: 0.8 });
+  io.observe(li);
 })();
 
 // 4. Thanks to: what each one is doing right now
