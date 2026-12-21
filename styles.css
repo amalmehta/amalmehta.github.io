@@ -3036,3 +3036,50 @@ html.redline .rl-badge { display: flex; }
 .case-q { background: linear-gradient(color-mix(in srgb, var(--warm) 70%, transparent), color-mix(in srgb, var(--warm) 70%, transparent)) 0 100% / 0% 0.12em no-repeat; padding-bottom: 0.08em; transition: background-size 1.6s cubic-bezier(0.45, 0, 0.3, 1) 0.2s; }
 .case-q.drawn { background-size: 100% 0.12em; }
 @media (prefers-reduced-motion: reduce) { .case-q { transition: none; } }
+
+/* Interests, Shows I've loved: each show's tile plays a bit of it once, in place of the bounce (films.js) */
+.tile:is(.film-buried, .film-yes, .film-avatar):is(:hover, .is-live) .bounce { animation: none; }
+.tile.film-buried:is(:hover, .is-live) .bounce > path:last-child { stroke-dasharray: 15 15; animation: show-list 1.6s ease-in-out both; }
+@keyframes show-list { from { stroke-dashoffset: 15; } to { stroke-dashoffset: 0; } }
+.film-yes .bounce > path:last-child { transform-box: view-box; transform-origin: 12px 12px; }
+.tile.film-yes:is(:hover, .is-live) .bounce > path:last-child { animation: show-needle 1.8s ease-out both; }
+@keyframes show-needle { 0% { rotate: 0deg; } 20% { rotate: 70deg; } 40% { rotate: -35deg; } 58% { rotate: 18deg; } 74% { rotate: -8deg; } 88% { rotate: 3deg; } 100% { rotate: 0deg; } }
+.film-avatar .bounce > path:last-child { transform-box: view-box; transform-origin: 12px 12px; }
+.tile.film-avatar:is(:hover, .is-live) .bounce > path:last-child { animation: show-air 1.5s cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes show-air { from { rotate: 0deg; } to { rotate: 360deg; } }
+.film-psych .bounce { transform-origin: 12px 21px; }
+.tile.film-psych:is(:hover, .is-live) .bounce { animation: show-wobble 1.4s ease-in-out both; }
+@keyframes show-wobble { 0%, 100% { rotate: 0deg; } 15% { rotate: -12deg; } 35% { rotate: 10deg; } 55% { rotate: -6deg; } 75% { rotate: 3deg; } }
+.film-community .bounce { transform-origin: 12px 19.5px; }
+.tile.film-community:is(:hover, .is-live) .bounce { animation: show-rise 1.1s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+@keyframes show-rise { from { scale: 1 0.55; } to { scale: 1 1; } }
+
+/* What changed: a day in the list and its dot in the strip light each other (activity.js) */
+.activity circle.a-day { transition: fill 0.25s ease, stroke-width 0.25s ease; stroke: color-mix(in srgb, var(--warm) 45%, transparent); stroke-width: 0; }
+.activity circle.a-day.a-lit { fill: var(--warm); stroke-width: 5; }
+.change-day h2 time { background: linear-gradient(var(--warm), var(--warm)) 0 100% / 0% 2px no-repeat; transition: background-size 0.35s ease; }
+.change-day.day-hint h2 time { background-size: 100% 2px; }
+
+/* The lab: a hanging sign beside the title turns from CLOSED to OPEN on a first visit (labsign.js) */
+.lab-sign { display: inline-block; width: 3.4rem; height: 2.27rem; margin-left: 0.5rem; vertical-align: 0.1em; }
+.lab-sign svg { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 6%; }
+.lab-sign .ls-string { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-linecap: round; }
+.lab-sign .ls-nail { fill: var(--muted); }
+.lab-sign rect { fill: var(--surface); stroke: var(--warm); stroke-width: 1.6; }
+.lab-sign text { fill: var(--warm); font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: 0.8px; }
+.lab-sign .ls-board { transform-box: view-box; transform-origin: 30px 26px; }
+.lab-sign .ls-out { animation: ls-out 0.3s ease-in both; }
+.lab-sign .ls-in { animation: ls-in 0.3s ease-out both; }
+@keyframes ls-out { from { scale: 1 1; } to { scale: 0 1; } }
+@keyframes ls-in { from { scale: 0 1; } to { scale: 1 1; } }
+.lab-sign.ls-swing svg { animation: ls-swing 1.8s ease-out both; }
+@keyframes ls-swing { 0% { rotate: 0deg; } 20% { rotate: 7deg; } 45% { rotate: -5deg; } 65% { rotate: 3deg; } 85% { rotate: -1deg; } 100% { rotate: 0deg; } }
+
+/* Deep dives, What's next: a dotted ink arrow trails off its last line, pointing onward (case.js) */
+.next-arrow { display: inline-block; width: 2.6em; height: 0.75em; margin-left: 0.35em; vertical-align: -0.02em; overflow: visible; }
+.next-arrow path { fill: none; stroke: var(--warm); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.next-arrow .na-trail { stroke-dasharray: 0.001 0.075; }
+.next-arrow .na-head { opacity: 0; }
+.next-arrow:not(.drawn) .na-trail { clip-path: inset(0 100% 0 0); }
+.next-arrow.drawn .na-trail { clip-path: inset(0 0 0 0); transition: clip-path 1.1s ease-out 0.2s; }
+.next-arrow.drawn .na-head { opacity: 1; transition: opacity 0.4s ease 1.2s; }

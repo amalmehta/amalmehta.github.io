@@ -119,3 +119,25 @@
   }, { threshold: 1, rootMargin: "0px 0px -15% 0px" });
   io.observe(span);
 })();
+
+// What's next: the first time its last line comes into view, a dotted ink arrow trails off the end of it, pointing
+// onward, and stays. With reduced motion it's simply there. Decoration only.
+(() => {
+  const part = [...document.querySelectorAll("main.case .case-part")].find(s => s.querySelector("h2")?.textContent.trim().startsWith("What’s next"));
+  const last = part && [...part.querySelectorAll(":scope > p, :scope > ul > li:last-child, :scope > ol > li:last-child")].pop();
+  if (!last) return;
+  const NS = "http://www.w3.org/2000/svg";
+  const s = document.createElementNS(NS, "svg");
+  s.setAttribute("class", "next-arrow");
+  s.setAttribute("viewBox", "0 0 44 12");
+  s.setAttribute("aria-hidden", "true");
+  s.innerHTML = '<path class="na-trail" d="M2 7.5C12 9 22 3.5 34 6" pathLength="1"/><path class="na-head" d="M30 2.2 36.5 6.2 30.5 9.8"/>';
+  last.append(s);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { s.classList.add("drawn"); return; }
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    s.classList.add("drawn");
+  }, { threshold: 1, rootMargin: "0px 0px -15% 0px" });
+  io.observe(s);
+})();

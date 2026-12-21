@@ -1,14 +1,16 @@
 // Interests, Films I love: pointing at (or tapping) a film's tile plays a bit of it, once, in place of the
 // usual bounce: Inception's top spins and starts to wobble (and keeps us guessing), The Matrix rains green
 // code behind its pill, Interstellar's ring turns all the way round its planet, and Ratatouille's chef's hat
-// puffs up twice. Added only with JavaScript; reduced motion leaves the tiles still. Decoration only.
+// puffs up twice. Shows I've loved do the same: The Buried Life's list ticks itself off, Yes Theory's compass
+// needle swings and settles, Psych's pineapple wobbles, Avatar's air swirls round, and Community's columns rise.
+// Added only with JavaScript; reduced motion leaves the tiles still. Decoration only.
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const section = document.getElementById("media");  // Films I love
-  if (!section) return;
-  const KEYS = { "inception": "inception", "the matrix": "matrix", "interstellar": "interstellar", "ratatouille": "ratatouille" };
+  const sections = ["media", "shows"].map(id => document.getElementById(id)).filter(Boolean);  // Films I love, Shows I've loved
+  const KEYS = { "inception": "inception", "the matrix": "matrix", "interstellar": "interstellar", "ratatouille": "ratatouille",
+    "the buried life": "buried", "yes theory": "yes", "psych": "psych", "avatar: the last airbender": "avatar", "community": "community" };
   const NS = "http://www.w3.org/2000/svg";
-  for (const tile of section.querySelectorAll(".tile")) {
+  for (const tile of sections.flatMap(s => [...s.querySelectorAll(".tile")])) {
     const key = KEYS[tile.querySelector("h3")?.textContent.trim().toLowerCase()];
     if (!key) continue;
     tile.classList.add(`film-${key}`);
