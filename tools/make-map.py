@@ -71,6 +71,7 @@ PINS = [
     ("been", "Jaipur, India", 26.92, 75.79, None),
 ]
 # Countries tinted as visited (names as in the data)
+SHORT = {"United States of America": "United States"}  # how a country's name shows on the map
 BEEN_COUNTRIES = {"United Kingdom", "Italy", "United States of America", "India", "Japan", "Thailand", "Pakistan", "Peru", "Tanzania", "Kenya", "Malaysia", "Canada", "Iraq"}
 def region(lat, lon):
     """Which part of the world a place is in, for grouping the Been list."""
@@ -245,8 +246,10 @@ def build():
              f'    <path class="map-ocean" d="{outline()}"/>',
              f'    <path class="map-grid" d="{graticule()}"/>']
     for name, d in country_paths():
-        cls = "map-land map-been" if name in BEEN_COUNTRIES else "map-land"
-        lines.append(f'    <path class="{cls}" d="{d}"/>')
+        if name in BEEN_COUNTRIES:  # its name, for map.js to show when you point at it
+            lines.append(f'    <path class="map-land map-been" data-name="{html.escape(SHORT.get(name, name))}" d="{d}"/>')
+        else:
+            lines.append(f'    <path class="map-land" d="{d}"/>')
     # Been first, then the routes (short ones like Iraq would hide under pins), then want, going and expeditions on top
     # Route stops sit under the pins, so a pin keeps its own colour; the lines go above the been pins
     route_lines, route_ends = routes()

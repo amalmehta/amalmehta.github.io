@@ -72,3 +72,50 @@
     break;
   }
 })();
+
+// The question: in each deep dive's opening part, its central question ("The question is…", else the first
+// sentence there that asks one, else the part's last line, which says what the work sets out to do) gets an ink underline that draws itself along the words, line by line, the first
+// time it comes into view. With reduced motion it's simply there. Decoration only.
+(() => {
+  const parts = [...document.querySelectorAll("main.case .case-part")];
+  const part = parts.find(s => s.querySelector("h2")?.textContent.trim() === "The question") || parts[0];
+  if (!part) return;
+  const paras = [...part.querySelectorAll(":scope > p")];
+  let p = paras.find(x => x.textContent.trim().startsWith("The question is")), text = p?.firstChild, from = 0, to;
+  if (p && text?.nodeType === 3) to = text.data.indexOf(".", 0) + 1 || text.data.length;
+  else {  // the first sentence that ends in "?", within one run of text
+    p = null;
+    for (const x of paras) {
+      for (const n of x.childNodes) {
+        if (n.nodeType !== 3) continue;
+        const q = n.data.indexOf("?");
+        if (q < 0) continue;
+        const start = Math.max(n.data.lastIndexOf(". ", q) + 2, n.data.lastIndexOf("? ", q - 1) + 2, 0);
+        [p, text, from, to] = [x, n, start === 1 ? 0 : start, q + 1];
+        break;
+      }
+      if (p) break;
+    }
+  }
+  if (!p && paras.length) {  // no question asked outright: the part's last line, which says what the work sets out to do
+    p = paras[paras.length - 1];
+    text = p.firstChild;
+    if (text?.nodeType !== 3) return;
+    from = 0;
+    to = (text.data.indexOf(". ") + 1) || text.data.length;
+  }
+  if (!p || !(to > from)) return;
+  const tail = text.splitText(from);
+  tail.splitText(to - from);
+  const span = document.createElement("span");
+  span.className = "case-q";
+  tail.replaceWith(span);
+  span.append(tail);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { span.classList.add("drawn"); return; }
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    span.classList.add("drawn");
+  }, { threshold: 1, rootMargin: "0px 0px -15% 0px" });
+  io.observe(span);
+})();

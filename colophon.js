@@ -1,5 +1,7 @@
 // Colophon, two live touches:
-//  1. Type: a slider sets both specimens' weight anywhere from 400 to 600 (the fonts are variable).
+//  1. Type: a slider sets both specimens' weight anywhere from 400 to 600 (the fonts are variable). The first time
+//     the specimens come into view they breathe once, up to 600, down to 400 and back, with the slider following,
+//     then rest (not with reduced motion, and never once you've touched the slider).
 //  2. Colour: each swatch shows its value in the theme you're looking at, and for inks, its contrast on the
 //     paper. Both follow the light and dark switch, and the evening paper.
 //  3. Tested: when the site last went live and whether that push's tests passed, from GitHub's public Actions API
@@ -17,6 +19,32 @@
     slider.closest("[hidden]")?.removeAttribute("hidden");
     slider.addEventListener("input", set);
     set();
+    // The specimens breathe once
+    const box = document.querySelector(".specimens");
+    if (box && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let touched = false;
+      slider.addEventListener("pointerdown", () => { touched = true; });
+      slider.addEventListener("keydown", () => { touched = true; });
+      const io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        const start = +slider.value, lo = +slider.min || 400, hi = +slider.max || 600, DUR = 2600;
+        const at = k => k < 0.3 ? start + (hi - start) * Math.sin(k / 0.3 * Math.PI / 2)  // up to the top
+          : k < 0.7 ? hi - (hi - lo) * (1 - Math.cos((k - 0.3) / 0.4 * Math.PI)) / 2     // down to the bottom
+          : lo + (start - lo) * (1 - Math.cos((k - 0.7) / 0.3 * Math.PI)) / 2;           // back to where it was
+        let t0 = 0;
+        const step = now => {
+          if (touched) return;
+          t0 ||= now;
+          const k = Math.min(1, (now - t0) / DUR);
+          slider.value = Math.round(at(k));
+          set();
+          if (k < 1) requestAnimationFrame(step);
+        };
+        setTimeout(() => requestAnimationFrame(step), 400);
+      }, { threshold: 0.6 });
+      io.observe(box);
+    }
   }
   document.querySelector(".col-d")?.removeAttribute("hidden");
 

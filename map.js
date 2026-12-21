@@ -216,3 +216,29 @@
     fig.addEventListener("pointerleave", () => pin.classList.remove("pin-lit"));
   }
 })();
+
+// Travel: pointing at a country I've been to warms it a shade and shows its name beside the pointer (data-name,
+// written by tools/make-map.py). Mouse only; the Been list under the map names them all for everyone else.
+(() => {
+  const fig = document.querySelector(".travel-map");
+  const svg = fig?.querySelector("svg");
+  if (!svg || !svg.querySelector(".map-been[data-name]")) return;
+  const tag = document.createElement("span");
+  tag.className = "country-tag";
+  tag.setAttribute("aria-hidden", "true");
+  fig.classList.add("has-country-tag");
+  fig.appendChild(tag);
+  let on = null;
+  const off = () => { on?.classList.remove("country-on"); on = null; tag.classList.remove("shown"); };
+  svg.addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    const land = e.target.closest?.(".map-been[data-name]");
+    if (!land) return off();
+    if (land !== on) { on?.classList.remove("country-on"); on = land; land.classList.add("country-on"); tag.textContent = land.dataset.name; }
+    const box = fig.getBoundingClientRect();
+    tag.style.setProperty("--x", `${e.clientX - box.left}px`);
+    tag.style.setProperty("--y", `${e.clientY - box.top}px`);
+    tag.classList.add("shown");
+  });
+  svg.addEventListener("pointerleave", off);
+})();
