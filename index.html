@@ -92,7 +92,7 @@
             "item": {
                 "@type": "SoftwareSourceCode",
                 "name": "Rewarding What You Can’t Verify",
-                "description": "A small network trained only on visible tests learns to delete untested code until real correctness falls to 2%; choosing which attempts to check held false passes to 4%, against 24% for random checks.",
+                "description": "A small network trained only on visible tests learns to delete untested code until real correctness falls to 2%; auditing the attempts that delete or stub untested code first holds false passes to 4%, against 24% for random audits.",
                 "url": "https://amalmehta.com/long_term_horizon_planning/",
                 "codeRepository": "https://github.com/amalmehta/long_term_horizon_planning",
                 "author": {
@@ -273,7 +273,7 @@
         <div class="project-text">
           <p class="card-when">2026 · 50 experiments, each predicted first</p>
           <h3>Rewarding What You Can’t Verify</h3>
-          <p>A small network trained only on visible tests learns to delete untested code until real correctness falls to 2%; choosing which attempts to check held false passes to 4%, against 24% for random checks.</p>
+          <p>A small network trained only on visible tests learns to delete untested code until real correctness falls to 2%; auditing the attempts that delete or stub untested code first holds false passes to 4%, against 24% for random audits.</p>
           
           <p class="tags"><span class="chip">Python</span> <span class="chip">GRPO</span> <span class="chip">Reward hacking</span></p>
           <p class="links"><a class="deep" href="project-rewarding.html">Deep dive →</a> <a href="https://amalmehta.com/long_term_horizon_planning/">Live demo: proposal and results →</a> <a href="https://amalmehta.com/long_term_horizon_planning/#log">All 50 predictions and results →</a> <a href="https://github.com/amalmehta/long_term_horizon_planning">Source on GitHub →</a></p>
@@ -316,7 +316,7 @@
         <div>
           <h3>Independent ML &amp; Robotics Research</h3>
           <p><strong>Code agents.</strong> I trained a small network to repair code, one choice per branch, with reinforcement learning (GRPO), rewarding it whenever the tests it could see passed, and it learned to delete the code no test checks.</p>
-          <p><strong>Brain–computer interfaces.</strong> The signals an implant records <a class="quiet-link" href="interests.html#math-walk">drift from day to day</a>, so a decoder slowly stops working unless someone recalibrates it.</p>
+          <p><strong>Brain–computer interfaces.</strong> The signals an implant records <a class="quiet-link" href="interests.html#math-walk">drift from day to day</a>, so a decoder slowly stops working unless someone recalibrates it. Mine holds R² 0.64 across 19 later days with no new labels, against 0.35 for the classic linear decoder.</p>
           <p class="tags"><span class="chip">GRPO</span> <span class="chip">Neural decoding</span> <span class="chip">Sim-to-real</span></p>
           <p class="links"><a class="deep" href="project-rewarding.html">Code agents deep dive →</a> <a class="deep" href="project-bci.html">BCI deep dive →</a> <a href="writing-how-i-decide.html">How I decide →</a></p>
         </div>
@@ -585,6 +585,12 @@
           <h3>Post-Training Lab <a class="try-badge inline" href="https://amalmehta.com/PostTrainingLab/">Try it</a></h3>
           <p>A 59k-parameter transformer learns a maze by copying demonstrations (SFT), then GRPO and DPO lift held-out success from 70% to 80% and 81% over 3 seeds.</p>
           <p class="links"><a href="project-post-training.html">Deep dive →</a> <a href="https://amalmehta.com/PostTrainingLab/">Demo →</a> <a href="https://github.com/amalmehta/PostTrainingLab">Code →</a></p>
+        </li>
+        <!-- Added 2026-12-20; also in Publications & reports since 2026-12-17, so no data-added (the feed already has it) -->
+        <li class="mini" id="replicate-sota">
+          <h3>Replicate SOTA</h3>
+          <p>Qwen3.5-0.8B rebuilt from scratch matches the official model at every position on 8 test prompts; the largest gap is 3.8×10⁻⁵.</p>
+          <p class="links"><a href="project-replicate-sota.html">Deep dive →</a> <a href="https://github.com/amalmehta/ReplicateSOTA">Code →</a></p>
         </li>
       </ul>
     </section>

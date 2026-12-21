@@ -53,7 +53,18 @@
       + `      <description>${escape(summary)}</description>\n    </item>\n`;
   }
 
-  function build(thinkingHtml, writingsHtml, indexHtml) {
+  // An entry in The lab
+  function labItem(id, body) {
+    const title = "From the lab: " + text(/<h3>([\s\S]*?)<\/h3>/.exec(body)[1]);
+    const para = /<p>([\s\S]*?)<\/p>/.exec(body);
+    const summary = para ? text(para[1]) : title;
+    const link = `${SITE}lab.html#${id}`;
+    return `    <item>\n      <title>${escape(title)}</title>\n      <link>${link}</link>\n`
+      + `      <guid>${link}</guid>\n      <pubDate>${rfc822(/<time datetime="(\d{4}-\d{2}-\d{2})">/.exec(body)[1])}</pubDate>\n`
+      + `      <description>${escape(summary)}</description>\n    </item>\n`;
+  }
+
+  function build(thinkingHtml, writingsHtml, indexHtml, labHtml) {
     const thinking = thinkingHtml.replace(/<!--[\s\S]*?-->/g, "");
     const writings = writingsHtml.replace(/<!--[\s\S]*?-->/g, "");
     const items = [...thinking.matchAll(/<li class="thought" id="([^"]+)">([\s\S]*?)<\/li>/g)].map((m) => item("thinking.html", m[1], m[2]));
@@ -64,6 +75,8 @@
     }
     const index = indexHtml.replace(/<!--[\s\S]*?-->/g, "");
     for (const m of index.matchAll(NEW_WORK)) items.push(workItem(m[2], m[3], m[4], m[5]));
+    const lab = labHtml.replace(/<!--[\s\S]*?-->/g, "");
+    for (const m of lab.matchAll(/<article class="lab-entry" id="([^"]+)">([\s\S]*?)<\/article>/g)) items.push(labItem(m[1], m[2]));
     return '<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n'
       + `    <atom:link href="${SITE}feed.xml" rel="self" type="application/rss+xml"/>\n`
       + "    <title>Thinking, writing and new work · Amal Mehta</title>\n"

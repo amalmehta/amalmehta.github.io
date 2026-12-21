@@ -1,4 +1,4 @@
-// Publications & reports: a small "Cite" beside each paper with a DOI, and beside my thesis and paper draft.
+// Publications & reports: a small "Cite" beside each paper with a DOI, and beside my thesis, paper draft and reports.
 // Pressing it copies the paper's BibTeX and shows it underneath, selectable, in case copying isn't allowed.
 // Pressing again hides it.
 // Research & work's "Published: …" and "Poster: …" lines link to their entries here, which flash on arrival.
@@ -12,6 +12,20 @@
 })();
 (() => {
   const BIB = {
+    "rewarding-report-2026": `@misc{mehta2026rewarding,
+  title        = {Rewarding What You Can't Verify},
+  author       = {Mehta, Amal},
+  howpublished = {Independent report: proposal and 50 pre-registered results},
+  year         = {2026},
+  url          = {https://amalmehta.com/long_term_horizon_planning/}
+}`,
+    "replicate-sota-writeup-2026": `@misc{mehta2026replicatesota,
+  title        = {Replicate {SOTA}: {Qwen3.5-0.8B} Rebuilt from Scratch},
+  author       = {Mehta, Amal},
+  howpublished = {Independent write-up},
+  year         = {2026},
+  url          = {https://github.com/amalmehta/ReplicateSOTA}
+}`,
     "drone-paper-2026": `@unpublished{mehta2026quadrotor,
   title  = {Where Does Meta-Learning Help a Quadrotor? {A} Simulation Study of Seven Algorithms with Classical Control and Planning},
   author = {Mehta, Amal},

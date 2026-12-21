@@ -1337,6 +1337,7 @@ class PolishTest(unittest.TestCase):
         ids = re.findall(r'<li class="thought" id="([^"]+)">', re.sub(r"<!--.*?-->", "", THINKING.read_text(encoding="utf-8"), flags=re.S))
         ids += re.findall(r'<article class="writing" id="([^"]+)">', re.sub(r"<!--.*?-->", "", (ROOT / "writings.html").read_text(encoding="utf-8"), flags=re.S))
         ids += re.findall(r'id="([^"]+)" data-added="', re.sub(r"<!--.*?-->", "", (ROOT / "index.html").read_text(encoding="utf-8"), flags=re.S))  # new work on the profile
+        ids += re.findall(r'<article class="lab-entry" id="([^"]+)">', re.sub(r"<!--.*?-->", "", (ROOT / "lab.html").read_text(encoding="utf-8"), flags=re.S))  # the lab
         self.assertEqual([i.find("guid").text.rsplit("#", 1)[1] for i in items], ids)  # a piece's link is its own page
         self.assertIn('<link rel="alternate" type="application/rss+xml"', THINKING.read_text(encoding="utf-8"))
 
@@ -1369,7 +1370,7 @@ class WriteEditorTest(unittest.TestCase):
         spec = importlib.util.spec_from_file_location("make_feed", ROOT / "tools/make-feed.py")
         make_feed = importlib.util.module_from_spec(spec); spec.loader.exec_module(make_feed)
         js = ('const {build}=require("./write/feed.js"),fs=require("fs");'
-              'process.stdout.write(build(fs.readFileSync("thinking.html","utf8"),fs.readFileSync("writings.html","utf8"),fs.readFileSync("index.html","utf8")))')
+              'process.stdout.write(build(fs.readFileSync("thinking.html","utf8"),fs.readFileSync("writings.html","utf8"),fs.readFileSync("index.html","utf8"),fs.readFileSync("lab.html","utf8")))')
         out = subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True, check=True).stdout
         self.assertEqual(out, make_feed.build(), "write/feed.js and tools/make-feed.py build different feeds: change both")
 

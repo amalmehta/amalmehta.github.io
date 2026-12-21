@@ -18,7 +18,7 @@
       <link>https://amalmehta.com/thinking.html#theory-of-agi</link>
       <guid>https://amalmehta.com/thinking.html#theory-of-agi</guid>
       <pubDate>Sun, 15 Nov 2026 12:00:00 +0000</pubDate>
-      <description>Most definitions of general intelligence take the goal as given. In practice goals arrive second-hand: a written reward, a typed instruction, a vague spec. My claim is that general intelligence is reliably reaching the intended goal across environments, and that the way there is a world model that stays uncertain about the goal itself. In three small tests, with predictions written down first, an agent that kept that uncertainty gamed a proxy reward less, recovered faster when the goal moved, and asked when an instruction was ambiguous. It only helped when its uncertainty was calibrated: when the stated reward was 90% right, the cautious agent lost to the literal one.</description>
+      <description>Goals arrive second-hand: a written reward, a typed instruction, a vague spec. My claim: general intelligence is reaching the intended goal across environments, through a world model that stays unsure of the goal itself. In three small tests, predicted first, an agent that kept that doubt gamed a proxy reward less, recovered faster when the goal moved, and asked when an instruction was ambiguous. It only helped when calibrated: when the stated reward was 90% right, the literal agent won.</description>
     </item>
     <item>
       <title>What happens when engineers and cancer biologists work on the same problem?</title>
@@ -103,6 +103,13 @@
       <guid>https://amalmehta.com/#distributed-training</guid>
       <pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
       <description>One PyTorch training loop, split across processes four ways (single, DDP, FSDP and pipeline), with proof that all four train the exact same model.</description>
+    </item>
+    <item>
+      <title>From the lab: Opening the lab</title>
+      <link>https://amalmehta.com/lab.html#opening-the-lab</link>
+      <guid>https://amalmehta.com/lab.html#opening-the-lab</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>I’ll post experiments here as they run. First up: RL post-training, when the reward can’t be checked.</description>
     </item>
   </channel>
 </rss>

@@ -2,7 +2,8 @@
 """Builds feed.xml, an RSS feed of Things I'm thinking about (thinking.html), the pieces on Writings (writings.html),
 each linking to its own page (writing-<id>.html), and new work on the profile: a Featured card, a More projects
 entry or a paper in Publications & reports becomes an item once it carries data-added="YYYY-MM-DD" (the day it
-went up on the site). Entries without one, the ones from before the feed carried new work, stay out.
+went up on the site). Entries without one, the ones from before the feed carried new work, stay out. Each entry
+in The lab (lab.html) is an item too, titled "From the lab: ...", linking to its spot on the lab page.
 
 Run from the repo root after adding or editing a thought or a piece: python3 tools/make-feed.py
 The tests fail if feed.xml no longer matches the page.
@@ -47,6 +48,19 @@ def work_item(kind, id_, added, body):
             f"      <description>{html.escape(summary)}</description>\n    </item>\n")
 
 
+def lab_item(id_, body):
+    """An entry in The lab."""
+    title = "From the lab: " + text(re.search(r"<h3>(.*?)</h3>", body, flags=re.S).group(1))
+    para = re.search(r"<p>(.*?)</p>", body, flags=re.S)
+    summary = text(para.group(1)) if para else title
+    day = datetime.date.fromisoformat(re.search(r'<time datetime="(\d{4}-\d{2}-\d{2})">', body).group(1))
+    when = email.utils.format_datetime(datetime.datetime(day.year, day.month, day.day, 12, tzinfo=datetime.timezone.utc))
+    link = f"{SITE}lab.html#{id_}"
+    return (f"    <item>\n      <title>{html.escape(title)}</title>\n      <link>{link}</link>\n"
+            f"      <guid>{link}</guid>\n      <pubDate>{when}</pubDate>\n"
+            f"      <description>{html.escape(summary)}</description>\n    </item>\n")
+
+
 def build():
     thinking = re.sub(r"<!--.*?-->", "", (ROOT / "thinking.html").read_text(encoding="utf-8"), flags=re.S)
     writings = re.sub(r"<!--.*?-->", "", (ROOT / "writings.html").read_text(encoding="utf-8"), flags=re.S)
@@ -59,6 +73,8 @@ def build():
                           SITE + own.group(1) if own else None))
     index = re.sub(r"<!--.*?-->", "", (ROOT / "index.html").read_text(encoding="utf-8"), flags=re.S)
     items += [work_item(kind, id_, added, body) for _, kind, id_, added, body in NEW_WORK.findall(index)]
+    lab = re.sub(r"<!--.*?-->", "", (ROOT / "lab.html").read_text(encoding="utf-8"), flags=re.S)
+    items += [lab_item(id_, body) for id_, body in re.findall(r'<article class="lab-entry" id="([^"]+)">(.*?)</article>', lab, flags=re.S)]
     return ('<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n'
             f'    <atom:link href="{SITE}feed.xml" rel="self" type="application/rss+xml"/>\n'
             "    <title>Thinking, writing and new work · Amal Mehta</title>\n"

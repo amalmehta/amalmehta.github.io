@@ -20,7 +20,7 @@
   if (window.top !== window.self) { document.body.textContent = ""; return; }  // no clickjacking
 
   const REPO = "amalmehta/amalmehta.github.io", BRANCH = "main", API = "https://api.github.com";
-  const FILE = "writings.html", FEED = "feed.xml", THINK = "thinking.html", INDEX = "index.html";
+  const FILE = "writings.html", FEED = "feed.xml", THINK = "thinking.html", INDEX = "index.html", LAB = "lab.html";
   const local = ["localhost", "127.0.0.1"].includes(location.hostname) && new URLSearchParams(location.search).has("local");
   const $ = (id) => document.getElementById(id);
   const status = (msg, kind = "", link) => {
@@ -201,9 +201,9 @@
   async function load() {
     status("Loading…");
     const head = local ? "local" : await headSha();
-    const [writings, thinking, index] = await Promise.all([rawAt(FILE, head), rawAt(THINK, head), rawAt(INDEX, head)]);
+    const [writings, thinking, index, lab] = await Promise.all([rawAt(FILE, head), rawAt(THINK, head), rawAt(INDEX, head), rawAt(LAB, head)]);
     const read = await readAll(head, writings);
-    loaded = { head, writings, thinking, index, pages: read.pages };
+    loaded = { head, writings, thinking, index, lab, pages: read.pages };
     posts = read.posts;
     listPosts();
     fill(structuredClone(posts[0] || blank()));
@@ -223,13 +223,13 @@
     $("publish").disabled = $("archive").disabled = true;
     status(mode === "archive" ? "Taking it down…" : "Publishing…");
     try {
-      let { head, writings, thinking, index, pages } = loaded;
+      let { head, writings, thinking, index, lab, pages } = loaded;
       if (!local) {
         const now = await headSha();
         if (now !== head) {  // someone (you, elsewhere) changed the site since this page loaded
           const fresh = await rawAt(FILE, now), freshPage = pages[post.id] ? await rawAt(page, now) : undefined;
           if (fresh !== writings || freshPage !== pages[post.id]) { saveDraft(); return status("Writings changed on GitHub since this page loaded. Reload to get the latest; your text is kept as a draft.", "bad"); }
-          head = now; [thinking, index] = await Promise.all([rawAt(THINK, now), rawAt(INDEX, now)]);
+          head = now; [thinking, index, lab] = await Promise.all([rawAt(THINK, now), rawAt(INDEX, now), rawAt(LAB, now)]);
         }
       }
       const next = P.withList(writings, post, mode, today());
@@ -237,7 +237,7 @@
       const shell = pages[post.id] || Object.values(pages)[0] || writings;
       const nextPage = mode === "archive" ? null : P.piecePage(shell, post);
       const nextIndex = P.withChip(index, next);
-      const feed = window.buildFeed(thinking, next, nextIndex);
+      const feed = window.buildFeed(thinking, next, nextIndex, lab);
       const name = curl(post.title), message = mode === "archive" ? `Writings: “${name}” saved for later` : isNew ? `Writings: “${name}”` : `Writings: edit “${name}”`;
       const photos = nextPage ? photosIn(nextPage) : [];
       const nextPages = { ...pages };
