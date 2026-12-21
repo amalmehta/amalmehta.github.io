@@ -3164,3 +3164,31 @@ a:is(:hover, :focus-visible) > .lean-arrow { translate: 0.2em 0; }
 .leave-line { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--warm); transform-origin: left center; scale: 0 1; opacity: 0.75; animation: leave-line 1.8s cubic-bezier(0.2, 0.7, 0.3, 1) both; pointer-events: none; }
 @keyframes leave-line { to { scale: 0.85 1; } }
 @media (prefers-reduced-motion: reduce), print { .leave-line { display: none; } }
+
+/* Header, Resume PDF: the badge's corner folds down like a page while you point at it */
+.nav-links .file { position: relative; padding: 0 0.22em; margin: 0 -0.22em; border-radius: 2px; transition: box-shadow 0.25s ease; }
+.nav-links a:is(:hover, :focus-visible) > .file { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--faint) 55%, transparent); }
+.nav-links a:is(:hover, :focus-visible) > .file::after { content: ""; position: absolute; top: 0; right: 0; width: 0.5em; height: 0.5em; border-bottom-left-radius: 1px; background: linear-gradient(to bottom left, var(--bg) 50%, var(--faint) 50%); transform-origin: top right; animation: page-curl 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+@keyframes page-curl { from { scale: 0; } 55% { scale: 1.5; } to { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .nav-links a:is(:hover, :focus-visible) > .file::after { animation: none; } }
+
+/* Interests, events: a ticket punched above the name (events.js) */
+.events strong { position: relative; }
+.ticket-box { position: absolute; left: calc(100% - 0.5em); top: -0.85em; width: 0; height: 0; pointer-events: none; }
+.ticket-box svg { position: absolute; left: 0; top: 0; width: 1.35em; height: 0.8em; overflow: visible; fill: none; stroke: var(--warm); stroke-width: 1.2; stroke-linejoin: round; rotate: -8deg; animation: ticket-in 0.3s ease-out both, ticket-out 0.5s ease 1.5s forwards; }
+.ticket-perf { stroke-dasharray: 1 1.4; }
+.ticket-hole { fill: var(--warm); stroke: none; transform-box: fill-box; transform-origin: center; animation: ticket-punch 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) 0.45s both; }
+@keyframes ticket-in { from { opacity: 0; translate: 0 0.3em; } to { opacity: 1; translate: 0 0; } }
+@keyframes ticket-out { to { opacity: 0; translate: 0 -0.3em; } }
+@keyframes ticket-punch { from { scale: 0; } to { scale: 1; } }
+@media print { .ticket-box { display: none; } }
+
+/* Footer clock: a clear sky turns the sun's rays once; the hour rocks a small bell (localtime.js) */
+.lt-rays.lt-turn { transform-box: view-box; transform-origin: 10px 10px; animation: lt-turn 1.6s cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes lt-turn { to { rotate: 45deg; } }
+.lt-bell-box { position: relative; display: inline-block; width: 0; height: 1em; }
+.lt-bell { position: absolute; left: -2.2em; top: -1.05em; width: 0.95em; height: 0.95em; overflow: visible; fill: none; stroke: var(--warm); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; transform-origin: 50% 15%; animation: lt-bell-rock 1.4s ease-in-out both, lt-bell-out 0.5s ease 1.6s forwards; }
+.lt-bell circle { fill: var(--warm); stroke: none; }
+@keyframes lt-bell-rock { 0% { rotate: 0deg; opacity: 0; } 10% { opacity: 1; } 22% { rotate: 18deg; } 42% { rotate: -14deg; } 62% { rotate: 8deg; } 80% { rotate: -4deg; } 100% { rotate: 0deg; opacity: 1; } }
+@keyframes lt-bell-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce), print { .lt-bell-box { display: none; } .lt-rays.lt-turn { animation: none; } }

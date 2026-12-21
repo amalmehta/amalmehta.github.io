@@ -12,6 +12,8 @@
 // calendar has them) the line adds a short note, such as "winter solstice, the longest night of the year".
 // When the minute turns, the digits that changed roll up into place ("3:12" to "3:13"). On January 1 the line
 // says "Happy New Year", and a small ink firework bursts once beside the clock (once a session).
+// When the sky there is clear by day, the sun turns its rays once, the first time the line comes into view. If
+// you're on a page as the clock reaches the hour, a small ink bell above the time rocks once, then fades.
 // Without JavaScript the footer reads as before.
 (() => {
   const first = document.querySelector(".footer p");
@@ -136,7 +138,17 @@
     return true;
   };
   if (!render()) return;
-  const tick = () => { render(); setTimeout(tick, 60000 - (Date.now() % 60000) + 50); };  // just after each minute turns
+  // The hour: a small bell above the clock rocks once, then fades (nothing on the first draw)
+  const chime = () => {
+    if (still || document.hidden || !/:00 [ap]m$/.test(clock.textContent)) return;
+    const box = document.createElement("span");
+    box.className = "lt-bell-box";
+    box.setAttribute("aria-hidden", "true");
+    box.innerHTML = '<svg class="lt-bell" viewBox="0 0 16 16"><path d="M8 3.4V2.2M4.2 11.4V7.6a3.8 3.8 0 0 1 7.6 0v3.8l1.3 1.4H2.9Z"/><circle cx="8" cy="14.2" r="1"/></svg>';
+    box.firstChild.addEventListener("animationend", e => { if (e.animationName === "lt-bell-out") box.remove(); });
+    clock.after(box);
+  };
+  const tick = () => { render(); chime(); setTimeout(tick, 60000 - (Date.now() % 60000) + 50); };  // just after each minute turns
   setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
   first.after(p);
   const WORDS = [[0, "clear"], [1, "mostly clear"], [2, "partly cloudy"], [3, "cloudy"], [48, "foggy"], [57, "drizzly"],
@@ -150,6 +162,19 @@
     wet = (w.code >= 51 && w.code <= 67) || (w.code >= 80 && w.code <= 82) || w.code >= 95;
     if (cloudy) shownDay = null;  // redraw the icon with its cloud
     render();
+    if (w.code <= 1) turnSun();
+  };
+  // A clear sky: the sun turns its rays once, the first time the line is seen (the moon at night doesn't)
+  let turned = false;
+  const turnSun = () => {
+    if (turned || still || !("IntersectionObserver" in window)) return;
+    turned = true;
+    const io = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      p.querySelector(".lt-rays")?.classList.add("lt-turn");
+    }, { threshold: 1 });
+    io.observe(p);
   };
   try {
     const kept = JSON.parse(sessionStorage.getItem("bay-weather") || "null");
