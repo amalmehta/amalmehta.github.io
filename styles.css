@@ -3349,3 +3349,16 @@ main.case .reply a { color: var(--accent); }
 @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])), html:where(:not([data-theme="light"]))[data-evening] { --muted: #d6cec2; --faint: #c4c0b8; --line: #5e564d; --accent: #b0d0ee; --warm: #efbd9e; }
 }
+
+/* Links seen without color: links in running text carry a faint underline all the time (pointing draws the full
+   one, underline.js), so they don't rely on color alone */
+:where(main) :where(p:not(.links, .tags), li, dd, figcaption, td, blockquote) a:where(:not(:has(img, svg, picture, canvas), .quiet-link, .trip-read, .inspo-link, .deep, .download, .links a, .tags a)) { text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 32%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+:where(main) :where(p:not(.links, .tags), li, dd, figcaption, td, blockquote) a:where(:not(:has(img, svg, picture, canvas), .quiet-link, .trip-read, .inspo-link, .deep, .download, .links a, .tags a)):hover { text-decoration-color: currentColor; }
+
+/* Describe (describe.js): a picture's written description, under it on request */
+.describe { display: inline-block; margin: 0.35rem 0.6rem 0 0; padding: 0.15rem 0.55rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); font: 500 0.75rem/1.4 var(--sans); cursor: pointer; }
+.describe:hover { color: var(--text); border-color: var(--muted); }
+.describe[aria-expanded="true"] { border-color: var(--warm); color: var(--text); }
+.describe-text { display: block; margin-top: 0.4rem; font-size: 0.88rem; line-height: 1.5; color: var(--text); }
+.describe-text[hidden] { display: none; }
+@media print { .describe { display: none; } }

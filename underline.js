@@ -4,11 +4,13 @@
 // motion the underline simply appears. Loaded by nav.js.
 (() => {
   if (!matchMedia("(hover: hover)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const PROSE = ":is(main) :is(p:not(.links, .tags), li, dd, figcaption, td, blockquote) a:not(:has(img, svg, picture, canvas), .quiet-link, .trip-read, .inspo-link, .deep, .download, .links a, .tags a)";  // styles.css gives these a faint line
   const mark = () => {
     for (const a of document.querySelectorAll("main a[href], .footer a[href]")) {
       if (a.querySelector("img, svg, picture, canvas")) continue;
       const cs = getComputedStyle(a);
-      if (cs.display !== "inline" || cs.textDecorationLine !== "none" || cs.backgroundImage !== "none") continue;
+      if (cs.display !== "inline" || cs.backgroundImage !== "none") continue;
+      if (cs.textDecorationLine !== "none" && !a.matches(PROSE)) continue;  // a prose link's faint line gives way
       a.classList.add("draw-line");
     }
   };

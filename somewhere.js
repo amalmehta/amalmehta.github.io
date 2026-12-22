@@ -3,7 +3,8 @@
 // already show: localStorage "read-case:<page>" and "read-writing:<id>"); once everything's been read, any of
 // them. The list comes from the site's search index (search.json). Pointing at the link (or tabbing to it) picks
 // where it'll go and shows that page's title in a small card above it first, so you know before you go; a click
-// goes there. Loaded by nav.js. Without JavaScript the footer reads as before.
+// goes there. Once you've read them all, it says "You've read everything here. Thank you." instead. Loaded by
+// nav.js. Without JavaScript the footer reads as before.
 (() => {
   const pages = document.querySelector(".footer .footer-pages");
   if (!pages) return;
@@ -26,6 +27,7 @@
     .then(index => {
       const docs = index.filter(x => !x.p && /^(project|writing)-[a-z0-9-]+\.html$/.test(x.u) && x.u !== here);
       const all = [...new Map(docs.map(x => [x.u, x])).values()];
+      keepList(index);
       const fresh = all.filter(x => !read(x.u));
       const pool = fresh.length ? fresh : all;
       const one = pool[Math.floor(Math.random() * pool.length)];
@@ -57,4 +59,24 @@
   });
   wrap.append(a, card);
   pages.append(" · ", wrap);
+
+  // All caught up: once every deep dive and piece has been read here, the link gives way to a thank-you. The list
+  // of them is kept from the last time the index was read (localStorage "somewhere-list"), and checked against a
+  // fresh index once a visit before the thank-you shows, so a new piece brings the link back.
+  function keepList(index) {
+    const list = [...new Set(index.filter(x => !x.p && /^(project|writing)-[a-z0-9-]+\.html$/.test(x.u)).map(x => x.u))];
+    try { localStorage.setItem("somewhere-list", JSON.stringify(list)); } catch (e) { /* private mode */ }
+    return list;
+  }
+  let kept = [];
+  try { kept = JSON.parse(localStorage.getItem("somewhere-list") || "[]"); } catch (e) { kept = []; }
+  const allRead = list => list.length > 0 && list.every(read);
+  if (!allRead(kept)) return;
+  fetch(new URL("search.json", base)).then(r => r.ok ? r.json() : null).then(index => {
+    if (!index || !allRead(keepList(index))) return;
+    const thanks = document.createElement("span");
+    thanks.className = "caught-up";
+    thanks.textContent = "You’ve read everything here. Thank you.";
+    wrap.replaceWith(thanks);
+  }).catch(() => {});
 })();
