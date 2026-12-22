@@ -3314,3 +3314,17 @@ html[data-reading="easy"] p, html[data-reading="easy"] li { text-align: left; hy
 .listen.playing { color: var(--warm); }
 .aloud { background: color-mix(in oklab, var(--warm) 11%, transparent); box-shadow: 0 0 0 0.35em color-mix(in oklab, var(--warm) 11%, transparent); border-radius: 4px; transition: background-color 0.3s ease, box-shadow 0.3s ease; }
 @media print { .listen { display: none; } }
+
+/* Deep dives (kind.js): where to start if the field is new, and an ending like a piece's */
+.case .page-head .case-start { margin: -0.35rem 0 0.9rem; font-size: 0.92rem; color: var(--muted); }
+main.case .reply { margin: 2.2rem 0 1.6rem; font-size: 0.92rem; }
+main.case .reply a { color: var(--accent); }
+
+/* Phones: more room around small links and buttons, so they're easier to tap */
+@media (max-width: 640px) and (pointer: coarse) {
+  .footer p { line-height: 2.5; }
+  .footer a { padding: 0.45rem 0.1rem; }
+  .footer-ease { gap: 0.6rem; }
+  .footer-ease button, .footer-theme button { min-height: 2.5rem; padding: 0.55rem 0.95rem; }
+  .case .page-head .links a, .contact a { display: inline-block; padding-block: 0.35rem; }
+}

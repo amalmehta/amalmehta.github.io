@@ -22,6 +22,7 @@ const navScriptAt = f => new URL(f, document.currentScript.src).href;  // beside
 if (document.querySelector("article.writing.piece, main.case")) { const s = document.createElement("script"); s.src = navScriptAt("resume.js"); s.defer = true; document.head.append(s); }  // pick up where you left off
 if (document.querySelector("main.case")) { const s = document.createElement("script"); s.src = navScriptAt("plain.js"); s.defer = true; document.head.append(s); }  // plain words for technical terms in the deep dives
 if (document.querySelector("article.writing.piece, main.case")) { const s = document.createElement("script"); s.src = navScriptAt("listen.js"); s.defer = true; document.head.append(s); }  // Listen, and how long a deep dive takes to read
+if (document.querySelector("main.case")) { const s = document.createElement("script"); s.src = navScriptAt("kind.js"); s.defer = true; document.head.append(s); }  // where to start if the field is new, and a kind ending
 if (document.querySelector("article.writing.piece")) { const s = document.createElement("script"); s.src = navScriptAt("initial.js"); s.defer = true; document.head.append(s); }  // the ink initial that opens a piece
 
 (() => {
