@@ -192,3 +192,37 @@ After: “Each question, with the work on it and the reading on it.”
 ```html
 <!-- Saved for later, cut 2026-12-22: Point at one to trace its lines. -->
 ```
+
+## Moved 2026-12-22
+
+### Near #integrative-cancer-research (was line 169)
+
+After: “…isible when imaging, genomics and the clinic are read together, and where machine learning”
+
+```html
+<!-- Saved for later, cut 2026-12-22 before "helps": actually -->
+```
+
+### Near #touch-as-an-interface (was line 176)
+
+After: “… or a prosthetic hand with no sense of contact at all. I want to know what feedback people”
+
+```html
+<!-- Saved for later, cut 2026-12-22 before "need": actually -->
+```
+
+### Near #long-horizon-multi-agent-rl (was line 184)
+
+After: “…hours or weeks later. That’s where credit assignment breaks down (whose choice, made when,”
+
+```html
+<!-- Saved for later, cut 2026-12-22 before "mattered": actually -->
+```
+
+### Near #brains-and-robots (was line 199)
+
+After: “…want to know which of the brain’s tricks (prediction, fast feedback, learning from little)”
+
+```html
+<!-- Saved for later, cut 2026-12-22 before "carry over": actually -->
+```

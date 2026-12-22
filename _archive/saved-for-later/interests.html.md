@@ -546,3 +546,21 @@ After: “…he monitor and the hacking goes underground. Rewarding What You Can
 ```html
 <!-- Saved for later, cut 2026-12-22: <p class="math-intro">Math isn’t only about solving closed problems. It’s creativity and insight applied to something beautiful.</p> -->
 ```
+
+## Moved 2026-12-22
+
+### Near #watching (was line 399)
+
+After: “…comma.ai blog openpilot, and building robots in the open. People I’m watching Lamine Yamal”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <p>Combines speed, precision, skill, creativity and fearlessness.</p> -->
+```
+
+### Near #watching (was line 400)
+
+After: “…t at Galatasaray, October 2026. Jude Bellingham A midfielder who does a bit of everything.”
+
+```html
+<!-- Saved for later, cut 2026-12-22 after "a bit of everything": , and a true leader -->
+```
