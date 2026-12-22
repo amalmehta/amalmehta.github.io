@@ -244,3 +244,13 @@ After: “…ad → Thailand My first long solo trip: Bangkok, Chiang Mai and Ko
 ```html
 <!-- Saved for later, cut 2026-12-22: <p class="wishlist-note">The harder, more serious ones I’m working toward.</p> -->
 ```
+
+## Moved 2026-12-22
+
+### Near #top (was line 14)
+
+After: “…Travel · Amal Mehta”
+
+```html
+<!-- Saved for later, the search summary before 2026-12-22: Where Amal Mehta is headed next, places on the wish list, and photos from the trips. -->
+```

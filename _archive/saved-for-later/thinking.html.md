@@ -226,3 +226,13 @@ After: “…want to know which of the brain’s tricks (prediction, fast feedba
 ```html
 <!-- Saved for later, cut 2026-12-22 before "carry over": actually -->
 ```
+
+## Moved 2026-12-22
+
+### Near #top (was line 14)
+
+After: “…Things I’m thinking about · Amal Mehta”
+
+```html
+<!-- Saved for later, the search summary before 2026-12-22: Tools that let anyone build, the new age accelerator, and what brains can teach robots. -->
+```
