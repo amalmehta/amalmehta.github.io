@@ -20,6 +20,7 @@ if (!document.documentElement.hasAttribute("data-saver")) { const s = document.c
 { const s = document.createElement("script"); s.src = navScriptAt("leave.js"); s.defer = true; document.head.append(s); }  // an ink line runs under the header on the way to another page
 { const s = document.createElement("script"); s.src = navScriptAt("ease.js"); s.defer = true; document.head.append(s); }  // the footer's "Still the page", "Larger text" and "Easier reading" switches
 { const s = document.createElement("script"); s.src = navScriptAt("help.js"); s.defer = true; document.head.append(s); }  // RSS explained, pictures that don't load, skipping big widgets, Esc puts away hover cards
+{ const s = document.createElement("script"); s.src = navScriptAt("gentle.js"); s.defer = true; document.head.append(s); }  // a sprig for the season, ink marks between sections, a welcome back
 { const s = document.createElement("script"); s.src = navScriptAt("readlater.js"); s.defer = true; document.head.append(s); }  // Read later, and the footer list of what's saved
 { const s = document.createElement("script"); s.src = navScriptAt("dates.js"); s.defer = true; document.head.append(s); }  // dates written day first where the visitor writes them that way
 if (document.querySelector("article.writing.piece, main.case")) { const s = document.createElement("script"); s.src = navScriptAt("resume.js"); s.defer = true; document.head.append(s); }  // pick up where you left off
@@ -198,6 +199,26 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
   sky.setAttribute("aria-hidden", "true");
   sky.innerHTML = '<span class="sky-glow"></span><span class="sky-body"></span>';
   header.appendChild(sky);
+  const NAMES = ["--bg", "--surface", "--line", "--page", "--faint"];
+  const rgb = v => { const m = v.trim().match(/^#([0-9a-f]{6})$/i); return m ? [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16)) : null; };
+  let blending = 0, watch = null;
+  const clear = root => { cancelAnimationFrame(blending); watch?.disconnect(); NAMES.forEach(n => root.style.removeProperty(n)); };
+  const dusk = (root, evening) => {
+    clear(root);
+    const read = () => NAMES.map(n => rgb(getComputedStyle(root).getPropertyValue(n)));
+    const from = read();
+    root.toggleAttribute("data-evening", evening);
+    const to = read(), theme = root.getAttribute("data-theme"), t0 = performance.now();
+    const step = now => {
+      const k = Math.min(1, (now - t0) / 60000), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+      if (k >= 1 || root.getAttribute("data-theme") !== theme) { clear(root); return; }
+      NAMES.forEach((n, i) => { if (from[i] && to[i]) root.style.setProperty(n, `rgb(${from[i].map((c, j) => Math.round(c + (to[i][j] - c) * e)).join(", ")})`); });
+      blending = requestAnimationFrame(step);
+    };
+    blending = requestAnimationFrame(step);
+    watch = new MutationObserver(() => clear(root));  // a theme switch ends the blend at once
+    watch.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+  };
   const place = () => {
     const d = new Date(), h = d.getHours() + d.getMinutes() / 60;
     const day = h >= 6 && h < 18;
@@ -208,8 +229,14 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
     sky.dataset.phase = phase;
     sky.classList.toggle("moon", !day);
     // Evening paper (2026-11-30): after sunset the page's paper warms and dims a shade, like lamplight
-    document.documentElement.toggleAttribute("data-evening", !day || phase === "dusk");
-    requestAnimationFrame(() => document.documentElement.classList.add("paper-live"));  // later changes fade slowly
+    // If it turns while someone is reading, the paper's colours shift over about a minute, like light fading or
+    // coming up, instead of all at once: the old and new colours are blended frame by frame on the page's own
+    // colour names, then handed back to the stylesheet. Switching the theme meanwhile ends the blend at once.
+    const root = document.documentElement, evening = !day || phase === "dusk";
+    if (root.classList.contains("paper-live") && root.hasAttribute("data-evening") !== evening
+      && !matchMedia("(prefers-reduced-motion: reduce)").matches) dusk(root, evening);
+    else root.toggleAttribute("data-evening", evening);
+    requestAnimationFrame(() => root.classList.add("paper-live"));  // later changes fade slowly
     // The tab icon follows the same sky: a sun by day, a low orange sun at dawn and dusk, the moon at night.
     // (Browsers that only show the PNG icon keep the plain monogram.)
     if (icon) {

@@ -3401,3 +3401,34 @@ main.case .reply a { color: var(--accent); }
 .later-remove { margin-left: 0.4rem; padding: 0.1rem 0.5rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); font: 500 0.72rem/1.2 var(--sans); cursor: pointer; }
 .later-remove:hover { color: var(--text); border-color: var(--muted); }
 @media print { .read-later, .footer-later { display: none; } }
+
+/* A sprig for the season (gentle.js): a small ink branch in the corner of each page's title, drawn once */
+.sprig { position: absolute; right: 0.2rem; bottom: 0.6rem; width: 84px; height: 84px; overflow: visible; pointer-events: none; }
+.sprig .sp-branch { fill: none; stroke: color-mix(in srgb, var(--text) 70%, transparent); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(0.4, 0, 0.2, 1); }
+.sprig .sp-leaf { fill: color-mix(in srgb, #6f8050 55%, var(--bg)); stroke: none; }
+.sprig .sp-turned { fill: color-mix(in srgb, var(--warm) 70%, #c08a3a); }
+.sprig .sp-bloom circle { fill: color-mix(in srgb, #e3a3ad 75%, var(--bg)); }
+.sprig .sp-bloom .sp-heart { fill: color-mix(in srgb, var(--warm) 80%, #d9b25a); }
+.sprig .sp-snow { fill: none; stroke: color-mix(in srgb, #aebccb 75%, var(--surface)); stroke-width: 3; stroke-linecap: round; }
+.sprig .sp-flake { fill: color-mix(in srgb, #aebccb 75%, var(--surface)); }
+.sprig .sp-leaf, .sprig .sp-bloom, .sprig .sp-snow, .sprig .sp-flake { opacity: 0; transition: opacity 0.8s ease 1.1s; }
+.sprig.drawn .sp-branch { stroke-dashoffset: 0; }
+.sprig.drawn .sp-leaf, .sprig.drawn .sp-bloom, .sprig.drawn .sp-snow, .sprig.drawn .sp-flake { opacity: 1; }
+.sprig .sp-falling { transform: translate(0, -14px) rotate(-12deg); transform-box: fill-box; transition: transform 3.2s cubic-bezier(0.3, 0.1, 0.3, 1) 1.6s; }
+.sprig.drawn .sp-falling { transform: none; }
+@media (max-width: 640px) { .sprig { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sprig *, .sprig .sp-falling { transition: none; } }
+@media print { .sprig { display: none; } }
+
+/* Ink marks between sections (gentle.js): a small brush mark, drawn in once as it comes into view */
+.ink-mark { display: block; width: 100px; height: 20px; margin: 0.6rem auto 2.6rem; overflow: visible; }
+.ink-mark path { fill: none; stroke: color-mix(in srgb, var(--warm) 75%, transparent); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.ink-mark circle { fill: color-mix(in srgb, var(--warm) 55%, transparent); opacity: 0; transition: opacity 0.6s ease 1s; }
+.ink-mark.drawn path { stroke-dashoffset: 0; }
+.ink-mark.drawn circle { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ink-mark path, .ink-mark circle { transition: none; } }
+
+/* Good to see you again (gentle.js): once, for a few seconds, under the header */
+.welcome-back { position: fixed; top: 4.2rem; left: 50%; translate: -50% 0; z-index: 40; margin: 0; padding: 0.45rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font: italic 400 0.95rem/1.3 var(--serif); box-shadow: 0 6px 20px rgb(0 0 0 / 0.08); opacity: 0; transition: opacity 1s ease; pointer-events: none; }
+.welcome-back.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .welcome-back { transition: none; } }
