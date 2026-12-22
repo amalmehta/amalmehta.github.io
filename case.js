@@ -164,8 +164,22 @@
 // Deep dives with a video: while it plays with "Read the narration" open, the paragraph being spoken stays full ink
 // and the others soften, moving on with the voice. There are no timed captions to read, so each paragraph's turn is
 // estimated from its share of the words over the video's length. Pausing or closing the narration clears it.
+// Opening "Read the narration" brings its paragraphs in one after another (not with reduced motion).
+// When the video finishes it fades back to its poster picture, ready to play again (with reduced motion, no fade).
 (() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   for (const det of document.querySelectorAll("details.narration")) {
+    if (!still) {
+      const paras = [...det.querySelectorAll("p")];
+      paras.forEach((p, i) => p.style.setProperty("--i", i));
+      det.addEventListener("toggle", () => {
+        if (!det.open) return;
+        det.classList.remove("narr-open");
+        void det.offsetWidth;
+        det.classList.add("narr-open");
+        setTimeout(() => det.classList.remove("narr-open"), paras.length * 120 + 600);
+      });
+    }
     let fig = det.previousElementSibling;
     while (fig && !fig.matches(".case-video")) fig = fig.previousElementSibling;
     const video = fig && fig.querySelector("video");
@@ -188,5 +202,17 @@
     };
     for (const ev of ["timeupdate", "play", "pause", "ended", "seeked"]) video.addEventListener(ev, follow);
     det.addEventListener("toggle", follow);
+  }
+})();
+
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (const video of document.querySelectorAll(".case-video video")) {
+    video.addEventListener("ended", () => {
+      if (document.fullscreenElement || document.webkitFullscreenElement) return;
+      if (still) { video.load(); return; }
+      video.classList.add("vid-rest");
+      setTimeout(() => { video.load(); video.classList.remove("vid-rest"); }, 450);
+    });
   }
 })();

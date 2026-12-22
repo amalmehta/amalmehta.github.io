@@ -1,7 +1,8 @@
 // Writings pieces and deep dives: ← and → go to the previous and next one, following the links already on the
 // page (a deep dive's "← … · … →" links; a piece's "Next piece" link, and the piece before it on the Writings
 // list). Only when you're not typing, nothing else open has the keys, and no modifier is held. The links' titles
-// mention the keys.
+// mention the keys. Pressing one nudges its link that way and then follows it like a click, so the ink line runs
+// under the header as for any other link (with reduced motion it simply goes).
 (() => {
   const target = dir => {
     const nav = [...document.querySelectorAll(".case-nav a")];
@@ -28,6 +29,9 @@
     const a = target(e.key === "ArrowLeft" ? -1 : 1);
     if (!a) return;
     e.preventDefault();
-    location.href = a.href;
+    if (!a.isConnected) { location.href = a.href; return; }
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { a.click(); return; }
+    a.classList.add(e.key === "ArrowLeft" ? "key-nudge-l" : "key-nudge-r");
+    setTimeout(() => { a.classList.remove("key-nudge-l", "key-nudge-r"); a.click(); }, 200);
   });
 })();
