@@ -2001,13 +2001,93 @@ def austin():
     return svg("austin", "".join(b), ("#7fbfe6", "#eef6ea"), defs=grad("austin-water", "#79d6c6", "#1f8a96"))
 
 
+# ---------------------------------------------------------------- Washington, DC: cherry blossoms on the Mall, the Capitol at its end
+def washington_dc():
+    rng = random.Random(1791)
+    b = []
+    b.append(glow(600, 330, 640, 230, "#fff3e6", 0.7))
+    b.append(clouds(rng, 3, 70, 170, colour="#ffffff", opacity=0.6))
+    hz = 470
+    # Elms lining the Mall on both sides, far off
+    for x0, x1 in ((-20, 330), (870, 1220)):
+        x = x0
+        while x < x1:
+            r = rng.uniform(22, 36)
+            b.append(f'<circle cx="{x:.0f}" cy="{hz - r * 0.7:.0f}" r="{r:.0f}" fill="{rng.choice(("#6f8f62", "#78986a", "#67875b"))}"/>')
+            x += r * 1.2
+    # The Capitol: wings, the portico and its pediment, the drum with its ring of columns, the dome, the lantern
+    stone, shade, line = "#f3eee4", "#d8d0c1", "#c3b9a7"
+    b.append(f'<rect x="330" y="{hz - 62}" width="540" height="62" fill="{stone}"/>')
+    b.append(f'<rect x="330" y="{hz - 68}" width="540" height="8" fill="{shade}"/>')
+    for x in range(342, 862, 16):
+        if not 512 < x < 688:
+            b.append(f'<rect x="{x}" y="{hz - 52}" width="7" height="14" fill="{line}"/><rect x="{x}" y="{hz - 30}" width="7" height="14" fill="{line}"/>')
+    b.append(f'<rect x="512" y="{hz - 92}" width="176" height="92" fill="{stone}"/>')
+    b.append(poly([(504, hz - 92), (600, hz - 124), (696, hz - 92)], shade))
+    for x in range(522, 684, 14):
+        b.append(f'<rect x="{x}" y="{hz - 86}" width="5" height="70" fill="{line}"/>')
+    b.append(f'<rect x="530" y="{hz - 188}" width="140" height="66" fill="{stone}"/>')
+    b.append(f'<rect x="524" y="{hz - 196}" width="152" height="10" fill="{shade}"/>')
+    for x in range(536, 668, 9):
+        b.append(f'<rect x="{x}" y="{hz - 184}" width="4" height="58" fill="{line}"/>')
+    b.append(f'<rect x="544" y="{hz - 214}" width="112" height="20" fill="{stone}"/>')
+    b.append(f'<path d="M548,{hz - 212} C548,{hz - 272} 576,{hz - 300} 600,{hz - 300} C624,{hz - 300} 652,{hz - 272} 652,{hz - 212} Z" fill="{stone}"/>')
+    b.append(f'<path d="M600,{hz - 300} C624,{hz - 300} 652,{hz - 272} 652,{hz - 212} L620,{hz - 212} C620,{hz - 262} 612,{hz - 292} 600,{hz - 300} Z" fill="{shade}"/>')
+    for x in (566, 583, 617, 634):
+        b.append(f'<path d="M{x},{hz - 214} Q{(x + 600) / 2:.0f},{hz - 280} 600,{hz - 298}" fill="none" stroke="{line}" stroke-width="2"/>')
+    b.append(f'<rect x="590" y="{hz - 326}" width="20" height="28" fill="{stone}"/>')
+    b.append(f'<path d="M588,{hz - 326} Q600,{hz - 344} 612,{hz - 326} Z" fill="{shade}"/>')
+    b.append(f'<path d="M600,{hz - 344} L600,{hz - 366}" stroke="#8a8478" stroke-width="4" stroke-linecap="round"/>')
+    # The lawn running up to it, and the reflecting pool with the dome upside down in it
+    b.append(f'<rect x="0" y="{hz}" width="{W}" height="{H - hz}" fill="#8fbf68"/>')
+    b.append(poly([(0, hz + 40), (420, hz), (780, hz), (1200, hz + 40), (1200, H), (0, H)], "#86b75f"))
+    b.append(poly([(470, hz + 18), (730, hz + 18), (880, hz + 170), (320, hz + 170)], "#e6dccb"))
+    b.append(poly([(486, hz + 26), (714, hz + 26), (852, hz + 160), (348, hz + 160)], "url(#washington-dc-water)"))
+    b.append(f'<path d="M560,{hz + 30} C560,{hz + 70} 580,{hz + 92} 600,{hz + 92} C620,{hz + 92} 640,{hz + 70} 640,{hz + 30} Z" fill="#f3eee4" opacity="0.35"/>')
+    b.append(f'<rect x="420" y="{hz + 28}" width="360" height="10" fill="#f3eee4" opacity="0.25"/>')
+    glints = "".join(f'<path d="M{rng.uniform(380, 820):.0f},{rng.uniform(hz + 40, hz + 155):.0f} l{rng.uniform(10, 26):.0f},0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>' for _ in range(24))
+    b.append('<g class="shafts" opacity="0.7">' + glints + "</g>")
+    # Gravel paths along the pool, and a few people out walking
+    b.append(poly([(440, hz + 4), (470, hz + 4), (300, H), (180, H)], "#e8dfcd"))
+    b.append(poly([(730, hz + 4), (760, hz + 4), (1020, H), (900, H)], "#e8dfcd"))
+    for x, y, s, col in ((420, 540, 0.6, "#3f5f8a"), (438, 546, 0.6, "#c8574a"), (800, 560, 0.7, "#2f2f2f"), (330, 700, 1.1, "#e0a23a"), (950, 690, 1.0, "#5a7d4c")):
+        b.append(f'<rect x="{x - 5 * s:.1f}" y="{y - 30 * s:.1f}" width="{10 * s:.1f}" height="{22 * s:.1f}" rx="{3 * s:.1f}" fill="{col}"/>')
+        b.append(f'<circle cx="{x}" cy="{y - 35 * s:.1f}" r="{5 * s:.1f}" fill="#8a5c42"/>')
+        b.append(f'<path d="M{x - 3 * s:.1f},{y - 8 * s:.1f} l0,{8 * s:.1f} M{x + 3 * s:.1f},{y - 8 * s:.1f} l0,{8 * s:.1f}" stroke="#3a3a3a" stroke-width="{2.5 * s:.1f}"/>')
+    # Cherry trees in bloom framing the view: dark trunks, then clouds of pink
+    pinks = ("#f7cdd9", "#f2b2c4", "#fbe3ea", "#eb9ab2", "#f5c0cf")
+    for x0, lean in ((70, 60), (1130, -60)):
+        b.append(f'<path d="M{x0 - 26},{H + 10} Q{x0 + lean * 0.2:.0f},{H - 200} {x0 + lean},{300} L{x0 + lean + 16},{304} Q{x0 + lean * 0.3 + 26:.0f},{H - 200} {x0 + 26},{H + 10} Z" fill="#4a3532"/>')
+        for dx, dy, l in ((1, -1, 120), (1, -0.4, 150), (-1, -0.8, 90)):
+            sx, sy = x0 + lean * 0.7, 420
+            b.append(f'<path d="M{sx:.0f},{sy} Q{sx + dx * l * 0.5:.0f},{sy + dy * l * 0.7:.0f} {sx + dx * l * (1 if lean > 0 else -1) * (1 if dx > 0 else 1):.0f},{sy + dy * l:.0f}" fill="none" stroke="#4a3532" stroke-width="10" stroke-linecap="round"/>')
+    for _ in range(170):
+        left = rng.random() < 0.5
+        cx = rng.uniform(-60, 400) if left else rng.uniform(800, W + 60)
+        edge = 400 if left else 800
+        cy = rng.uniform(-40, 330 - abs(cx - (120 if left else 1080)) * 0.25)
+        if (left and cx > edge - 40 and cy > 260) or (not left and cx < edge + 40 and cy > 260):
+            continue
+        b.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{rng.uniform(26, 58):.0f}" fill="{rng.choice(pinks)}" opacity="0.95"/>')
+    for _ in range(60):  # bright blossom clusters on the canopy's edge
+        x = rng.choice((rng.uniform(0, 380), rng.uniform(820, W)))
+        b.append(f'<circle cx="{x:.0f}" cy="{rng.uniform(20, 300):.0f}" r="{rng.uniform(5, 12):.0f}" fill="#fff2f6" opacity="0.8"/>')
+    # Petals drifting across, and a scatter of them on the grass
+    petals = "".join(f'<ellipse cx="{rng.uniform(80, 1120):.0f}" cy="{rng.uniform(120, 620):.0f}" rx="4" ry="2.5" fill="{rng.choice(pinks)}" transform="rotate({rng.uniform(0, 180):.0f})" transform-origin="center" opacity="0.9"/>' for _ in range(50))
+    b.append('<g class="drift">' + petals + "</g>")
+    for _ in range(90):
+        x = rng.choice((rng.uniform(0, 300), rng.uniform(900, W)))
+        b.append(f'<ellipse cx="{x:.0f}" cy="{rng.uniform(640, 790):.0f}" rx="4" ry="2" fill="{rng.choice(pinks)}"/>')
+    return svg("washington-dc", "".join(b), ("#a9cdea", "#f6eee8"), defs=grad("washington-dc-water", "#9fc3dc", "#5d8fb0"))
+
+
 PLACES = (("cerro-torre", cerro_torre),("hokkaido", hokkaido), ("lofoten", lofoten), ("patagonia", patagonia),
           ("bhutan", bhutan), ("samarkand", samarkand), ("pamir-highway", pamir_highway), ("faroe-islands", faroe),
           ("chamonix", chamonix), ("garibaldi", garibaldi), ("glacier-national-park", glacier), ("moorea", moorea),
           ("mexico-city", mexico_city), ("azores", azores), ("tonga", tonga),
           ("machu-picchu", machu_picchu), ("seattle-to-dc", seattle_to_dc), ("hunza", hunza),
           ("yosemite", yosemite), ("japan", japan), ("florence", florence),
-          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin))
+          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc))
 os.makedirs(OUT, exist_ok=True)
 for name, fn in PLACES:
     with open(os.path.join(OUT, f"{name}.svg"), "w") as f:
