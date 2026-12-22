@@ -4,6 +4,11 @@
 //  2. A picture that fails to load gives way to a soft box with its written description, not a broken-image icon.
 //  3. Skip past big widgets: keyboard users meet a "Skip the map" link before the travel map and the question map,
 //     so they don't have to tab through every pin and line. It shows only when focused.
+//  4. Esc puts away whatever pointing or focusing brought up (a card, a preview, a glimpse, lit-up lines), without
+//     moving the mouse: each script hears the pointer leave and the focus go, as if you had moved away. Focus
+//     itself stays where it was. Dialogs and search close on Esc themselves, so they're left alone.
+//  5. Words from other languages (Mystère, Cirque du Soleil, Clásico, rabona) are marked with their language, so a
+//     screen reader says them the French or Spanish way. Nothing changes on screen. Place names are left as they are.
 (() => {
   // 1. RSS explained
   const WORDS = "Get new pieces in a feed reader app. No email needed.";
@@ -87,5 +92,41 @@
     a.textContent = label;
     a.addEventListener("click", e => { e.preventDefault(); land.focus(); });
     fig.before(a);
+  }
+
+  // 4. Esc puts away what pointing or focusing brought up
+  addEventListener("keydown", e => {
+    if (e.key !== "Escape" || e.defaultPrevented) return;
+    if (document.querySelector("dialog[open], .zoom-layer, [aria-modal='true']")) return;
+    const hovered = [...document.querySelectorAll(":hover")].reverse();  // innermost first, as a real move away
+    const send = (el, type, Kind) => { try { el.dispatchEvent(new Kind(type, { bubbles: type.endsWith("out"), pointerType: "mouse" })); } catch (err) { /* old browser */ } };
+    for (const el of hovered) {
+      send(el, "pointerout", window.PointerEvent || MouseEvent); send(el, "pointerleave", window.PointerEvent || MouseEvent);
+      send(el, "mouseout", MouseEvent); send(el, "mouseleave", MouseEvent);
+    }
+    const f = document.activeElement;
+    if (f && f !== document.body) { send(f, "focusout", FocusEvent); send(f, "blur", FocusEvent); }
+  });
+
+  // 5. Words from other languages, said the right way
+  const FOREIGN = [["Cirque du Soleil", "fr"], ["Mystère", "fr"], ["Clásico", "es"], ["rabona", "es"]];
+  const LANG = new RegExp(`(${FOREIGN.map(([w]) => w).join("|")})`);
+  const main = document.querySelector("main");
+  if (main && LANG.test(main.textContent)) {
+    const tw = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => n.parentElement.closest("script, style, svg, [lang]:not(html)") ? NodeFilter.FILTER_REJECT
+        : (LANG.test(n.data) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP),
+    });
+    const found = [];
+    for (let n; (n = tw.nextNode());) found.push(n);
+    for (const n of found) {
+      const frag = document.createDocumentFragment();
+      for (const part of n.data.split(LANG)) {
+        const hit = FOREIGN.find(([w]) => w === part);
+        if (!hit) { if (part) frag.append(part); continue; }
+        frag.append(Object.assign(document.createElement("span"), { lang: hit[1], textContent: part }));
+      }
+      n.replaceWith(frag);
+    }
   }
 })();

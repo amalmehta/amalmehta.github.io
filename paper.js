@@ -9,8 +9,10 @@
   if (h >= 17 || h < 6) root.setAttribute("data-evening", "");
   // The footer's "Still the page", "Larger text" and "Easier reading" switches (ease.js), kept in this browser.
   // Still asks every script for reduced motion, as if the system had asked, and styles.css stops what CSS moves.
-  let still = null, large = null, easy = null;
-  try { still = localStorage.getItem("still"); large = localStorage.getItem("text"); easy = localStorage.getItem("reading"); } catch (e) { /* private mode */ }
+  // One-key shortcuts turned off in the ? panel (craft.js): data-keys="off", and the single-key handlers stand down.
+  let still = null, large = null, easy = null, keys = null;
+  try { still = localStorage.getItem("still"); large = localStorage.getItem("text"); easy = localStorage.getItem("reading"); keys = localStorage.getItem("keys"); } catch (e) { /* private mode */ }
+  if (keys === "off") root.setAttribute("data-keys", "off");
   if (large === "large") root.setAttribute("data-text", "large");
   if (easy === "easy") root.setAttribute("data-reading", "easy");
   // Data saver: when the device asks to save data, the site goes still too, and nav.js and deep-peek.js skip the

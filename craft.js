@@ -163,6 +163,27 @@
         group("Anywhere", [[[mac ? "⌘K" : "Ctrl K", "or", "/"], "Search"], [["?"], "These shortcuts"], [["d"], "Light or dark"], [["r"], "Redline"], [["Esc"], "Close what’s open"]]),
         group("Go to", GO.map(([k, , label]) => [["g", k], label])),
         group("Deep dives and pieces", [[["←"], "Previous"], [["→"], "Next"]]));
+      // One-key shortcuts can be turned off, for voice control and screen readers that send keys by accident.
+      // Kept in this browser (localStorage "keys"); ⌘K or Ctrl K and Esc still work, and this list still opens
+      // from the Colophon's "Show them".
+      const foot = Object.assign(document.createElement("p"), { className: "keys-off-row" });
+      const sw = Object.assign(document.createElement("button"), { type: "button", className: "keys-switch" });
+      const note = Object.assign(document.createElement("span"), { className: "keys-off-note" });
+      const paint = () => {
+        const off = document.documentElement.getAttribute("data-keys") === "off";
+        sw.textContent = off ? "Turn one-key shortcuts on" : "Turn one-key shortcuts off";
+        sw.setAttribute("aria-pressed", String(off));
+        note.textContent = off ? "Off: only ⌘K or Ctrl K and Esc work. This list opens from the Colophon." : "For voice control or a screen reader that sends keys by accident.";
+      };
+      sw.addEventListener("click", () => {
+        const off = document.documentElement.getAttribute("data-keys") !== "off";
+        if (off) document.documentElement.setAttribute("data-keys", "off"); else document.documentElement.removeAttribute("data-keys");
+        try { off ? localStorage.setItem("keys", "off") : localStorage.removeItem("keys"); } catch (e) { /* this visit only */ }
+        paint();
+      });
+      paint();
+      foot.append(sw, note);
+      sheet.append(foot);
       sheet.addEventListener("click", e => { if (e.target === sheet) sheet.close(); });  // a click on the backdrop
       document.body.append(sheet);
     }
@@ -193,6 +214,7 @@
 
   addEventListener("keydown", e => {
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    if (document.documentElement.getAttribute("data-keys") === "off") return;  // turned off in this list
     const el = document.activeElement;
     if (el && (el.matches("input, textarea, select") || el.isContentEditable)) return;
     if (document.querySelector("dialog[open]:not(.keys-sheet), .zoom-layer, [aria-modal='true']")) return;

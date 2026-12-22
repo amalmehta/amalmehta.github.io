@@ -165,6 +165,6 @@
   addEventListener("keydown", e => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); box.open ? box.close() : open(); }
-    else if (e.key === "/" && !typing && !box.open) { e.preventDefault(); open(); }
+    else if (e.key === "/" && !typing && !box.open && document.documentElement.getAttribute("data-keys") !== "off") { e.preventDefault(); open(); }
   });
 })();

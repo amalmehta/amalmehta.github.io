@@ -23,6 +23,7 @@
   addEventListener("keydown", e => {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    if (document.documentElement.getAttribute("data-keys") === "off") return;  // one-key shortcuts turned off (craft.js)
     const el = document.activeElement;
     if (el && el !== document.body && !el.matches("a, button")) return;  // typing, or inside something that scrolls sideways
     if (document.querySelector("dialog[open], .zoom-layer, [aria-modal='true']")) return;

@@ -3380,3 +3380,9 @@ main.case .reply a { color: var(--accent); }
 
 /* Outside the US (units.js): the metric size beside feet and miles, a shade quieter than the text */
 .unit-alt { color: var(--muted); }
+
+/* The shortcuts list (craft.js): a switch to turn one-key shortcuts off */
+.keys-off-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; margin: 1.2rem 0 0; padding-top: 0.9rem; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
+.keys-switch { font: inherit; color: var(--text); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.8rem; cursor: pointer; }
+.keys-switch:hover { border-color: var(--muted); }
+.keys-switch[aria-pressed="true"] { background: var(--surface); }
