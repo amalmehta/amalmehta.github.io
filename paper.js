@@ -7,11 +7,12 @@
   const root = document.documentElement;
   const h = new Date().getHours();
   if (h >= 17 || h < 6) root.setAttribute("data-evening", "");
-  // The footer's "Still the page" and "Larger text" switches (ease.js), kept in this browser. Still asks every
-  // script for reduced motion, as if the system had asked, and styles.css stops what CSS moves.
-  let still = null, large = null;
-  try { still = localStorage.getItem("still"); large = localStorage.getItem("text"); } catch (e) { /* private mode */ }
+  // The footer's "Still the page", "Larger text" and "Easier reading" switches (ease.js), kept in this browser.
+  // Still asks every script for reduced motion, as if the system had asked, and styles.css stops what CSS moves.
+  let still = null, large = null, easy = null;
+  try { still = localStorage.getItem("still"); large = localStorage.getItem("text"); easy = localStorage.getItem("reading"); } catch (e) { /* private mode */ }
   if (large === "large") root.setAttribute("data-text", "large");
+  if (easy === "easy") root.setAttribute("data-reading", "easy");
   if (still === "on") {
     root.setAttribute("data-still", "");
     const ask = matchMedia.bind(window);

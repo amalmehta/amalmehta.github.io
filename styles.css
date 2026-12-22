@@ -3303,3 +3303,14 @@ html[data-still]::view-transition-group(*), html[data-still]::view-transition-ol
 .plain-tip.on { opacity: 1; translate: 0 0; }
 @media (prefers-reduced-motion: reduce) { .plain-tip { transition: none; translate: 0 0; } }
 @media print { .plain-term { text-decoration: none; } .plain-tip { display: none; } }
+html[data-reading="easy"] body { line-height: 1.95; letter-spacing: 0.03em; word-spacing: 0.14em; }
+html[data-reading="easy"] p, html[data-reading="easy"] li { text-align: left; hyphens: none; }
+
+/* Deep dives, writings and trip posts (listen.js): a Listen button under the title reads the page aloud, softly
+   marking the paragraph it's on */
+.listen { display: inline-flex; align-items: center; gap: 0.3em; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 35%, transparent); text-underline-offset: 0.2em; }
+.listen:hover { text-decoration-color: currentColor; }
+.listen svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.listen.playing { color: var(--warm); }
+.aloud { background: color-mix(in oklab, var(--warm) 11%, transparent); box-shadow: 0 0 0 0.35em color-mix(in oklab, var(--warm) 11%, transparent); border-radius: 4px; transition: background-color 0.3s ease, box-shadow 0.3s ease; }
+@media print { .listen { display: none; } }

@@ -1,8 +1,10 @@
-// Every page with the menu, two switches in the footer, for reading the site the way that suits you:
+// Every page with the menu, three switches in the footer, for reading the site the way that suits you:
 //  1. "Still the page" stops every animation on the site, for anyone who finds motion too much. Pressed, the page
 //     reloads where you are, so whatever was moving starts again still (paper.js puts it on before the first paint).
 //  2. "Larger text" makes the words bigger across the site, at once.
-// Both are kept in this browser (localStorage "still" and "text"); nothing is sent anywhere. Loaded by nav.js.
+//  3. "Easier reading" adds more space between lines, words and letters, which helps readers with dyslexia.
+// All three are kept in this browser (localStorage "still", "text" and "reading"); nothing is sent anywhere.
+// Loaded by nav.js.
 (() => {
   const pages = document.querySelector(".footer .footer-pages") || document.querySelector(".footer p");
   if (!pages) return;
@@ -29,8 +31,14 @@
     b.setAttribute("aria-pressed", String(on));
     on ? root.setAttribute("data-text", "large") : root.removeAttribute("data-text");
   });
+  const easier = make("Easier reading", root.getAttribute("data-reading") === "easy", b => {
+    const on = b.getAttribute("aria-pressed") !== "true";
+    keep("reading", on ? "easy" : null);
+    b.setAttribute("aria-pressed", String(on));
+    on ? root.setAttribute("data-reading", "easy") : root.removeAttribute("data-reading");
+  });
   const p = document.createElement("p");
   p.className = "footer-ease";
-  p.append(still, larger);
+  p.append(still, larger, easier);
   pages.after(p);
 })();
