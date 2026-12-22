@@ -14,11 +14,32 @@
 // says "Happy New Year", and a small ink firework bursts once beside the clock (once a session).
 // When the sky there is clear by day, the sun turns its rays once, the first time the line comes into view. If
 // you're on a page as the clock reaches the hour, a small ink bell above the time rocks once, then fades.
+// For a visitor in another time zone, the line adds their time too ("10:25 pm for you", with "tomorrow" or
+// "yesterday" when their date differs), so they can tell whether a note will reach me awake. Visitors whose
+// browser region uses Celsius see the temperature both ways ("52°F (11°C)").
 // Without JavaScript the footer reads as before.
 (() => {
   const first = document.querySelector(".footer p");
   if (!first || !window.Intl) return;
   const zone = "America/Los_Angeles";
+  const FAHRENHEIT = ["US", "LR", "MM", "BS", "BZ", "KY", "PW", "FM", "MH", "PR", "GU", "VI", "AS", "MP", "UM"];
+  let region = "US";
+  try { region = new Intl.Locale(navigator.language || "en-US").maximize().region || "US"; } catch (e) { /* keep US */ }
+  const celsius = !FAHRENHEIT.includes(region);
+  let theirs = null;
+  try { theirs = Intl.DateTimeFormat().resolvedOptions().timeZone || null; } catch (e) { /* none */ }
+  const yours = now => {  // "10:25 pm for you", or "" when their clock reads the same as the Bay Area's
+    if (!theirs || theirs === zone) return "";
+    try {
+      const t = z => new Intl.DateTimeFormat("en-US", { timeZone: z, hour: "numeric", minute: "2-digit" }).format(now);
+      const d = z => new Intl.DateTimeFormat("en-CA", { timeZone: z }).format(now);
+      const mine = t(zone), them = t(theirs);
+      if (mine === them) return "";
+      const gap = Date.parse(d(theirs)) - Date.parse(d(zone));
+      const when = gap > 0 ? " tomorrow" : gap < 0 ? " yesterday" : "";
+      return ` · ${them.replace(/\s?([AP]M)$/, (_, m) => " " + m.toLowerCase())}${when} for you`;
+    } catch (e) { return ""; }
+  };
   const NS = "http://www.w3.org/2000/svg";
   const p = document.createElement("p");
   p.className = "footer-time";
@@ -104,7 +125,7 @@
     const season = seasonDays(+today.slice(0, 4)).indexOf(today);
     const newYear = today.endsWith("-01-01");
     setClock(time.replace(/\s?([AP]M)$/, (_, m) => " " + m.toLowerCase()));
-    rest.data = ` for me in the Bay Area${weather}${soon}${season >= 0 ? ` · ${SEASONS[season]}` : ""}${newYear ? " · Happy New Year" : ""}`;
+    rest.data = ` for me in the Bay Area${weather}${soon}${yours(now)}${season >= 0 ? ` · ${SEASONS[season]}` : ""}${newYear ? " · Happy New Year" : ""}`;
     const f = phase(now), moonKey = day ? "sun" : moonPath(Math.round(f * 60) / 60);  // redrawn about every 12 hours, not each minute
     if (moonKey !== shownDay) {
       shownDay = moonKey;
@@ -157,7 +178,7 @@
     if (w.rise && w.set) sun = { rise: w.rise, set: w.set };
     const word = WORDS.find(([top]) => w.code <= top)?.[1];
     if (!(typeof w.temp === "number") || !word || w.code < 0) return;
-    weather = `, ${Math.round(w.temp)}°F and ${word}`;
+    weather = `, ${Math.round(w.temp)}°F${celsius ? ` (${Math.round((w.temp - 32) * 5 / 9)}°C)` : ""} and ${word}`;
     cloudy = w.code >= 2;
     wet = (w.code >= 51 && w.code <= 67) || (w.code >= 80 && w.code <= 82) || w.code >= 95;
     if (cloudy) shownDay = null;  // redraw the icon with its cloud

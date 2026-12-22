@@ -3377,3 +3377,6 @@ main.case .reply a { color: var(--accent); }
 .skip-widget { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip-widget:focus { position: static; display: inline-block; width: auto; height: auto; overflow: visible; clip-path: none; margin: 0 0 0.6rem; padding: 0.4rem 0.8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--accent); font-size: 0.92rem; }
 [id^="after-"]:focus { outline: none; }
+
+/* Outside the US (units.js): the metric size beside feet and miles, a shade quieter than the text */
+.unit-alt { color: var(--muted); }

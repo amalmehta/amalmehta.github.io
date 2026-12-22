@@ -24,6 +24,7 @@ if (document.querySelector("article.writing.piece, main.case")) { const s = docu
 if (document.querySelector("main.case")) { const s = document.createElement("script"); s.src = navScriptAt("plain.js"); s.defer = true; document.head.append(s); }  // plain words for technical terms in the deep dives
 if (document.querySelector("article.writing.piece, main.case")) { const s = document.createElement("script"); s.src = navScriptAt("listen.js"); s.defer = true; document.head.append(s); }  // Listen, and how long a deep dive takes to read
 if (document.querySelector("main.case")) { const s = document.createElement("script"); s.src = navScriptAt("kind.js"); s.defer = true; document.head.append(s); }  // where to start if the field is new, and a kind ending
+if (/\b\d[\d,]* (feet|miles)\b/.test(document.querySelector("main")?.textContent || "")) { const s = document.createElement("script"); s.src = navScriptAt("units.js"); s.defer = true; document.head.append(s); }  // metres and kilometres beside feet and miles, outside the US
 if (document.querySelector("main figure.photo, main figure.writing-photo")) { const s = document.createElement("script"); s.src = navScriptAt("describe.js"); s.defer = true; document.head.append(s); }  // Describe, under pictures
 if (document.querySelector("article.writing.piece")) { const s = document.createElement("script"); s.src = navScriptAt("initial.js"); s.defer = true; document.head.append(s); }  // the ink initial that opens a piece
 
