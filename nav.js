@@ -111,7 +111,8 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
 })();
 
 // The footer's top edge is the five-pass ridge from the Seattle-to-DC ride. The first time you reach the bottom
-// of a page, the little bike signed on every drawing rides along it once, climbing and descending each pass.
+// of a page, the little bike signed on every drawing rides along it once, climbing and descending each pass. It
+// slows a little on each climb and picks up a little speed on the way down, like the real ride.
 (() => {
   const footer = document.querySelector(".footer");
   if (!footer || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -126,16 +127,33 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
   let ridge = null;
   const go = () => {
     footer.appendChild(bike);
-    const w = footer.clientWidth - 32, H = 20, DURATION = 6500, start = performance.now();
+    const w = footer.clientWidth - 32, H = 20, DURATION = 7000, start = performance.now();
     const at = x => {  // the ridge's height at x (0..1000), by straight lines between its points
       let i = ridge.findIndex(p => p[0] >= x);
       if (i <= 0) return ridge[Math.max(i, 0)][1];
       const [x0, y0] = ridge[i - 1], [x1, y1] = ridge[i];
       return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
     };
+    // Its pace along the ridge: a little slower uphill, a little quicker down, easing in and out at the ends.
+    // Time to cover each step of x is worked out once, then the ride plays back through that table.
+    const N = 400, times = [0];
+    for (let i = 1; i <= N; i++) {
+      const xa = (i - 1) * 1000 / N, xb = i * 1000 / N;
+      const grade = -((at(xb) - at(xa)) / 24 * H) / ((xb - xa) / 1000 * w);  // up is positive
+      const pace = (grade > 0 ? 1 / (1 + 1.2 * Math.min(grade, 1)) : 1 + Math.min(-grade, 1) * 0.3)
+        * (0.35 + 0.65 * Math.min(1, xb / 70, (1000 - xa) / 70));
+      times.push(times[i - 1] + 1 / pace);
+    }
+    const xAt = t => {  // where the bike is, a share t of the way through the ride's time
+      const target = t * times[N];
+      let lo = 0, hi = N;
+      while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (times[mid] < target) lo = mid; else hi = mid; }
+      const f = (target - times[lo]) / ((times[hi] - times[lo]) || 1);
+      return (lo + Math.min(Math.max(f, 0), 1)) * 1000 / N;
+    };
     const step = now => {
       const t = Math.min((now - start) / DURATION, 1);
-      const x = 1000 * (0.5 - 0.5 * Math.cos(Math.PI * t));  // ease in and out
+      const x = xAt(t);
       const px = 16 + (x / 1000) * w, py = (at(x) / 24) * H;
       const slope = ((at(Math.min(x + 6, 1000)) - at(Math.max(x - 6, 0))) / 24 * H) / (12 / 1000 * w);
       bike.style.transform = `translate(${(px - 14).toFixed(1)}px, ${(py - 19).toFixed(1)}px) rotate(${(Math.atan(slope) * 180 / Math.PI).toFixed(1)}deg)`;

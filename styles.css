@@ -3432,3 +3432,9 @@ main.case .reply a { color: var(--accent); }
 .welcome-back { position: fixed; top: 4.2rem; left: 50%; translate: -50% 0; z-index: 40; margin: 0; padding: 0.45rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font: italic 400 0.95rem/1.3 var(--serif); box-shadow: 0 6px 20px rgb(0 0 0 / 0.08); opacity: 0; transition: opacity 1s ease; pointer-events: none; }
 .welcome-back.on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .welcome-back { transition: none; } }
+
+/* A little tooth to the paper: the grain behind the intro, very faint across the whole page, under the content */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url("images/grain.svg") repeat; opacity: 0.045; }
+@media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) body::before { opacity: 0.035; } }
+:where(:root[data-theme="dark"]) body::before { opacity: 0.035; }
+@media print { body::before { display: none; } }
