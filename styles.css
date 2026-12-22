@@ -1296,11 +1296,11 @@ html:has(.case-figure.wide), body:has(.case-figure.wide) { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .trip-countdown { animation: none; } }
 .trip-stops > summary { margin-top: 0.8rem; font-size: 0.88rem; color: var(--accent); cursor: pointer; width: fit-content; }
 .trip-stops > summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-.trip-stops > summary, .narration > summary { list-style: none; display: flex; align-items: center; gap: 0.45rem; }
-:is(.trip-stops, .narration) > summary::-webkit-details-marker { display: none; }
-:is(.trip-stops, .narration) > summary::before { content: ""; flex: none; width: 0.36rem; height: 0.36rem; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(-45deg); transition: transform 0.25s ease; }
-:is(.trip-stops, .narration)[open] > summary::before { transform: rotate(45deg) translate(-1px, -1px); }
-@media (prefers-reduced-motion: reduce) { :is(.trip-stops, .narration) > summary::before { transition: none; } }
+.trip-stops > summary, .narration > summary, .case-toc > summary { list-style: none; display: flex; align-items: center; gap: 0.45rem; }
+:is(.trip-stops, .narration, .case-toc) > summary::-webkit-details-marker { display: none; }
+:is(.trip-stops, .narration, .case-toc) > summary::before { content: ""; flex: none; width: 0.36rem; height: 0.36rem; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(-45deg); transition: transform 0.25s ease; }
+:is(.trip-stops, .narration, .case-toc)[open] > summary::before { transform: rotate(45deg) translate(-1px, -1px); }
+@media (prefers-reduced-motion: reduce) { :is(.trip-stops, .narration, .case-toc) > summary::before { transition: none; } }
 /* Deep dives: a video's script, closed until asked for */
 .narration { margin-top: 0.6rem; }
 .narration > summary { font-size: 0.88rem; color: var(--accent); cursor: pointer; width: fit-content; padding-block: 0.6rem; }
@@ -3362,3 +3362,18 @@ main.case .reply a { color: var(--accent); }
 .describe-text { display: block; margin-top: 0.4rem; font-size: 0.88rem; line-height: 1.5; color: var(--text); }
 .describe-text[hidden] { display: none; }
 @media print { .describe { display: none; } }
+
+/* Deep dives (kind.js): "On this page", a small list of the page's parts under the title, closed until opened */
+.case-toc { margin: 0.2rem 0 0.9rem; font-size: 0.9rem; color: var(--muted); }
+.case-toc summary { width: fit-content; cursor: pointer; color: var(--muted); }
+.case-toc summary:hover { color: var(--text); }
+.case-toc ol { margin: 0.5rem 0 0; padding-left: 1.4rem; columns: 2 14rem; column-gap: 2rem; }
+.case-toc li { break-inside: avoid; margin: 0.1rem 0; }
+@media print { .case-toc { display: none; } }
+
+/* help.js: a picture that didn't load shows its description; keyboard users can skip big widgets */
+.img-missing { display: flex; flex-direction: column; gap: 0.3rem; padding: 1rem 1.1rem; border: 1px dashed var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font-size: 0.9rem; line-height: 1.5; }
+.img-missing-head { font-size: 0.78rem; color: var(--muted); }
+.skip-widget { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-widget:focus { position: static; display: inline-block; width: auto; height: auto; overflow: visible; clip-path: none; margin: 0 0 0.6rem; padding: 0.4rem 0.8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--accent); font-size: 0.92rem; }
+[id^="after-"]:focus { outline: none; }

@@ -18,7 +18,8 @@ if (!document.documentElement.hasAttribute("data-saver")) { const s = document.c
 { const s = document.createElement("script"); s.src = navScriptAt("oasis.js"); s.defer = true; document.head.append(s); }  // "Welcome back." on a return visit, and a gentle line late at night
 { const s = document.createElement("script"); s.src = navScriptAt("lean.js"); s.defer = true; document.head.append(s); }  // a link's "→" leans onward when you point at it
 { const s = document.createElement("script"); s.src = navScriptAt("leave.js"); s.defer = true; document.head.append(s); }  // an ink line runs under the header on the way to another page
-{ const s = document.createElement("script"); s.src = navScriptAt("ease.js"); s.defer = true; document.head.append(s); }  // the footer's "Still the page" and "Larger text" switches
+{ const s = document.createElement("script"); s.src = navScriptAt("ease.js"); s.defer = true; document.head.append(s); }  // the footer's "Still the page", "Larger text" and "Easier reading" switches
+{ const s = document.createElement("script"); s.src = navScriptAt("help.js"); s.defer = true; document.head.append(s); }  // RSS explained, pictures that don't load, skipping big widgets
 if (document.querySelector("article.writing.piece, main.case")) { const s = document.createElement("script"); s.src = navScriptAt("resume.js"); s.defer = true; document.head.append(s); }  // pick up where you left off
 if (document.querySelector("main.case")) { const s = document.createElement("script"); s.src = navScriptAt("plain.js"); s.defer = true; document.head.append(s); }  // plain words for technical terms in the deep dives
 if (document.querySelector("article.writing.piece, main.case")) { const s = document.createElement("script"); s.src = navScriptAt("listen.js"); s.defer = true; document.head.append(s); }  // Listen, and how long a deep dive takes to read

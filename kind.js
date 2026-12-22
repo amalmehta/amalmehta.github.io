@@ -1,9 +1,11 @@
-// Deep dives, two touches:
+// Deep dives, three touches:
 //  1. Under the title, RL and BCI deep dives say where to begin if the field is new to you: "New to RL? Start with
 //     A path into RL and BCI →", linking to that reading list on Interests.
 //  2. The page ends the way the writings do: "Thanks for reading." and a reply link with the subject filled in
 //     ("Re: <the deep dive>"); reply.js then writes the thanks in and folds the paper plane, as on a piece.
-// Without JavaScript the reply link goes to the contact form. Loaded by nav.js.
+//  3. "On this page": under the title, a small list of the page's parts, closed until opened, to jump to any of
+//     them.
+// Without JavaScript none of these show. Loaded by nav.js.
 (() => {
   const main = document.querySelector("main.case");
   if (!main) return;
@@ -22,6 +24,34 @@
     a.textContent = "A path into RL and BCI →";
     p.append(`New to ${field}? Start with `, a);
     (head.querySelector(".case-behind") || head.querySelector(".case-hook") || head.querySelector("h1"))?.after(p);
+  }
+
+  // 3. On this page
+  const slug = t => t.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");  // as anchors.js
+  const parts = [...main.querySelectorAll("section.case-part")].map(part => {
+    const h = part.querySelector("h2");
+    if (!h) return null;
+    const c = h.cloneNode(true);
+    c.querySelectorAll(".anchor, [aria-hidden='true']").forEach(n => n.remove());
+    const name = c.textContent.replace(/\s+/g, " ").trim();
+    if (!part.id) { const id = slug(name); if (id && !document.getElementById(id)) part.id = id; }
+    return part.id && name ? { id: part.id, name } : null;
+  }).filter(Boolean);
+  if (head && parts.length > 2) {
+    const toc = document.createElement("details");
+    toc.className = "case-toc";
+    const sum = document.createElement("summary");
+    sum.textContent = "On this page";
+    const ol = document.createElement("ol");
+    for (const { id, name } of parts) {
+      const li = document.createElement("li"), a = document.createElement("a");
+      a.href = `#${id}`;
+      a.textContent = name;
+      li.append(a);
+      ol.append(li);
+    }
+    toc.append(sum, ol);
+    head.append(toc);
   }
 
   const title = head?.querySelector("h1")?.textContent.trim();
