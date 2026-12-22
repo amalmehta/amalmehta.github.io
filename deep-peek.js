@@ -13,6 +13,7 @@
 // and its gist. A link to a question on Thinking (from Interests, and each deep dive's "The question behind it",
 // which loads this too) shows the question, how long it's been open and its first line.
 (() => {
+  if (document.documentElement.hasAttribute("data-saver")) return;  // the device is saving data: no fetching pages to preview
   if (!matchMedia("(hover: hover)").matches) return;
   const profile = !!document.getElementById("featured"), caseStudy = !!document.querySelector("main .case-hook");
   const links = [...document.querySelectorAll('main a[href^="project-"]')].filter(a => !caseStudy && /^project-[a-z-]+\.html(#[\w-]*)?$/.test(a.getAttribute("href")) && (!profile || /Deep dive/.test(a.textContent)))

@@ -3328,3 +3328,24 @@ main.case .reply a { color: var(--accent); }
   .footer-ease button, .footer-theme button { min-height: 2.5rem; padding: 0.55rem 0.95rem; }
   .case .page-head .links a, .contact a { display: inline-block; padding-block: 0.35rem; }
 }
+
+/* Search (search.js): a misspelled search says which words it looked for instead */
+.search-fixed { margin: 0; padding: 0.6rem 1.2rem 0; font-size: 0.85rem; color: var(--muted); }
+.search-fixed strong { font-weight: 600; color: var(--text); }
+
+/* Travel map without color: places I'd like to go are hollow rings, the next trip a dashed ring, places I've been
+   filled dots; the legend matches */
+.pin-want .pin-dot, .pin-going .pin-dot { fill: var(--surface); stroke: var(--pin); stroke-width: 3.5; }
+.pin-going .pin-dot { stroke-dasharray: 4 3; }
+.key-want::before, .key-going::before { box-sizing: border-box; background: none; border: 2px solid var(--pin); }
+.key-going::before { border-style: dashed; }
+
+/* Higher contrast on request: when the device asks for more contrast, grey text, thin lines and the accents darken
+   (in dark mode, lighten) on their own */
+@media (prefers-contrast: more) {
+  :root, html:where(:not([data-theme="dark"]))[data-evening] { --muted: #3f3933; --faint: #48443e; --line: #b3a691; --accent: #1f4570; --warm: #773c20; }
+  :root:where([data-theme="dark"]) { --muted: #d6cec2; --faint: #c4c0b8; --line: #5e564d; --accent: #b0d0ee; --warm: #efbd9e; }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])), html:where(:not([data-theme="light"]))[data-evening] { --muted: #d6cec2; --faint: #c4c0b8; --line: #5e564d; --accent: #b0d0ee; --warm: #efbd9e; }
+}

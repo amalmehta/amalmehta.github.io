@@ -40,5 +40,6 @@
   const p = document.createElement("p");
   p.className = "footer-ease";
   p.append(still, larger, easier);
+  if (root.hasAttribute("data-saver")) still.remove();  // saving data keeps the page still anyway
   pages.after(p);
 })();

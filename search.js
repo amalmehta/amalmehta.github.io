@@ -6,6 +6,8 @@
 // one each time it opens; typing stops it. With reduced motion the suggestion is simply there.
 // Opening it, the box eases down into place (not with reduced motion).
 // When nothing matches, a small ink lens sweeps once across "Nothing yet. Try fewer words." (not with reduced motion).
+// Spelling is forgiven: when nothing matches, a word the site never uses is swapped for the nearest one it does
+// ("reinforcment" for "reinforcement"), and the results say "Showing results for reinforcement".
 (() => {
   const base = new URL(".", document.currentScript.src);  // the site root, even from the 404 page at any depth
   const links = document.querySelector(".nav-links");
@@ -22,9 +24,10 @@
   const box = document.createElement("dialog");
   box.className = "search";
   box.setAttribute("aria-label", "Search the site");
-  box.innerHTML = '<input type="search" placeholder="Search projects, papers, math, books…" aria-label="Search the site" autocomplete="off" spellcheck="false"><ul role="listbox" aria-label="Results"></ul><p class="search-empty" hidden><span>Nothing yet. Try fewer words.</span><svg class="search-lens" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l4 4"/></svg></p>';
+  box.innerHTML = '<input type="search" placeholder="Search projects, papers, math, books…" aria-label="Search the site" autocomplete="off" spellcheck="false"><p class="search-fixed" role="status" hidden>Showing results for <strong></strong></p><ul role="listbox" aria-label="Results"></ul><p class="search-empty" hidden><span>Nothing yet. Try fewer words.</span><svg class="search-lens" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l4 4"/></svg></p>';
   document.body.append(box);
   const input = box.querySelector("input"), list = box.querySelector("ul"), empty = box.querySelector(".search-empty");
+  const fixedNote = box.querySelector(".search-fixed");
   let data = null, hits = [], at = 0;
 
   const load = () => data || (data = fetch(new URL("search.json", base)).then(r => r.json()).catch(() => []));
@@ -48,6 +51,42 @@
     const t = norm(e.t), all = `${t} ${norm(e.x)} ${norm(e.p)}`;
     if (!words.every(w => all.includes(w))) return 0;
     return words.reduce((s, w) => s + (t.startsWith(w) ? 6 : t.includes(w) ? 4 : 1), 0) + (e.p ? 0 : 1);
+  };
+  // Forgiving spelling: the words the site uses, with how often, and the nearest one to a word it doesn't
+  let vocab = null, text = "";
+  const far = (a, b, most) => {  // edit distance, swaps of two neighbours counting once; stops past most
+    if (Math.abs(a.length - b.length) > most) return most + 1;
+    let p2 = null, p = [...Array(b.length + 1).keys()];
+    for (let i = 1; i <= a.length; i++) {
+      const c = [i];
+      let low = i;
+      for (let j = 1; j <= b.length; j++) {
+        let d = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (p2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d = Math.min(d, p2[j - 2] + 1);
+        c.push(d);
+        low = Math.min(low, d);
+      }
+      if (low > most) return most + 1;
+      p2 = p; p = c;
+    }
+    return p[b.length];
+  };
+  const respell = (words, all) => {
+    if (!vocab) {
+      text = all.map(e => `${norm(e.t)} ${norm(e.x)} ${norm(e.p)}`).join(" ");
+      vocab = new Map();
+      for (const w of text.split(/[^a-z0-9]+/)) if (w.length > 2) vocab.set(w, (vocab.get(w) || 0) + 1);
+    }
+    return words.map(w => {
+      if (w.length < 4 || text.includes(w)) return w;
+      const most = w.length < 7 ? 1 : 2;
+      let best = w, bestD = most + 1, bestN = 0;
+      for (const [v, n] of vocab) {
+        const d = far(w, v, most);
+        if (d <= most && (d < bestD || (d === bestD && n > bestN))) { best = v; bestD = d; bestN = n; }
+      }
+      return best;
+    });
   };
   const go = e => { box.close(); location.href = new URL(e.u, base).href; };
   const show = () => {
@@ -76,8 +115,16 @@
   const run = async () => {
     const q = input.value, words = norm(q).split(/\s+/).filter(Boolean), all = await load();
     if (q !== input.value) return;  // typed on while it loaded
-    hits = words.length ? all.map(e => [score(e, words), e]).filter(([s]) => s).sort((a, b) => b[0] - a[0]).slice(0, 8).map(([, e]) => e) : await startHere();
+    const rank = ws => all.map(e => [score(e, ws), e]).filter(([s]) => s).sort((a, b) => b[0] - a[0]).slice(0, 8).map(([, e]) => e);
+    hits = words.length ? rank(words) : await startHere();
     if (q !== input.value) return;
+    let fixed = "";
+    if (words.length && !hits.length) {
+      const again = respell(words, all);
+      if (again.join(" ") !== words.join(" ")) { hits = rank(again); if (hits.length) fixed = again.join(" "); }
+    }
+    fixedNote.hidden = !fixed;
+    fixedNote.querySelector("strong").textContent = fixed;
     list.classList.toggle("search-starts", !words.length);
     at = 0; show();
   };

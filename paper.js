@@ -13,7 +13,11 @@
   try { still = localStorage.getItem("still"); large = localStorage.getItem("text"); easy = localStorage.getItem("reading"); } catch (e) { /* private mode */ }
   if (large === "large") root.setAttribute("data-text", "large");
   if (easy === "easy") root.setAttribute("data-reading", "easy");
-  if (still === "on") {
+  // Data saver: when the device asks to save data, the site goes still too, and nav.js and deep-peek.js skip the
+  // extras that fetch pages in the background.
+  const saver = navigator.connection?.saveData === true;
+  if (saver) root.setAttribute("data-saver", "");
+  if (still === "on" || saver) {
     root.setAttribute("data-still", "");
     const ask = matchMedia.bind(window);
     window.matchMedia = q => ask(String(q)

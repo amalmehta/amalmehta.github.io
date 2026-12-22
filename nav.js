@@ -11,9 +11,9 @@ const navScriptAt = f => new URL(f, document.currentScript.src).href;  // beside
 { const s = document.createElement("script"); s.src = navScriptAt("outbound.js"); s.defer = true; document.head.append(s); }  // ↗ beside links that leave the site
 { const s = document.createElement("script"); s.src = navScriptAt("morph.js"); s.defer = true; document.head.append(s); }  // a card's title carries across into the page it opens
 { const s = document.createElement("script"); s.src = navScriptAt("craft.js"); s.defer = true; document.head.append(s); }  // ink focus rings, lamplight, shortcuts, redline
-{ const s = document.createElement("script"); s.src = navScriptAt("latest.js"); s.defer = true; document.head.append(s); }  // the header lists the last three changes when you point at it
-{ const s = document.createElement("script"); s.src = navScriptAt("labnew.js"); s.defer = true; document.head.append(s); }  // a dot on The lab when it has an update since your last visit
-{ const s = document.createElement("script"); s.src = navScriptAt("somewhere.js"); s.defer = true; document.head.append(s); }  // the footer's "Somewhere new →": a deep dive or piece you haven't read
+if (!document.documentElement.hasAttribute("data-saver")) { const s = document.createElement("script"); s.src = navScriptAt("latest.js"); s.defer = true; document.head.append(s); }  // the header lists the last three changes when you point at it
+if (!document.documentElement.hasAttribute("data-saver")) { const s = document.createElement("script"); s.src = navScriptAt("labnew.js"); s.defer = true; document.head.append(s); }  // a dot on The lab when it has an update since your last visit
+if (!document.documentElement.hasAttribute("data-saver")) { const s = document.createElement("script"); s.src = navScriptAt("somewhere.js"); s.defer = true; document.head.append(s); }  // the footer's "Somewhere new →": a deep dive or piece you haven't read
 { const s = document.createElement("script"); s.src = navScriptAt("wave.js"); s.defer = true; document.head.append(s); }  // the footer's "Say hi": a small ink hand waves once
 { const s = document.createElement("script"); s.src = navScriptAt("oasis.js"); s.defer = true; document.head.append(s); }  // "Welcome back." on a return visit, and a gentle line late at night
 { const s = document.createElement("script"); s.src = navScriptAt("lean.js"); s.defer = true; document.head.append(s); }  // a link's "→" leans onward when you point at it
