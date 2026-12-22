@@ -39,3 +39,16 @@ After: “…he lab · What I try to live by · Uses · Colophon · How this sit
 ```html
 <!-- Saved for later, cut 2026-12-22: <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl> -->
 ```
+
+## Moved 2026-12-22
+
+### Near #vegas-death-valley (was line 71)
+
+After: “…alt flats at Badwater Basin, 282 feet below sea level. At night the sky was full of stars.”
+
+```html
+<!-- Saved for later, cut 2026-12-22:
+      <h2>Treasure Island Resort</h2>
+      <p>On Saturday we checked in at Treasure Island Resort on the Strip. That night we went downtown, off the Strip.</p>
+      -->
+```

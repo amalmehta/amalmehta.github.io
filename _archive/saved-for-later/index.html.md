@@ -1469,3 +1469,39 @@ After: “…ritings · The lab · What I try to live by · Uses · Colophon · 
 ```html
 <!-- Saved for later, cut 2026-12-22: <p class="little-things">It’s in the little things.</p> -->
 ```
+
+## Moved 2026-12-22
+
+### Near #unverifiable-rewards (was line 279)
+
+After: “…or random audits. Python GRPO Reward hacking Deep dive → Live demo: proposal and results →”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <a href="https://amalmehta.com/long_term_horizon_planning/#log">All 50 predictions and results →</a> -->
+```
+
+### Near #mpc-lab (was line 379)
+
+After: “… its 2D and 3D lidar and car data. Tested object detectors such as YOLO on the fused data.”
+
+```html
+<!-- Saved for later, cut 2026-12-22 after "on the fused data": and demoed the result to the lab. -->
+```
+
+### Near #mpc-lab (was line 386)
+
+After: “…ect detectors such as YOLO on the fused data. Sensor fusion Lidar YOLO ROS Code (GitHub) →”
+
+```html
+<!-- Saved for later, cut 2026-12-22:
+      <article class="role" id="edmodo">
+        <p class="when">2019</p>
+        <div>
+          <h3>NLP Research Intern · Edmodo</h3>
+          <p class="where">Edmodo, a learning platform for schools · Summer 2019</p>
+          <p class="tags"><span class="chip">NLP</span> <span class="chip">Text mining</span></p>
+          <p class="links"><a href="thinking.html#revamping-education">The education question →</a></p>
+        </div>
+      </article>
+      -->
+```

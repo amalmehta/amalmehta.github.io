@@ -29,7 +29,6 @@ POSTS = [
         "parts": [
             (None, ["A long weekend with my friend Mo: Death Valley, the Las Vegas Grand Prix, go-karts and Mystère."]),
             ("Death Valley", ["We started on Friday in Death Valley. We walked the Mesquite Flat dunes and the salt flats at Badwater Basin, 282 feet below sea level. At night the sky was full of stars."]),
-            ("Treasure Island Resort", ["On Saturday we checked in at Treasure Island Resort on the Strip. That night we went downtown, off the Strip."]),
             ("Las Vegas Grand Prix", ["We watched practice, qualifying and the race on the Strip at night."]),
             ("Go-karting", ["On Sunday I raced go-karts myself, two runs. Run 1 was erratic and all over. Run 2:",
                             # K1 Speed Las Vegas, track 1, November 22, 2026 (results email); run 1 left off on purpose
