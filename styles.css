@@ -417,6 +417,8 @@ picture { display: contents; }
 .shot:has(video:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 .skip { position: absolute; left: 16px; top: -3rem; z-index: 20; padding: 0.4rem 0.8rem; border-radius: 6px; background: var(--surface); color: var(--accent); border: 1px solid var(--line); font-size: 0.92rem; }
 .skip:focus { top: 0.6rem; }
+.skip { transition: top 0.22s cubic-bezier(.2,.8,.3,1); }
+@media (prefers-reduced-motion: reduce) { .skip { transition: none; } }
 /* Links inside sentences are underlined, not told apart by colour alone. */
 .more a, .footer a, .credit a, .outside a, .page-head p a, .role p:not(.links):not(.tags) a, .writing p:not(.when) a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .nav-links .file { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; color: var(--faint); }
@@ -1294,6 +1296,11 @@ html:has(.case-figure.wide), body:has(.case-figure.wide) { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .trip-countdown { animation: none; } }
 .trip-stops > summary { margin-top: 0.8rem; font-size: 0.88rem; color: var(--accent); cursor: pointer; width: fit-content; }
 .trip-stops > summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.trip-stops > summary, .narration > summary { list-style: none; display: flex; align-items: center; gap: 0.45rem; }
+:is(.trip-stops, .narration) > summary::-webkit-details-marker { display: none; }
+:is(.trip-stops, .narration) > summary::before { content: ""; flex: none; width: 0.36rem; height: 0.36rem; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(-45deg); transition: transform 0.25s ease; }
+:is(.trip-stops, .narration)[open] > summary::before { transform: rotate(45deg) translate(-1px, -1px); }
+@media (prefers-reduced-motion: reduce) { :is(.trip-stops, .narration) > summary::before { transition: none; } }
 /* Deep dives: a video's script, closed until asked for */
 .narration { margin-top: 0.6rem; }
 .narration > summary { font-size: 0.88rem; color: var(--accent); cursor: pointer; width: fit-content; padding-block: 0.6rem; }
@@ -2034,6 +2041,14 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 
 /* Case studies: figures zoom open full screen (zoom.js) */
 img.zoomable { cursor: zoom-in; }
+figure.has-glass { position: relative; }
+.zoom-glass { position: absolute; left: calc(var(--gx, 100%) - 2.1rem); top: calc(var(--gy, 0px) + 0.6rem); width: 1.5rem; height: 1.5rem; padding: 0.2rem; border-radius: 50%; background: color-mix(in srgb, var(--surface) 85%, transparent); fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+.zoom-glass :is(circle, path) { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.2s ease; }
+.zoom-glass.on { opacity: 1; }
+.zoom-glass.on :is(circle, path) { stroke-dashoffset: 0; transition: stroke-dashoffset 0.5s ease 0.05s; }
+.zoom-glass.on path { transition-delay: 0.35s; }
+@media (prefers-reduced-motion: reduce) { .zoom-glass :is(circle, path) { stroke-dashoffset: 0; transition: none; } }
+@media print { .zoom-glass { display: none; } }
 img.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .zoom-lock { overflow: hidden; }
 .zoom-layer { position: fixed; inset: 0; z-index: 100; background: rgb(10 12 16 / 0); transition: background-color 0.32s ease; touch-action: none; }
@@ -2422,6 +2437,11 @@ polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
 .search { width: min(40rem, calc(100vw - 2rem)); max-height: min(34rem, calc(100vh - 6rem)); margin: 12vh auto auto; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); box-shadow: 0 30px 60px -25px rgb(0 0 0 / 0.5); overflow: hidden; }
 .search[open] { display: flex; flex-direction: column; }
 .search::backdrop { background: rgb(10 10 14 / 0.35); backdrop-filter: blur(2px); }
+.search-arriving[open] { animation: search-in 0.3s cubic-bezier(.2,.8,.3,1); }
+.search-arriving[open]::backdrop { animation: search-dim 0.3s ease; }
+@keyframes search-in { from { opacity: 0; transform: translateY(-12px) scale(0.985); } }
+@keyframes search-dim { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .search-arriving[open], .search-arriving[open]::backdrop { animation: none; } }
 .search input { flex: none; width: 100%; padding: 1rem 1.2rem; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: 1.05rem var(--sans); outline: none; }
 .search ul { list-style: none; margin: 0; padding: 0.4rem; overflow-y: auto; }
 .search ul:empty { display: none; }

@@ -71,7 +71,34 @@
     big.addEventListener("click", () => { if (!moved && s === 1) shut(); });
     close.focus({ preventScroll: true });
   };
+  // Pointing at a picture that opens draws a small magnifier at its top right corner, which fades as you move on.
+  const NS = "http://www.w3.org/2000/svg";
+  const glassFor = fig => {
+    let g = fig.querySelector(":scope > .zoom-glass");
+    if (g) return g;
+    g = document.createElementNS(NS, "svg");
+    g.setAttribute("class", "zoom-glass");
+    g.setAttribute("viewBox", "0 0 20 20");
+    g.setAttribute("aria-hidden", "true");
+    g.innerHTML = '<circle cx="8.5" cy="8.5" r="5.5" pathLength="1"/><path d="M12.6 12.6 17 17M6.3 8.5h4.4M8.5 6.3v4.4" pathLength="1"/>';
+    fig.classList.add("has-glass");
+    fig.appendChild(g);
+    return g;
+  };
+  const hoverable = matchMedia("(hover: hover)").matches;
   for (const img of imgs) {
+    const fig = img.closest("figure");
+    if (hoverable && fig) {
+      const g = glassFor(fig);
+      img.addEventListener("pointerenter", e => {
+        if (e.pointerType !== "mouse") return;
+        const f = fig.getBoundingClientRect(), r = img.getBoundingClientRect();
+        g.style.setProperty("--gx", `${(r.right - f.left).toFixed(0)}px`);
+        g.style.setProperty("--gy", `${(r.top - f.top).toFixed(0)}px`);
+        g.classList.add("on");
+      });
+      img.addEventListener("pointerleave", () => g.classList.remove("on"));
+    }
     img.classList.add("zoomable");
     img.tabIndex = 0;
     img.setAttribute("role", "button");

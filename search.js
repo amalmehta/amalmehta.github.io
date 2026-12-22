@@ -4,6 +4,7 @@
 // Before you type, it offers a few places to start: the newest piece and the newest question (from feed.xml) and the
 // latest change (from changes.xml). And its empty box types out one thing to try ("Try: robot soccer"), a different
 // one each time it opens; typing stops it. With reduced motion the suggestion is simply there.
+// Opening it, the box eases down into place (not with reduced motion).
 // When nothing matches, a small ink lens sweeps once across "Nothing yet. Try fewer words." (not with reduced motion).
 (() => {
   const base = new URL(".", document.currentScript.src);  // the site root, even from the 404 page at any depth
@@ -98,7 +99,15 @@
     }, 70);
   };
   box.addEventListener("close", () => { clearInterval(typing); input.placeholder = PLAIN; });
-  const open = () => { if (box.open) return; load(); box.showModal(); input.select(); run(); setTimeout(suggest, 350); };
+  let arriving = 0;
+  const open = () => {
+    if (box.open) return;
+    load();
+    box.classList.add("search-arriving");
+    clearTimeout(arriving);
+    arriving = setTimeout(() => box.classList.remove("search-arriving"), 900);
+    box.showModal(); input.select(); run(); setTimeout(suggest, 350);
+  };
   input.addEventListener("input", run);
   input.addEventListener("keydown", e => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (hits.length) { at = (at + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length; mark(); } }
