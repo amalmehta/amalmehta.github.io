@@ -2923,7 +2923,7 @@ html.redline .rl-badge { display: flex; }
 .gym-host { position: relative; }
 .inspo-card .photo .gym-play { position: absolute; display: block; pointer-events: none; transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform 0.25s ease-out; }
 
-/* Footer: a quiet "Take care." above the credits, on every page; late at night, a gentle line under it (oasis.js) */
+/* Footer: a quiet "Take care." above the credits, on every page; a line under it for the time of day (oasis.js) */
 .footer .take-care, .footer .late-note { margin: 1.3rem 0 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--muted); }
 .footer .late-note { margin-top: 0.3rem; font-size: 0.95rem; color: var(--warm); }
 
@@ -3279,3 +3279,27 @@ a:is(:hover, :focus-visible) > .lean-arrow { translate: 0.2em 0; }
 .commit-node circle { fill: var(--warm); stroke: none; transform-box: fill-box; transform-origin: center; animation: commit-pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) 0.3s both; }
 @keyframes commit-pop { from { scale: 0; } to { scale: 1; } }
 @media (prefers-reduced-motion: reduce) { .commit-node path { stroke-dashoffset: 0; animation: none; } .commit-node circle { animation: none; } }
+
+/* Footer switches (ease.js): "Still the page" and "Larger text", kept in this browser and put on by paper.js */
+.footer-ease { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 0.6rem 0 0; }
+.footer-ease button { padding: 0.3rem 0.7rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); font: 500 0.78rem/1 var(--sans); cursor: pointer; }
+.footer-ease button:hover { color: var(--text); border-color: var(--muted); }
+.footer-ease button[aria-pressed="true"] { border-color: var(--warm); color: var(--text); background: color-mix(in oklab, var(--warm) 14%, transparent); }
+.footer-ease button[aria-pressed="true"]::before { content: "✓ "; color: var(--warm); }
+@media print { .footer-ease { display: none; } }
+html[data-text="large"] { font-size: 112.5%; }
+html[data-text="large"] body { font-size: 19px; }
+html[data-still], html[data-still] * { scroll-behavior: auto !important; }
+html[data-still] *, html[data-still] *::before, html[data-still] *::after, html[data-still] *::marker {
+  animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  animation-timeline: auto !important; transition-duration: 1ms !important; transition-delay: 0s !important;
+}
+html[data-still]::view-transition-group(*), html[data-still]::view-transition-old(*), html[data-still]::view-transition-new(*) { animation: none !important; }
+
+/* Deep dives (plain.js): a term's first use gets a dotted underline, and a small card says what it means */
+.plain-term { text-decoration: underline dotted color-mix(in oklab, var(--warm) 70%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; cursor: help; border-radius: 3px; }
+.plain-term:hover, .plain-term:focus-visible { text-decoration-style: solid; text-decoration-color: var(--warm); }
+.plain-tip { position: fixed; z-index: 70; max-width: min(19rem, calc(100vw - 16px)); padding: 0.55rem 0.8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); box-shadow: 0 10px 28px -16px rgb(0 0 0 / 0.4); color: var(--text); font: 400 0.88rem/1.45 var(--sans); pointer-events: none; user-select: none; opacity: 0; translate: 0 -3px; transition: opacity 0.18s ease, translate 0.18s ease; }
+.plain-tip.on { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .plain-tip { transition: none; translate: 0 0; } }
+@media print { .plain-term { text-decoration: none; } .plain-tip { display: none; } }

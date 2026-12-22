@@ -1,0 +1,36 @@
+// Every page with the menu, two switches in the footer, for reading the site the way that suits you:
+//  1. "Still the page" stops every animation on the site, for anyone who finds motion too much. Pressed, the page
+//     reloads where you are, so whatever was moving starts again still (paper.js puts it on before the first paint).
+//  2. "Larger text" makes the words bigger across the site, at once.
+// Both are kept in this browser (localStorage "still" and "text"); nothing is sent anywhere. Loaded by nav.js.
+(() => {
+  const pages = document.querySelector(".footer .footer-pages") || document.querySelector(".footer p");
+  if (!pages) return;
+  const root = document.documentElement;
+  const keep = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) { /* private mode */ } };
+  const make = (label, on, press) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = label;
+    b.setAttribute("aria-pressed", String(on));
+    b.addEventListener("click", () => press(b));
+    return b;
+  };
+  const still = make("Still the page", root.hasAttribute("data-still"), b => {
+    const on = b.getAttribute("aria-pressed") !== "true";
+    keep("still", on ? "on" : null);
+    b.setAttribute("aria-pressed", String(on));
+    on ? root.setAttribute("data-still", "") : root.removeAttribute("data-still");
+    location.reload();
+  });
+  const larger = make("Larger text", root.getAttribute("data-text") === "large", b => {
+    const on = b.getAttribute("aria-pressed") !== "true";
+    keep("text", on ? "large" : null);
+    b.setAttribute("aria-pressed", String(on));
+    on ? root.setAttribute("data-text", "large") : root.removeAttribute("data-text");
+  });
+  const p = document.createElement("p");
+  p.className = "footer-ease";
+  p.append(still, larger);
+  pages.after(p);
+})();

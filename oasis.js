@@ -2,18 +2,21 @@
 //  1. Welcome back: coming back after a while (more than half an hour since your last page here), a small
 //     "Welcome back." fades in under the header once, rests a few seconds, and fades away. This browser keeps
 //     only when you last opened a page (localStorage "last-visit"); nothing is sent anywhere.
-//  2. Late at night: between midnight and 5 am by your own clock, the footer adds "It's late. Be gentle with
-//     yourself." under "Take care."
+//  2. By your own clock, the footer adds a line under "Take care.": "Have a good morning." from 5 am to noon,
+//     "Rest well tonight." from 6 pm to midnight, and "It's late. Be gentle with yourself." from midnight to 5 am.
 //  3. "Take care." writes itself in, left to right like a pen, the first time you reach the footer. With reduced
 //     motion, or without JavaScript, it's simply there.
 (() => {
-  // 2. Late at night
+  // 2. A line for the time of day
   const hour = new Date().getHours();
   const care = document.querySelector(".footer .take-care");
-  if (care && hour < 5) {
+  const note = hour < 5 ? "It’s late. Be gentle with yourself."
+    : hour < 12 ? "Have a good morning."
+    : hour >= 18 ? "Rest well tonight." : "";
+  if (care && note) {
     const p = document.createElement("p");
     p.className = "late-note";
-    p.textContent = "It’s late. Be gentle with yourself.";
+    p.textContent = note;
     care.after(p);
   }
 

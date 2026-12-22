@@ -7,6 +7,19 @@
   const root = document.documentElement;
   const h = new Date().getHours();
   if (h >= 17 || h < 6) root.setAttribute("data-evening", "");
+  // The footer's "Still the page" and "Larger text" switches (ease.js), kept in this browser. Still asks every
+  // script for reduced motion, as if the system had asked, and styles.css stops what CSS moves.
+  let still = null, large = null;
+  try { still = localStorage.getItem("still"); large = localStorage.getItem("text"); } catch (e) { /* private mode */ }
+  if (large === "large") root.setAttribute("data-text", "large");
+  if (still === "on") {
+    root.setAttribute("data-still", "");
+    const ask = matchMedia.bind(window);
+    window.matchMedia = q => ask(String(q)
+      .replace(/\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)/g, "(min-width: 0px)")
+      .replace(/\(\s*prefers-reduced-motion\s*:\s*no-preference\s*\)/g, "(max-width: -1px)")
+      .replace(/\(\s*prefers-reduced-motion\s*\)/g, "(min-width: 0px)"));
+  }
   let theme = null;
   try { theme = localStorage.getItem("theme"); } catch (e) { /* private mode: follow the system */ }
   if (theme !== "light" && theme !== "dark") return;
