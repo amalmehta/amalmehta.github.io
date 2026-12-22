@@ -610,3 +610,13 @@ After: “…old Fear shrinks with preparation. Carlos Alcaraz Joy on court. Kob
 ```html
 <!-- Saved for later, until 2026-12-20: Mamba mentality. -->
 ```
+
+## Moved 2026-12-22
+
+### Near #grateful-for (was line 337)
+
+After: “…Interests · Writings · The lab · Uses · Colophon · How this site is built · RSS Take care.”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl> -->
+```

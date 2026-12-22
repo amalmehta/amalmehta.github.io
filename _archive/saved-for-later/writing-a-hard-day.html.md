@@ -47,3 +47,13 @@ After: “…. Ultimately I made it to our stay for the night, but I didn’t ev
 ```html
 <!-- Saved for later, until 2026-12-20: The short 9% grade hill near the end killed me. -->
 ```
+
+## Moved 2026-12-22
+
+### Near #a-hard-day (was line 102)
+
+After: “…he lab · What I try to live by · Uses · Colophon · How this site is built · RSS Take care.”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl> -->
+```

@@ -1,14 +1,14 @@
 // Home: an ensō closes the visit the way the opening one began it. The first time the footer comes into view, a
-// small brush circle draws itself once above the credits (and above the little-things line when it's there) (heavy where the brush lands, dry where it lifts, left a
+// small brush circle draws itself once above the little-things line (or the sign-off) (heavy where the brush lands, dry where it lifts, left a
 // little open), then rests. As the brush lifts, the sign-off under it ("Create from your soul.") writes itself in
 // from left to right, once. With reduced motion both are simply there. Decoration only.
 (() => {
-  const credits = document.querySelector(".footer .credits");
-  if (!credits) return;
+  const anchor = document.querySelector(".footer .little-things") || document.querySelector(".footer .signoff");
+  if (!anchor) return;
   const canvas = document.createElement("canvas");
   canvas.className = "enso-close";
   canvas.setAttribute("aria-hidden", "true");
-  (document.querySelector(".footer .little-things") || credits).before(canvas);
+  anchor.before(canvas);
   const SIZE = 64, dpr = Math.min(devicePixelRatio || 1, 2);
   canvas.width = canvas.height = SIZE * dpr;
   const g = canvas.getContext("2d");

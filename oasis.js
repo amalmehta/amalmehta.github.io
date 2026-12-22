@@ -1,4 +1,4 @@
-// Every page with the menu, five gentle touches. Loaded by nav.js.
+// Every page with the menu, four gentle touches. Loaded by nav.js.
 //  1. Welcome back: coming back after a while (more than half an hour since your last page here), a small
 //     "Welcome back." fades in under the header once, rests a few seconds, and fades away. This browser keeps
 //     only when you last opened a page (localStorage "last-visit"); nothing is sent anywhere.
@@ -6,9 +6,7 @@
 //     "Rest well tonight." from 6 pm to midnight, and "It's late. Be gentle with yourself." from midnight to 5 am.
 //  3. "Take care." writes itself in, left to right like a pen, the first time you reach the footer. With reduced
 //     motion, or without JavaScript, it's simply there.
-//  4. Take a break: after about 40 minutes on the site in this tab, a small note under the header says "You've been
-//     reading a while. Take a break." once, the same way Welcome back does (sessionStorage only, for this visit).
-//  5. Offline: if the connection drops, a note the same way says "You're offline. This page will keep working.",
+//  4. Offline: if the connection drops, a note the same way says "You're offline. This page will keep working.",
 //     and "Back online." when it returns.
 (() => {
   // 2. A line for the time of day
@@ -69,37 +67,7 @@
   setTimeout(show, document.documentElement.classList.contains("chaos-intro") ? 4300 : 900);
 })();
 
-// 4. Take a break
-(() => {
-  const LIMIT = 40 * 60 * 1000;
-  let since = 0;
-  try {
-    if (sessionStorage.getItem("break-noted") === "1") return;
-    since = +sessionStorage.getItem("reading-since") || 0;
-    if (!since) { since = Date.now(); sessionStorage.setItem("reading-since", String(since)); }
-  } catch (e) { return; }
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const show = () => {
-    if (document.hidden) { document.addEventListener("visibilitychange", show, { once: true }); return; }
-    try { sessionStorage.setItem("break-noted", "1"); } catch (e) { /* still say it once here */ }
-    const note = document.createElement("div");
-    note.className = "welcome-back";
-    note.setAttribute("role", "status");
-    note.textContent = "You’ve been reading a while. Take a break.";
-    const header = document.querySelector(".site-header");
-    note.style.top = ((header ? header.getBoundingClientRect().bottom : 0) + 12) + "px";
-    document.body.appendChild(note);
-    void note.offsetWidth;
-    note.classList.add("in");
-    setTimeout(() => {
-      note.classList.remove("in");
-      setTimeout(() => note.remove(), reduce ? 0 : 900);
-    }, 6000);
-  };
-  setTimeout(show, Math.max(1500, since + LIMIT - Date.now()));
-})();
-
-// 5. Offline
+// 4. Offline
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let note = null, gone = 0;

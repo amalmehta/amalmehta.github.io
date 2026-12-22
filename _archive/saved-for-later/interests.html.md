@@ -510,3 +510,13 @@ After: “… baths. Sports Semi-pro soccer tournaments and Saturday pickup, plu
 ```text
 A neurosurgeon facing his own death asks what makes a life worth living.
 ```
+
+## Moved 2026-12-22
+
+### Near #joys (was line 441)
+
+After: “…he lab · What I try to live by · Uses · Colophon · How this site is built · RSS Take care.”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl> -->
+```

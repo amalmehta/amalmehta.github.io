@@ -1390,3 +1390,72 @@ After: “…· RSS It’s in the little things. Create from your soul. Written 
 ```html
 <!-- Saved for later, the footer notes: <p class="footer-note">No trackers, no cookies.</p> <p class="footer-note">Plain HTML and CSS, tested on every push. <a href="https://github.com/amalmehta/PortfolioWebsite">Source on GitHub</a>.</p> -->
 ```
+
+## Moved 2026-12-22
+
+### Near #top (was line 247)
+
+After: “…Amal Mehta Evolving site · Dec 2026 Profile Projects Interests Writings The lab Resume PDF”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <span class="mbti" aria-hidden="true">INFP</span> -->
+```
+
+### Near #physicsai (was line 330)
+
+After: “…ive → How I decide → 2021 – 2025 Deep Learning Scientist · PhysicsAI DARPA-funded · remote”
+
+```html
+<!-- Saved for later, the wording before 2026-12-22: For four years on a DARPA-funded program, I worked on drone perception. -->
+```
+
+### Near #edmodo (was line 391)
+
+After: “… → 2019 NLP Research Intern · Edmodo Edmodo, a learning platform for schools · Summer 2019”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <p>Used NLP to pull insights from 100,000 documents.</p> -->
+```
+
+### Near #earlier-research (was line 403)
+
+After: “…atform for schools · Summer 2019 NLP Text mining The education question → Earlier research”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <li><span class="when">2019</span> <span><strong>Berkeley Institute for Data Science</strong> Used 3D machine learning to classify particle interactions.</span></li> -->
+```
+
+### Near #ai-advances (was line 627)
+
+After: “…te → Code → Not notarized yet: open it once from System Settings › Privacy &amp; Security.”
+
+```html
+<!-- Saved for later, cut 2026-12-22 (~~ marks an old inner comment):
+      <!~~ iPhone apps that aren't on the App Store yet; swap "Coming soon" for an App Store link once each is live ~~>
+      <!~~ Hidden 2026-12-14 until the first one ships; delete "hidden" then. ~~>
+      <div class="iphone-apps" id="iphone-apps" hidden>
+        <h3>Coming to iPhone</h3>
+        <ul>
+          <li><a class="iphone-name" href="https://amalmehta.com/UsefulApps/#what-to-cook-next"><strong>What To Cook Next</strong></a> An adaptive cooking course that picks one recipe at a time to train your weakest skill. <span class="soon">Coming soon</span></li>
+          <li><a class="iphone-name" href="https://amalmehta.com/UsefulApps/#goal-garden"><strong>Goal Garden</strong></a> Log a step and your goal’s plant grows; a home-screen widget keeps it in view. <span class="soon">Coming soon</span></li>
+          <li><a class="iphone-name" href="https://amalmehta.com/ai-advances/"><strong>AI Advances</strong></a> The Mac app on your phone. <span class="soon">Coming soon</span></li>
+          <li><a class="iphone-name" href="https://amalmehta.com/LLMUnderstander/"><strong>LLM Understander</strong></a> The Mac app on your phone. <span class="soon">Coming soon</span></li>
+        </ul>
+      </div> -->
+```
+
+### Near #outside (was line 647)
+
+After: “…er I ski and climb frozen waterfalls, and I’ve mountain biked Moab. Someday, Cerro Torre .”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <p>I also do photojournalism, telling stories with photos.</p> -->
+```
+
+### Near #musings-discovery (was line 757)
+
+After: “… How this site is built · RSS It’s in the little things. Create from your soul. Take care.”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl> -->
+```

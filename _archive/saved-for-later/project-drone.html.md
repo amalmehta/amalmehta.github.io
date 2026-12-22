@@ -37,3 +37,13 @@ After: “…ests · Writings · The lab · What I try to live by · RSS Written
 ```html
 <!-- Saved for later, the footer notes: <p class="footer-note">No trackers, no cookies.</p> <p class="footer-note">Plain HTML and CSS, tested on every push. <a href="https://github.com/amalmehta/PortfolioWebsite">Source on GitHub</a>.</p> -->
 ```
+
+## Moved 2026-12-22
+
+### Near #built-on (was line 208)
+
+After: “…g about · Travel · Interests · Writings · The lab · What I try to live by · RSS Take care.”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl> -->
+```

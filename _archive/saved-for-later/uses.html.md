@@ -39,3 +39,13 @@ After: “…Machine 16-inch MacBook Pro Intel Core i9, 32 GB. Everything on thi
 ```html
 <!-- Saved for later, until 2026-12-20:: <span class="built-count" data-n="748"><span class="built-n">748</span> changes so far</span>. -->
 ```
+
+## Moved 2026-12-22
+
+### Near #notes (was line 115)
+
+After: “…he lab · What I try to live by · Uses · Colophon · How this site is built · RSS Take care.”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl> -->
+```

@@ -66,3 +66,13 @@ After: “…o from accumulated skill. When two options look even, pick the one 
 ```html
 <!-- Saved for later, until 2026-12-20: When two options look even, pick the harder one. -->
 ```
+
+## Moved 2026-12-22
+
+### Near #how-i-decide (was line 107)
+
+After: “…he lab · What I try to live by · Uses · Colophon · How this site is built · RSS Take care.”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl> -->
+```

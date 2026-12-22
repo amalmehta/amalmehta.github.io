@@ -45,3 +45,13 @@ After: “…ive by · Uses · Colophon · How this site is built · RSS Written
 ```html
 <!-- Saved for later, the footer notes: <p class="footer-note">No trackers, no cookies.</p> <p class="footer-note">Plain HTML and CSS, tested on every push. <a href="https://github.com/amalmehta/PortfolioWebsite">Source on GitHub</a>.</p> -->
 ```
+
+## Moved 2026-12-22
+
+### Near #build (was line 150)
+
+After: “…he lab · What I try to live by · Uses · Colophon · How this site is built · RSS Take care.”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div> -->
+```
