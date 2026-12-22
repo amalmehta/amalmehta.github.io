@@ -81,3 +81,13 @@ After: “…es, pieces, the map, books, search, the feed) come from small Pytho
 ```html
 <!-- Saved for later, cut 2026-12-22: <li class="inspo-item"><strong>Without JavaScript</strong> Every page reads the same; the moving parts are added on top.</li> -->
 ```
+
+## Moved 2026-12-22
+
+### Near #colour (was line 83)
+
+After: “…atin. Colour Warm paper and brown-black ink by day; the same names, turned down, at night.”
+
+```html
+<!-- Saved for later, cut 2026-12-22 after "at night.": After 5 pm the paper warms a shade. -->
+```
