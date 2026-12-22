@@ -174,3 +174,21 @@ After: “…he lab · What I try to live by · Uses · Colophon · How this sit
 ```html
 <!-- Saved for later, cut 2026-12-22: <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl> -->
 ```
+
+## Moved 2026-12-22
+
+### Near #revamping-education (was line 155)
+
+After: “…st. AI could make it common. What should it teach, and what should still come from people?”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <p class="bet"><span>Where I’d bet right now</span> Autotelicity is the highest order learning.</p> -->
+```
+
+### In the question map's caption (tools/make-question-map.py)
+
+After: “Each question, with the work on it and the reading on it.”
+
+```html
+<!-- Saved for later, cut 2026-12-22: Point at one to trace its lines. -->
+```

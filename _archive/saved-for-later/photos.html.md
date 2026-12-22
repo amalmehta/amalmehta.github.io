@@ -234,3 +234,13 @@ After: “…he lab · What I try to live by · Uses · Colophon · How this sit
 ```html
 <!-- Saved for later, cut 2026-12-22: <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl> -->
 ```
+
+## Moved 2026-12-22
+
+### Near #trip-posts (was line 337)
+
+After: “…ad → Thailand My first long solo trip: Bangkok, Chiang Mai and Koh Tao. Read → Expeditions”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <p class="wishlist-note">The harder, more serious ones I’m working toward.</p> -->
+```

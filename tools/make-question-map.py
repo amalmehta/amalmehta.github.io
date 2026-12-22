@@ -92,7 +92,7 @@ def build(page_text=None):
             f'{heads}\n' + "\n".join(edges) + "\n" + "\n".join(nodes) + "\n"
             f'    </svg>\n'
             f'      </div>\n'
-            f'      <figcaption>Each question, with the work on it and the reading on it. Point at one to trace its lines.</figcaption>\n'
+            f'      <figcaption>Each question, with the work on it and the reading on it.</figcaption>\n'
             f'    </figure>\n'
             f'    {END}')
 

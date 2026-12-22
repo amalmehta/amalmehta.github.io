@@ -620,3 +620,13 @@ After: “…Interests · Writings · The lab · Uses · Colophon · How this si
 ```html
 <!-- Saved for later, cut 2026-12-22: <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl> -->
 ```
+
+## Moved 2026-12-22
+
+### Near #how-i-lead (was line 269)
+
+After: “… it. The Art of Doing Science and Engineering → Chris Nolan Puzzles you feel. Vikas Khanna”
+
+```html
+<!-- Saved for later, cut 2026-12-22: Superstar chef. -->
+```
