@@ -55,3 +55,29 @@ After: “…he lab · What I try to live by · Uses · Colophon · How this sit
 ```html
 <!-- Saved for later, cut 2026-12-22: <div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div> -->
 ```
+
+## Moved 2026-12-22
+
+### Near #small-things (was line 119)
+
+After: “…int at a skill to see the work on the page that used it. See it → In the deep dives Videos”
+
+```html
+<!-- Saved for later, the wording before 2026-12-22: Two deep dives open with a narrated 90-second video, -->
+```
+
+### Near #build (was line 136)
+
+After: “…while the rest softens. See it → Build Plain files HTML, one stylesheet and small scripts.”
+
+```html
+<!-- Saved for later, cut 2026-12-22 from "small scripts": , written by hand -->
+```
+
+### Near #build (was line 138)
+
+After: “…es, pieces, the map, books, search, the feed) come from small Python and JavaScript tools.”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <li class="inspo-item"><strong>Without JavaScript</strong> Every page reads the same; the moving parts are added on top.</li> -->
+```

@@ -520,3 +520,29 @@ After: “…he lab · What I try to live by · Uses · Colophon · How this sit
 ```html
 <!-- Saved for later, cut 2026-12-22: <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl> -->
 ```
+
+## Moved 2026-12-22
+
+### Near #hobbies (was line 102)
+
+After: “…Chase Center, San Francisco April 4, 2027 Hobbies Making and designing things from scratch”
+
+```html
+<!-- Saved for later, cut 2026-12-22: Things that feel tactile, beautiful, calming, inspiring, and intricate. -->
+```
+
+### Near #hobbies (was line 103)
+
+After: “…signing things from scratch A Go engine that taught itself , and the apps on my homepage .”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M3.5 8.5a2 2 0 012-2h2.2l1.4-2h5.8l1.4 2h2.2a2 2 0 012 2v9a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/><path d="M3.5 8.5a2 2 0 012-2h2.2l1.4-2h5.8l1.4 2h2.2a2 2 0 012 2v9a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/><g class="bounce"><circle cx="12" cy="13" r="3.6"/></g><path d="M17.5 9.5h.01"/></svg><h3>Photojournalism</h3><p>Telling stories with photos.</p></li> -->
+```
+
+### Near #math (was line 268)
+
+After: “…he monitor and the hacking goes underground. Rewarding What You Can’t Verify → Math I love”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <p class="math-intro">Math isn’t only about solving closed problems. It’s creativity and insight applied to something beautiful.</p> -->
+```

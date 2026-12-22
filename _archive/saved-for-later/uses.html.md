@@ -49,3 +49,37 @@ After: “…he lab · What I try to live by · Uses · Colophon · How this sit
 ```html
 <!-- Saved for later, cut 2026-12-22: <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl> -->
 ```
+
+## Moved 2026-12-22
+
+### Near #cost (was line 82)
+
+After: “…o rerun its 42 runs Nothing Path Finder A hosted model About 6 minutes a trip $0.75 a trip”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <tr><th scope="row"><a href="project-replicate-sota.html">Replicate SOTA</a></th><td>CPU</td><td class="none">Not recorded</td><td class="none">Not recorded</td></tr> -->
+```
+
+### Near #cost (was line 83)
+
+After: “…o rerun its 42 runs Nothing Path Finder A hosted model About 6 minutes a trip $0.75 a trip”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <tr><th scope="row"><a href="project-bci.html">BCI Projects</a></th><td>CPU</td><td class="none">Not recorded</td><td class="none">Not recorded</td></tr> -->
+```
+
+### Near #cost (was line 84)
+
+After: “…o rerun its 42 runs Nothing Path Finder A hosted model About 6 minutes a trip $0.75 a trip”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <tr><th scope="row"><a href="project-drone.html">Drone Autonomy</a></th><td>CPU</td><td class="none">Not recorded</td><td class="none">Not recorded</td></tr> -->
+```
+
+### Near #cost (was line 85)
+
+After: “…o rerun its 42 runs Nothing Path Finder A hosted model About 6 minutes a trip $0.75 a trip”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <tr><th scope="row"><a href="project-robot-soccer.html">Robot Soccer</a></th><td>The lab’s GPUs, in IsaacGym</td><td class="none">Not recorded</td><td class="none">Not recorded</td></tr> -->
+```

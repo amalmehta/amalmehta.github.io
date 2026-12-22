@@ -1459,3 +1459,13 @@ After: “… How this site is built · RSS It’s in the little things. Create 
 ```html
 <!-- Saved for later, cut 2026-12-22: <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl> -->
 ```
+
+## Moved 2026-12-22
+
+### Near #musings-discovery (was line 739)
+
+After: “…ritings · The lab · What I try to live by · Uses · Colophon · How this site is built · RSS”
+
+```html
+<!-- Saved for later, cut 2026-12-22: <p class="little-things">It’s in the little things.</p> -->
+```
