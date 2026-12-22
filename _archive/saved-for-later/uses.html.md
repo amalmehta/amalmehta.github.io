@@ -83,3 +83,13 @@ After: “…o rerun its 42 runs Nothing Path Finder A hosted model About 6 minu
 ```html
 <!-- Saved for later, cut 2026-12-22: <tr><th scope="row"><a href="project-robot-soccer.html">Robot Soccer</a></th><td>The lab’s GPUs, in IsaacGym</td><td class="none">Not recorded</td><td class="none">Not recorded</td></tr> -->
 ```
+
+## Moved 2026-12-22
+
+### Near #machine (was line 68)
+
+After: “… What I work with. Updated December 2026 Machine 16-inch MacBook Pro Intel Core i9, 32 GB.”
+
+```html
+<!-- Saved for later, after the laptop's specs: Everything on this site was built on it. -->
+```

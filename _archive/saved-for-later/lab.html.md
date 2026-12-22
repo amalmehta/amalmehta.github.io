@@ -39,3 +39,13 @@ After: “…he lab · What I try to live by · Uses · Colophon · How this sit
 ```html
 <!-- Saved for later, cut 2026-12-22: <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl> -->
 ```
+
+## Moved 2026-12-22
+
+### Near #opening-the-lab (was line 78)
+
+After: “… it: Rewarding What You Can’t Verify · Post-Training Lab December 20, 2026 Opening the lab”
+
+```html
+<!-- Saved for later, the opening entry's line: <p>I’ll post experiments here as they run. First up: RL post-training, when the reward can’t be checked.</p> -->
+```

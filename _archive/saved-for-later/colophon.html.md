@@ -91,3 +91,13 @@ After: “…atin. Colour Warm paper and brown-black ink by day; the same names,
 ```html
 <!-- Saved for later, cut 2026-12-22 after "at night.": After 5 pm the paper warms a shade. -->
 ```
+
+## Moved 2026-12-22
+
+### Near #small-things (was line 106)
+
+After: “…he paper, grain and all. Evening paper From 5 pm to 6 am the paper warms and dims a shade.”
+
+```html
+<!-- Saved for later, the end of Evening paper: ", like lamplight." -->
+```

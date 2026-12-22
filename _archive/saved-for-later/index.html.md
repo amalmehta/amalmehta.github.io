@@ -1505,3 +1505,24 @@ After: “…ect detectors such as YOLO on the fused data. Sensor fusion Lidar Y
       </article>
       -->
 ```
+
+## Moved 2026-12-22
+
+### Near #ibm-research (was line 374)
+
+After: “… web app that shows the mismatches. Patent submitted · Poster: INFORMS Annual Meeting 2021”
+
+```html
+<!-- Saved for later, the 2020 Model Predictive Control Lab role between IBM and Perlmutter:
+      <article class="role" id="mpc-lab">
+        <p class="when">2020</p>
+        <div>
+          <h3>Research Assistant · Model Predictive Control Lab</h3>
+          <p class="where">UC Berkeley · June – August 2020</p>
+          <p>Helped a grad student with sensor fusion and object localization on the lab’s Hyundai Genesis: its 2D and 3D lidar and car data. Tested object detectors such as YOLO on the fused data.</p>
+          <figure class="shot"><img src="images/mpc-lidar.svg" alt="Drawing: a street seen from above by a car’s lidar; rings of 3D lidar returns spread from the car, a flat 2D scan traces the sides of the things it hits, and dashed detection boxes label two cars and a person" loading="lazy" width="1280" height="720"></figure>
+          <p class="tags"><span class="chip">Sensor fusion</span> <span class="chip">Lidar</span> <span class="chip">YOLO</span> <span class="chip">ROS</span></p>
+          <p class="links"><a href="https://github.com/MPC-Berkeley/genesis_sensor_fusion">Code (GitHub) →</a></p>
+        </div>
+      </article> -->
+```
