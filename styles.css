@@ -3465,3 +3465,20 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   .copy-email, .later-remove, .links a:not([class]), main p a:not([class]), main li a:not([class]) { padding-block: 0.45em; margin-block: -0.45em; }
   .read-later, .listen, .share-this, .cite-btn, .describe, .copy-email, .later-remove { touch-action: manipulation; }
 }
+
+/* Your phone's text size (paper.js): on iPhone and iPad, the site's text scales with the reader's Text Size setting */
+html[data-os-text] { font-size: calc(100% * var(--os-text, 1)); }
+html[data-os-text] body { font-size: calc(17px * var(--os-text, 1)); }
+html[data-os-text][data-text="large"] { font-size: max(112.5%, calc(100% * var(--os-text, 1))); }
+html[data-os-text][data-text="large"] body { font-size: max(19px, calc(17px * var(--os-text, 1))); }
+@media print { html[data-os-text] { font-size: 10pt; } html[data-os-text] body { font-size: 10pt; } }
+
+/* Printed from (kindly.js): only on paper, the last line of a printed deep dive, piece or trip post */
+.printed-from { display: none; }
+@media print { .printed-from { display: block; margin: 1.6rem 0 0; padding-top: 0.5rem; border-top: 0.5pt solid #999; font: italic 9pt/1.4 var(--serif); color: #444; } }
+
+/* Writings (writings.js): with every piece read, a quiet thank-you under the list */
+.read-all { margin: 1.4rem 0 0; font-family: var(--serif); font-style: italic; color: var(--muted); }
+
+/* Saved to read (readlater.js): "ready offline" once a saved page's copy is kept */
+.later-ready { font-style: italic; color: var(--warm); }

@@ -1,10 +1,12 @@
-// Three kindnesses, loaded by nav.js on every page:
+// Four kindnesses, loaded by nav.js on every page:
 //  1. Back to where you were: when a link jumps within the page, a small "↩ Back" pill shows for a while and
 //     returns the reader to the spot they left. It goes once they're back, press Esc, or after ten seconds.
 //  2. Read offline: registers sw.js, which keeps a copy of each page opened here, and keeps whatever is on the Read
 //     later list, so those still open with no signal.
 //  3. Share: on phones, deep dives, pieces and trip posts get a quiet "Share" on the line under the title, which
 //     opens the phone's own share sheet with the page's title and address. Desktops keep "Link to this".
+//  4. Printed from: a printed deep dive, piece or trip post ends with where it came from and the day it was printed,
+//     so a paper copy can find its way back. Only on paper.
 (() => {
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -53,6 +55,19 @@
     line.insertBefore(btn, at0);
   }
 
+  // 4. Printed from
+  if (line || document.querySelector("article.writing.piece, main.case")) {
+    const from = Object.assign(document.createElement("p"), { className: "printed-from" });
+    const where = ((document.querySelector('link[rel="canonical"]') || {}).href || location.href.split("#")[0]).replace(/^https?:\/\//, "");
+    const stamp = () => {
+      const day = new Date().toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+      from.textContent = `From ${where}, printed ${day}`;
+    };
+    stamp();
+    (document.querySelector("main") || document.body).append(from);
+    addEventListener("beforeprint", stamp);
+  }
+
   // 2. Read offline
   if ("serviceWorker" in navigator && isSecureContext) {
     const sheet = document.querySelector('link[rel="stylesheet"]');
@@ -66,6 +81,7 @@
       navigator.serviceWorker.register(new URL("sw.js", root)).then(keep).catch(() => {});
     });
     document.addEventListener("read-later-change", keep);
+    navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.kept) document.dispatchEvent(new CustomEvent("offline-kept")); });
     addEventListener("storage", e => { if (e.key === "read-later") keep(); });
   }
 })();

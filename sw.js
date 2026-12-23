@@ -66,5 +66,6 @@ self.addEventListener("message", e => {
       }
       for (const f of [...seen].slice(0, 40)) if (!(await files.match(f))) await files.add(f).catch(() => {});
     }
+    for (const c of await self.clients.matchAll()) c.postMessage({ kept: true });  // the footer list can say "ready offline"
   })());
 });

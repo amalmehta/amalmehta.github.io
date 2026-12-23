@@ -1,8 +1,9 @@
-// Writings list, two quiet touches:
+// Writings list, quiet touches:
 //  1. Point at a piece and the lines after its first one fade in under it, a short preview of how it goes on.
 //     Read from the piece's own page the first time you point at it. Mouse only; phones see the list as written.
 //  2. A piece you've read to the end (reading.js notes it, in this browser only) gets a small ink tick beside its
-//     title, which draws itself once.
+//     title, which draws itself once. With every piece read, a line under the list says "You’ve read every
+//     piece. Thank you."
 //  3. A piece posted since your last visit (this browser remembers the day, localStorage "writings-seen") says
 //     "new since your last visit" in warm ink after its date. The first visit marks nothing.
 //  4. Each piece says how long it takes to read ("4 min read"), counted from the piece's own page at 230 words a
@@ -34,6 +35,12 @@
     a.querySelector("h2").append(" ", tick);
     if (!reduce) requestAnimationFrame(() => requestAnimationFrame(() => tick.classList.add("drawn")));
     else tick.classList.add("drawn");
+  }
+
+  // Every piece read: a quiet thank-you under the list
+  if (entries.every(a => { try { return localStorage.getItem(`read-writing:${a.id}`) === "1"; } catch (e) { return false; } })) {
+    const all = Object.assign(document.createElement("p"), { className: "read-all", textContent: "You’ve read every piece. Thank you." });
+    document.querySelector(".writings").after(all);
   }
 
   // 3. New since your last visit

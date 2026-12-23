@@ -15,6 +15,20 @@
   if (keys === "off") root.setAttribute("data-keys", "off");
   if (large === "large") root.setAttribute("data-text", "large");
   if (easy === "easy") root.setAttribute("data-reading", "easy");
+  // On iPhone and iPad, the text follows the size the reader chose in the phone's settings (Text Size). The
+  // system's body text is 17 px at the usual setting; any other setting scales the site's text by the same ratio
+  // (styles.css, html[data-os-text]), kept between 85% and 160% so the pages still fit.
+  try {
+    if (CSS.supports("font", "-apple-system-body") && matchMedia("(pointer: coarse)").matches) {
+      const probe = document.createElement("span");
+      probe.style.font = "-apple-system-body";
+      root.appendChild(probe);
+      const px = parseFloat(getComputedStyle(probe).fontSize);
+      probe.remove();
+      const k = Math.min(1.6, Math.max(0.85, px / 17));
+      if (px && Math.abs(k - 1) > 0.02) { root.setAttribute("data-os-text", ""); root.style.setProperty("--os-text", k.toFixed(3)); }
+    }
+  } catch (e) { /* the usual size */ }
   // Data saver: when the device asks to save data, the site goes still too, and nav.js and deep-peek.js skip the
   // extras that fetch pages in the background.
   const saver = navigator.connection?.saveData === true;
