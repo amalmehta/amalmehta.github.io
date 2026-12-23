@@ -1,8 +1,10 @@
-// Two kindnesses, loaded by nav.js on every page:
+// Three kindnesses, loaded by nav.js on every page:
 //  1. Back to where you were: when a link jumps within the page, a small "↩ Back" pill shows for a while and
 //     returns the reader to the spot they left. It goes once they're back, press Esc, or after ten seconds.
 //  2. Read offline: registers sw.js, which keeps a copy of each page opened here, and keeps whatever is on the Read
 //     later list, so those still open with no signal.
+//  3. Share: on phones, deep dives, pieces and trip posts get a quiet "Share" on the line under the title, which
+//     opens the phone's own share sheet with the page's title and address. Desktops keep "Link to this".
 (() => {
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -38,6 +40,18 @@
   });
   addEventListener("scroll", () => { if (from && Math.abs(scrollY - from.y) < 40) hide(); }, { passive: true });
   addEventListener("keydown", e => { if (e.key === "Escape" && from) hide(); });
+
+  // 3. Share
+  const line = document.querySelector("main.case .case-updated") || document.querySelector("main .page-head p.when.posted, article.writing.piece p.when.posted");
+  if (line && navigator.share && matchMedia("(pointer: coarse)").matches) {
+    const btn = Object.assign(document.createElement("button"), { type: "button", className: "share-this", textContent: "Share" });
+    const title = (document.querySelector("main h1")?.textContent || document.title).replace(/\s+/g, " ").trim();
+    const url = (document.querySelector('link[rel="canonical"]') || {}).href || location.href.split("#")[0];
+    btn.addEventListener("click", () => navigator.share({ title, url }).catch(() => {}));
+    const read = line.querySelector(".read-later"), at0 = read ? read.previousSibling : null;  // before " · Read later"
+    line.insertBefore(document.createTextNode(" · "), at0);
+    line.insertBefore(btn, at0);
+  }
 
   // 2. Read offline
   if ("serviceWorker" in navigator && isSecureContext) {

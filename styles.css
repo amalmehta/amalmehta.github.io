@@ -3453,3 +3453,15 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   :focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
   body::before, .hero::after { display: none; }
 }
+
+/* Share (kindly.js), on phones: beside Read later, the same quiet underlined word */
+.share-this { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 0.2em; }
+@media print { .share-this { display: none; } }
+
+/* Easier taps on phones: the small links and buttons reach a little above and below their words, so a fingertip
+   finds them. The padding is taken back by an equal negative margin, so nothing moves or looks different. */
+@media (pointer: coarse) {
+  .footer a:not([class]), .footer button, .footer summary, .read-later, .listen, .share-this, .cite-btn, .describe, .anchor,
+  .copy-email, .later-remove, .links a:not([class]), main p a:not([class]), main li a:not([class]) { padding-block: 0.45em; margin-block: -0.45em; }
+  .read-later, .listen, .share-this, .cite-btn, .describe, .copy-email, .later-remove { touch-action: manipulation; }
+}

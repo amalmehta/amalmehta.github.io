@@ -1,11 +1,12 @@
-// Deep dives: the first time a technical term comes up on the page (RL, GRPO, reward hacking, spikes...), it gets
+// Deep dives, and the Profile's projects and work: the first time a technical term comes up (RL, GRPO, TD3, R²...), it gets
 // a dotted underline, and pointing at it, tabbing to it or tapping it shows its meaning in plain words in a small
 // card under it. Escape, or pointing or tapping away, puts the card away. Screen readers hear the meaning as the
 // term's description. Headings, links, buttons and code are left alone. Without JavaScript the words read as written.
 // Loaded by nav.js.
 (() => {
   const main = document.querySelector("main.case");
-  if (!main) return;
+  const roots = main ? [main] : [...document.querySelectorAll("#featured, #research")];
+  if (!roots.length) return;
   const TERMS = [
     [/\bRL\b/, "Learning by trial and error: try something, get a score, do more of what scored well."],
     [/\bpolic(?:y|ies)\b/i, "The part that decides what to do next, given what it sees."],
@@ -23,18 +24,32 @@
     [/\bKL\b/, "A measure of how far the new model has drifted from the old one."],
     [/\bFSDP\b/, "A way to train a model too big for one GPU by splitting it across many."],
     [/\ball-reduce\b/i, "Every GPU shares its numbers, and they all end up with the same total."],
-    [/\bgradients?\b/i, "The direction to nudge each number in a model so it does a little better."],
+    [/\bgradients?\b(?!-)/i, "The direction to nudge each number in a model so it does a little better."],
     [/\bBCIs?\b/, "A brain-computer interface: it reads signals from the brain and turns them into actions, like moving a cursor."],
     [/\bspikes?\b/i, "The brief electrical pulses neurons fire to talk to each other."],
     [/\bdecoders?\b/i, "The model that turns brain signals into what the person meant to do."],
     [/\bSOTA\b/, "State of the art: the best published result so far."],
+    [/\bTD3\b/, "An RL method for smooth controls, like how far to turn: it learns how good each action is, and is careful not to fool itself about that."],
+    [/\bDDPG\b/, "An earlier RL method for smooth controls, like how far to turn; TD3 is its steadier successor."],
+    [/\bmeta-RL\b/i, "RL that learns how to learn, so a new task takes a few tries instead of starting from scratch."],
+    [/\boff-policy\b/i, "Learning from experience gathered earlier, not only from what the agent just did."],
+    [/\bembedding\b/i, "A short list of numbers that stands for something, so similar things get similar numbers."],
+    [/\bdomain adaptation\b/i, "Getting a model trained on one kind of data, like synthetic images, to work on another, like real footage."],
+    [/\bR²/, "How much of the movement a decoder explains: 1 is perfect, 0 is no better than always guessing the average."],
+    [/\bsimulation\b/i, "A virtual world where a robot or aircraft can practise thousands of times, safely and fast, before the real one."],
+    [/\bF1\b/, "One score that balances finding everything against flagging things wrongly; 1 is perfect."],
+    [/\bGANs?\b/, "Two networks trained against each other: one makes fake data, the other learns to spot it."],
+    [/\bA\*/, "A classic way to find the shortest path on a map, trying the most promising routes first."],
+    [/\bobject detectors?\b|\bdetectors?\b/i, "A model that finds things in an image, like cars, and draws a box around each."],
   ];
-  const SKIP = "a, button, h1, h2, h3, h4, h5, h6, code, pre, kbd, svg, script, style, label, summary, .page-head, .stat, .plain-term, [aria-hidden='true']";
-  const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
-    acceptNode: n => n.nodeValue.trim() && !n.parentElement.closest(SKIP) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
-  });
+  const SKIP = "a, button, h1, h2, h3, h4, h5, h6, code, pre, kbd, svg, script, style, label, summary, .page-head, .stat, .plain-term, .tags, .chip, .when, .where, .card-when, strong, [aria-hidden='true']";
   const nodes = [];
-  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const root of roots) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => n.nodeValue.trim() && !n.parentElement.closest(SKIP) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
+    });
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+  }
 
   const left = new Set(TERMS.keys());
   const notes = document.createElement("div");
@@ -66,7 +81,7 @@
     if (!left.size) break;
   }
   if (!terms.length) return;
-  main.append(notes);
+  (main || roots[0]).append(notes);
 
   const tip = document.createElement("div");
   tip.className = "plain-tip";
