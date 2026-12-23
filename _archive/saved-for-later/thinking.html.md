@@ -236,3 +236,21 @@ After: “…Things I’m thinking about · Amal Mehta”
 ```html
 <!-- Saved for later, the search summary before 2026-12-22: Tools that let anyone build, the new age accelerator, and what brains can teach robots. -->
 ```
+
+## Moved 2026-12-22
+
+### Near #touch-as-an-interface (was line 177)
+
+After: “…in–computer interfaces will need touch feedback to feel natural, not just better decoders.”
+
+```html
+<!-- Saved for later, the touch question's third bet: And the bottleneck for useful AI and robots will be the interface, not the model. -->
+```
+
+### Near the question map (was line 136; built by tools/make-question-map.py, cut there too)
+
+After: the map's drawing, before `</figure>`.
+
+```html
+<!-- Saved for later, the question map's caption: <figcaption>Each question, with the work on it and the reading on it.</figcaption> -->
+```

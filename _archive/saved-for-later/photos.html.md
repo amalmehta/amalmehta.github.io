@@ -254,3 +254,29 @@ After: “…Travel · Amal Mehta”
 ```html
 <!-- Saved for later, the search summary before 2026-12-22: Where Amal Mehta is headed next, places on the wish list, and photos from the trips. -->
 ```
+
+## Moved 2026-12-22
+
+### Near #place-washington-dc (was line 429)
+
+After: “…C Cherry blossoms on the National Mall, with the Capitol dome at its end. Places I’ve been”
+
+```html
+<!-- Saved for later, above the second set of drawings: <p class="wishlist-note">A favorite few, drawn the same way.</p> -->
+```
+
+### Near #place-machu-picchu (was line 433)
+
+After: “…e at its end. Places I’ve been Machu Picchu, Peru Over the Salkantay pass to Machu Picchu.”
+
+```html
+<!-- Saved for later, Machu Picchu's caption: Over the Salkantay pass to the lost city of the Incas. -->
+```
+
+### Near #place-kilimanjaro (was line 461)
+
+After: “…, Italy Brunelleschi’s dome over the rooftops. Kilimanjaro, Tanzania Summiting Uhuru Peak.”
+
+```html
+<!-- Saved for later, Kilimanjaro's caption: Summiting Uhuru Peak, the roof of Africa. -->
+```
