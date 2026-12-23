@@ -1566,3 +1566,13 @@ After: “…er I ski and climb frozen waterfalls, and I’ve mountain biked Moa
 ```html
 <!-- Saved for later, Outside work's old wording: …the Salkantay trail to Machu Picchu, and led trips to Half Dome… -->
 ```
+
+## Moved 2026-12-22
+
+### Near #musings-discovery (was line 720)
+
+After: “…ritings · The lab · What I try to live by · Uses · Colophon · How this site is built · RSS”
+
+```html
+<!-- Saved for later, the footer's sign-off above "Take care.": <p class="signoff">Create from your soul.</p> -->
+```

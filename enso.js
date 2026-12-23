@@ -3,7 +3,8 @@
 // little open), then rests. As the brush lifts, the sign-off under it ("Create from your soul.") writes itself in
 // from left to right, once. With reduced motion both are simply there. Decoration only.
 (() => {
-  const anchor = document.querySelector(".footer .little-things") || document.querySelector(".footer .signoff");
+  const anchor = document.querySelector(".footer .little-things") || document.querySelector(".footer .signoff")
+    || document.querySelector(".footer .take-care");  // since 2026-12-22 the profile has no sign-off: the circle sits above Take care
   if (!anchor) return;
   const canvas = document.createElement("canvas");
   canvas.className = "enso-close";
