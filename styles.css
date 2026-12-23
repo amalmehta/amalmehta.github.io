@@ -3490,3 +3490,31 @@ html[data-os-text][data-text="large"] body { font-size: max(19px, calc(17px * va
 /* Where to watch (kindly.js): under each film and show on Interests */
 .tile-watch { display: inline-block; margin-top: 0.45rem; font-size: 0.8rem; color: var(--muted); }
 @media print { .tile-watch { display: none; } }
+
+/* gentle.js: stars come out over the footer's ridge after sunset, one by one, then hold still */
+.ridge-star { position: absolute; pointer-events: none; overflow: visible; fill: color-mix(in srgb, var(--warm) 60%, var(--muted)); opacity: 0; transition: opacity 2.2s ease-in-out; }
+.ridge-star.out { opacity: calc(var(--glow, 0.6) * 0.8); }
+.ridge-star.dot { fill: color-mix(in srgb, var(--warm) 45%, var(--muted)); }
+@media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) .ridge-star { fill: color-mix(in srgb, var(--text) 75%, var(--warm)); filter: drop-shadow(0 0 2px color-mix(in srgb, var(--text) 40%, transparent)); } }
+:where(:root[data-theme="dark"]) .ridge-star { fill: color-mix(in srgb, var(--text) 75%, var(--warm)); filter: drop-shadow(0 0 2px color-mix(in srgb, var(--text) 40%, transparent)); }
+@media (prefers-reduced-motion: reduce) { .ridge-star { transition: none; } }
+@media print { .ridge-star { display: none; } }
+
+/* gentle.js: in the morning, a faint shaft of warm light falls across the page's title once */
+.first-light { position: absolute; z-index: 1; pointer-events: none; filter: blur(8px); opacity: 0;
+  background: linear-gradient(112deg, transparent 40%, color-mix(in srgb, #ffc57a 28%, transparent) 50%, transparent 60%) 100% 0 / 320% 100% no-repeat;
+  animation: first-light 4.2s ease-in-out 1s both; }
+@keyframes first-light { 0% { opacity: 0; background-position: 100% 0; } 30% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .first-light { display: none; } }
+@media print { .first-light { display: none; } }
+
+/* initial.js: the first letter of a piece or trip post is laid in gold leaf, with one slow glint as it's written */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .ink-initial.gilt { -webkit-text-fill-color: transparent; -webkit-background-clip: text; background-clip: text;
+    background-image: linear-gradient(115deg, #a8741f 0%, #d9b25a 22%, #b07a24 42%, #f6e2a0 50%, #b8862b 58%, #e0bd66 78%, #9a6a1c 100%);
+    background-size: 250% 100%; background-position: 0 0; -webkit-text-stroke: 0.012em color-mix(in srgb, #7a5212 70%, transparent); }
+  @media (prefers-reduced-motion: no-preference) { .ink-initial.gilt.to-write { background-position: 100% 0; } .ink-initial.gilt.written { animation: gilt-glint 2.6s ease-in-out 1.5s both; } }
+  @keyframes gilt-glint { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  @media (forced-colors: active) { .ink-initial.gilt { -webkit-text-fill-color: CanvasText; background: none; -webkit-text-stroke: 0; } }
+  @media print { .ink-initial.gilt { -webkit-text-fill-color: #8a5e16; background: none; -webkit-text-stroke: 0; } }
+}

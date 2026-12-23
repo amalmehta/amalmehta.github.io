@@ -13,7 +13,7 @@
   const rest = node.splitText(at + 1);
   const letter = node.splitText(at);
   const span = document.createElement("span");
-  span.className = "ink-initial";
+  span.className = "ink-initial gilt";  // laid in gold leaf (styles.css), with one slow glint as it's written
   letter.replaceWith(span);
   span.append(letter);
   first.classList.add("has-initial");
