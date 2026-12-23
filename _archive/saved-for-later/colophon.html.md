@@ -101,3 +101,13 @@ After: “…he paper, grain and all. Evening paper From 5 pm to 6 am the paper 
 ```html
 <!-- Saved for later, the end of Evening paper: ", like lamplight." -->
 ```
+
+## Moved 2026-12-22
+
+### Near #build (was line 138)
+
+After: “…m small Python and JavaScript tools. Locked down Each page runs only the site’s own files.”
+
+```html
+<!-- Saved for later, the end of Locked down (the counter is switched off): ", plus a cookieless visit counter." -->
+```

@@ -52,3 +52,21 @@ After: “…alt flats at Badwater Basin, 282 feet below sea level. At night the
       <p>On Saturday we checked in at Treasure Island Resort on the Strip. That night we went downtown, off the Strip.</p>
       -->
 ```
+
+## Moved 2026-12-22
+
+### Near #vegas-death-valley (was line 70)
+
+After: “…ed the Mesquite Flat dunes and the salt flats at Badwater Basin, 282 feet below sea level.”
+
+```html
+<!-- Saved for later, the end of the Death Valley paragraph: At night the sky was full of stars. -->
+```
+
+### Near #vegas-death-valley (was line 74)
+
+After: “…Strip at night. Go-karting On Sunday I raced go-karts myself, two runs. Run 1 was erratic.”
+
+```html
+<!-- Saved for later, Run 1: "Run 1 was erratic and all over." -->
+```

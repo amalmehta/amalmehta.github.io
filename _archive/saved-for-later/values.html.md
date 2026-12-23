@@ -630,3 +630,13 @@ After: “… it. The Art of Doing Science and Engineering → Chris Nolan Puzzl
 ```html
 <!-- Saved for later, cut 2026-12-22: Superstar chef. -->
 ```
+
+## Moved 2026-12-22
+
+### Near #how-i-lead (was line 191)
+
+After: “…up in Lusail, December 2022. Demis Hassabis Deep learning for games, then protein folding.”
+
+```html
+<!-- Saved for later, Demis Hassabis's line: Pioneer in deep learning applied to games and protein-folding. -->
+```
