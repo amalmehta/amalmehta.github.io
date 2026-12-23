@@ -3557,3 +3557,12 @@ img.img-in { animation: img-in 0.8s ease-out; }
 .thought-reply { margin: 0.5rem 0 0; font-size: 0.84rem; }
 .thought-reply a { color: var(--muted); }
 @media print { .thought-reply { display: none; } }
+
+/* A hard day: the paper follows the ride's weather as you scroll (ride.js sets --storm and --sun, 0 to 1). The header
+   and footer share the paper; small text is a shade darker on this page so it stays readable on the grey. */
+:where(html).weather body { --storm-tint: #d6dadc; --sun-tint: #fbe6c4; --page-bg: color-mix(in oklab, color-mix(in oklab, var(--bg), var(--storm-tint) calc(var(--storm, 0) * 100%)), var(--sun-tint) calc(var(--sun, 0) * 85%)); --faint: #5a5853; --warm: #8a4a2d; background-color: var(--page-bg); }
+html.weather.paper-live body { transition: none; }  /* keeps up with the scroll, not the slow sunset fade */
+html.weather body > * { --bg: var(--page-bg); }
+@media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])).weather body { --storm-tint: #1c222b; --sun-tint: #2a2016; --faint: #969489; --warm: #d9a07f; } }
+:where(:root[data-theme="dark"]).weather body { --storm-tint: #1c222b; --sun-tint: #2a2016; --faint: #969489; --warm: #d9a07f; }
+@media print { html.weather body { background: #fff; } }
