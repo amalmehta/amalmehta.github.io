@@ -1546,3 +1546,13 @@ After: “…DC with a group of fellow Eagle Scouts. I hadn’t trained at all, 
 ```html
 <!-- Saved for later, Outside work's racing list (the full list stays on Interests): I’ve raced a full Ironman and an Ironman 70.3, the Lake Tahoe Marathon and the Death Ride. In high school I ran the San Francisco Ultra, a double marathon, twice. I’ve also run track and a sub-5-minute mile, and played in semi-professional soccer tournaments. -->
 ```
+
+## Moved 2026-12-22
+
+### Near #earlier-research (was line 386)
+
+After: “…cs and linear system theory. Graduate coursework at Stanford in autonomous systems and AI.”
+
+```html
+<!-- Saved for later, the end of the B.A. line: , with Regents, merit and leadership awards -->
+```

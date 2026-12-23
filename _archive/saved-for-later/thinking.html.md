@@ -254,3 +254,13 @@ After: the map's drawing, before `</figure>`.
 ```html
 <!-- Saved for later, the question map's caption: <figcaption>Each question, with the work on it and the reading on it.</figcaption> -->
 ```
+
+## Moved 2026-12-22
+
+### Near #integrative-cancer-research (was line 168)
+
+After: “…when imaging, genomics and the clinic are read together, and where machine learning helps.”
+
+```html
+<!-- Saved for later, the end of the melanoma line: , where reading even one kind of data well was hard. -->
+```

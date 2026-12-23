@@ -280,3 +280,13 @@ After: “…, Italy Brunelleschi’s dome over the rooftops. Kilimanjaro, Tanza
 ```html
 <!-- Saved for later, Kilimanjaro's caption: Summiting Uhuru Peak, the roof of Africa. -->
 ```
+
+## Moved 2026-12-22
+
+### Near #place-chamonix (was line 386)
+
+After: “…anc. January 12 – 18, 2027 Places I’d like to go Drawings, not photos: one spot from each.”
+
+```html
+<!-- Saved for later, the Been note's old wording: Drawings, not photos: one iconic spot from each. -->
+```

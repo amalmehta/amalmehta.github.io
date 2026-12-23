@@ -121,3 +121,13 @@ After: “… softens. See it → Build Plain files HTML, one stylesheet and sma
 ```html
 <!-- Saved for later, the end of Plain files: "No framework, no build step." -->
 ```
+
+## Moved 2026-12-22
+
+### Near #build (was line 139)
+
+After: “…ush: the links between pages, contrast in both themes, link previews and the search index.”
+
+```html
+<!-- Saved for later, the end of Tested: link previews, the search index and more. -->
+```
