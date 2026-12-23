@@ -119,7 +119,7 @@
       </ol>
       <h3 class="walk-title">Step by step</h3>
       <ol class="walk">
-        <li><h4>The goal</h4><p>AlphaGo Zero learned Go from nothing but the rules, by playing against itself. I rebuilt that recipe on a 9×9 board and trained it on one 8-core laptop with no graphics card.</p></li>
+        <li><h4>The goal</h4><p>I rebuilt AlphaGo Zero’s recipe on a 9×9 board and trained it on one 8-core laptop with no graphics card.</p></li>
         <li><h4>What it sees</h4><p>A small network with 188,173 learned numbers reads the board and gives two answers: how promising each of the 82 moves looks, counting a pass, and who it thinks will win.</p></li>
         <li><h4>Looking ahead</h4><p>Before each move it plays out possible lines in its head. The network picks which lines to try and judges where they end. Usually it plays the move it explored most. <a class="quiet-link walk-math" href="interests.html#math-mcts">Tree search →</a></p></li>
         <li><h4>Playing itself</h4><p>Each generation plays 160 games against itself. To save time, it looks ahead 160 times on a quarter of its moves and 40 times on the rest. The network then learns to favor the moves the search explored most, and to predict who won.</p></li>

@@ -47,3 +47,13 @@ After: “…g about · Travel · Interests · Writings · The lab · What I try
 ```html
 <!-- Saved for later, cut 2026-12-22: <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl> -->
 ```
+
+## Moved 2026-12-23
+
+### Near #top (was line 136)
+
+After: “…60% of kicks hit the target on the real Go1 3 reward stages, one policy: track, kick, hold”
+
+```html
+<!-- Saved for later, the first line under Results' figures: <p>Trained only in simulation, the policy ran on the real Go1 and hit the target about 60% of the time, going from walking to kicking to holding still as one network.</p> -->
+```

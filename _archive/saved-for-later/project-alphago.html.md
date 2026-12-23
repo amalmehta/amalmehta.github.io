@@ -47,3 +47,13 @@ After: “…g about · Travel · Interests · Writings · The lab · What I try
 ```html
 <!-- Saved for later, cut 2026-12-22: <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl> -->
 ```
+
+## Moved 2026-12-23
+
+### Near #top (was line 122)
+
+After: “…ns head to head Export to Core ML and ONNX Play in the Mac app or the browser Step by step”
+
+```html
+<!-- Saved for later, how The goal opened: AlphaGo Zero learned Go from nothing but the rules, by playing against itself. I rebuilt that recipe on a 9×9 board -->
+```

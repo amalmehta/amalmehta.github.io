@@ -1576,3 +1576,13 @@ After: “…ritings · The lab · What I try to live by · Uses · Colophon · 
 ```html
 <!-- Saved for later, the footer's sign-off above "Take care.": <p class="signoff">Create from your soul.</p> -->
 ```
+
+## Moved 2026-12-23
+
+### Near #independent-research (was line 320)
+
+After: “…lowly stops working unless someone recalibrates it. Mine keeps working with no new labels.”
+
+```html
+<!-- Saved for later, the Brain–computer interfaces paragraph's last sentence, which the BCI card says too: Mine holds R² 0.64 across 19 later days with no new labels, against 0.35 for the classic linear decoder. -->
+```

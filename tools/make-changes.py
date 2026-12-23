@@ -28,10 +28,45 @@ REWORD = {
     "Writings adds How I decide: going independent in 2025, the hardest possible option, and the five rules I keep coming back to":
         "Writings adds How I decide: going independent in 2025, and the five rules I keep coming back to",
 }
+# The page says what's new, not what was taken out (since 2026-12-23): a part that starts with "Cut " is left off, and
+# so is "saved for later" at the end of any other. Parts here read differently, or with "" are left off too.
+TAKEN_OUT = re.compile(r"^Cut\b")
+SAVED = re.compile(r",? (?:and )?(?:all |old wording |each )?saved for later(?=\.?$)")
+REWORD_PART = {
+    "Deep dives list their parts in an open line under the title, the Uses cost table stacks into cards on phones, and Writings drops \"Things I've written.\"":
+        "Deep dives list their parts in an open line under the title, and the Uses cost table stacks into cards on phones",
+    "Outside work names a full Ironman and the Death Ride instead of the whole racing list": "",
+    "The full list stays on Interests": "",
+    "The Colophon says the evening paper once": "",
+    "Uses drops the change counter": "",
+    "Keep build notes and prompt logs out of the repo": "",
+    "Softer wording for a few lines that could upset readers": "",
+    "The profile drops its Open to new roles chip, Post-Training Lab is back in More projects, Edmodo gets its tags, and screen readers skip INFP":
+        "Post-Training Lab is back in More projects, Edmodo gets its tags, and screen readers skip INFP",
+    "Profile and Interests stop repeating themselves: iPhone cards point to the Mac apps, Independent Research leaves its results to the Featured cards, the Mac requirement and the Thinking link appear once, and the Kalman and Dune blurbs drop what's already shown": "",
+    "Profile: PhysicsAI loses a closing line that repeated its opening": "",
+    "The MPC Lab entry keeps one paragraph": "",
+    "Drone drops the Results notes its steps already give, AlphaGo's setup stops retelling the four changes, and Rewarding stops repeating 35% to 58% a fourth time": "",
+    "Colophon's claims match the site again, Uses keeps only the costs it knows, and Interests and the home footer lose their filler":
+        "Colophon's claims match the site again, and Uses keeps only the costs it knows",
+    "Values adds Make people feel heard and There are no basic questions, and drops its harsher lines":
+        "Values adds Make people feel heard and There are no basic questions",
+}
 
 
 def git(*args):
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+
+
+def parts(subject):
+    """A change's parts: one per semicolon-joined clause, each a sentence of its own, without what was only taken out."""
+    out = []
+    for part in (SAVED.sub("", p.strip()) for p in subject.split(";")):
+        part = part[:1].upper() + part[1:]
+        part = REWORD_PART.get(part.rstrip("."), part)
+        if part and not TAKEN_OUT.search(part):
+            out.append(part if part.endswith((".", "!", "?")) else part + ".")
+    return out
 
 
 def published(path):
@@ -56,6 +91,8 @@ for record in log.split("\x1e")[1:]:
     files = names.split()
     if any(f.startswith("_resumes/companies/") for f in files) or not any(published(f) for f in files):
         continue
+    if not parts(REWORD.get(subject.strip(), subject.strip())):
+        continue  # only took things out
     if len(changes) < SHOW:
         changes.append((day, int(stamp), REWORD.get(subject.strip(), subject.strip())))
     per_day[day] = per_day.get(day, 0) + 1
@@ -77,16 +114,6 @@ strip = (f'    <figure class="activity">\n      <svg viewBox="0 0 {16 + (DAYS - 
          + f'<text class="a-label" x="8" y="37">{first.strftime("%b")} {first.day}</text>'
          + f'<text class="a-label" x="{8 + (DAYS - 1) * 12}" y="37" text-anchor="end">today</text></svg>\n'
          f'      <figcaption>Changes per day, the last {DAYS // 7} weeks</figcaption>\n    </figure>\n')
-
-def parts(subject):
-    """A change's parts: one per semicolon-joined clause, each a sentence of its own."""
-    out = []
-    for part in (p.strip() for p in subject.split(";")):
-        if part:
-            part = part[0].upper() + part[1:]
-            out.append(part if part.endswith((".", "!", "?")) else part + ".")
-    return out
-
 
 # One group per day, newest first; each change carries when it went in (data-t, Unix seconds) so changes.js can
 # mark the ones that are new since a visitor last came
