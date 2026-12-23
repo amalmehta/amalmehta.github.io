@@ -640,3 +640,21 @@ After: “…up in Lusail, December 2022. Demis Hassabis Deep learning for games
 ```html
 <!-- Saved for later, Demis Hassabis's line: Pioneer in deep learning applied to games and protein-folding. -->
 ```
+
+## Moved 2026-12-22
+
+### Near #how-i-lead (was line 239)
+
+After: “…ey Neistat Do more. Steve Jobs Stay hungry, stay foolish. Srinivasa Ramanujan Self-taught.”
+
+```html
+<!-- Saved for later, Ramanujan's line: Self-taught, and saw what no one else could. -->
+```
+
+### Near #grateful-for (was line 327)
+
+After: “… at Berkeley’s Redwood Center. Everyone who answered my questions when I was starting out.”
+
+```html
+<!-- Saved for later, the last of Grateful for: <li class="inspo-item"><strong>The open-source tools and papers I build on.</strong></li> -->
+```

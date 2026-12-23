@@ -111,3 +111,13 @@ After: “…m small Python and JavaScript tools. Locked down Each page runs onl
 ```html
 <!-- Saved for later, the end of Locked down (the counter is switched off): ", plus a cookieless visit counter." -->
 ```
+
+## Moved 2026-12-22
+
+### Near #build (was line 136)
+
+After: “… softens. See it → Build Plain files HTML, one stylesheet and small scripts. No framework.”
+
+```html
+<!-- Saved for later, the end of Plain files: "No framework, no build step." -->
+```

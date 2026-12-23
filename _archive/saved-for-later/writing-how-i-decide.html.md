@@ -76,3 +76,13 @@ After: “…he lab · What I try to live by · Uses · Colophon · How this sit
 ```html
 <!-- Saved for later, cut 2026-12-22: <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl> -->
 ```
+
+## Moved 2026-12-22
+
+### Near #how-i-decide (was line 98)
+
+After: “…then I’ve worked on one question: what does a learner learn when you can’t check its work?”
+
+```html
+<!-- Saved for later, How I decide: "what does a learner actually learn when you can’t check its work?" -->
+```
