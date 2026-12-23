@@ -1,4 +1,4 @@
-// Every page with the menu, four gentle touches. Loaded by nav.js. Each is drawn once, then rests; with reduced
+// Every page with the menu, five gentle touches. Loaded by nav.js. Each is drawn once, then rests; with reduced
 // motion (or Still the page) each is simply there.
 //  1. A sprig for the season: a small ink branch in the corner of each page's title, following the Bay Area's
 //     season: a bare twig with a little snow in winter, blossom in spring, full leaves in summer, and in autumn a
@@ -9,6 +9,9 @@
 //     a few faint stars come out one by one in the sky above the five-pass ridge, then hold still.
 //  4. First light: in the morning (5 to 10 by the visitor's clock), a faint shaft of warm light falls across the
 //     page's title once as it opens, then fades.
+//  5. Pictures develop in: while a drawing or screenshot is still loading, its space shows a soft warm wash, and
+//     the picture clears in from a blur as it arrives. (Travel and the photos in a piece develop their own way,
+//     develop.js; the portrait has portrait.js.)
 (() => {
   const NS = "http://www.w3.org/2000/svg";
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -53,7 +56,7 @@
       if (!i) return;
       const prev = top[i - 1];
       if (prev.classList.contains("media") && sec.classList.contains("media")) return;  // the lists of films, shows… stay together
-      const mark = svg("ink-mark", "0 0 80 16", '<circle cx="8" cy="9" r="1.3"/><path pathLength="1" d="M20 9C27 4 33 4 40 8.5S53 13 60 8"/><circle cx="72" cy="8" r="1.3"/>');
+      const mark = svg("section-mark", "0 0 80 16", '<circle cx="8" cy="9" r="1.3"/><path pathLength="1" d="M20 9C27 4 33 4 40 8.5S53 13 60 8"/><circle cx="72" cy="8" r="1.3"/>');
       sec.before(mark);
       marks.push(mark);
     });
@@ -105,5 +108,20 @@
     light.style.height = `${b.height + pad * 2}px`;
     light.addEventListener("animationend", () => light.remove());
     box.append(light);
+  }
+
+  // 5. Pictures develop in
+  for (const img of document.querySelectorAll("main img")) {
+    if (img.complete || img.closest(".photos-page .photo, .writing-photo, .portrait") || img.width < 120) continue;
+    img.classList.add("img-wait");
+    const done = () => {
+      img.classList.remove("img-wait");
+      if (!still && img.naturalWidth) {
+        img.classList.add("img-in");
+        img.addEventListener("animationend", () => img.classList.remove("img-in"), { once: true });
+      }
+    };
+    img.addEventListener("load", done, { once: true });
+    img.addEventListener("error", done, { once: true });
   }
 })();

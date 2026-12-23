@@ -1081,7 +1081,9 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 @media print { .hero h1 { color: #000; background: none; } .hero h1::after, .footer::before { display: none; } }
 
 /* ---- Nicer: typography, warmth, the status chip, the portrait, Skills as a map, the 404 ---- */
-::selection { background: color-mix(in srgb, var(--warm) 30%, transparent); }
+::selection { background: color-mix(in srgb, #f1c46a 42%, transparent); color: var(--text); }  /* a highlighter's warm wash */
+@media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) ::selection { background: color-mix(in srgb, var(--warm) 40%, transparent); } }
+:where(:root[data-theme="dark"]) ::selection { background: color-mix(in srgb, var(--warm) 40%, transparent); }
 h1, h2, h3 { text-wrap: balance; }  /* not the intro: its secret button would let the full stop wrap alone */
 p, li, figcaption { text-wrap: pretty; }
 body { hanging-punctuation: first last; }
@@ -3421,12 +3423,12 @@ main.case .reply a { color: var(--accent); }
 @media print { .sprig { display: none; } }
 
 /* Ink marks between sections (gentle.js): a small brush mark, drawn in once as it comes into view */
-.ink-mark { display: block; width: 100px; height: 20px; margin: 0.6rem auto 2.6rem; overflow: visible; }
-.ink-mark path { fill: none; stroke: color-mix(in srgb, var(--warm) 75%, transparent); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s cubic-bezier(0.4, 0, 0.2, 1); }
-.ink-mark circle { fill: color-mix(in srgb, var(--warm) 55%, transparent); opacity: 0; transition: opacity 0.6s ease 1s; }
-.ink-mark.drawn path { stroke-dashoffset: 0; }
-.ink-mark.drawn circle { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .ink-mark path, .ink-mark circle { transition: none; } }
+.section-mark { display: block; width: 100px; height: 20px; margin: 0.6rem auto 2.6rem; overflow: visible; }
+.section-mark path { fill: none; stroke: color-mix(in srgb, var(--warm) 75%, transparent); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.section-mark circle { fill: color-mix(in srgb, var(--warm) 55%, transparent); opacity: 0; transition: opacity 0.6s ease 1s; }
+.section-mark.drawn path { stroke-dashoffset: 0; }
+.section-mark.drawn circle { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .section-mark path, .section-mark circle { transition: none; } }
 
 
 /* A little tooth to the paper: the grain behind the intro, very faint across the whole page, under the content */
@@ -3445,8 +3447,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 
 /* High contrast mode: the system picks the colours, so drawn and tinted things use its ink and borders */
 @media (forced-colors: active) {
-  .ink-mark path, .ink-mark circle, .sprig path, .sprig circle { stroke: CanvasText; fill: none; }
-  .ink-mark circle, .sprig .sp-flake { fill: CanvasText; }
+  .section-mark path, .section-mark circle, .sprig path, .sprig circle { stroke: CanvasText; fill: none; }
+  .section-mark circle, .sprig .sp-flake { fill: CanvasText; }
   .chip, .back-pill, .welcome-back, .line-link > *, .to-top, .care-card { border: 1px solid CanvasText; }
   .read-later, .listen { text-decoration-color: currentColor; }
   .travel-map a:focus-visible, .tile-link:focus-visible, .sim-canvas:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
@@ -3518,3 +3520,20 @@ html[data-os-text][data-text="large"] body { font-size: max(19px, calc(17px * va
   @media (forced-colors: active) { .ink-initial.gilt { -webkit-text-fill-color: CanvasText; background: none; -webkit-text-stroke: 0; } }
   @media print { .ink-initial.gilt { -webkit-text-fill-color: #8a5e16; background: none; -webkit-text-stroke: 0; } }
 }
+
+/* A thin scrollbar in the site's warm ink on the paper, instead of the system's grey */
+html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--warm) 45%, var(--line)) var(--bg); }
+@supports not (scrollbar-color: red blue) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--warm) 45%, var(--line)); border-radius: 10px; border: 3px solid var(--bg); }
+}
+
+/* Dark mode: light figures sit on a warm paper mat with a soft shadow, like a print laid on a dark desk */
+@media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) .case-figure:not(.native) img { box-sizing: border-box; padding: 0.55rem; background: #ece3d2; border-color: transparent; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 236, 210, 0.08); filter: brightness(0.93); } }
+:where(:root[data-theme="dark"]) .case-figure:not(.native) img { box-sizing: border-box; padding: 0.55rem; background: #ece3d2; border-color: transparent; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 236, 210, 0.08); filter: brightness(0.93); }
+
+/* gentle.js: a picture still loading shows a soft warm wash, then clears in from a blur as it arrives */
+img.img-wait { background: radial-gradient(ellipse at 35% 40%, color-mix(in srgb, var(--warm) 16%, var(--surface)), color-mix(in srgb, var(--warm) 6%, var(--surface))); }
+img.img-in { animation: img-in 0.8s ease-out; }
+@keyframes img-in { from { opacity: 0.35; filter: blur(10px); } to { opacity: 1; filter: blur(0); } }
+@media (prefers-reduced-motion: reduce) { img.img-in { animation: none; } }
