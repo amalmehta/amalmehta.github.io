@@ -47,3 +47,13 @@ After: “…he lab · What I try to live by · Uses · Colophon · How this sit
 ```html
 <!-- Saved for later, cut 2026-12-22: <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl> -->
 ```
+
+## Moved 2026-12-22
+
+### Near #top (was line 58)
+
+After: “…a Evolving site · Dec 2026 Profile Projects Interests Writings The lab Resume PDF Writings”
+
+```html
+<!-- Saved for later, the line under the title: Things I’ve written. -->
+```

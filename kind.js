@@ -3,8 +3,9 @@
 //     A path into RL and BCI →", linking to that reading list on Interests.
 //  2. The page ends the way the writings do: "Thanks for reading." and a reply link with the subject filled in
 //     ("Re: <the deep dive>"); reply.js then writes the thanks in and folds the paper plane, as on a piece.
-//  3. "On this page": under the title, a small list of the page's parts, closed until opened, to jump to any of
-//     them.
+//  3. Parts of the page: under the title, a quiet line of the page's parts (In 90 seconds · The question · … ·
+//     Results), so someone short on time can go straight to the part they want. (Until 2026-12-22 it was a folded
+//     "On this page" list.)
 // Without JavaScript none of these show. Loaded by nav.js.
 (() => {
   const main = document.querySelector("main.case");
@@ -38,20 +39,18 @@
     return part.id && name ? { id: part.id, name } : null;
   }).filter(Boolean);
   if (head && parts.length > 2) {
-    const toc = document.createElement("details");
-    toc.className = "case-toc";
-    const sum = document.createElement("summary");
-    sum.textContent = "On this page";
-    const ol = document.createElement("ol");
-    for (const { id, name } of parts) {
-      const li = document.createElement("li"), a = document.createElement("a");
+    const line = document.createElement("nav");
+    line.className = "case-parts";
+    line.setAttribute("aria-label", "Parts of this page");
+    parts.forEach(({ id, name }, n) => {
+      if (n) line.append(" · ");
+      const a = document.createElement("a");
+      a.className = "quiet-link";
       a.href = `#${id}`;
       a.textContent = name;
-      li.append(a);
-      ol.append(li);
-    }
-    toc.append(sum, ol);
-    head.append(toc);
+      line.append(a);
+    });
+    head.append(line);
   }
 
   const title = head?.querySelector("h1")?.textContent.trim();

@@ -1298,11 +1298,11 @@ html:has(.case-figure.wide), body:has(.case-figure.wide) { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .trip-countdown { animation: none; } }
 .trip-stops > summary { margin-top: 0.8rem; font-size: 0.88rem; color: var(--accent); cursor: pointer; width: fit-content; }
 .trip-stops > summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-.trip-stops > summary, .narration > summary, .case-toc > summary { list-style: none; display: flex; align-items: center; gap: 0.45rem; }
-:is(.trip-stops, .narration, .case-toc) > summary::-webkit-details-marker { display: none; }
-:is(.trip-stops, .narration, .case-toc) > summary::before { content: ""; flex: none; width: 0.36rem; height: 0.36rem; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(-45deg); transition: transform 0.25s ease; }
-:is(.trip-stops, .narration, .case-toc)[open] > summary::before { transform: rotate(45deg) translate(-1px, -1px); }
-@media (prefers-reduced-motion: reduce) { :is(.trip-stops, .narration, .case-toc) > summary::before { transition: none; } }
+.trip-stops > summary, .narration > summary { list-style: none; display: flex; align-items: center; gap: 0.45rem; }
+:is(.trip-stops, .narration) > summary::-webkit-details-marker { display: none; }
+:is(.trip-stops, .narration) > summary::before { content: ""; flex: none; width: 0.36rem; height: 0.36rem; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(-45deg); transition: transform 0.25s ease; }
+:is(.trip-stops, .narration)[open] > summary::before { transform: rotate(45deg) translate(-1px, -1px); }
+@media (prefers-reduced-motion: reduce) { :is(.trip-stops, .narration) > summary::before { transition: none; } }
 /* Deep dives: a video's script, closed until asked for */
 .narration { margin-top: 0.6rem; }
 .narration > summary { font-size: 0.88rem; color: var(--accent); cursor: pointer; width: fit-content; padding-block: 0.6rem; }
@@ -3369,12 +3369,6 @@ main.case .reply a { color: var(--accent); }
 @media print { .describe { display: none; } }
 
 /* Deep dives (kind.js): "On this page", a small list of the page's parts under the title, closed until opened */
-.case-toc { margin: 0.2rem 0 0.9rem; font-size: 0.9rem; color: var(--muted); }
-.case-toc summary { width: fit-content; cursor: pointer; color: var(--muted); }
-.case-toc summary:hover { color: var(--text); }
-.case-toc ol { margin: 0.5rem 0 0; padding-left: 1.4rem; columns: 2 14rem; column-gap: 2rem; }
-.case-toc li { break-inside: avoid; margin: 0.1rem 0; }
-@media print { .case-toc { display: none; } }
 
 /* help.js: a picture that didn't load shows its description; keyboard users can skip big widgets */
 .img-missing { display: flex; flex-direction: column; gap: 0.3rem; padding: 1rem 1.1rem; border: 1px dashed var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font-size: 0.9rem; line-height: 1.5; }
@@ -3542,3 +3536,19 @@ img.img-in { animation: img-in 0.8s ease-out; }
 .read-time { white-space: nowrap; }
 .download.mac-only, .download.mac-only:hover { padding: 0; background: none; color: var(--muted); font-weight: 500; cursor: default; transform: none; }
 .download.mac-only::before { content: none; }
+
+/* kind.js: a deep dive's parts, in a quiet line under its title */
+.case-parts { margin: 0.2rem 0 0.9rem; font-size: 0.84rem; line-height: 1.7; color: var(--faint); }
+.case-parts a { color: var(--muted); white-space: nowrap; }
+@media (min-width: 641px) { .page-head:has(.sprig) .case-parts { padding-right: 96px; } }  /* clear of the season's sprig */
+@media print { .case-parts { display: none; } }
+
+/* Uses, What each project cost: on a phone each project is a short stacked card instead of a wide table */
+@media (max-width: 600px) {
+  .cost-table { min-width: 0; }
+  .cost-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cost-table tr { display: block; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+  .cost-table th, .cost-table td { display: block; padding: 0.1rem 0; border: 0; }
+  .cost-table tbody th { margin-bottom: 0.2rem; }
+  .cost-table td::before { content: attr(data-label) ": "; color: var(--faint); }
+}
