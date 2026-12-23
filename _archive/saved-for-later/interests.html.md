@@ -574,3 +574,29 @@ After: “…zon multi-agent RL , haptics, human–computer interaction and inte
 ```html
 <!-- Saved for later, the Now line's old wording: "haptics and human–computer interaction and integrative cancer research" -->
 ```
+
+## Moved 2026-12-22
+
+### Near #media (was line 343)
+
+After: “…Rings A tale of two friends. Inception A dream within a dream within a dream. Interstellar”
+
+```html
+<!-- Saved for later, Interstellar's line: Transcending time &amp; space. -->
+```
+
+### Near #artists (was line 384)
+
+After: “…ife Yes Theory Community Psych Shows I’m watching now Favorite artists Quick Style Faouzia”
+
+```html
+<!-- Saved for later, Faouzia's line: A voice that fills a room. -->
+```
+
+### Near #watching (was line 407)
+
+After: “…tching Lamine Yamal The almost-rabona assist at Galatasaray, October 2026. Jude Bellingham”
+
+```html
+<!-- Saved for later, Bellingham's line: A midfielder who does a bit of everything. -->
+```

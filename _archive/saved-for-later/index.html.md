@@ -1556,3 +1556,13 @@ After: “…cs and linear system theory. Graduate coursework at Stanford in aut
 ```html
 <!-- Saved for later, the end of the B.A. line: , with Regents, merit and leadership awards -->
 ```
+
+## Moved 2026-12-22
+
+### Near #outside (was line 612)
+
+After: “…er I ski and climb frozen waterfalls, and I’ve mountain biked Moab. Someday, Cerro Torre .”
+
+```html
+<!-- Saved for later, Outside work's old wording: …the Salkantay trail to Machu Picchu, and led trips to Half Dome… -->
+```
