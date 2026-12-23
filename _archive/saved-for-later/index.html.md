@@ -1536,3 +1536,13 @@ After: “…es it produced, and the detector’s accuracy on real drone footage
 ```html
 <!-- Saved for later, the end of The RL loop: I built these loops end to end, from the environment and reward design to the training runs. -->
 ```
+
+## Moved 2026-12-22
+
+### Near #outside (was line 611)
+
+After: “…DC with a group of fellow Eagle Scouts. I hadn’t trained at all, so I learned on the road.”
+
+```html
+<!-- Saved for later, Outside work's racing list (the full list stays on Interests): I’ve raced a full Ironman and an Ironman 70.3, the Lake Tahoe Marathon and the Death Ride. In high school I ran the San Francisco Ultra, a double marathon, twice. I’ve also run track and a sub-5-minute mile, and played in semi-professional soccer tournaments. -->
+```
