@@ -564,3 +564,13 @@ After: “…t at Galatasaray, October 2026. Jude Bellingham A midfielder who do
 ```html
 <!-- Saved for later, cut 2026-12-22 after "a bit of everything": , and a true leader -->
 ```
+
+## Moved 2026-12-22
+
+### Near #now (was line 87)
+
+After: “…zon multi-agent RL , haptics, human–computer interaction and integrative cancer research .”
+
+```html
+<!-- Saved for later, the Now line's old wording: "haptics and human–computer interaction and integrative cancer research" -->
+```

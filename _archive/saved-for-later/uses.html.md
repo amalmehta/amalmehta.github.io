@@ -93,3 +93,45 @@ After: “… What I work with. Updated December 2026 Machine 16-inch MacBook Pr
 ```html
 <!-- Saved for later, after the laptop's specs: Everything on this site was built on it. -->
 ```
+
+## Moved 2026-12-22
+
+### Near #code (was line 87)
+
+After: “…42 runs Nothing Path Finder A hosted model About 6 minutes a trip $0.75 a trip Code Cursor”
+
+```html
+<!-- Saved for later, Cursor's line: Editor. -->
+```
+
+### Near #code (was line 89)
+
+After: “…sted model About 6 minutes a trip $0.75 a trip Code Cursor Claude Code Coding agent. iTerm”
+
+```html
+<!-- Saved for later, iTerm's line: Terminal. -->
+```
+
+### Near #code (was line 90)
+
+After: “…del About 6 minutes a trip $0.75 a trip Code Cursor Claude Code Coding agent. iTerm Docker”
+
+```html
+<!-- Saved for later, Docker's line: Containers. -->
+```
+
+### Near #notes (was line 101)
+
+After: “…cGym Robots in simulation. Tectonic LaTeX, for the resume and paper drafts. Notes Obsidian”
+
+```html
+<!-- Saved for later, Obsidian's line: Notes. -->
+```
+
+### Near #notes (was line 102)
+
+After: “…bots in simulation. Tectonic LaTeX, for the resume and paper drafts. Notes Obsidian Notion”
+
+```html
+<!-- Saved for later, Notion's line: Planning. -->
+```

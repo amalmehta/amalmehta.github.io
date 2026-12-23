@@ -1526,3 +1526,13 @@ After: “… web app that shows the mismatches. Patent submitted · Poster: INF
         </div>
       </article> -->
 ```
+
+## Moved 2026-12-22
+
+### Near #physicsai (was line 331)
+
+After: “…es it produced, and the detector’s accuracy on real drone footage came back as the reward.”
+
+```html
+<!-- Saved for later, the end of The RL loop: I built these loops end to end, from the environment and reward design to the training runs. -->
+```
