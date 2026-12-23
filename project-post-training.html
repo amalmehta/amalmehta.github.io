@@ -96,15 +96,15 @@
     </header>
 
     <section class="case-part" id="video">
-      <h2 class="section-title">In 97 seconds</h2>
+      <h2 class="section-title">In 96 seconds</h2>
       <figure class="case-figure case-video">
-        <video controls playsinline preload="none" poster="images/case/post-training-video-poster.jpg" width="1280" height="720" aria-label="A 97-second narrated video with captions: how GRPO turns the wins a model already samples into its first choice"><source src="assets/media/post-training-video.mp4" type="video/mp4"></video>
+        <video controls playsinline preload="none" poster="images/case/post-training-video-poster.jpg" width="1280" height="720" aria-label="A 96-second narrated video with captions: how GRPO turns the wins a model already samples into its first choice"><source src="assets/media/post-training-video.mp4" type="video/mp4"><track kind="captions" src="assets/media/post-training-video.vtt" srclang="en" label="English" default></video>
         <figcaption>Narrated, with captions.</figcaption>
       </figure>
       <details class="narration">
         <summary>Read the narration</summary>
         <p>What reinforcement learning added to a model that copied a bad habit.</p>
-        <p>A tiny transformer, about 59 thousand parameters, plays a seven-by-seven maze. It must get the key, open the door and reach the goal within 30 steps.</p>
+        <p>A tiny transformer plays a seven-by-seven maze. It must get the key, open the door and reach the goal within 30 steps.</p>
         <p>First it copies a planner that, 80% of the time, walks straight at its target. Its top choice keeps the habit, stuck at the wall until time runs out.</p>
         <p>Sampling, it often gets there: 14 of 24 tries solve this level. On 150 test levels, its top choice solves 70%; at least one of 8 tries, 96%.</p>
         <p>GRPO practices on fresh levels, 8 tries each: solving sooner scores more; failing, zero. Tries above their group’s average get pushed up; the rest, down.</p>

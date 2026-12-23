@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.586 line:83%
+What reinforcement learning added
+to a model that copied a bad habit.
+
+00:00:05.536 --> 00:00:08.875 line:83%
+A tiny transformer plays a seven-by-seven maze.
+
+00:00:08.975 --> 00:00:13.153 line:83%
+It must get the key, open the door
+and reach the goal within 30 steps.
+
+00:00:14.103 --> 00:00:18.698 line:83%
+First it copies a planner that, 80% of
+the time, walks straight at its target.
+
+00:00:18.798 --> 00:00:23.065 line:83%
+Its top choice keeps the habit, stuck
+at the wall until time runs out.
+
+00:00:24.015 --> 00:00:28.687 line:83%
+Sampling, it often gets there: 14 of 24 tries solve this level.
+
+00:00:28.787 --> 00:00:35.856 line:83%
+On 150 test levels, its top choice
+solves 70%; at least one of 8 tries, 96%.
+
+00:00:36.806 --> 00:00:43.231 line:83%
+GRPO practices on fresh levels, 8 tries each:
+solving sooner scores more; failing, zero.
+
+00:00:43.331 --> 00:00:47.059 line:83%
+Tries above their group's average get pushed up; the rest, down.
+
+00:00:48.009 --> 00:00:50.998 line:83%
+If all 8 tries score the same, the push is zero.
+
+00:00:51.098 --> 00:00:58.849 line:83%
+From scratch it rarely solved a try; about three in four
+groups scored all zero, and its top choice ended at 0%.
+
+00:00:59.799 --> 00:01:09.623 line:83%
+After 120 rounds, its top choice solves this level in 10 steps,
+faster than any of SFT's 24 tries, and 80% of test levels.
+
+00:01:09.723 --> 00:01:17.041 line:83%
+At least one of 8 tries still solves 96%, no more than
+before; solving became its first choice more often.
+
+00:01:17.141 --> 00:01:29.008 line:83%
+Offline learning from ranked pairs of its own tries reached
+81% of test levels too, but only with a term keeping
+good tries likely; without it, its top choice fell to 16%.
+
+00:01:29.958 --> 00:01:35.933 line:83%
+Solving was already in its samples; learning from its
+own tries made it the first choice on more levels.

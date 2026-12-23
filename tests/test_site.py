@@ -480,6 +480,19 @@ class MediaTest(unittest.TestCase):
         loaded = '<script src="media.js" defer></script>' in INDEX.read_text(encoding="utf-8")
         self.assertEqual(loaded, bool(PAGE.videos))
 
+    def test_caption_files_match_the_transcript(self):
+        # A deep dive's captions file and its "Read the narration" say the same words.
+        import html
+        files = sorted((ROOT / "assets" / "media").glob("*.vtt"))
+        for vtt in files:
+            with self.subTest(vtt=vtt.name):
+                page = next(p.read_text(encoding="utf-8") for p in ROOT.glob("project-*.html")
+                            if f'src="assets/media/{vtt.name}"' in p.read_text(encoding="utf-8"))
+                cues = " ".join(" ".join(b.split("\n")[1:]) for b in vtt.read_text(encoding="utf-8").strip().split("\n\n") if "-->" in b)
+                told = re.search(r'<details class="narration">.*?</summary>(.*?)</details>', page, re.S).group(1)
+                told = html.unescape(" ".join(re.findall(r"<p>(.*?)</p>", told, re.S)))
+                self.assertEqual(told.replace("’", "'"), cues)
+
     def test_poster_size_matches_declared(self):
         for v in PAGE.videos:
             with self.subTest(poster=v["poster"]):

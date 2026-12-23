@@ -469,10 +469,10 @@ PAGES = [
             "Rafailov, R., et al. <a href=\"https://arxiv.org/abs/2305.18290\">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a>. NeurIPS, 2023.",
             "Pang, R. Y., et al. <a href=\"https://arxiv.org/abs/2404.19733\">Iterative Reasoning Preference Optimization</a>. NeurIPS, 2024.",
         ],
-        "video": ("post-training-video", 1280, 720, "In 97 seconds", "A 97-second narrated video with captions: how GRPO turns the wins a model already samples into its first choice", "Narrated, with captions."),
+        "video": ("post-training-video", 1280, 720, "In 96 seconds", "A 96-second narrated video with captions: how GRPO turns the wins a model already samples into its first choice", "Narrated, with captions."),
         "narration": [  # the video's script, word for word from its narration, one paragraph per scene
             "What reinforcement learning added to a model that copied a bad habit.",
-            "A tiny transformer, about 59 thousand parameters, plays a seven-by-seven maze. It must get the key, open the door and reach the goal within 30 steps.",
+            "A tiny transformer plays a seven-by-seven maze. It must get the key, open the door and reach the goal within 30 steps.",
             "First it copies a planner that, 80% of the time, walks straight at its target. Its top choice keeps the habit, stuck at the wall until time runs out.",
             "Sampling, it often gets there: 14 of 24 tries solve this level. On 150 test levels, its top choice solves 70%; at least one of 8 tries, 96%.",
             "GRPO practices on fresh levels, 8 tries each: solving sooner scores more; failing, zero. Tries above their group’s average get pushed up; the rest, down.",
@@ -769,9 +769,12 @@ def page(p, i):
     video = ""
     if p.get("video"):  # a narrated explainer: nothing downloads until it's played (preload="none"), with its poster shown till then
         vn, vw, vh, vtitle, vlabel, vcap = p["video"]
+        # captions in a file beside the video, when they aren't drawn into the picture
+        track = (f'<track kind="captions" src="assets/media/{vn}.vtt" srclang="en" label="English" default>'
+                 if (ROOT / "assets" / "media" / f"{vn}.vtt").is_file() else "")
         video = ('\n    <section class="case-part" id="video">\n      <h2 class="section-title">' + e(vtitle) + '</h2>\n'
                  '      <figure class="case-figure case-video">\n'
-                 f'        <video controls playsinline preload="none" poster="images/case/{vn}-poster.jpg" width="{vw}" height="{vh}" aria-label="{e(vlabel)}"><source src="assets/media/{vn}.mp4" type="video/mp4"></video>\n'
+                 f'        <video controls playsinline preload="none" poster="images/case/{vn}-poster.jpg" width="{vw}" height="{vh}" aria-label="{e(vlabel)}"><source src="assets/media/{vn}.mp4" type="video/mp4">{track}</video>\n'
                  f'        <figcaption>{vcap}</figcaption>\n      </figure>\n'
                  + (('      <details class="narration">\n        <summary>Read the narration</summary>\n'
                      + "".join(f'        <p>{e(t)}</p>\n' for t in p["narration"]) + '      </details>\n') if p.get("narration") else '')

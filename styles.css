@@ -1199,6 +1199,7 @@ html:has(.case-figure.wide), body:has(.case-figure.wide) { overflow-x: clip; }
 .case-figure.native figcaption { text-align: center; }
 .case-video video { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #f8f3ea; transition: opacity 0.45s ease; }
 .case-video video.vid-rest { opacity: 0; }
+.case-video video::cue { font-family: Inter, system-ui, sans-serif; font-size: 72%; line-height: 1.4; color: #f4f1ea; background: rgba(12, 13, 16, 0.72); }
 .case-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-weight: 500; }
 /* Wide screens: previous on the left, "Back to the profile" always centred, next on the right */
 @media (min-width: 720px) {
