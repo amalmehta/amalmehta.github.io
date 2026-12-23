@@ -658,3 +658,13 @@ After: “… at Berkeley’s Redwood Center. Everyone who answered my questions
 ```html
 <!-- Saved for later, the last of Grateful for: <li class="inspo-item"><strong>The open-source tools and papers I build on.</strong></li> -->
 ```
+
+## Moved 2026-12-22
+
+### Near #how-i-lead (was line 263)
+
+After: “…, and why you aren’t working on it. The Art of Doing Science and Engineering → Chris Nolan”
+
+```html
+<!-- Saved for later, Chris Nolan's line: Puzzles you feel. -->
+```

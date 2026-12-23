@@ -600,3 +600,21 @@ After: “…tching Lamine Yamal The almost-rabona assist at Galatasaray, Octobe
 ```html
 <!-- Saved for later, Bellingham's line: A midfielder who does a bit of everything. -->
 ```
+
+## Moved 2026-12-22
+
+### Near #hobbies (was line 108)
+
+After: “…njaro and the Salkantay trail so far. Cerro Torre someday. Ice climbing Lee Vining so far.”
+
+```html
+<!-- Saved for later, the start of Ice climbing's line: Frozen waterfalls in winter. -->
+```
+
+### Near #hobbies (was line 109)
+
+After: “…so far. Whitewater Leading trips down California’s rapids. Rafted Cherry Creek’s Class 5+.”
+
+```html
+<!-- Saved for later, Whitewater's old wording: Leading trips down California’s hardest rapids. -->
+```
