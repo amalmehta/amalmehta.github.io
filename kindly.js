@@ -1,4 +1,4 @@
-// Four kindnesses, loaded by nav.js on every page:
+// Five kindnesses, loaded by nav.js on every page:
 //  1. Back to where you were: when a link jumps within the page, a small "↩ Back" pill shows for a while and
 //     returns the reader to the spot they left. It goes once they're back, press Esc, or after ten seconds.
 //  2. Read offline: registers sw.js, which keeps a copy of each page opened here, and keeps whatever is on the Read
@@ -7,6 +7,8 @@
 //     opens the phone's own share sheet with the page's title and address. Desktops keep "Link to this".
 //  4. Printed from: a printed deep dive, piece or trip post ends with where it came from and the day it was printed,
 //     so a paper copy can find its way back. Only on paper.
+//  5. Where to watch: on Interests, each film and show gets a quiet "Where to watch →" that looks it up on JustWatch
+//     for the reader's own country (from the browser's language, e.g. en-GB → gb). Yes Theory, on YouTube, is left out.
 (() => {
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -66,6 +68,22 @@
     stamp();
     (document.querySelector("main") || document.body).append(from);
     addEventListener("beforeprint", stamp);
+  }
+
+  // 5. Where to watch
+  const shows = document.querySelectorAll("#media .tile, #films-watched .tile, #shows .tile, #shows-now .tile");
+  if (shows.length) {
+    const PLACES = "us ca gb ie au nz in de at ch fr it es pt nl be se no dk fi pl br mx ar co cl pe jp kr sg my ph th id za ae sa tr il hk tw".split(" ");
+    let cc = "us";
+    try { const r = new Intl.Locale(navigator.language).maximize().region; if (r && PLACES.includes(r.toLowerCase())) cc = r.toLowerCase(); } catch (e) { /* us */ }
+    for (const tile of shows) {
+      const h3 = tile.querySelector("h3"), title = h3 && h3.textContent.trim();
+      if (!title || /^yes theory$/i.test(title) || tile.querySelector(".tile-watch")) continue;
+      const a = Object.assign(document.createElement("a"), { className: "tile-watch quiet-link", textContent: "Where to watch →",
+        href: `https://www.justwatch.com/${cc}/search?q=${encodeURIComponent(title)}` });
+      a.setAttribute("aria-label", `Where to watch ${title}`);
+      tile.append(a);
+    }
   }
 
   // 2. Read offline

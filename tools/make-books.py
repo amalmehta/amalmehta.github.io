@@ -17,7 +17,7 @@ Dates are YYYY-MM. Stars are 0–5 in halves. Any book can take "cover": 0–7 t
 cover colour; otherwise one is picked from the title. A list with no books isn't shown,
 and the whole section stays hidden until there's at least one book.
 """
-import datetime, html, json, pathlib, re, zlib
+import datetime, html, json, pathlib, re, urllib.parse, zlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGE = ROOT / "interests.html"
@@ -74,6 +74,9 @@ def card(book, kind, date_field, text_field):
         lines.append(f'    <p class="stars" data-stars="{n}" role="img" aria-label="{n} out of 5 stars">★★★★★</p>')
     if book.get(text_field):
         lines.append(f'    <p class="book-review">{e(book[text_field])}</p>')
+    # For anyone who'd rather borrow than buy: WorldCat finds the libraries near them that have it
+    find = "https://search.worldcat.org/search?q=" + urllib.parse.quote_plus(f"{title} {author}")
+    lines.append(f'    <p class="book-borrow"><a class="quiet-link" href="{e(find)}">Find it at a library →</a></p>')
     lines += ["  </div>", "</article>"]
     return lines
 

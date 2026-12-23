@@ -3482,3 +3482,11 @@ html[data-os-text][data-text="large"] body { font-size: max(19px, calc(17px * va
 
 /* Saved to read (readlater.js): "ready offline" once a saved page's copy is kept */
 .later-ready { font-style: italic; color: var(--warm); }
+
+/* Books (tools/make-books.py): a quiet way to borrow it instead */
+.book-borrow { margin: 0.4rem 0 0; font-size: 0.82rem; color: var(--muted); }
+@media print { .book-borrow { display: none; } }
+
+/* Where to watch (kindly.js): under each film and show on Interests */
+.tile-watch { display: inline-block; margin-top: 0.45rem; font-size: 0.8rem; color: var(--muted); }
+@media print { .tile-watch { display: none; } }

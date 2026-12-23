@@ -30,7 +30,7 @@ class Page(HTMLParser):
         if tag in VOID:
             return
         hide = "hidden" in a or a.get("aria-hidden") == "true" or tag in ("script", "style", "svg", "nav", "footer", "template")
-        hide = hide or "try-badge" in (a.get("class") or "").split()  # a "Try it" button isn't part of the name
+        hide = hide or bool({"try-badge", "book-borrow"} & set((a.get("class") or "").split()))  # a "Try it" button, or a book's library link, isn't part of the name
         node = {"tag": tag, "id": a.get("id"), "label": "", "text": [], "hide": hide, "lab": None}
         self.hidden += hide
         self.stack.append(node)

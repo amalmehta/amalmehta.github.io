@@ -1,11 +1,11 @@
-// Deep dives, and the Profile's projects and work: the first time a technical term comes up (RL, GRPO, TD3, R²...), it gets
+// Deep dives, the Profile's projects and work, and Things I'm thinking about: the first time a technical term comes up (RL, GRPO, TD3, R²...), it gets
 // a dotted underline, and pointing at it, tabbing to it or tapping it shows its meaning in plain words in a small
 // card under it. Escape, or pointing or tapping away, puts the card away. Screen readers hear the meaning as the
 // term's description. Headings, links, buttons and code are left alone. Without JavaScript the words read as written.
 // Loaded by nav.js.
 (() => {
   const main = document.querySelector("main.case");
-  const roots = main ? [main] : [...document.querySelectorAll("#featured, #research")];
+  const roots = main ? [main] : [...document.querySelectorAll("#featured, #research, ol.thoughts, #ideas")];
   if (!roots.length) return;
   const TERMS = [
     [/\bRL\b/, "Learning by trial and error: try something, get a score, do more of what scored well."],
@@ -40,7 +40,15 @@
     [/\bF1\b/, "One score that balances finding everything against flagging things wrongly; 1 is perfect."],
     [/\bGANs?\b/, "Two networks trained against each other: one makes fake data, the other learns to spot it."],
     [/\bA\*/, "A classic way to find the shortest path on a map, trying the most promising routes first."],
-    [/\bobject detectors?\b|\bdetectors?\b/i, "A model that finds things in an image, like cars, and draws a box around each."],
+    [/\bcredit assignment\b/i, "Working out which of many earlier choices deserves the credit, or the blame, for how things turned out."],
+    [/\bworld model\b/i, "An agent's inner picture of how the world works, which it can use to imagine what would happen before it acts."],
+    [/\bproxy reward\b/i, "A score that stands in for what you really want, because the real thing can't be measured directly."],
+    [/\bcalibrated\b/i, "When how sure an agent is matches how often it's right."],
+    [/\bteleoperation\b/i, "Steering a robot by hand from a distance, as if you were inside it."],
+    [/\bhaptic\b/i, "To do with touch: feeling force, texture or vibration."],
+    [/\bgenomics\b/i, "Reading a tumour's DNA to see which genes have changed."],
+    [/\bpretraining\b/i, "The first, broad stage of training, on huge amounts of data, before a model is taught any one job."],
+    [/\bobject detectors?\b|\bdetectors?(?= that spot)/i, "A model that finds things in an image, like cars, and draws a box around each."],
   ];
   const SKIP = "a, button, h1, h2, h3, h4, h5, h6, code, pre, kbd, svg, script, style, label, summary, .page-head, .stat, .plain-term, .tags, .chip, .when, .where, .card-when, strong, [aria-hidden='true']";
   const nodes = [];
