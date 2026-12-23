@@ -127,6 +127,45 @@
         <li><h4>Four changes</h4><p>So I changed four things at once. It trained only on the last 12 generations’ games. It learned to guess who owns each point at the end. It could pass only once the game was played out. Games could run to 250 moves, not 162.</p></li>
         <li><h4>Where it got</h4><p>After 107 generations, 17,120 games and about 23 hours, it beat GNU Go’s weakest level in 32 of 40 games, by a median of 3.5 points. It beat generation 44 in 76 of 80. Which change mattered isn’t known.</p></li>
       </ol>
+      <h3 class="walk-title" id="in-math">In math</h3>
+      <figure class="eqs">
+        <div class="eqs-in" role="group" aria-label="The equations" tabindex="0">
+          <math display="block"><mrow><msup><mi>a</mi><mo>*</mo></msup><mo>=</mo><munder><mi>arg max</mi><mi>a</mi></munder><mspace width="0.17em"></mspace><mrow><mo>[</mo><mi>Q</mi><mrow><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><mo>+</mo><mi>c</mi><mspace width="0.17em"></mspace><mi>P</mi><mrow><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><mspace width="0.17em"></mspace><mfrac><mrow><msqrt><mi>n</mi><mo>+</mo><mn>1</mn></msqrt></mrow><mrow><mn>1</mn><mo>+</mo><mi>n</mi><mrow><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></mrow></mfrac><mo>]</mo></mrow></mrow></math>
+          <math display="block"><mrow><mi>ℒ</mi><mo>=</mo><mo form="prefix">−</mo><mspace width="0.17em"></mspace><munder><mo>∑</mo><mi>a</mi></munder><mspace width="0.17em"></mspace><msub><mi>π</mi><mi>a</mi></msub><mrow><mspace width="0.17em"></mspace><mi>log</mi><mo>&#8289;</mo><mspace width="0.17em"></mspace></mrow><msub><mi>p</mi><mi>a</mi></msub><mo>+</mo><msup><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>1.5</mn><mspace width="0.17em"></mspace><mi>BCE</mi><mrow><mo stretchy="false">(</mo><mrow><mi>o</mi><mo>,</mo><mover accent="true"><mi>o</mi><mo>^</mo></mover></mrow><mo stretchy="false">)</mo></mrow></mrow></math>
+        </div>
+        <dl class="symbols">
+          <div><dt><math><mrow><mi>Q</mi><mrow><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></mrow></math></dt><dd>how well move a has done in the search so far</dd></div>
+          <div><dt><math><mrow><mi>P</mi><mrow><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></mrow></math></dt><dd>how likely the network thinks it is</dd></div>
+          <div><dt><math><mrow><mi>n</mi><mo>,</mo><mi>n</mi><mrow><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></mrow></math></dt><dd>searches through this position, and through this move</dd></div>
+          <div><dt><math><mi>c</mi></math></dt><dd>1.5, how much to explore</dd></div>
+          <div><dt><math><mrow><mi>π</mi><mo>,</mo><mi>p</mi></mrow></math></dt><dd>the moves the search preferred, and the network’s guess</dd></div>
+          <div><dt><math><mrow><mi>z</mi><mo>,</mo><mi>v</mi></mrow></math></dt><dd>who won, and the network’s guess</dd></div>
+          <div><dt><math><mrow><mi>o</mi><mo>,</mo><mover accent="true"><mi>o</mi><mo>^</mo></mover></mrow></math></dt><dd>who owned each point at the end, and the network’s guess, averaged over 81 points</dd></div>
+        </dl>
+      </figure>
+      <h3 class="walk-title" id="the-code">The code that matters</h3>
+      <figure class="code">
+        <figcaption>Choosing the next move to look at</figcaption>
+        <pre tabindex="0"><code>visited = self.N &gt; 0
+fpu = self.V - FPU_REDUCTION * math.sqrt(self.P[visited].sum())
+q = self.W / np.maximum(self.N, 1) + (~visited) * fpu
+u = self.P * (C_PUCT * math.sqrt(self.total + 1)) / (1 + self.N)
+return int((q + u + self.penalty).argmax())</code></pre>
+        <a class="code-from" href="https://github.com/amalmehta/AlphaGoLite/blob/fd656ab6e17852c6258c055c22708d8c6814dd8f/trainer/alphago_lite/mcts.py#L48-L52">mcts.py, lines 48–52 →</a>
+      </figure>
+      <figure class="code">
+        <figcaption>The three-part loss</figcaption>
+        <pre tabindex="0"><code>pl = -(p * F.log_softmax(logits, dim=1)).sum(1).mean()
+vl = F.mse_loss(v[:, 0], z)
+loss = pl + vl
+m = torch.from_numpy(has_own[idx])
+if own_weight &gt; 0 and m.any():
+    target = (torch.from_numpy(np.stack(ob).astype(np.float32)) + 1) / 2
+    per = F.binary_cross_entropy_with_logits(ol_logits, target, reduction="none").mean(1)
+    ol = per[m].mean()
+    loss = loss + own_weight * ol</code></pre>
+        <a class="code-from" href="https://github.com/amalmehta/AlphaGoLite/blob/fd656ab6e17852c6258c055c22708d8c6814dd8f/trainer/alphago_lite/train.py#L111-L119">train.py, lines 111–119 →</a>
+      </figure>
     </section>
 
     <section class="case-part">
@@ -143,6 +182,47 @@
         <picture><source type="image/avif" srcset="images/case/alphago.avif"><source type="image/webp" srcset="images/case/alphago.webp"><img src="images/case/alphago.webp" alt="Generation 107 head to head against generations 0, 44 and 51 and GNU Go level 1, and the policy and value losses over 107 generations of training" loading="lazy" width="1200" height="392"></picture>
         <figcaption>Generation 107 head to head against generations 0, 44 and 51 and GNU Go level 1, and the policy and value losses over 107 generations of training.</figcaption>
       </figure>
+      <details class="fold" id="every-number">
+        <summary>Every match</summary>
+        <div class="nums-scroll" tabindex="0" role="region" aria-label="Against GNU Go">
+          <table class="nums">
+            <caption>Against GNU Go</caption>
+            <thead><tr><th scope="col">Player</th><th scope="col">Opponent</th><th scope="col">Simulations</th><th scope="col">As Black</th><th scope="col">As White</th><th scope="col">Won</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Generation 44</th><td>GNU Go, level 1</td><td>400</td><td>0 of 20</td><td>0 of 20</td><td>0 of 40</td></tr>
+              <tr><th scope="row">Generation 51</th><td>GNU Go, level 1</td><td>400</td><td>0 of 5</td><td>1 of 5</td><td>1 of 10</td></tr>
+              <tr><th scope="row">Generation 107</th><td>GNU Go, level 1</td><td>400</td><td>17 of 20</td><td>15 of 20</td><td>32 of 40</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="nums-scroll" tabindex="0" role="region" aria-label="Against its own past">
+          <table class="nums">
+            <caption>Against its own past</caption>
+            <thead><tr><th scope="col">Player</th><th scope="col">Opponent</th><th scope="col">Simulations</th><th scope="col">Won</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Generation 51</th><td>Generation 44</td><td>160</td><td>54 of 80</td></tr>
+              <tr><th scope="row">Generation 51</th><td>Generation 44, with the pass rule</td><td>160</td><td>53 of 80</td></tr>
+              <tr><th scope="row">Generation 107</th><td>Generation 44</td><td>160</td><td>76 of 80</td></tr>
+              <tr><th scope="row">Generation 107</th><td>Generation 51</td><td>160</td><td>77 of 80</td></tr>
+              <tr><th scope="row">Generation 107</th><td>Generation 0</td><td>64</td><td>80 of 80</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="fold" id="settings">
+        <summary>The settings</summary>
+        <dl class="settings">
+          <div><dt>Network</dt><dd>4 residual blocks, 48 channels: 188,222 parameters</dd></div>
+          <div><dt>Self-play</dt><dd>160 games a generation, 160 simulations for a full search and a quarter of that otherwise</dd></div>
+          <div><dt>Search</dt><dd>c = 1.5; 0.12 Dirichlet noise, mixed in at 25%</dd></div>
+          <div><dt>Training</dt><dd>batches of 256, from the last 12 generations</dd></div>
+          <div><dt>Optimizer</dt><dd>AdamW, learning rate 0.001, weight decay 0.0001</dd></div>
+          <div><dt>Ownership weight</dt><dd>1.5</dd></div>
+          <div><dt>Games played</dt><dd>10,080 from generation 44 to 107, after 7,040 to reach 44</dd></div>
+          <div><dt>Runs</dt><dd>1</dd></div>
+          <div><dt>Hardware</dt><dd>8-core Intel i9 laptop, CPU only</dd></div>
+        </dl>
+      </details>
     </section>
 
     <section class="case-part rerun">

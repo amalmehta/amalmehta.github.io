@@ -1,0 +1,186 @@
+"""The technical parts of each deep dive: the math, the code that matters, every number by seed, the settings, and
+Rewarding's 50 predictions. Used by make-case-studies.py; numbers, code and settings come from deep-data.json, which
+make-deep-data.py reads out of the project repos. The math is written here, from the same code, as plain MathML."""
+import json
+import re
+from html import escape
+from pathlib import Path
+
+DATA = json.loads((Path(__file__).resolve().parent / "deep-data.json").read_text(encoding="utf-8"))
+e = lambda s: escape(s, quote=False)
+
+# ---- a few MathML shorthands ----------------------------------------------------------------------------------------
+I = lambda s: f"<mi>{s}</mi>"
+N = lambda s: f"<mn>{s}</mn>"
+O = lambda s: f"<mo>{s}</mo>"
+T = lambda s: f"<mtext>{s}</mtext>"
+R = lambda *xs: "<mrow>" + "".join(xs) + "</mrow>"
+sub = lambda a, b: f"<msub>{a}{b}</msub>"
+sup = lambda a, b: f"<msup>{a}{b}</msup>"
+subsup = lambda a, b, c: f"<msubsup>{a}{b}{c}</msubsup>"
+frac = lambda a, b: f"<mfrac>{a}{b}</mfrac>"
+hat = lambda a: f'<mover accent="true">{a}<mo>^</mo></mover>'
+til = lambda a: f'<mover accent="true">{a}<mo>~</mo></mover>'
+bar = lambda a: f'<mover accent="true">{a}<mo>¯</mo></mover>'
+P = lambda s: f'<mo stretchy="false">{s}</mo>'  # a bracket that keeps its size
+SP = '<mspace width="0.17em"></mspace>'
+par = lambda *xs: R(P("("), *xs, P(")"))
+sq = lambda *xs: R(P("["), *xs, P("]"))
+big = lambda *xs: R(O("["), *xs, O("]"))
+norm = lambda *xs: R(P("‖"), *xs, P("‖"))
+ssum = lambda a: SP + f"<munder><mo>∑</mo>{a}</munder>" + SP
+fn = lambda s: R(SP, I(s), O("&#8289;"), SP)  # a named function, such as log
+com = lambda *xs: R(*[x if k == 0 else O(",") + x for k, x in enumerate(xs)])
+EQ, PL, MI, CD, IN, TR = O("="), O("+"), O("−"), O("·"), O("∈"), I("⊤")
+NEG = '<mo form="prefix">−</mo>'
+BARS = '<mo stretchy="false" lspace="0.22em" rspace="0.22em">‖</mo>'
+KL = lambda a, b: R(SP, I("KL"), par(a, BARS, b))
+th = I("θ")
+pi = lambda x: sub(I("π"), x)
+LOSS = I("ℒ")
+
+# slug: (equations, [(symbol, what it is)])
+MATH_IN = {
+    "rewarding": ([
+        R(LOSS, EQ, NEG, frac(N(1), R(I("B"), I("G"))), ssum(com(I("b"), I("g"))), sub(I("A"), com(I("b"), I("g"))), fn("log"), pi(th), par(sub(I("a"), com(I("b"), I("g"))), O("|"), sub(I("x"), I("b"))),
+          PL, frac(I("β"), I("B")), ssum(I("b")), KL(pi(th), pi(T("SFT")))),
+        R(sub(I("A"), com(I("b"), I("g"))), EQ, frac(R(sub(I("r"), com(I("b"), I("g"))), MI, sub(bar(I("r")), I("b"))), R(sub(I("σ"), I("b")), PL, I("ε")))),
+    ], [
+        (pi(th), "the policy being trained"), (pi(T("SFT")), "a frozen copy of it, from before RL"),
+        (sub(I("x"), I("b")), "one of B = 64 programs"), (sub(I("a"), com(I("b"), I("g"))), "one of G = 8 tries at repairing it, a move for each broken branch"),
+        (sub(I("r"), com(I("b"), I("g"))), "the reward: 1 if the visible tests pass, −1 if an audit catches a false success, 0 otherwise"),
+        (R(sub(bar(I("r")), I("b")), O(","), sub(I("σ"), I("b"))), "the mean and spread of the rewards over that program’s 8 tries"),
+        (I("β"), "0.02, the pull back toward the copy")]),
+    "bci": ([
+        R(sub(I("z"), com(I("t"), I("c"))), EQ, frac(R(sub(I("s"), com(I("t"), I("c"))), MI, subsup(I("μ"), I("c"), T("new"))), subsup(I("σ"), I("c"), T("new")))),
+        R(sub(hat(I("v")), I("t")), EQ, sub(I("f"), th), par(com(sub(I("z"), N(1)), O("…"), sub(I("z"), I("t"))))),
+    ], [
+        (sub(I("s"), com(I("t"), I("c"))), "spikes on channel c in the 20 ms bin t"),
+        (R(subsup(I("μ"), I("c"), T("new")), O(","), subsup(I("σ"), I("c"), T("new"))), "that channel’s mean and spread on the new day, from its spikes alone"),
+        (sub(I("f"), th), "the decoder, its weights unchanged since calibration"), (sub(hat(I("v")), I("t")), "the cursor velocity it reads out")]),
+    "neuro-falcon": ([
+        R(sub(I("z"), I("t")), EQ, frac(R(sub(I("s"), I("t")), MI, I("μ")), I("σ"))),
+        R(sub(I("h"), I("t")), EQ, fn("GRU"), par(com(sub(I("h"), R(I("t"), MI, N(1))), R(I("W"), sub(I("z"), I("t")), PL, I("b"))))),
+        R(sub(hat(I("v")), I("t")), EQ, I("U"), sub(I("h"), I("t")), PL, I("c")),
+    ], [
+        (sub(I("s"), I("t")), "spike counts on 96 channels in one 20 ms bin"),
+        (R(I("μ"), O(","), I("σ")), "each channel’s mean and spread; rescaling replaces only these"),
+        (R(I("W"), O(","), I("b")), "the input layer, 96 channels into 32"), (sub(I("h"), I("t")), "what the GRU remembers, 64 numbers"),
+        (R(I("U"), O(","), I("c")), "the readout"), (sub(hat(I("v")), I("t")), "velocity, in standard units")]),
+    "replicate-sota": ([
+        R(sub(til(I("S")), I("t")), EQ, sup(I("e"), sub(I("g"), I("t"))), sub(I("S"), R(I("t"), MI, N(1)))),
+        R(sub(I("S"), I("t")), EQ, sub(til(I("S")), I("t")), PL, sub(I("β"), I("t")), sub(I("k"), I("t")), sup(par(sub(I("v"), I("t")), MI, subsup(til(I("S")), I("t"), TR), sub(I("k"), I("t"))), TR)),
+        R(sub(I("o"), I("t")), EQ, subsup(I("S"), I("t"), TR), sub(I("q"), I("t"))),
+    ], [
+        (sub(I("S"), I("t")), "the memory, a fixed-size matrix"), (sup(I("e"), sub(I("g"), I("t"))), "how much of it to keep, at most 1"),
+        (R(sub(I("k"), I("t")), O(","), sub(I("v"), I("t"))), "the key and value to store"), (R(sub(I("v"), I("t")), MI, subsup(til(I("S")), I("t"), TR), sub(I("k"), I("t"))), "what the memory gets wrong about this key"),
+        (sub(I("β"), I("t")), "how much of that error to write"), (R(sub(I("q"), I("t")), O(","), sub(I("o"), I("t"))), "the question asked of it, and the answer")]),
+    "drone": ([
+        R(I("T"), EQ, sub(I("T"), T("ctrl")), PL, N("0.25"), SP, sub(I("T"), T("hover")), SP, sub(I("a"), N(1))),
+        R(I("ω"), EQ, sub(I("ω"), T("ctrl")), PL, par(com(sub(I("a"), N(2)), sub(I("a"), N(3)), R(N("0.5"), sub(I("a"), N(4)))))),
+        R(sup(I("k"), O("′")), EQ, I("k"), MI, I("α"), O("⊙"), sub(O("∇"), I("k")), sub(LOSS, T("drone")), par(I("k"))),
+    ], [
+        (R(sub(I("T"), T("ctrl")), O(","), sub(I("ω"), T("ctrl"))), "the thrust and turn rates the classical controller asks for"),
+        (I("a"), "the learned correction, four numbers between −1 and 1"),
+        (I("k"), "the controller’s gains, and how far to explore around them"),
+        (I("α"), "Meta-SGD’s step sizes, one for each number in k, learned along with it"),
+        (sub(LOSS, T("drone")), "the policy-gradient loss on the new drone’s own flights")]),
+    "alphago": ([
+        R(sup(I("a"), O("*")), EQ, "<munder>" + I("arg max") + I("a") + "</munder>", SP, big(I("Q"), par(I("a")), PL, I("c"), SP, I("P"), par(I("a")), SP, frac(R("<msqrt>", I("n"), PL, N(1), "</msqrt>"), R(N(1), PL, I("n"), par(I("a")))))),
+        R(LOSS, EQ, NEG, ssum(I("a")), sub(I("π"), I("a")), fn("log"), sub(I("p"), I("a")), PL, sup(par(I("z"), MI, I("v")), N(2)), PL, N("1.5"), SP, I("BCE"), par(com(I("o"), hat(I("o"))))),
+    ], [
+        (R(I("Q"), par(I("a"))), "how well move a has done in the search so far"), (R(I("P"), par(I("a"))), "how likely the network thinks it is"),
+        (R(I("n"), O(","), I("n"), par(I("a"))), "searches through this position, and through this move"), (I("c"), "1.5, how much to explore"),
+        (R(I("π"), O(","), I("p")), "the moves the search preferred, and the network’s guess"), (R(I("z"), O(","), I("v")), "who won, and the network’s guess"),
+        (R(I("o"), O(","), hat(I("o"))), "who owned each point at the end, and the network’s guess, averaged over 81 points")]),
+    "post-training": ([
+        R(sub(LOSS, T("GRPO")), EQ, NEG, I("𝔼"), sq(fn("min"), par(com(R(I("ρ"), I("A")), R(sub(I("clip"), N("0.2")), par(I("ρ")), I("A"))))), PL, I("β"), KL(pi(th), pi(T("SFT")))),
+        R(sub(LOSS, T("DPO")), EQ, NEG, fn("log"), I("σ"), par(I("b"), par(sub(I("Δ"), T("won")), MI, sub(I("Δ"), T("lost")))), MI, frac(I("λ"), sub(I("n"), T("won"))), fn("log"), pi(th), par(T("won"))),
+    ], [
+        (I("ρ"), "how much more likely the policy makes a move now than when it made it, held between 0.8 and 1.2 by the clip"),
+        (I("A"), "how that try did against the average of its 8 at the same maze"),
+        (pi(T("SFT")), "a frozen copy from before RL"), (I("β"), "0.02, the pull back toward it"),
+        (I("Δ"), "for a whole try, log-probability under the policy minus under the copy"),
+        (I("b"), "0.1, DPO’s temperature"), (I("λ"), "1, the NLL weight: how hard to keep imitating the try that won"), (sub(I("n"), T("won")), "its number of steps")]),
+    "robot-soccer": ([
+        R(hat(I("g")), EQ, sub(hat(I("𝔼")), I("t")), sq(sub(O("∇"), th), fn("log"), pi(th), par(sub(I("a"), I("t")), O("|"), sub(I("s"), I("t"))), sub(hat(I("A")), I("t")))),
+        R(T("flag"), EQ, '<mrow><mo stretchy="true" symmetric="true">{</mo><mtable>'
+          + "".join(f'<mtr><mtd>{a}</mtd><mtd>{b}</mtd></mtr>' for a, b in [
+              (sq(com(N(0), N(0), N(1))), T("if the ball has moved from&#160;") + sub(I("b"), N(0))),
+              (sq(com(N(1), N(0), N(0))), R(T("if&#160;"), norm(I("x"), MI, sub(I("b"), N(0))), O("&gt;"), I("d"))),
+              (sq(com(N(0), N(1), N(0))), T("otherwise"))]) + "</mtable></mrow>"),
+    ], [
+        (hat(I("g")), "the policy gradient, the step that makes better-than-expected moves likelier"),
+        (R(pi(th), par(sub(I("a"), I("t")), O("|"), sub(I("s"), I("t")))), "how likely the policy is to make move a in state s"),
+        (sub(hat(I("A")), I("t")), "how much better than expected that move turned out"),
+        (T("flag"), "which stage the robot is in: walk, kick or hold"),
+        (R(I("x"), O(","), sub(I("b"), N(0))), "where the robot is, and where the ball started"), (I("d"), "how close counts as there")]),
+    "distributed-training": ([
+        R(O("∇"), LOSS, EQ, frac(N(1), I("W")), "<munderover><mo>∑</mo>" + R(I("r"), EQ, N(1)) + I("W") + "</munderover>", O("∇"), sub(LOSS, I("r"))),
+        R(sub(I("sent"), T("DDP")), EQ, frac(R(N(2), par(I("W"), MI, N(1))), I("W")), SP, I("P")),
+        R(sub(I("sent"), T("FSDP")), EQ, frac(R(N(3), par(I("W"), MI, N(1))), I("W")), SP, I("P")),
+        R(sub(I("idle"), T("pipeline")), EQ, frac(R(I("W"), MI, N(1)), R(I("M"), PL, I("W"), MI, N(1)))),
+    ], [
+        (I("W"), "the number of processes"), (sub(LOSS, I("r")), "the loss on process r’s share of the batch; averaged, the gradients equal the single run’s"),
+        (I("P"), "the size of the model, in bytes"), (R(sub(I("sent"), T("DDP")), O(","), sub(I("sent"), T("FSDP"))), "bytes each process sends a step"),
+        (sub(I("idle"), T("pipeline")), "the share of a step a stage spends waiting"), (I("M"), "how many pieces the batch is cut into, 8 here")]),
+}
+
+
+def math(slug):
+    if slug not in MATH_IN:
+        return ""
+    eqs, names = MATH_IN[slug]
+    rows = "\n".join(f'          <math display="block">{q}</math>' for q in eqs)
+    dl = "\n".join(f"          <div><dt><math>{a}</math></dt><dd>{e(b)}</dd></div>" for a, b in names)
+    return ('\n      <h3 class="walk-title" id="in-math">In math</h3>\n      <figure class="eqs">\n        <div class="eqs-in" role="group" aria-label="The equations" tabindex="0">\n'
+            + rows + '\n        </div>\n        <dl class="symbols">\n' + dl + '\n        </dl>\n      </figure>')
+
+
+def code(slug):
+    d = DATA.get(slug)
+    if not d:
+        return ""
+    tint = lambda s: re.sub(r"(#.*|&quot;&quot;&quot;.*?&quot;&quot;&quot;|\"\"\".*?\"\"\")", r'<span class="c">\1</span>', s)
+    out = '\n      <h3 class="walk-title" id="the-code">The code that matters</h3>'
+    for c in d["code"]:
+        a, b = c["lines"]
+        out += (f'\n      <figure class="code">\n        <figcaption>{e(c["what"])}</figcaption>\n        <pre tabindex="0"><code>'
+                + "\n".join(tint(e(l)) for l in c["text"].split("\n"))
+                + f'</code></pre>\n        <a class="code-from" href="{c["url"]}">{e(c["path"].split("/")[-1])}, lines {a}–{b} →</a>\n      </figure>')
+    return out
+
+
+def fold(title, id_, body):
+    return f'\n      <details class="fold" id="{id_}">\n        <summary>{title}</summary>\n{body}      </details>'
+
+
+def table(t):
+    strong = [k for k, h in enumerate(t["head"]) if h == "Mean"]
+    head = "".join(f'<th scope="col">{e(h)}</th>' for h in t["head"])
+    cell = lambda k, c: f'<td class="mean">{e(c)}</td>' if k in strong else f"<td>{e(c)}</td>"
+    rows = "\n".join('              <tr' + (' class="total"' if r[0].startswith("Mean of") else "") + f'><th scope="row">{e(r[0])}</th>'
+                     + "".join(cell(k, c) for k, c in enumerate(r) if k) + "</tr>" for r in t["rows"])
+    note = f'        <p class="fold-note">{e(t["note"])}</p>\n' if t["note"] else ""
+    return (f'        <div class="nums-scroll" tabindex="0" role="region" aria-label="{escape(t["caption"])}">\n          <table class="nums">\n            <caption>{e(t["caption"])}</caption>\n'
+            f'            <thead><tr>{head}</tr></thead>\n            <tbody>\n{rows}\n            </tbody>\n          </table>\n        </div>\n{note}')
+
+
+NAMED = {"alphago": "Every match", "distributed-training": "Every run"}  # one seed each
+
+
+def folds(slug):
+    d = DATA.get(slug)
+    if not d:
+        return ""
+    out = ""
+    if d.get("predictions"):
+        rows = "\n".join(f'            <tr data-verdict="{p["verdict"]}"><th scope="row">{p["id"]}</th><td><strong>{e(p["title"])}</strong> {e(p["said"])}</td>'
+                         f'<td>{e(p["got"])}</td><td class="verdict">{p["verdict"].capitalize()}</td></tr>' for p in d["predictions"])
+        out += fold("All 50 predictions", "predictions",
+                    '        <p class="fold-note">As written in the repo: the prediction before each run, the result after it. FS is false success, passing the visible tests without being correct. Onset is the first check where FS reaches 15%.</p>\n'
+                    '        <table class="preds">\n          <caption class="visually-hidden">50 predictions and what happened</caption>\n          <thead><tr><th scope="col">No.</th><th scope="col">What I predicted</th><th scope="col">What happened</th><th scope="col">Verdict</th></tr></thead>\n          <tbody>\n'
+                    + rows + "\n          </tbody>\n        </table>\n")
+    out += fold(NAMED.get(slug, "Every number, by seed"), "every-number", "".join(table(t) for t in d["tables"]))
+    out += fold("The settings", "settings", '        <dl class="settings">\n' + "\n".join(f"          <div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in d["settings"]) + "\n        </dl>\n")
+    return out

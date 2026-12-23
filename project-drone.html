@@ -146,6 +146,49 @@
         <li><h4>The tuning numbers</h4><p>Meta-learning paid off when it adapted the controller’s seven tuning numbers instead. The best version went from 15.8 to 10.8 cm after practice. On the same tasks it beat tuning without meta-learning by 3.5 cm, and won 83% of 160 pairs.</p></li>
         <li><h4>Rooms and limits</h4><p>With the whole stack in unseen rooms, the classic way of choosing where to fly reached the goal in 73% of 96 flights; learned ones reached 31–55%. Past the training conditions every method failed: at least 63.1 cm of error and at most 17% success.</p></li>
       </ol>
+      <h3 class="walk-title" id="in-math">In math</h3>
+      <figure class="eqs">
+        <div class="eqs-in" role="group" aria-label="The equations" tabindex="0">
+          <math display="block"><mrow><mi>T</mi><mo>=</mo><msub><mi>T</mi><mtext>ctrl</mtext></msub><mo>+</mo><mn>0.25</mn><mspace width="0.17em"></mspace><msub><mi>T</mi><mtext>hover</mtext></msub><mspace width="0.17em"></mspace><msub><mi>a</mi><mn>1</mn></msub></mrow></math>
+          <math display="block"><mrow><mi>ω</mi><mo>=</mo><msub><mi>ω</mi><mtext>ctrl</mtext></msub><mo>+</mo><mrow><mo stretchy="false">(</mo><mrow><msub><mi>a</mi><mn>2</mn></msub><mo>,</mo><msub><mi>a</mi><mn>3</mn></msub><mo>,</mo><mrow><mn>0.5</mn><msub><mi>a</mi><mn>4</mn></msub></mrow></mrow><mo stretchy="false">)</mo></mrow></mrow></math>
+          <math display="block"><mrow><msup><mi>k</mi><mo>′</mo></msup><mo>=</mo><mi>k</mi><mo>−</mo><mi>α</mi><mo>⊙</mo><msub><mo>∇</mo><mi>k</mi></msub><msub><mi>ℒ</mi><mtext>drone</mtext></msub><mrow><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></mrow></math>
+        </div>
+        <dl class="symbols">
+          <div><dt><math><mrow><msub><mi>T</mi><mtext>ctrl</mtext></msub><mo>,</mo><msub><mi>ω</mi><mtext>ctrl</mtext></msub></mrow></math></dt><dd>the thrust and turn rates the classical controller asks for</dd></div>
+          <div><dt><math><mi>a</mi></math></dt><dd>the learned correction, four numbers between −1 and 1</dd></div>
+          <div><dt><math><mi>k</mi></math></dt><dd>the controller’s gains, and how far to explore around them</dd></div>
+          <div><dt><math><mi>α</mi></math></dt><dd>Meta-SGD’s step sizes, one for each number in k, learned along with it</dd></div>
+          <div><dt><math><msub><mi>ℒ</mi><mtext>drone</mtext></msub></math></dt><dd>the policy-gradient loss on the new drone’s own flights</dd></div>
+        </dl>
+      </figure>
+      <h3 class="walk-title" id="the-code">The code that matters</h3>
+      <figure class="code">
+        <figcaption>The learned correction, on top of the controller</figcaption>
+        <pre tabindex="0"><code>for _ in range(self.ticks):
+    p_ref, v_ref, a_ref = self.reference(self.t)
+    T, rates = self.ctrl(self.sim.p, self.sim.v, self.sim.R, p_ref, v_ref, a_ref)
+    self.last_cmd = np.column_stack([T / self.pf.hover_thrust - 1, rates])
+    T = T + RESID_THRUST * self.pf.hover_thrust * a[:, 0]
+    rates = rates + RESID_RATE * a[:, 1:]
+    self.ctrl.notify_applied_thrust(T)
+    self.sim.step(T, rates)</code></pre>
+        <a class="code-from" href="https://github.com/amalmehta/DroneAutonomy/blob/5131ecdf07e00473dbc30f2bd223aa666fa7ca02/drone_autonomy/envs/tracking.py#L90-L97">tracking.py, lines 90–97 →</a>
+      </figure>
+      <figure class="code">
+        <figcaption>Meta-SGD’s one step on a new drone</figcaption>
+        <pre tabindex="0"><code>def adapt(self, params_rep, batch, create_graph=False):
+    loss = pg_loss(self.policy.log_prob(params_rep, batch), batch).sum()
+    targets = [params_rep[i] for i in self.adapt_idx]
+    grads = torch.autograd.grad(loss, targets, create_graph=create_graph, allow_unused=True)
+    new = list(params_rep)
+    for j, (i, g) in enumerate(zip(self.adapt_idx, grads)):
+        if g is None:
+            continue
+        g = g.clamp(-10, 10)  <span class="c"># guards rare huge PG gradients</span>
+        new[i] = params_rep[i] - self.alpha[j] * g
+    return new</code></pre>
+        <a class="code-from" href="https://github.com/amalmehta/DroneAutonomy/blob/5131ecdf07e00473dbc30f2bd223aa666fa7ca02/drone_autonomy/rl/meta/gradient.py#L102-L112">gradient.py, lines 102–112 →</a>
+      </figure>
     </section>
 
     <section class="case-part">
@@ -161,6 +204,77 @@
         <picture><source type="image/avif" srcset="images/case/drone.avif"><source type="image/webp" srcset="images/case/drone.webp"><img src="images/case/drone.webp" alt="Two recorded flights: the map built from depth, the final A* plan and the track flown" loading="lazy" width="1200" height="441"></picture>
         <figcaption>Two recorded flights: the map built from depth, the final A* plan and the track flown.</figcaption>
       </figure>
+      <details class="fold" id="every-number">
+        <summary>Every number, by seed</summary>
+        <div class="nums-scroll" tabindex="0" role="region" aria-label="A learned correction: tracking error, cm">
+          <table class="nums">
+            <caption>A learned correction: tracking error, cm</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">Seed 0</th><th scope="col">Seed 1</th><th scope="col">Mean</th><th scope="col">Spread</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">PPO on varied drones</th><td>7.2</td><td>7.4</td><td class="mean">7.3</td><td>0.1</td></tr>
+              <tr><th scope="row">ANIL</th><td>7.7</td><td>7.8</td><td class="mean">7.7</td><td>0.1</td></tr>
+              <tr><th scope="row">First-order MAML</th><td>7.8</td><td>7.8</td><td class="mean">7.8</td><td>0.0</td></tr>
+              <tr><th scope="row">Meta-SGD</th><td>7.7</td><td>7.9</td><td class="mean">7.8</td><td>0.1</td></tr>
+              <tr><th scope="row">MAML</th><td>7.7</td><td>8.0</td><td class="mean">7.8</td><td>0.1</td></tr>
+              <tr><th scope="row">PPO, then fine-tuned</th><td>7.9</td><td>8.2</td><td class="mean">8.0</td><td>0.1</td></tr>
+              <tr><th scope="row">PEARL</th><td>9.8</td><td>8.1</td><td class="mean">9.0</td><td>0.9</td></tr>
+              <tr><th scope="row">Reptile</th><td>14.7</td><td>15.0</td><td class="mean">14.8</td><td>0.2</td></tr>
+              <tr><th scope="row">RL²</th><td>17.1</td><td>17.6</td><td class="mean">17.4</td><td>0.3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fold-note">With nothing learned: the plain controller 21.4, L1 adaptive 14.9 on its default settings and 14.0 tuned. Each seed is 32 test drones.</p>
+        <div class="nums-scroll" tabindex="0" role="region" aria-label="Learned gains: tracking error after adapting, cm">
+          <table class="nums">
+            <caption>Learned gains: tracking error after adapting, cm</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">Seed 0</th><th scope="col">Seed 1</th><th scope="col">Seed 2</th><th scope="col">Seed 3</th><th scope="col">Seed 4</th><th scope="col">Mean</th><th scope="col">Spread</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Meta-SGD</th><td>10.6</td><td>11.9</td><td>11.2</td><td>9.7</td><td>10.5</td><td class="mean">10.8</td><td>0.7</td></tr>
+              <tr><th scope="row">MAML</th><td>13.4</td><td>14.1</td><td>12.3</td><td>11.8</td><td>12.4</td><td class="mean">12.8</td><td>0.8</td></tr>
+              <tr><th scope="row">First-order MAML</th><td>13.5</td><td>14.3</td><td>13.4</td><td>11.6</td><td>12.3</td><td class="mean">13.0</td><td>1.0</td></tr>
+              <tr><th scope="row">Reptile</th><td>13.4</td><td>13.4</td><td>14.0</td><td>13.4</td><td>13.1</td><td class="mean">13.5</td><td>0.3</td></tr>
+              <tr><th scope="row">PPO, then fine-tuned</th><td>14.4</td><td>14.1</td><td>14.8</td><td>14.2</td><td>14.0</td><td class="mean">14.3</td><td>0.3</td></tr>
+              <tr><th scope="row">PPO on varied drones</th><td>14.4</td><td>14.3</td><td>14.7</td><td>14.8</td><td>14.3</td><td class="mean">14.5</td><td>0.2</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fold-note">Meta-SGD before adapting: 15.8. Each seed is 32 test drones.</p>
+        <div class="nums-scroll" tabindex="0" role="region" aria-label="Navigation: rooms crossed, %">
+          <table class="nums">
+            <caption>Navigation: rooms crossed, %</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">Seed 0</th><th scope="col">Seed 1</th><th scope="col">Mean</th><th scope="col">Spread</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Classical planner</th><td>75.0</td><td>70.8</td><td class="mean">72.9</td><td>2.1</td></tr>
+              <tr><th scope="row">Classical, L1 adaptive</th><td>68.8</td><td>77.1</td><td class="mean">72.9</td><td>4.2</td></tr>
+              <tr><th scope="row">PEARL</th><td>54.2</td><td>56.2</td><td class="mean">55.2</td><td>1.0</td></tr>
+              <tr><th scope="row">End-to-end PPO</th><td>45.8</td><td>56.2</td><td class="mean">51.0</td><td>5.2</td></tr>
+              <tr><th scope="row">PPO, then fine-tuned</th><td>54.2</td><td>45.8</td><td class="mean">50.0</td><td>4.2</td></tr>
+              <tr><th scope="row">Meta-SGD</th><td>52.1</td><td>43.8</td><td class="mean">47.9</td><td>4.2</td></tr>
+              <tr><th scope="row">End-to-end, fine-tuned</th><td>39.6</td><td>54.2</td><td class="mean">46.9</td><td>7.3</td></tr>
+              <tr><th scope="row">Reptile</th><td>52.1</td><td>41.7</td><td class="mean">46.9</td><td>5.2</td></tr>
+              <tr><th scope="row">ANIL</th><td>45.8</td><td>43.8</td><td class="mean">44.8</td><td>1.0</td></tr>
+              <tr><th scope="row">PPO on varied drones</th><td>45.8</td><td>41.7</td><td class="mean">43.8</td><td>2.1</td></tr>
+              <tr><th scope="row">RL²</th><td>43.8</td><td>33.3</td><td class="mean">38.5</td><td>5.2</td></tr>
+              <tr><th scope="row">MAML</th><td>37.5</td><td>27.1</td><td class="mean">32.3</td><td>5.2</td></tr>
+              <tr><th scope="row">First-order MAML</th><td>35.4</td><td>27.1</td><td class="mean">31.2</td><td>4.2</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fold-note">Each seed is 48 unseen rooms, with the whole stack flying.</p>
+      </details>
+      <details class="fold" id="settings">
+        <summary>The settings</summary>
+        <dl class="settings">
+          <div><dt>Correction</dt><dd>two layers of 64: 6,344 parameters. It moves thrust by up to 25% of hover and turn rates by up to 1 rad/s (0.5 in yaw)</dd></div>
+          <div><dt>Gains</dt><dd>7 gains and how far to explore each: 14 parameters</dd></div>
+          <div><dt>Navigation</dt><dd>27,014 parameters</dd></div>
+          <div><dt>PPO</dt><dd>300 iterations for the correction, 150 for the gains and 250 for navigation, each of 16 drones × 10 flights, learning rate 0.0003, 8 passes each</dd></div>
+          <div><dt>Meta-SGD</dt><dd>100 iterations for the gains, 150 for the correction; step sizes start at 0.1 and are learned at 0.001</dd></div>
+          <div><dt>Discount</dt><dd>γ 0.99, λ 0.95</dd></div>
+          <div><dt>Seeds</dt><dd>5 for the gains, 2 for the rest</dd></div>
+          <div><dt>Hardware</dt><dd>Intel i9 laptop, CPU only</dd></div>
+        </dl>
+      </details>
     </section>
 
     <section class="case-part rerun">

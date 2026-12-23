@@ -6,9 +6,11 @@ numbers, the key figure, related work (optional; raw HTML, with references), wha
 own repo (results files, paper, write-up); change it there first, then here.
 Run from the repo root after editing: python3 tools/make-case-studies.py
 """
-import html, json, pathlib, re
+import html, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import deep_extras  # the math, code, tables and settings, from deep-data.json
 SITE = "https://amalmehta.com/"
 e = html.escape
 
@@ -53,6 +55,7 @@ BEHIND = {
 PAGES = [
     {
         "slug": "rewarding", "card": "unverifiable-rewards",
+        "scripts": ["preds.js"],  # the filter over the 50 predictions
         "ink": "2%",  # circled in ink in the opening line (case.js)
         "title": "Rewarding What You Can’t Verify",
         "when": "2026 · 50 experiments, each predicted first · toy scale, on a laptop",
@@ -738,6 +741,7 @@ def page(p, i):
     if p.get("walk"):  # How it works, step by step: a short title and a few plain sentences each
         flow_note += ('\n      <h3 class="walk-title">Step by step</h3>\n      <ol class="walk">\n'
                       + "".join(f'        <li><h4>{e(t)}</h4><p>{e(d)}{walk_math(p["slug"], t)}</p></li>\n' for t, d in p["walk"]) + '      </ol>')
+    flow_note += deep_extras.math(p["slug"]) + deep_extras.code(p["slug"])  # the equations and the lines that do the work
     linked = set(WALK_MATH.get(p["slug"], {}).values())
     math = [(k, n) for k, n in MATH.get(p["slug"], []) if k not in linked]  # only the math no step links already
     if math:  # both ways: each scene already links back to the deep dives that use it
@@ -887,7 +891,7 @@ def page(p, i):
       <figure class="case-figure"{p.get("figure_attrs", "")}>
         {figure_img}
         <figcaption>{e(alt)}.</figcaption>
-      </figure>
+      </figure>{deep_extras.folds(p["slug"])}
     </section>
 {rerun}{related}
     <section class="case-part">

@@ -284,6 +284,28 @@ class LinksTest(unittest.TestCase):
         self.assertEqual(len(set(seen.values())), len(seen), seen)
 
 
+class DeepDataTest(unittest.TestCase):
+    """The deep dives' code, tables, settings and predictions, from tools/deep-data.json."""
+
+    def test_code_links_name_a_commit_and_the_lines_shown(self):
+        import json
+        for slug, d in json.loads((ROOT / "tools" / "deep-data.json").read_text(encoding="utf-8")).items():
+            page = (ROOT / f"project-{slug}.html").read_text(encoding="utf-8")
+            for c in d["code"]:
+                with self.subTest(slug=slug, path=c["path"]):
+                    a, b = c["lines"]
+                    self.assertRegex(c["url"], r"^https://github\.com/amalmehta/\w+/blob/[0-9a-f]{40}/\S+#L%d-L%d$" % (a, b))
+                    self.assertEqual(len(c["text"].split("\n")), b - a + 1)
+                    self.assertIn(c["url"], page)
+
+    def test_predictions_match_the_counts_in_the_text(self):
+        page = (ROOT / "project-rewarding.html").read_text(encoding="utf-8")
+        counts = {v: page.count(f'data-verdict="{v}"') for v in ("supported", "refuted", "mixed", "deferred")}
+        self.assertEqual(sum(counts.values()), 50)
+        for v, n in counts.items():
+            self.assertIn(f"{n} {v}", page)
+
+
 class SearchTest(unittest.TestCase):
     def test_each_page_names_its_canonical_address(self):
         for name in ("index.html", "interests.html", "photos.html", "thinking.html", "values.html"):

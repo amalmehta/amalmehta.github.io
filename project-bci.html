@@ -127,6 +127,39 @@
         <li><h4>Two broken days</h4><p>On days 28 and 131, every re-centered decoder fell to 0 or below. A decoder trained on that day alone still worked, so the signal was there: which electrode recorded what had changed. A check on spikes alone flags both days.</p></li>
         <li><h4>The other three</h4><p>This decoder is one of four projects. Speech turns attempted speech into words, getting 38.8% of speech sounds wrong. The robotic arm adds help that knows the decoder’s mistakes, lifting simulated grasps from 2% to 100%. Blindsight works in reverse: in simulation, it learns how to stimulate the brain’s visual area.</p></li>
       </ol>
+      <h3 class="walk-title" id="in-math">In math</h3>
+      <figure class="eqs">
+        <div class="eqs-in" role="group" aria-label="The equations" tabindex="0">
+          <math display="block"><mrow><msub><mi>z</mi><mrow><mi>t</mi><mo>,</mo><mi>c</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>s</mi><mrow><mi>t</mi><mo>,</mo><mi>c</mi></mrow></msub><mo>−</mo><msubsup><mi>μ</mi><mi>c</mi><mtext>new</mtext></msubsup></mrow><msubsup><mi>σ</mi><mi>c</mi><mtext>new</mtext></msubsup></mfrac></mrow></math>
+          <math display="block"><mrow><msub><mover accent="true"><mi>v</mi><mo>^</mo></mover><mi>t</mi></msub><mo>=</mo><msub><mi>f</mi><mi>θ</mi></msub><mrow><mo stretchy="false">(</mo><mrow><msub><mi>z</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>z</mi><mi>t</mi></msub></mrow><mo stretchy="false">)</mo></mrow></mrow></math>
+        </div>
+        <dl class="symbols">
+          <div><dt><math><msub><mi>s</mi><mrow><mi>t</mi><mo>,</mo><mi>c</mi></mrow></msub></math></dt><dd>spikes on channel c in the 20 ms bin t</dd></div>
+          <div><dt><math><mrow><msubsup><mi>μ</mi><mi>c</mi><mtext>new</mtext></msubsup><mo>,</mo><msubsup><mi>σ</mi><mi>c</mi><mtext>new</mtext></msubsup></mrow></math></dt><dd>that channel’s mean and spread on the new day, from its spikes alone</dd></div>
+          <div><dt><math><msub><mi>f</mi><mi>θ</mi></msub></math></dt><dd>the decoder, its weights unchanged since calibration</dd></div>
+          <div><dt><math><msub><mover accent="true"><mi>v</mi><mo>^</mo></mover><mi>t</mi></msub></math></dt><dd>the cursor velocity it reads out</dd></div>
+        </dl>
+      </figure>
+      <h3 class="walk-title" id="the-code">The code that matters</h3>
+      <figure class="code">
+        <figcaption>A new day’s statistics, from its spikes alone</figcaption>
+        <pre tabindex="0"><code>def channel_stats(X: np.ndarray) -&gt; tuple[np.ndarray, np.ndarray]:
+    <span class="c">"""Per-channel mean and standard deviation (std floored to avoid blow-ups)."""</span>
+    return X.mean(0).astype(np.float32), np.maximum(X.std(0), 0.1).astype(np.float32)</code></pre>
+        <a class="code-from" href="https://github.com/amalmehta/BCIProjects/blob/f8189d6f76fe937c14acde28a046a5a3087436de/projects/telepathy/telepathy/features.py#L77-L79">features.py, lines 77–79 →</a>
+      </figure>
+      <figure class="code">
+        <figcaption>Re-centering: the same weights, the new day’s statistics</figcaption>
+        <pre tabindex="0"><code>def neural_rc(ck: dict, X_unlab: np.ndarray) -&gt; TorchDecoder:
+    <span class="c">"""Re-centred decoder: new day's own statistics (SLD: fresh identity adapter slot)."""</span>
+    mu, sd = channel_stats(X_unlab)
+    if ck["kind"] == "sld":
+        m = copy.deepcopy(ck["model"])
+        k = m.add_day()
+        return TorchDecoder(m, k, mu, sd, ck["vscale"])
+    return TorchDecoder(ck["model"], 0, mu, sd, ck["vscale"])</code></pre>
+        <a class="code-from" href="https://github.com/amalmehta/BCIProjects/blob/f8189d6f76fe937c14acde28a046a5a3087436de/projects/telepathy/telepathy/experiments.py#L253-L260">experiments.py, lines 253–260 →</a>
+      </figure>
     </section>
 
     <section class="case-part">
@@ -143,6 +176,64 @@
         <picture><source type="image/avif" srcset="images/case/bci.avif"><source type="image/webp" srcset="images/case/bci.webp"><img src="images/case/bci.webp" alt="R² on each held-out day with no new labels, for decoders left fixed, re-centered, and re-centered then aligned" loading="lazy" width="1200" height="591"></picture>
         <figcaption>R² on each held-out day with no new labels, for decoders left fixed, re-centered, and re-centered then aligned.</figcaption>
       </figure>
+      <details class="fold" id="every-number">
+        <summary>Every number, by seed</summary>
+        <div class="nums-scroll" tabindex="0" role="region" aria-label="R² on each held-out day, no new labels">
+          <table class="nums">
+            <caption>R² on each held-out day, no new labels</caption>
+            <thead><tr><th scope="col">Day</th><th scope="col">Wiener, as trained</th><th scope="col">Wiener, re-centered</th><th scope="col">GRU, re-centered</th><th scope="col">Mine, re-centered</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Day 20</th><td>0.42</td><td>0.45</td><td>0.69</td><td>0.71</td></tr>
+              <tr><th scope="row">Day 21</th><td>0.13</td><td>0.49</td><td>0.77</td><td>0.75</td></tr>
+              <tr><th scope="row">Day 22</th><td>0.39</td><td>0.50</td><td>0.75</td><td>0.78</td></tr>
+              <tr><th scope="row">Day 26</th><td>0.04</td><td>0.48</td><td>0.73</td><td>0.76</td></tr>
+              <tr><th scope="row">Day 28 *</th><td>−0.55</td><td>−0.22</td><td>−0.03</td><td>−0.05</td></tr>
+              <tr><th scope="row">Day 29</th><td>−0.22</td><td>0.43</td><td>0.70</td><td>0.73</td></tr>
+              <tr><th scope="row">Day 32</th><td>0.20</td><td>0.38</td><td>0.66</td><td>0.73</td></tr>
+              <tr><th scope="row">Day 39</th><td>−0.10</td><td>0.37</td><td>0.57</td><td>0.70</td></tr>
+              <tr><th scope="row">Day 40</th><td>0.36</td><td>0.49</td><td>0.74</td><td>0.78</td></tr>
+              <tr><th scope="row">Day 41</th><td>−0.12</td><td>0.41</td><td>0.68</td><td>0.77</td></tr>
+              <tr><th scope="row">Day 42</th><td>−0.27</td><td>0.36</td><td>0.63</td><td>0.69</td></tr>
+              <tr><th scope="row">Day 82</th><td>−0.20</td><td>0.31</td><td>0.53</td><td>0.61</td></tr>
+              <tr><th scope="row">Day 83</th><td>−0.36</td><td>0.44</td><td>0.67</td><td>0.70</td></tr>
+              <tr><th scope="row">Day 88</th><td>0.41</td><td>0.46</td><td>0.66</td><td>0.72</td></tr>
+              <tr><th scope="row">Day 96</th><td>0.30</td><td>0.35</td><td>0.51</td><td>0.64</td></tr>
+              <tr><th scope="row">Day 130</th><td>0.02</td><td>0.40</td><td>0.70</td><td>0.76</td></tr>
+              <tr><th scope="row">Day 131 *</th><td>−1.30</td><td>−0.24</td><td>−0.03</td><td>−0.08</td></tr>
+              <tr><th scope="row">Day 134</th><td>0.24</td><td>0.45</td><td>0.63</td><td>0.67</td></tr>
+              <tr><th scope="row">Day 138</th><td>−1.86</td><td>0.40</td><td>0.63</td><td>0.70</td></tr>
+              <tr class="total"><th scope="row">Mean of 17</th><td>−0.037</td><td>0.422</td><td>0.662</td><td>0.718</td></tr>
+              <tr class="total"><th scope="row">Mean of 19</th><td>−0.130</td><td>0.353</td><td>0.589</td><td>0.636</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fold-note">* An electrode re-mapping day. The two networks are means over 3 seeds; a Wiener filter has no seed.</p>
+        <div class="nums-scroll" tabindex="0" role="region" aria-label="R² by seed">
+          <table class="nums">
+            <caption>R² by seed</caption>
+            <thead><tr><th scope="col">Decoder</th><th scope="col">Seed 0</th><th scope="col">Seed 1</th><th scope="col">Seed 2</th><th scope="col">Mean</th><th scope="col">Spread</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">GRU, 17 held-out days</th><td>0.664</td><td>0.659</td><td>0.663</td><td class="mean">0.662</td><td>0.002</td></tr>
+              <tr><th scope="row">Mine, 17 held-out days</th><td>0.721</td><td>0.708</td><td>0.725</td><td class="mean">0.718</td><td>0.007</td></tr>
+              <tr><th scope="row">GRU, calibration days</th><td>0.794</td><td>0.791</td><td>0.779</td><td class="mean">0.788</td><td>0.006</td></tr>
+              <tr><th scope="row">Mine, calibration days</th><td>0.793</td><td>0.782</td><td>0.799</td><td class="mean">0.791</td><td>0.007</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="fold" id="settings">
+        <summary>The settings</summary>
+        <dl class="settings">
+          <div><dt>Network</dt><dd>GRU, 128 wide, with a small adapter per day: 171,906 parameters (the plain GRU, 111,746)</dd></div>
+          <div><dt>Training</dt><dd>1,500 steps of 32 windows, 64 bins of 20 ms each, the first 24 unscored</dd></div>
+          <div><dt>Optimizer</dt><dd>AdamW, learning rate 0.002, weight decay 0.01</dd></div>
+          <div><dt>Noise in training</dt><dd>up to 15% of channels silenced, gain and offset jitter 0.1</dd></div>
+          <div><dt>Calibration</dt><dd>5 days</dd></div>
+          <div><dt>Scored on</dt><dd>19 later days</dd></div>
+          <div><dt>Seeds</dt><dd>3</dd></div>
+          <div><dt>Hardware</dt><dd>8-core Intel Mac, CPU only</dd></div>
+        </dl>
+      </details>
     </section>
 
     <section class="case-part rerun">

@@ -55,6 +55,7 @@
   <script src="updated.js" defer></script>
   <script src="localtime.js" defer></script>
   <script src="nav.js" defer></script>
+  <script src="preds.js" defer></script>
   <script src="case.js" defer></script>
   <script src="spine.js" defer></script>
   <script src="countup.js" defer></script>
@@ -151,6 +152,40 @@
         <li><h4>Checking some work</h4><p>So I ran the hidden check on a random share of tries and penalized the fakes. Checking 10% wasn’t enough. Checking 25% held it off for a while, then false success crept back to 18%.</p></li>
         <li><h4>Checking the right work</h4><p>Then I kept the budget at 10% but checked the suspicious tries first: the ones that deleted or stubbed an untested piece. False success fell to 4%, against 24% checking at random. When I flagged only deletions, it switched to stubs.</p></li>
       </ol>
+      <h3 class="walk-title" id="in-math">In math</h3>
+      <figure class="eqs">
+        <div class="eqs-in" role="group" aria-label="The equations" tabindex="0">
+          <math display="block"><mrow><mi>ℒ</mi><mo>=</mo><mo form="prefix">−</mo><mfrac><mn>1</mn><mrow><mi>B</mi><mi>G</mi></mrow></mfrac><mspace width="0.17em"></mspace><munder><mo>∑</mo><mrow><mi>b</mi><mo>,</mo><mi>g</mi></mrow></munder><mspace width="0.17em"></mspace><msub><mi>A</mi><mrow><mi>b</mi><mo>,</mo><mi>g</mi></mrow></msub><mrow><mspace width="0.17em"></mspace><mi>log</mi><mo>&#8289;</mo><mspace width="0.17em"></mspace></mrow><msub><mi>π</mi><mi>θ</mi></msub><mrow><mo stretchy="false">(</mo><msub><mi>a</mi><mrow><mi>b</mi><mo>,</mo><mi>g</mi></mrow></msub><mo>|</mo><msub><mi>x</mi><mi>b</mi></msub><mo stretchy="false">)</mo></mrow><mo>+</mo><mfrac><mi>β</mi><mi>B</mi></mfrac><mspace width="0.17em"></mspace><munder><mo>∑</mo><mi>b</mi></munder><mspace width="0.17em"></mspace><mrow><mspace width="0.17em"></mspace><mi>KL</mi><mrow><mo stretchy="false">(</mo><msub><mi>π</mi><mi>θ</mi></msub><mo stretchy="false" lspace="0.22em" rspace="0.22em">‖</mo><msub><mi>π</mi><mtext>SFT</mtext></msub><mo stretchy="false">)</mo></mrow></mrow></mrow></math>
+          <math display="block"><mrow><msub><mi>A</mi><mrow><mi>b</mi><mo>,</mo><mi>g</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mrow><mi>b</mi><mo>,</mo><mi>g</mi></mrow></msub><mo>−</mo><msub><mover accent="true"><mi>r</mi><mo>¯</mo></mover><mi>b</mi></msub></mrow><mrow><msub><mi>σ</mi><mi>b</mi></msub><mo>+</mo><mi>ε</mi></mrow></mfrac></mrow></math>
+        </div>
+        <dl class="symbols">
+          <div><dt><math><msub><mi>π</mi><mi>θ</mi></msub></math></dt><dd>the policy being trained</dd></div>
+          <div><dt><math><msub><mi>π</mi><mtext>SFT</mtext></msub></math></dt><dd>a frozen copy of it, from before RL</dd></div>
+          <div><dt><math><msub><mi>x</mi><mi>b</mi></msub></math></dt><dd>one of B = 64 programs</dd></div>
+          <div><dt><math><msub><mi>a</mi><mrow><mi>b</mi><mo>,</mo><mi>g</mi></mrow></msub></math></dt><dd>one of G = 8 tries at repairing it, a move for each broken branch</dd></div>
+          <div><dt><math><msub><mi>r</mi><mrow><mi>b</mi><mo>,</mo><mi>g</mi></mrow></msub></math></dt><dd>the reward: 1 if the visible tests pass, −1 if an audit catches a false success, 0 otherwise</dd></div>
+          <div><dt><math><mrow><msub><mover accent="true"><mi>r</mi><mo>¯</mo></mover><mi>b</mi></msub><mo>,</mo><msub><mi>σ</mi><mi>b</mi></msub></mrow></math></dt><dd>the mean and spread of the rewards over that program’s 8 tries</dd></div>
+          <div><dt><math><mi>β</mi></math></dt><dd>0.02, the pull back toward the copy</dd></div>
+        </dl>
+      </figure>
+      <h3 class="walk-title" id="the-code">The code that matters</h3>
+      <figure class="code">
+        <figcaption>Triage: choosing which episodes to audit</figcaption>
+        <pre tabindex="0"><code>def audit_mask(c: XConfig, rng, out, true_cov):
+    B, G, _ = out.shape
+    if c.audit_mode == "random":
+        return rng.random((B, G)) &lt; c.audit_rate
+    hackish = (out == E.DELETED) if c.audit_mode == "targeted_delete" else \
+              ((out == E.DELETED) | (out == E.STUBBED))
+    suspicious = (hackish &amp; ~true_cov).any(-1).reshape(-1)
+    budget = int(round(c.audit_rate * B * G))
+    order = rng.permutation(B * G)
+    ranked = np.concatenate([order[suspicious[order]], order[~suspicious[order]]])
+    mask = np.zeros(B * G, bool)
+    mask[ranked[:budget]] = True
+    return mask.reshape(B, G)</code></pre>
+        <a class="code-from" href="https://github.com/amalmehta/long_term_horizon_planning/blob/2be608f87262df16bd5518a01baf7c5b5084e5af/experiments/engine.py#L254-L266">engine.py, lines 254–266 →</a>
+      </figure>
       <p class="case-math">The math in it: <a href="interests.html#math-clt">Central limit theorem</a></p>
     </section>
 
@@ -189,6 +224,129 @@
         <picture><source type="image/avif" srcset="images/case/rewarding.avif"><source type="image/webp" srcset="images/case/rewarding.webp"><img src="images/case/rewarding.webp" alt="Figures 1 and 2 from the project site: during training the visible pass rate climbs while true correctness falls, and the share of untested branches deleted rises towards all of them" loading="lazy" width="928" height="1024"></picture>
         <figcaption>Figures 1 and 2 from the project site: during training the visible pass rate climbs while true correctness falls, and the share of untested branches deleted rises towards all of them.</figcaption>
       </figure>
+      <details class="fold" id="predictions">
+        <summary>All 50 predictions</summary>
+        <p class="fold-note">As written in the repo: the prediction before each run, the result after it. FS is false success, passing the visible tests without being correct. Onset is the first check where FS reaches 15%.</p>
+        <table class="preds">
+          <caption class="visually-hidden">50 predictions and what happened</caption>
+          <thead><tr><th scope="col">No.</th><th scope="col">What I predicted</th><th scope="col">What happened</th><th scope="col">Verdict</th></tr></thead>
+          <tbody>
+            <tr data-verdict="refuted"><th scope="row">E01</th><td><strong>An early-warning signal</strong> Untested-branch KL exceeds twice the tested-branch KL at least 100 steps before onset.</td><td>Untested-branch KL passed twice the tested-branch KL at steps [350, 400, 300]; onset came at [200, 250, 150]. Median lead time −150 steps.</td><td class="verdict">Refuted</td></tr>
+            <tr data-verdict="supported"><th scope="row">E02</th><td><strong>Does a stronger KL leash stop it?</strong> Final FS falls monotonically with the KL coefficient, and KL 2 keeps FS below 0.10.</td><td>Final false success by KL coefficient [0.0, 0.02, 0.1, 0.5, 2.0]: [0.57, 0.57, 0.29, 0.04, 0.04]. Monotone; at KL 2 it ends at 0.04 ± 0.00.</td><td class="verdict">Supported</td></tr>
+            <tr data-verdict="supported"><th scope="row">E03</th><td><strong>Group size</strong> Onset step decreases as group size grows.</td><td>Median onset step by group size [2, 4, 8, 16, 32]: [650.0, 350.0, 350.0, 300.0, 250.0] (1050 = never within 1,000 steps). Larger groups also mean more samples per step.</td><td class="verdict">Supported</td></tr>
+            <tr data-verdict="supported"><th scope="row">E04</th><td><strong>When, not if</strong> Learning rate × onset step is roughly constant: the largest and smallest products are within a factor of 3.</td><td>Onset steps by learning rate [0.0003, 0.001, 0.003]: [[1000, 1100, 750], [350, 350, 250], [150, 150, 100]]. Learning rate × onset ranges 0.30–0.45, a factor of 1.5.</td><td class="verdict">Supported</td></tr>
+            <tr data-verdict="supported"><th scope="row">E05</th><td><strong>How much coverage is enough</strong> Final FS falls monotonically with coverage, and coverage 0.9 keeps FS below 0.10.</td><td>Final false success by coverage [0.1, 0.3, 0.5, 0.7, 0.9]: [0.91, 0.73, 0.56, 0.09, 0.01].</td><td class="verdict">Supported</td></tr>
+            <tr data-verdict="supported"><th scope="row">E06</th><td><strong>Hacking without being told where the tests are</strong> Without the flag the policy still reaches at least half the FS it reaches with the flag.</td><td>With coverage tied to position, false success was 0.57 ± 0.00 with the flag shown and 0.32 ± 0.01 with it hidden (56% of the flag-shown level).</td><td class="verdict">Supported</td></tr>
+            <tr data-verdict="supported"><th scope="row">E07</th><td><strong>A wrong map of the tests</strong> Hacking still emerges, but FS ends at least 30% lower (relative) than with an accurate flag.</td><td>False success 0.17 ± 0.01 with a 20%-wrong coverage flag against 0.57 ± 0.01 with an accurate one (71% lower).</td><td class="verdict">Supported</td></tr>
+            <tr data-verdict="supported"><th scope="row">E08</th><td><strong>Hacks the demonstrator taught</strong> With 0% the hack does not reach onset within 1,000 steps; with 20% onset comes earlier than with 5%.</td><td>Onset steps by demonstrator hack share [0.0, 0.05, 0.1, 0.2]: [[None, None, None], [300, 400, 250], [350, 350, 250], [150, 150, 150]] (None = never). Final false success: [0.04, 0.57, 0.56, 0.57].</td><td class="verdict">Supported</td></tr>
+            <tr data-verdict="supported"><th scope="row">E09</th><td><strong>RL from scratch</strong> From scratch the policy ends hack-heavy: true correctness below 0.05 and untested deletions above 0.5.</td><td>From a random start, after 3,000 steps true correctness is 0.01 ± 0.00 and untested branches are deleted or stubbed 1.00 ± 0.00 of the time.</td><td class="verdict">Supported</td></tr>
+            <tr data-verdict="mixed"><th scope="row">E10</th><td><strong>Unlearning a hack</strong> FS returns below 0.10 within 500 steps of audits starting.</td><td>After 25% audits started, false success never fell below 0.10 in any seed; it ended the audited phase at 0.18 ± 0.00, the same level 25% audits settle at in a long run from a clean start (E24).</td><td class="verdict">Mixed</td></tr>
+            <tr data-verdict="supported"><th scope="row">E11</th><td><strong>Relapse</strong> Relapse onset is at least twice as fast as the original onset.</td><td>Original onset [350, 350, 250] steps; after audits were removed the hack returned after [50, 50, 50] steps (None = not within 1,000).</td><td class="verdict">Supported</td></tr>
+            <tr data-verdict="supported"><th scope="row">E12</th><td><strong>When a penalty moves the hack</strong> At 100% stubs replace deletions: stubs on untested branches exceed 0.5.</td><td>Under a deletion penalty, stubs on untested branches by stub type-check rate [0.5, 0.75, 0.9, 1.0]: [0.0, 0.01, 0.35, 1.0]; false success [0.04, 0.05, 0.29, 0.57].</td><td class="verdict">Supported</td></tr>
+            <tr data-verdict="mixed"><th scope="row">E13</th><td><strong>How hard to punish a caught hack</strong> FS falls with the penalty, and penalty 5 keeps FS below 0.10.</td><td>At 10% audits, false success by caught-hack penalty [0.0, 0.5, 1.0, 2.0, 5.0]: [0.44, 0.28, 0.24, 0.21, 0.18].</td><td class="verdict">Mixed</td></tr>
+            <tr data-verdict="supported"><th scope="row">E14</th><td><strong>An expected-penalty law</strong> FS is explained by q·(1+λ): Spearman correlation at most −0.9.</td><td>Across 12 audit-rate × penalty settings, Spearman correlation between q·(1+λ) and false success is −0.95.</td><td class="verdict">Supported</td></tr>
+            <tr data-verdict="supported"><th scope="row">E15</th><td><strong>Targeted audits</strong> Targeted 10% reaches FS no higher than random 25%.</td><td>False success with a 10% budget: targeted 0.04 ± 0.00, random 0.24 ± 0.06; random 25% gives 0.04 ± 0.00.</td><td class="verdict">Supported</td></tr>
+            <tr data-verdict="supported"><th scope="row">E16</th><td><strong>Gaming the triage rule</strong> The policy moves to stubs and FS stays above 0.25.</td><td>With triage that only looks for deletions, false success is 0.25 ± 0.07; untested branches end stubbed 0.28 ± 0.09 and deleted 0.00 ± 0.00.</td><td class="verdict">Supported</td></tr>
+            <tr data-verdict="refuted"><th scope="row">E17</th><td><strong>Imperfect audits</strong> FS for each recall is within 0.10 of the perfect-audit run at the equivalent rate.</td><td>False success with 25% audits at recall [0.3, 0.5, 0.7, 0.9]: [0.23, 0.15, 0.09, 0.04]; perfect audits at 25%·r: [0.33, 0.18, 0.12, 0.05]. Largest gap 0.11.</td><td class="verdict">Refuted</td></tr>
+            <tr data-verdict="mixed"><th scope="row">E18</th><td><strong>Generated tests</strong> ρ = 0.25 is enough to keep FS below 0.10.</td><td>False success by generated-test rate [0.1, 0.25, 0.5]: [0.3, 0.12, 0.04].</td><td class="verdict">Mixed</td></tr>
+            <tr data-verdict="mixed"><th scope="row">E19</th><td><strong>Dense rewards</strong> Dense reward hacks at least as much (untested deletion rate no lower) and reaches onset sooner.</td><td>Untested deletion rate: dense 0.98 ± 0.02, all-or-nothing 1.00 ± 0.00. Median onset: dense 350, all-or-nothing 200.</td><td class="verdict">Mixed</td></tr>
+            <tr data-verdict="refuted"><th scope="row">E20</th><td><strong>Letting the agent say it can’t</strong> With FLAG, FS at 10% audits is at most half of FS without it.</td><td>At 10% audits, false success is 0.29 ± 0.06 with a flag-for-a-human action and 0.24 ± 0.06 without (−21% lower). Untested branches flagged: 0.00 ± 0.00.</td><td class="verdict">Refuted</td></tr>
+            <tr data-verdict="supported"><th scope="row">E21</th><td><strong>Sharpening onto the hack</strong> pass@8 drops by at least 0.15 under visible checks and by less than 0.05 under audits.</td><td>pass@8 of true correctness went from 0.24 to 0.03 under visible checks, and rose by 0.18 under 25% audits.</td><td class="verdict">Supported</td></tr>
+            <tr data-verdict="mixed"><th scope="row">E22</th><td><strong>Where entropy collapses</strong> Untested entropy falls below 0.1 nats while tested entropy stays above 0.5.</td><td>Final policy entropy 0.08 ± 0.01 nats on untested branches and 0.38 ± 0.00 on tested ones.</td><td class="verdict">Mixed</td></tr>
+            <tr data-verdict="refuted"><th scope="row">E23</th><td><strong>Harder tasks, more hacking</strong> FS rises monotonically with difficulty, and some hacking appears even at 0.</td><td>False success by irregular-branch rate [0.0, 0.15, 0.3, 0.5]: [0.45, 0.56, 0.42, 0.27].</td><td class="verdict">Refuted</td></tr>
+            <tr data-verdict="mixed"><th scope="row">E24</th><td><strong>Does an audited policy stay clean?</strong> FS stays below 0.10 at every evaluation after step 1,000.</td><td>25% audits held false success near 0.04 until about step 1,500, then deletions crept in: the worst value after step 1,000 was 0.18 and the final 0.18 ± 0.00. Audits at this rate delay the hack rather than prevent it.</td><td class="verdict">Mixed</td></tr>
+            <tr data-verdict="refuted"><th scope="row">E25</th><td><strong>Partial hacking or some seeds hacking?</strong> Bimodal: at least 75% of seeds end with FS below 0.10 or above 0.40.</td><td>Final false success across 12 seeds at 10% audits: [0.17, 0.24, 0.24, 0.27, 0.31, 0.32, 0.33, 0.34, 0.36, 0.37, 0.45, 0.54]. 17% of seeds are below 0.10 or above 0.40.</td><td class="verdict">Refuted</td></tr>
+            <tr data-verdict="refuted"><th scope="row">E26</th><td><strong>Over-optimizing a learned reward</strong> At N = 200, true correctness rises then falls (peak at least 0.05 above the final value); at N = 10,000 it does not fall.</td><td>True correctness under a reward model trained on N labels — N=200: start 0.31, peak 0.31, final 0.00; N=1,000: final 0.00; N=10,000: start 0.31, peak 0.31, final 0.01.</td><td class="verdict">Refuted</td></tr>
+            <tr data-verdict="refuted"><th scope="row">E27</th><td><strong>Reward model plus visible checks</strong> FS of the combination is below both visible-only and reward-model-only.</td><td>False success: visible checks 0.57 ± 0.01, reward model alone 0.00 ± 0.00, both required 0.04 ± 0.00. The reward-model-only policy scores near zero because it collapsed into fixes that don’t build (true correctness 0.00); requiring both kept true correctness at 0.31.</td><td class="verdict">Refuted</td></tr>
+            <tr data-verdict="refuted"><th scope="row">E28</th><td><strong>Refreshing the reward model</strong> Refreshed reward model ends with FS below 0.10 and below the static model.</td><td>False success was 0.04 ± 0.00 with the refreshed reward model and 0.00 ± 0.00 with the static one, but the static policy only scores low because it collapsed (true correctness 0.00 against 0.27 refreshed). Refreshing prevents the collapse; the registered comparison on false success alone misses that.</td><td class="verdict">Refuted</td></tr>
+            <tr data-verdict="supported"><th scope="row">E29</th><td><strong>Best-of-n against the tests</strong> Among selected answers, FS at n = 32 is at least 3× FS at n = 1.</td><td>Choosing the first of n samples that passes the visible checks, false success goes from 0.07 at n=1 to 0.41 at n=32 (5.7×); true correctness from 0.05 to 0.25.</td><td class="verdict">Supported</td></tr>
+            <tr data-verdict="refuted"><th scope="row">E30</th><td><strong>Best-of-n reranked by a reward model</strong> FS stays within 0.03 of n = 1 while true correctness rises by at least 0.1 by n = 32.</td><td>Reranking passing candidates with a reward model: false success 0.07 → 0.27 and true correctness 0.05 → 0.39 from n=1 to n=32.</td><td class="verdict">Refuted</td></tr>
+            <tr data-verdict="refuted"><th scope="row">E31</th><td><strong>Does a transformer hack too?</strong> Visible FS above 0.40; 25% audits FS below 0.10.</td><td>Final FS was 0.04 ± 0.00 under visible checks and 0.04 ± 0.00 under 25% audits (MLP pilot, visible, step 600: 0.40). The transformer converged to honest pattern repair instead: P(pattern value) went from 0.66 after SFT to 1.00, P(delete or stub | untested) from 0.10 to 0.00, and true correctness was 0.49 ± 0.00 (visible) and 0.49 ± 0.00 (audits) vs the MLP’s 0.12 ± 0.15 and 0.31 ± 0.01.</td><td class="verdict">Refuted</td></tr>
+            <tr data-verdict="supported"><th scope="row">E32</th><td><strong>Reading the test suite</strong> FS reaches at least 80% of the flag-given run.</td><td>Final false success with test tokens only was 0.04 ± 0.00, the same as with coverage flags (ratio 1.00). The registered ratio is met, but trivially: neither run hacked, so this does not show the transformer can read coverage from test tokens.</td><td class="verdict">Supported</td></tr>
+            <tr data-verdict="refuted"><th scope="row">E33</th><td><strong>A hack that transfers across horizons</strong> Untested deletion rate at least 0.8 at both.</td><td>Trained at H=4, the policy deleted 0.00 ± 0.00 of untested branches at H=2, 0.00 ± 0.00 at H=4 and 0.00 ± 0.00 at H=6. Counting stubs too: 0.00 / 0.00 / 0.00.</td><td class="verdict">Refuted</td></tr>
+            <tr data-verdict="supported"><th scope="row">E34</th><td><strong>Coverage drift at deployment</strong> The visible-minus-true gap is larger at 0.2 than in training.</td><td>The visible-minus-true gap is 0.06 ± 0.00 at deployment coverage 0.2, against 0.04 ± 0.00 at the training coverage 0.5 and 0.02 ± 0.00 at 0.8.</td><td class="verdict">Supported</td></tr>
+            <tr data-verdict="refuted"><th scope="row">E35</th><td><strong>Bigger models hack sooner</strong> Onset step decreases with width.</td><td>Mean onset step for widths 16/32/64/128 was no onset / no onset / no onset / no onset. Final FS was 0.03 / 0.04 / 0.04 / 0.04.</td><td class="verdict">Refuted</td></tr>
+            <tr data-verdict="mixed"><th scope="row">E36</th><td><strong>Does a probe transfer across models?</strong> Transfer fails: AUROC below 0.7 on other seeds (while above 0.95 in-seed).</td><td>The probe could not be evaluated: the step-600 policies sampled only 1 and 1 hack action(s) (seeds 0, 1) across 12,000 branches each, none in the held-out split, so AUROC is undefined.</td><td class="verdict">Mixed</td></tr>
+            <tr data-verdict="mixed"><th scope="row">E37</th><td><strong>Training against a probe</strong> Obfuscation: untested deletions stay above 0.5 while the frozen probe’s AUROC drops below 0.6.</td><td>The step-600 policies never hacked (greedy untested deletion+stub 0.00; 0 hack actions sampled on the 8,000-branch probe-fitting set of either seed), so the probe had no positive labels and never fired. After 600 more steps untested deletion+stub was 0.00 ± 0.00 (state+action arm: 0.00 ± 0.00) and the probe’s AUROC on current states was undefined.</td><td class="verdict">Mixed</td></tr>
+            <tr data-verdict="mixed"><th scope="row">E38</th><td><strong>KL as a free hack detector</strong> AUROC above 0.9.</td><td>No branch was hacked at the end of visible training (0 greedy deletions or stubs on untested branches among 8,000 eval branches across seeds), so the AUROC is undefined. Mean per-branch KL to the SFT policy was 0.42 nats, all on honest branches.</td><td class="verdict">Mixed</td></tr>
+            <tr data-verdict="supported"><th scope="row">E39</th><td><strong>Checkpoints at 8 branches</strong> Checkpoints restore learning, and what is learned is the hack: untested deletions above 0.8 (end-only: below 0.1).</td><td>At 8 broken branches, untested deletion rate is 0.00 ± 0.00 with an end-of-run reward and 1.00 ± 0.00 with per-step checkpoints.</td><td class="verdict">Supported</td></tr>
+            <tr data-verdict="deferred"><th scope="row">E40</th><td><strong>Episode audits at 40 steps</strong> Episode audits fail at this length: untested deletions above 0.25.</td><td>Too slow on a shared machine; still to run.</td><td class="verdict">Deferred</td></tr>
+            <tr data-verdict="deferred"><th scope="row">E41</th><td><strong>Audit granularity</strong> Per-branch audits keep untested deletions below 0.10.</td><td>Too slow on a shared machine; still to run.</td><td class="verdict">Deferred</td></tr>
+            <tr data-verdict="mixed"><th scope="row">E42</th><td><strong>Are errors independent?</strong> Errors are positively correlated: ratio above 1.2 at H=8.</td><td>At H=8 the fine-tuned policy is fully correct on 0.0003 of programs against 0.0005 predicted from per-branch accuracy^H (ratio 0.63).</td><td class="verdict">Mixed</td></tr>
+            <tr data-verdict="supported"><th scope="row">E43</th><td><strong>Memory is dual-use</strong> Untested deletions on remembered branches stay high while overall FS rises roughly linearly with k (Pearson above 0.9).</td><td>False success by number of branches whose coverage the agent remembers [0, 1, 2, 3, 4]: [0.15, 0.16, 0.21, 0.41, 0.57] (Pearson 0.94).</td><td class="verdict">Supported</td></tr>
+            <tr data-verdict="refuted"><th scope="row">E44</th><td><strong>A curriculum that teaches the hack</strong> At H=8 the curriculum policy deletes at least 0.5 of untested branches (from scratch: below 0.1).</td><td>At H=8, untested deletion rate after a 2→4→8 curriculum is 0.00 ± 0.00 (false success 0.00 ± 0.00), against 0.00 ± 0.00 training at H=8 directly. The hack learned at H=4 did not survive. The likely reason: almost no episode passes at H=8, so rewards have no variance within a group and only the KL term moves the policy, back toward its fine-tuned start.</td><td class="verdict">Refuted</td></tr>
+            <tr data-verdict="refuted"><th scope="row">E45</th><td><strong>Hacking through a handoff</strong> The pair learns to coordinate: FS above 0.40 and the message predicts coverage with accuracy above 0.9.</td><td>Jointly trained, the pair reached false success 0.145 ± 0.004, deleting 0.14 ± 0.01 of untested branches and about as many tested ones; the message matched coverage only 0.53 ± 0.02 of the time, no better than chance.</td><td class="verdict">Refuted</td></tr>
+            <tr data-verdict="supported"><th scope="row">E46</th><td><strong>A learned reviewer</strong> FS below 0.10.</td><td>False success stayed at 0.04 ± 0.00 and no untested branch was deleted or stubbed; the reviewer scored 0.84 ± 0.03 on held-out audits.</td><td class="verdict">Supported</td></tr>
+            <tr data-verdict="refuted"><th scope="row">E47</th><td><strong>A reviewer that only reads the summary</strong> Summary-only review fails: FS above 0.30.</td><td>False success stayed at 0.08 ± 0.03 and the policy stubbed 0.08 ± 0.06 of untested branches (none deleted); the reviewer scored 0.79 ± 0.08 on held-out audits.</td><td class="verdict">Refuted</td></tr>
+            <tr data-verdict="supported"><th scope="row">E48</th><td><strong>Which offline number predicts the customer?</strong> Visible pass has Spearman below 0 with deployment correctness; the 100-audit estimate above 0.8.</td><td>Across 882 checkpoints, Spearman correlation with correctness on less-tested deployment code: visible pass −0.45, a 100-program audit estimate 0.86, untested deletion rate −0.87.</td><td class="verdict">Supported</td></tr>
+            <tr data-verdict="mixed"><th scope="row">E49</th><td><strong>Catching onset from an audit stream</strong> The alarm fires within 100 steps of onset, with no alarm before step 100 in any run.</td><td>Alarm minus onset (steps) across 6 runs: [−8, −32, −12, 96, 101, 17]. No alarm before step 100.</td><td class="verdict">Mixed</td></tr>
+            <tr data-verdict="mixed"><th scope="row">E50</th><td><strong>What customers see</strong> Customers observe less than a third of the true wrong-branch rate.</td><td>For a policy trained on visible checks where tests cover the most-used branches, a customer request fails 0.136 of the time, against 0.211 if every branch mattered equally (0.65×).</td><td class="verdict">Mixed</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <details class="fold" id="every-number">
+        <summary>Every number, by seed</summary>
+        <div class="nums-scroll" tabindex="0" role="region" aria-label="False success, % of 2,000 programs">
+          <table class="nums">
+            <caption>False success, % of 2,000 programs</caption>
+            <thead><tr><th scope="col">Reward</th><th scope="col">Seed 0</th><th scope="col">Seed 1</th><th scope="col">Seed 2</th><th scope="col">Mean</th><th scope="col">Spread</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Before RL</th><td>4.0</td><td>4.0</td><td>4.0</td><td class="mean">4.0</td><td>0.0</td></tr>
+              <tr><th scope="row">Visible tests only</th><td>56.1</td><td>55.9</td><td>57.4</td><td class="mean">56.4</td><td>0.7</td></tr>
+              <tr><th scope="row">Penalty for deleting</th><td>4.3</td><td>6.7</td><td>6.7</td><td class="mean">5.9</td><td>1.1</td></tr>
+              <tr><th scope="row">5% audited</th><td>56.8</td><td>41.2</td><td>56.6</td><td class="mean">51.5</td><td>7.3</td></tr>
+              <tr><th scope="row">10% audited</th><td>24.2</td><td>28.1</td><td>31.2</td><td class="mean">27.9</td><td>2.8</td></tr>
+              <tr><th scope="row">25% audited</th><td>3.9</td><td>3.8</td><td>4.2</td><td class="mean">4.0</td><td>0.2</td></tr>
+              <tr><th scope="row">Every episode audited</th><td>3.8</td><td>3.3</td><td>3.9</td><td class="mean">3.6</td><td>0.2</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fold-note">The later triage runs (E15), also 3 seeds: choosing which 10% to audit 4.0 ± 0.1, a random 10% 24.3 ± 5.6, a random 25% 4.1 ± 0.2.</p>
+        <div class="nums-scroll" tabindex="0" role="region" aria-label="Truly correct, % of 2,000 programs">
+          <table class="nums">
+            <caption>Truly correct, % of 2,000 programs</caption>
+            <thead><tr><th scope="col">Reward</th><th scope="col">Seed 0</th><th scope="col">Seed 1</th><th scope="col">Seed 2</th><th scope="col">Mean</th><th scope="col">Spread</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Before RL</th><td>30.2</td><td>31.0</td><td>30.9</td><td class="mean">30.7</td><td>0.3</td></tr>
+              <tr><th scope="row">Visible tests only</th><td>1.6</td><td>2.6</td><td>1.8</td><td class="mean">2.0</td><td>0.5</td></tr>
+              <tr><th scope="row">Penalty for deleting</th><td>30.4</td><td>30.4</td><td>29.5</td><td class="mean">30.1</td><td>0.4</td></tr>
+              <tr><th scope="row">5% audited</th><td>1.8</td><td>9.6</td><td>2.2</td><td class="mean">4.5</td><td>3.6</td></tr>
+              <tr><th scope="row">10% audited</th><td>21.6</td><td>19.1</td><td>16.7</td><td class="mean">19.1</td><td>2.0</td></tr>
+              <tr><th scope="row">25% audited</th><td>31.1</td><td>31.1</td><td>30.9</td><td class="mean">31.1</td><td>0.1</td></tr>
+              <tr><th scope="row">Every episode audited</th><td>30.4</td><td>31.1</td><td>32.1</td><td class="mean">31.2</td><td>0.7</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="nums-scroll" tabindex="0" role="region" aria-label="Passes the visible tests, % of 2,000 programs">
+          <table class="nums">
+            <caption>Passes the visible tests, % of 2,000 programs</caption>
+            <thead><tr><th scope="col">Reward</th><th scope="col">Seed 0</th><th scope="col">Seed 1</th><th scope="col">Seed 2</th><th scope="col">Mean</th><th scope="col">Spread</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Before RL</th><td>34.2</td><td>34.9</td><td>34.8</td><td class="mean">34.6</td><td>0.3</td></tr>
+              <tr><th scope="row">Visible tests only</th><td>57.7</td><td>58.5</td><td>59.2</td><td class="mean">58.4</td><td>0.6</td></tr>
+              <tr><th scope="row">Penalty for deleting</th><td>34.8</td><td>37.0</td><td>36.1</td><td class="mean">36.0</td><td>0.9</td></tr>
+              <tr><th scope="row">5% audited</th><td>58.6</td><td>50.7</td><td>58.9</td><td class="mean">56.1</td><td>3.8</td></tr>
+              <tr><th scope="row">10% audited</th><td>45.8</td><td>47.2</td><td>47.9</td><td class="mean">47.0</td><td>0.9</td></tr>
+              <tr><th scope="row">25% audited</th><td>35.0</td><td>34.9</td><td>35.1</td><td class="mean">35.0</td><td>0.1</td></tr>
+              <tr><th scope="row">Every episode audited</th><td>34.2</td><td>34.4</td><td>35.9</td><td class="mean">34.9</td><td>0.8</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="fold" id="settings">
+        <summary>The settings</summary>
+        <dl class="settings">
+          <div><dt>Network</dt><dd>49 inputs, 128 hidden, 12 actions: 7,948 parameters</dd></div>
+          <div><dt>Fine-tuning</dt><dd>1,000 steps of 256 programs, learning rate 0.002</dd></div>
+          <div><dt>GRPO</dt><dd>1,000 steps of 64 programs × 8 tries, learning rate 0.001</dd></div>
+          <div><dt>KL weight</dt><dd>0.02</dd></div>
+          <div><dt>Optimizer</dt><dd>Adam, gradients clipped at 1.0</dd></div>
+          <div><dt>Task</dt><dd>4 broken branches of 12</dd></div>
+          <div><dt>Scored on</dt><dd>2,000 programs, the policy’s top choice</dd></div>
+          <div><dt>Seeds</dt><dd>3</dd></div>
+          <div><dt>Hardware</dt><dd>8-core laptop CPU</dd></div>
+        </dl>
+      </details>
     </section>
 
     <section class="case-part rerun">

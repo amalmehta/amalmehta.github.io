@@ -144,6 +144,49 @@
         <li><h4>Learning from pairs</h4><p>Instead of practicing live, it can learn from pairs sampled up front, with the same number of tries: a short win against a fail or a much longer try. On its own, that collapsed to 16.0%. Adding a pull toward copying the better try fixed it: 81.3%.</p></li>
         <li><h4>A wrong reward</h4><p>Last, I paid it for being near the goal on every step, ignoring walls. Staying in the game kept paying. Its score on that reward went from about 0.26 to 0.58, while its real success fell to 6.9%.</p></li>
       </ol>
+      <h3 class="walk-title" id="in-math">In math</h3>
+      <figure class="eqs">
+        <div class="eqs-in" role="group" aria-label="The equations" tabindex="0">
+          <math display="block"><mrow><msub><mi>ℒ</mi><mtext>GRPO</mtext></msub><mo>=</mo><mo form="prefix">−</mo><mi>𝔼</mi><mrow><mo stretchy="false">[</mo><mrow><mspace width="0.17em"></mspace><mi>min</mi><mo>&#8289;</mo><mspace width="0.17em"></mspace></mrow><mrow><mo stretchy="false">(</mo><mrow><mrow><mi>ρ</mi><mi>A</mi></mrow><mo>,</mo><mrow><msub><mi>clip</mi><mn>0.2</mn></msub><mrow><mo stretchy="false">(</mo><mi>ρ</mi><mo stretchy="false">)</mo></mrow><mi>A</mi></mrow></mrow><mo stretchy="false">)</mo></mrow><mo stretchy="false">]</mo></mrow><mo>+</mo><mi>β</mi><mrow><mspace width="0.17em"></mspace><mi>KL</mi><mrow><mo stretchy="false">(</mo><msub><mi>π</mi><mi>θ</mi></msub><mo stretchy="false" lspace="0.22em" rspace="0.22em">‖</mo><msub><mi>π</mi><mtext>SFT</mtext></msub><mo stretchy="false">)</mo></mrow></mrow></mrow></math>
+          <math display="block"><mrow><msub><mi>ℒ</mi><mtext>DPO</mtext></msub><mo>=</mo><mo form="prefix">−</mo><mrow><mspace width="0.17em"></mspace><mi>log</mi><mo>&#8289;</mo><mspace width="0.17em"></mspace></mrow><mi>σ</mi><mrow><mo stretchy="false">(</mo><mi>b</mi><mrow><mo stretchy="false">(</mo><msub><mi>Δ</mi><mtext>won</mtext></msub><mo>−</mo><msub><mi>Δ</mi><mtext>lost</mtext></msub><mo stretchy="false">)</mo></mrow><mo stretchy="false">)</mo></mrow><mo>−</mo><mfrac><mi>λ</mi><msub><mi>n</mi><mtext>won</mtext></msub></mfrac><mrow><mspace width="0.17em"></mspace><mi>log</mi><mo>&#8289;</mo><mspace width="0.17em"></mspace></mrow><msub><mi>π</mi><mi>θ</mi></msub><mrow><mo stretchy="false">(</mo><mtext>won</mtext><mo stretchy="false">)</mo></mrow></mrow></math>
+        </div>
+        <dl class="symbols">
+          <div><dt><math><mi>ρ</mi></math></dt><dd>how much more likely the policy makes a move now than when it made it, held between 0.8 and 1.2 by the clip</dd></div>
+          <div><dt><math><mi>A</mi></math></dt><dd>how that try did against the average of its 8 at the same maze</dd></div>
+          <div><dt><math><msub><mi>π</mi><mtext>SFT</mtext></msub></math></dt><dd>a frozen copy from before RL</dd></div>
+          <div><dt><math><mi>β</mi></math></dt><dd>0.02, the pull back toward it</dd></div>
+          <div><dt><math><mi>Δ</mi></math></dt><dd>for a whole try, log-probability under the policy minus under the copy</dd></div>
+          <div><dt><math><mi>b</mi></math></dt><dd>0.1, DPO’s temperature</dd></div>
+          <div><dt><math><mi>λ</mi></math></dt><dd>1, the NLL weight: how hard to keep imitating the try that won</dd></div>
+          <div><dt><math><msub><mi>n</mi><mtext>won</mtext></msub></math></dt><dd>its number of steps</dd></div>
+        </dl>
+      </figure>
+      <h3 class="walk-title" id="the-code">The code that matters</h3>
+      <figure class="code">
+        <figcaption>GRPO’s loss</figcaption>
+        <pre tabindex="0"><code>logp_all = policy(X[idx]).log_softmax(-1)
+logp = logp_all.gather(1, A[idx, None])[:, 0]
+ratio = (logp - old_logp[idx]).exp()
+a = ADV[idx]
+pg = -torch.min(ratio * a, ratio.clamp(1 - clip, 1 + clip) * a).mean()
+p = logp_all.exp()
+ent = -(p * logp_all).sum(-1).mean()
+kl = ((p * (logp_all - ref_logp[idx])).sum(-1).mean()
+      if ref_logp is not None else torch.zeros(()))
+loss = pg + beta * kl</code></pre>
+        <a class="code-from" href="https://github.com/amalmehta/PostTrainingLab/blob/299ed43c3da705127a1e0abbeae7510b1b4fbb6d/posttrain/rl.py#L60-L69">rl.py, lines 60–69 →</a>
+      </figure>
+      <figure class="code">
+        <figcaption>DPO’s loss, with the term that kept it from collapsing</figcaption>
+        <pre tabindex="0"><code>lp = traj_logps(policy, t, a, local, len(ids)).view(-1, 2)
+rl = ref_lp[ids].view(-1, 2)
+margin = beta * ((lp[:, 0] - rl[:, 0]) - (lp[:, 1] - rl[:, 1]))
+loss = -F.logsigmoid(margin).mean()
+if nll:
+    chosen_steps = counts[ids].view(-1, 2)[:, 0].float()
+    loss = loss + nll * (-(lp[:, 0] / chosen_steps).mean())</code></pre>
+        <a class="code-from" href="https://github.com/amalmehta/PostTrainingLab/blob/299ed43c3da705127a1e0abbeae7510b1b4fbb6d/posttrain/dpo.py#L102-L108">dpo.py, lines 102–108 →</a>
+      </figure>
       <p class="case-math">The math in it: <a href="interests.html#math-kl">KL divergence</a></p>
     </section>
 
@@ -164,6 +207,68 @@
         <picture><source type="image/avif" srcset="images/case/post-training.avif"><source type="image/webp" srcset="images/case/post-training.webp"><img src="images/case/post-training.webp" alt="Training curves across 3 seeds: GRPO climbs from the SFT starting point while RL from scratch stays at zero" loading="lazy" width="1200" height="635"></picture>
         <figcaption>Training curves across 3 seeds: GRPO climbs from the SFT starting point while RL from scratch stays at zero.</figcaption>
       </figure>
+      <details class="fold" id="every-number">
+        <summary>Every number, by seed</summary>
+        <div class="nums-scroll" tabindex="0" role="region" aria-label="Test mazes solved, %">
+          <table class="nums">
+            <caption>Test mazes solved, %</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Seed 0</th><th scope="col">Seed 1</th><th scope="col">Seed 2</th><th scope="col">Mean</th><th scope="col">Spread</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Random start</th><td>0.7</td><td>0.0</td><td>0.0</td><td class="mean">0.2</td><td>0.3</td></tr>
+              <tr><th scope="row">SFT</th><td>68.0</td><td>70.7</td><td>70.0</td><td class="mean">69.6</td><td>1.1</td></tr>
+              <tr><th scope="row">SFT, then GRPO</th><td>82.0</td><td>79.3</td><td>80.0</td><td class="mean">80.4</td><td>1.1</td></tr>
+              <tr><th scope="row">SFT, then DPO + NLL</th><td>82.0</td><td>78.7</td><td>83.3</td><td class="mean">81.3</td><td>2.0</td></tr>
+              <tr><th scope="row">Plain DPO</th><td>36.7</td><td>8.7</td><td>2.7</td><td class="mean">16.0</td><td>14.8</td></tr>
+              <tr><th scope="row">Reward hacker</th><td>8.0</td><td>7.3</td><td>5.3</td><td class="mean">6.9</td><td>1.1</td></tr>
+              <tr><th scope="row">RL from scratch</th><td>0.0</td><td>0.0</td><td>0.0</td><td class="mean">0.0</td><td>0.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fold-note">The policy’s top choice at every step, on 150 unseen mazes.</p>
+        <div class="nums-scroll" tabindex="0" role="region" aria-label="Harder mazes solved, %">
+          <table class="nums">
+            <caption>Harder mazes solved, %</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Seed 0</th><th scope="col">Seed 1</th><th scope="col">Seed 2</th><th scope="col">Mean</th><th scope="col">Spread</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Random start</th><td>0.0</td><td>0.0</td><td>0.7</td><td class="mean">0.2</td><td>0.3</td></tr>
+              <tr><th scope="row">SFT</th><td>59.3</td><td>60.0</td><td>68.7</td><td class="mean">62.7</td><td>4.3</td></tr>
+              <tr><th scope="row">SFT, then GRPO</th><td>76.0</td><td>74.7</td><td>72.7</td><td class="mean">74.4</td><td>1.4</td></tr>
+              <tr><th scope="row">SFT, then DPO + NLL</th><td>75.3</td><td>70.0</td><td>73.3</td><td class="mean">72.9</td><td>2.2</td></tr>
+              <tr><th scope="row">Plain DPO</th><td>26.7</td><td>12.7</td><td>0.7</td><td class="mean">13.3</td><td>10.6</td></tr>
+              <tr><th scope="row">Reward hacker</th><td>7.3</td><td>9.3</td><td>7.3</td><td class="mean">8.0</td><td>0.9</td></tr>
+              <tr><th scope="row">RL from scratch</th><td>0.0</td><td>0.0</td><td>0.0</td><td class="mean">0.0</td><td>0.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fold-note">150 mazes, with denser walls than any it trained on.</p>
+        <div class="nums-scroll" tabindex="0" role="region" aria-label="Test mazes solved in at least one of its sampled tries, %">
+          <table class="nums">
+            <caption>Test mazes solved in at least one of its sampled tries, %</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Seed 0</th><th scope="col">Seed 1</th><th scope="col">Seed 2</th><th scope="col">Mean</th><th scope="col">Spread</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Random start</th><td>25.3</td><td>19.3</td><td>17.3</td><td class="mean">20.7</td><td>3.4</td></tr>
+              <tr><th scope="row">SFT</th><td>97.3</td><td>96.0</td><td>95.3</td><td class="mean">96.2</td><td>0.8</td></tr>
+              <tr><th scope="row">SFT, then GRPO</th><td>96.0</td><td>94.0</td><td>97.3</td><td class="mean">95.8</td><td>1.4</td></tr>
+              <tr><th scope="row">SFT, then DPO + NLL</th><td>98.0</td><td>96.0</td><td>98.0</td><td class="mean">97.3</td><td>0.9</td></tr>
+              <tr><th scope="row">Plain DPO</th><td>91.3</td><td>62.0</td><td>25.3</td><td class="mean">59.6</td><td>27.0</td></tr>
+              <tr><th scope="row">Reward hacker</th><td>20.0</td><td>34.0</td><td>28.7</td><td class="mean">27.6</td><td>5.8</td></tr>
+              <tr><th scope="row">RL from scratch</th><td>24.0</td><td>22.7</td><td>32.7</td><td class="mean">26.4</td><td>4.4</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="fold" id="settings">
+        <summary>The settings</summary>
+        <dl class="settings">
+          <div><dt>Network</dt><dd>a transformer, 3 layers of 48 with 4 heads: 58,804 parameters</dd></div>
+          <div><dt>Teacher</dt><dd>3,000 demonstrations, with its bad habit 80% of the time</dd></div>
+          <div><dt>SFT</dt><dd>1,500 steps of 256, learning rate 0.0015</dd></div>
+          <div><dt>GRPO</dt><dd>120 iterations of 32 mazes × 8 tries, 4 passes each, learning rate 0.0003, KL weight 0.02, clip 0.2</dd></div>
+          <div><dt>DPO</dt><dd>3 epochs, learning rate 0.0001, β 0.1, NLL weight 1; 2,794, 2,818 and 2,834 pairs</dd></div>
+          <div><dt>Seeds</dt><dd>3</dd></div>
+          <div><dt>Hardware</dt><dd>2019 Intel MacBook Pro, CPU only</dd></div>
+        </dl>
+      </details>
     </section>
 
     <section class="case-part rerun">

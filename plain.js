@@ -50,7 +50,7 @@
     [/\bpretraining\b/i, "The first, broad stage of training, on huge amounts of data, before a model is taught any one job."],
     [/\bobject detectors?\b|\bdetectors?(?= that spot)/i, "A model that finds things in an image, like cars, and draws a box around each."],
   ];
-  const SKIP = "a, button, h1, h2, h3, h4, h5, h6, code, pre, kbd, svg, script, style, label, summary, .page-head, .stat, .plain-term, .tags, .chip, .when, .where, .card-when, strong, [aria-hidden='true']";
+  const SKIP = "a, button, h1, h2, h3, h4, h5, h6, code, pre, kbd, svg, math, table, .fold, script, style, label, summary, .page-head, .stat, .plain-term, .tags, .chip, .when, .where, .card-when, strong, [aria-hidden='true']";
   const nodes = [];
   for (const root of roots) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {

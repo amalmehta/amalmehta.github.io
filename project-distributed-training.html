@@ -126,6 +126,45 @@
         <li><h4>Checking</h4><p>I ran each split on 2 and 4 processes and compared its error with the single process at all 150 steps. The largest gap was 4.8×10⁻⁷. A run started as 4 copies and finished as slices on 2 stayed within it.</p></li>
         <li><h4>The cost</h4><p>What changes is the cost. Slices send 1.5 times as much data per step as full copies. On one laptop every process shares the same cores, so full copies ran up to 1.72 times as fast, and the other two ran slower than one process.</p></li>
       </ol>
+      <h3 class="walk-title" id="in-math">In math</h3>
+      <figure class="eqs">
+        <div class="eqs-in" role="group" aria-label="The equations" tabindex="0">
+          <math display="block"><mrow><mo>∇</mo><mi>ℒ</mi><mo>=</mo><mfrac><mn>1</mn><mi>W</mi></mfrac><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><mi>W</mi></munderover><mo>∇</mo><msub><mi>ℒ</mi><mi>r</mi></msub></mrow></math>
+          <math display="block"><mrow><msub><mi>sent</mi><mtext>DDP</mtext></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mrow><mi>W</mi></mfrac><mspace width="0.17em"></mspace><mi>P</mi></mrow></math>
+          <math display="block"><mrow><msub><mi>sent</mi><mtext>FSDP</mtext></msub><mo>=</mo><mfrac><mrow><mn>3</mn><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mrow><mi>W</mi></mfrac><mspace width="0.17em"></mspace><mi>P</mi></mrow></math>
+          <math display="block"><mrow><msub><mi>idle</mi><mtext>pipeline</mtext></msub><mo>=</mo><mfrac><mrow><mi>W</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>M</mi><mo>+</mo><mi>W</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math>
+        </div>
+        <dl class="symbols">
+          <div><dt><math><mi>W</mi></math></dt><dd>the number of processes</dd></div>
+          <div><dt><math><msub><mi>ℒ</mi><mi>r</mi></msub></math></dt><dd>the loss on process r’s share of the batch; averaged, the gradients equal the single run’s</dd></div>
+          <div><dt><math><mi>P</mi></math></dt><dd>the size of the model, in bytes</dd></div>
+          <div><dt><math><mrow><msub><mi>sent</mi><mtext>DDP</mtext></msub><mo>,</mo><msub><mi>sent</mi><mtext>FSDP</mtext></msub></mrow></math></dt><dd>bytes each process sends a step</dd></div>
+          <div><dt><math><msub><mi>idle</mi><mtext>pipeline</mtext></msub></math></dt><dd>the share of a step a stage spends waiting</dd></div>
+          <div><dt><math><mi>M</mi></math></dt><dd>how many pieces the batch is cut into, 8 here</dd></div>
+        </dl>
+      </figure>
+      <h3 class="walk-title" id="the-code">The code that matters</h3>
+      <figure class="code">
+        <figcaption>DDP: a slice of the batch each, gradients averaged</figcaption>
+        <pre tabindex="0"><code>tokens, targets = self.local_rows(tokens, targets)
+self.optimizer.zero_grad(set_to_none=True)
+loss = lm_loss(self.model(tokens), targets)
+loss.backward()                 <span class="c"># gradient all-reduce overlaps with this</span>
+self.optimizer.step()</code></pre>
+        <a class="code-from" href="https://github.com/amalmehta/DistributedTraining/blob/2d56045df177d9bbec26fa5cc779d119120dd273/disttrain/strategies/ddp.py#L24-L28">ddp.py, lines 24–28 →</a>
+      </figure>
+      <figure class="code">
+        <figcaption>FSDP: a slice of the model each</figcaption>
+        <pre tabindex="0"><code>self.model = FSDP(
+    model,
+    auto_wrap_policy=ModuleWrapPolicy({Block}),   <span class="c"># one shard group per Block (+ the rest)</span>
+    device_id=self.ctx.device,
+    use_orig_params=False,                         <span class="c"># parameters() then yields the local shards</span>
+)
+<span class="c"># Built after wrapping, so the optimizer only ever sees (and stores state for) shards.</span>
+self.optimizer = self.make_optimizer(self.model.parameters())</code></pre>
+        <a class="code-from" href="https://github.com/amalmehta/DistributedTraining/blob/2d56045df177d9bbec26fa5cc779d119120dd273/disttrain/strategies/fsdp.py#L23-L30">fsdp.py, lines 23–30 →</a>
+      </figure>
     </section>
 
     <section class="case-part">
@@ -142,6 +181,37 @@
         <picture><source type="image/avif" srcset="images/case/distributed-training.avif"><source type="image/webp" srcset="images/case/distributed-training.webp"><img src="images/case/distributed-training.webp" alt="From the project site: the training loss of all seven runs on one curve, the memory each process holds, and the data each sends per step" loading="lazy" width="1040" height="875"></picture>
         <figcaption>From the project site: the training loss of all seven runs on one curve, the memory each process holds, and the data each sends per step.</figcaption>
       </figure>
+      <details class="fold" id="every-number">
+        <summary>Every run</summary>
+        <div class="nums-scroll" tabindex="0" role="region" aria-label="Every run">
+          <table class="nums">
+            <caption>Every run</caption>
+            <thead><tr><th scope="col">Strategy</th><th scope="col">Processes</th><th scope="col">Largest loss gap</th><th scope="col">Final loss</th><th scope="col">Memory, MB</th><th scope="col">Sent a step, MB</th><th scope="col">Tokens a second</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">One process</th><td>1</td><td>0</td><td>2.4484</td><td>13.1</td><td>0.0</td><td>10,822</td></tr>
+              <tr><th scope="row">DDP</th><td>2</td><td>4.8×10⁻⁷</td><td>2.4484</td><td>13.1</td><td>3.3</td><td>16,903</td></tr>
+              <tr><th scope="row">DDP</th><td>4</td><td>4.8×10⁻⁷</td><td>2.4484</td><td>13.1</td><td>4.9</td><td>18,636</td></tr>
+              <tr><th scope="row">FSDP</th><td>2</td><td>4.8×10⁻⁷</td><td>2.4484</td><td>6.5</td><td>4.9</td><td>8,040</td></tr>
+              <tr><th scope="row">FSDP</th><td>4</td><td>4.8×10⁻⁷</td><td>2.4484</td><td>3.3</td><td>7.4</td><td>7,921</td></tr>
+              <tr><th scope="row">Pipeline</th><td>2</td><td>4.8×10⁻⁷</td><td>2.4484</td><td>6.6</td><td>1.0</td><td>9,171</td></tr>
+              <tr><th scope="row">Pipeline</th><td>4</td><td>4.8×10⁻⁷</td><td>2.4484</td><td>3.4</td><td>2.1</td><td>6,049</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fold-note">The gap is the largest at any of 150 steps. Memory is weights, gradients and optimizer state, on the fullest process. All of them share one laptop’s cores.</p>
+      </details>
+      <details class="fold" id="settings">
+        <summary>The settings</summary>
+        <dl class="settings">
+          <div><dt>Network</dt><dd>a transformer, 4 layers of 128 with 4 heads: 817,984 parameters</dd></div>
+          <div><dt>Data</dt><dd>sequences of 64 from a Markov chain over 64 tokens</dd></div>
+          <div><dt>Training</dt><dd>150 steps of 32 sequences, shared across the processes</dd></div>
+          <div><dt>Optimizer</dt><dd>AdamW, learning rate 0.003, weight decay 0.01</dd></div>
+          <div><dt>Pipeline</dt><dd>each batch cut into 8</dd></div>
+          <div><dt>Seeds</dt><dd>one, the same for every run: 0 for the model, 1234 for the data</dd></div>
+          <div><dt>Hardware</dt><dd>Intel laptop, CPU only, PyTorch 2.2.2</dd></div>
+        </dl>
+      </details>
     </section>
 
     <section class="case-part rerun">

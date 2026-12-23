@@ -127,6 +127,45 @@
         <li><h4>Rescaling</h4><p>The cheapest fix needs no labels and changes nothing inside the decoder: it recomputes each electrode’s average and spread from the new day’s spikes. With 2.5 s, the score rose from 0.18 to 0.28. The two failed days came back to 0.21 and 0.12. <a class="quiet-link walk-math" href="interests.html#math-rescale">Rescaling →</a></p></li>
         <li><h4>Labeled data</h4><p>Retraining parts of the network on labeled seconds never beat rescaling, and on 2.5 s it did worse than doing nothing: 0.10 to 0.14. A new network trained on just the 20 s reached 0.05. The first week’s training was worth more than new labels.</p></li>
       </ol>
+      <h3 class="walk-title" id="in-math">In math</h3>
+      <figure class="eqs">
+        <div class="eqs-in" role="group" aria-label="The equations" tabindex="0">
+          <math display="block"><mrow><msub><mi>z</mi><mi>t</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>s</mi><mi>t</mi></msub><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></mrow></math>
+          <math display="block"><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>=</mo><mrow><mspace width="0.17em"></mspace><mi>GRU</mi><mo>&#8289;</mo><mspace width="0.17em"></mspace></mrow><mrow><mo stretchy="false">(</mo><mrow><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><mrow><mi>W</mi><msub><mi>z</mi><mi>t</mi></msub><mo>+</mo><mi>b</mi></mrow></mrow><mo stretchy="false">)</mo></mrow></mrow></math>
+          <math display="block"><mrow><msub><mover accent="true"><mi>v</mi><mo>^</mo></mover><mi>t</mi></msub><mo>=</mo><mi>U</mi><msub><mi>h</mi><mi>t</mi></msub><mo>+</mo><mi>c</mi></mrow></math>
+        </div>
+        <dl class="symbols">
+          <div><dt><math><msub><mi>s</mi><mi>t</mi></msub></math></dt><dd>spike counts on 96 channels in one 20 ms bin</dd></div>
+          <div><dt><math><mrow><mi>μ</mi><mo>,</mo><mi>σ</mi></mrow></math></dt><dd>each channel’s mean and spread; rescaling replaces only these</dd></div>
+          <div><dt><math><mrow><mi>W</mi><mo>,</mo><mi>b</mi></mrow></math></dt><dd>the input layer, 96 channels into 32</dd></div>
+          <div><dt><math><msub><mi>h</mi><mi>t</mi></msub></math></dt><dd>what the GRU remembers, 64 numbers</dd></div>
+          <div><dt><math><mrow><mi>U</mi><mo>,</mo><mi>c</mi></mrow></math></dt><dd>the readout</dd></div>
+          <div><dt><math><msub><mover accent="true"><mi>v</mi><mo>^</mo></mover><mi>t</mi></msub></math></dt><dd>velocity, in standard units</dd></div>
+        </dl>
+      </figure>
+      <h3 class="walk-title" id="the-code">The code that matters</h3>
+      <figure class="code">
+        <figcaption>Adapting: rescaling returns before anything is trained</figcaption>
+        <pre tabindex="0"><code>net = gru.clone(base)
+if method.startswith("renorm"):
+    net.set_input_stats(np.concatenate([r.spikes for r in data]))
+    if method == "renorm":
+        return net.predict
+params = {"input layer": net.inp.parameters(), "readout": net.out.parameters(),
+          "renorm + readout": net.out.parameters(), "full": net.parameters()}[method]
+return gru.train(net, data, params=params, steps=ADAPT_STEPS, lr=1e-3, seed=seed).predict</code></pre>
+        <a class="code-from" href="https://github.com/amalmehta/NeuroFalcon/blob/b8c812f5e36cb0365cc2a6ced4e35cce20603d82/neurofalcon/recalibration.py#L96-L103">recalibration.py, lines 96–103 →</a>
+      </figure>
+      <figure class="code">
+        <figcaption>The rescaling itself</figcaption>
+        <pre tabindex="0"><code>def set_input_stats(self, spikes: np.ndarray) -&gt; None:
+    spikes = spikes.astype(np.float64)
+    std = spikes.std(0)
+    std[std == 0] = 1.0
+    self.x_mean.copy_(torch.as_tensor(spikes.mean(0)))
+    self.x_std.copy_(torch.as_tensor(std))</code></pre>
+        <a class="code-from" href="https://github.com/amalmehta/NeuroFalcon/blob/b8c812f5e36cb0365cc2a6ced4e35cce20603d82/neurofalcon/gru.py#L55-L60">gru.py, lines 55–60 →</a>
+      </figure>
     </section>
 
     <section class="case-part">
@@ -147,6 +186,50 @@
         <picture><source type="image/avif" srcset="images/case/neuro-falcon.avif"><source type="image/webp" srcset="images/case/neuro-falcon.webp"><img src="images/case/neuro-falcon.webp" alt="Recalibration curve: R² on each day’s held-back half against seconds of new-day data, for rescaling (re-normalizing), fine-tuning parts of the decoder, and training from scratch" loading="lazy" width="1125" height="630"></picture>
         <figcaption>Recalibration curve: R² on each day’s held-back half against seconds of new-day data, for rescaling (re-normalizing), fine-tuning parts of the decoder, and training from scratch.</figcaption>
       </figure>
+      <details class="fold" id="every-number">
+        <summary>Every number, by seed</summary>
+        <div class="nums-scroll" tabindex="0" role="region" aria-label="R² by how much of the new day it saw, mean ± spread over 5 seeds">
+          <table class="nums">
+            <caption>R² by how much of the new day it saw, mean ± spread over 5 seeds</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">2.5 s</th><th scope="col">5 s</th><th scope="col">10 s</th><th scope="col">20 s</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Rescaling, no labels</th><td>0.28 ± 0.01</td><td>0.27 ± 0.02</td><td>0.29 ± 0.02</td><td>0.31 ± 0.01</td></tr>
+              <tr><th scope="row">Rescaling, then the readout</th><td>0.22 ± 0.01</td><td>0.20 ± 0.02</td><td>0.29 ± 0.01</td><td>0.31 ± 0.01</td></tr>
+              <tr><th scope="row">Input layer</th><td>0.14 ± 0.02</td><td>0.22 ± 0.02</td><td>0.23 ± 0.02</td><td>0.25 ± 0.02</td></tr>
+              <tr><th scope="row">Readout</th><td>0.14 ± 0.04</td><td>0.20 ± 0.03</td><td>0.23 ± 0.02</td><td>0.26 ± 0.02</td></tr>
+              <tr><th scope="row">Every weight</th><td>0.10 ± 0.04</td><td>0.22 ± 0.02</td><td>0.27 ± 0.02</td><td>0.23 ± 0.02</td></tr>
+              <tr><th scope="row">A new GRU</th><td>−0.21 ± 0.01</td><td>−0.10 ± 0.03</td><td>−0.04 ± 0.04</td><td>0.05 ± 0.03</td></tr>
+              <tr><th scope="row">A new Wiener filter</th><td>−0.13</td><td>−0.02</td><td>−0.06</td><td>0.13</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fold-note">With no adaptation: the GRU 0.18 ± 0.02, the Wiener filter 0.01. A Wiener filter has no seed. Each score is the mean of 4 later days, on the unseen half of every run.</p>
+        <div class="nums-scroll" tabindex="0" role="region" aria-label="Rescaling, by seed">
+          <table class="nums">
+            <caption>Rescaling, by seed</caption>
+            <thead><tr><th scope="col">Data</th><th scope="col">Seed 0</th><th scope="col">Seed 1</th><th scope="col">Seed 2</th><th scope="col">Seed 3</th><th scope="col">Seed 4</th><th scope="col">Mean</th><th scope="col">Spread</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">None</th><td>0.198</td><td>0.214</td><td>0.184</td><td>0.181</td><td>0.145</td><td class="mean">0.184</td><td>0.023</td></tr>
+              <tr><th scope="row">2.5 s</th><td>0.273</td><td>0.284</td><td>0.287</td><td>0.271</td><td>0.293</td><td class="mean">0.282</td><td>0.008</td></tr>
+              <tr><th scope="row">5 s</th><td>0.265</td><td>0.258</td><td>0.294</td><td>0.248</td><td>0.281</td><td class="mean">0.269</td><td>0.016</td></tr>
+              <tr><th scope="row">10 s</th><td>0.293</td><td>0.283</td><td>0.323</td><td>0.271</td><td>0.301</td><td class="mean">0.294</td><td>0.017</td></tr>
+              <tr><th scope="row">20 s</th><td>0.305</td><td>0.301</td><td>0.329</td><td>0.291</td><td>0.308</td><td class="mean">0.307</td><td>0.012</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="fold" id="settings">
+        <summary>The settings</summary>
+        <dl class="settings">
+          <div><dt>Network</dt><dd>96 channels, 32 mixed, GRU of 64, 2 velocities: 22,050 parameters</dd></div>
+          <div><dt>Training</dt><dd>600 steps</dd></div>
+          <div><dt>Adapting</dt><dd>300 steps, learning rate 0.001</dd></div>
+          <div><dt>Bins</dt><dd>20 ms</dd></div>
+          <div><dt>Scored on</dt><dd>4 later days</dd></div>
+          <div><dt>Seeds</dt><dd>5</dd></div>
+          <div><dt>Hardware</dt><dd>Intel Mac, CPU only</dd></div>
+        </dl>
+      </details>
     </section>
 
     <section class="case-part rerun">

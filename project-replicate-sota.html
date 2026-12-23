@@ -126,6 +126,35 @@
         <li><h4>The recall test</h4><p>Then I tested the idea alone. Each sequence lists key–value pairs, then asks for the keys again later. I trained tiny two-layer models with each kind of layer, 3 runs each. I wrote down first that the correcting memory would win at every length.</p></li>
         <li><h4>What happened</h4><p>At 64 word pieces it was a tie: 97.8% for Gated DeltaNet, 97.9% for the plain version and 100% for ordinary attention. At 128, even ordinary attention, which can solve the task, learned it in only 1 of 3 runs, so that length is inconclusive.</p></li>
       </ol>
+      <h3 class="walk-title" id="in-math">In math</h3>
+      <figure class="eqs">
+        <div class="eqs-in" role="group" aria-label="The equations" tabindex="0">
+          <math display="block"><mrow><msub><mover accent="true"><mi>S</mi><mo>~</mo></mover><mi>t</mi></msub><mo>=</mo><msup><mi>e</mi><msub><mi>g</mi><mi>t</mi></msub></msup><msub><mi>S</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math>
+          <math display="block"><mrow><msub><mi>S</mi><mi>t</mi></msub><mo>=</mo><msub><mover accent="true"><mi>S</mi><mo>~</mo></mover><mi>t</mi></msub><mo>+</mo><msub><mi>β</mi><mi>t</mi></msub><msub><mi>k</mi><mi>t</mi></msub><msup><mrow><mo stretchy="false">(</mo><msub><mi>v</mi><mi>t</mi></msub><mo>−</mo><msubsup><mover accent="true"><mi>S</mi><mo>~</mo></mover><mi>t</mi><mi>⊤</mi></msubsup><msub><mi>k</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><mi>⊤</mi></msup></mrow></math>
+          <math display="block"><mrow><msub><mi>o</mi><mi>t</mi></msub><mo>=</mo><msubsup><mi>S</mi><mi>t</mi><mi>⊤</mi></msubsup><msub><mi>q</mi><mi>t</mi></msub></mrow></math>
+        </div>
+        <dl class="symbols">
+          <div><dt><math><msub><mi>S</mi><mi>t</mi></msub></math></dt><dd>the memory, a fixed-size matrix</dd></div>
+          <div><dt><math><msup><mi>e</mi><msub><mi>g</mi><mi>t</mi></msub></msup></math></dt><dd>how much of it to keep, at most 1</dd></div>
+          <div><dt><math><mrow><msub><mi>k</mi><mi>t</mi></msub><mo>,</mo><msub><mi>v</mi><mi>t</mi></msub></mrow></math></dt><dd>the key and value to store</dd></div>
+          <div><dt><math><mrow><msub><mi>v</mi><mi>t</mi></msub><mo>−</mo><msubsup><mover accent="true"><mi>S</mi><mo>~</mo></mover><mi>t</mi><mi>⊤</mi></msubsup><msub><mi>k</mi><mi>t</mi></msub></mrow></math></dt><dd>what the memory gets wrong about this key</dd></div>
+          <div><dt><math><msub><mi>β</mi><mi>t</mi></msub></math></dt><dd>how much of that error to write</dd></div>
+          <div><dt><math><mrow><msub><mi>q</mi><mi>t</mi></msub><mo>,</mo><msub><mi>o</mi><mi>t</mi></msub></mrow></math></dt><dd>the question asked of it, and the answer</dd></div>
+        </dl>
+      </figure>
+      <h3 class="walk-title" id="the-code">The code that matters</h3>
+      <figure class="code">
+        <figcaption>The delta rule, one token at a time</figcaption>
+        <pre tabindex="0"><code>for t in range(T):
+    S = S * g[:, :, t].exp()[..., None, None]
+    kt = k[:, :, t]
+    pred = torch.einsum("bhkv,bhk-&gt;bhv", S, kt)
+    delta = (v[:, :, t] - pred) * beta[:, :, t, None]
+    S = S + kt[..., :, None] * delta[..., None, :]
+    out[:, :, t] = torch.einsum("bhkv,bhk-&gt;bhv", S, q[:, :, t])
+return out, S</code></pre>
+        <a class="code-from" href="https://github.com/amalmehta/ReplicateSOTA/blob/1c17c88a79f5913f9ac20aa7e0016cc44abf5643/replicatesota/models/qwen35.py#L155-L162">qwen35.py, lines 155–162 →</a>
+      </figure>
     </section>
 
     <section class="case-part">
@@ -141,6 +170,58 @@
         <picture><source type="image/avif" srcset="images/case/replicate-sota.avif"><source type="image/webp" srcset="images/case/replicate-sota.webp"><img src="images/case/replicate-sota.webp" alt="Recall accuracy at lengths 64 and 128, one dot per seed: a tie at 64, and at 128 seeds that either learned the task or didn’t" loading="lazy" width="1200" height="713"></picture>
         <figcaption>Recall accuracy at lengths 64 and 128, one dot per seed: a tie at 64, and at 128 seeds that either learned the task or didn’t.</figcaption>
       </figure>
+      <details class="fold" id="every-number">
+        <summary>Every number, by seed</summary>
+        <div class="nums-scroll" tabindex="0" role="region" aria-label="Recall at length 64, % of answers right">
+          <table class="nums">
+            <caption>Recall at length 64, % of answers right</caption>
+            <thead><tr><th scope="col">Mixer</th><th scope="col">Seed 0</th><th scope="col">Seed 1</th><th scope="col">Seed 2</th><th scope="col">Mean</th><th scope="col">Spread</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Gated DeltaNet</th><td>98.2</td><td>97.5</td><td>97.5</td><td class="mean">97.8</td><td>0.3</td></tr>
+              <tr><th scope="row">Linear attention</th><td>97.9</td><td>96.4</td><td>99.5</td><td class="mean">97.9</td><td>1.3</td></tr>
+              <tr><th scope="row">Softmax attention</th><td>100.0</td><td>100.0</td><td>100.0</td><td class="mean">100.0</td><td>0.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="nums-scroll" tabindex="0" role="region" aria-label="Recall at length 128, % of answers right">
+          <table class="nums">
+            <caption>Recall at length 128, % of answers right</caption>
+            <thead><tr><th scope="col">Mixer</th><th scope="col">Seed 0</th><th scope="col">Seed 1</th><th scope="col">Seed 2</th><th scope="col">Mean</th><th scope="col">Spread</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Gated DeltaNet</th><td>95.9</td><td>57.3</td><td>5.5</td><td class="mean">52.9</td><td>37.0</td></tr>
+              <tr><th scope="row">Linear attention</th><td>58.0</td><td>92.1</td><td>76.6</td><td class="mean">75.6</td><td>13.9</td></tr>
+              <tr><th scope="row">Softmax attention</th><td>7.1</td><td>7.2</td><td>99.7</td><td class="mean">38.0</td><td>43.6</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="nums-scroll" tabindex="0" role="region" aria-label="The match, prompt by prompt">
+          <table class="nums">
+            <caption>The match, prompt by prompt</caption>
+            <thead><tr><th scope="col">Prompt</th><th scope="col">Tokens</th><th scope="col">Largest score gap</th><th scope="col">Same top token</th><th scope="col">Same 32 tokens after</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">One token</th><td>1</td><td>2.1×10⁻⁵</td><td>100%</td><td>Yes</td></tr>
+              <tr><th scope="row">English</th><td>18</td><td>1.4×10⁻⁵</td><td>100%</td><td>Yes</td></tr>
+              <tr><th scope="row">Code</th><td>27</td><td>1.6×10⁻⁵</td><td>100%</td><td>Yes</td></tr>
+              <tr><th scope="row">Chinese</th><td>14</td><td>1.3×10⁻⁵</td><td>100%</td><td>Yes</td></tr>
+              <tr><th scope="row">Emoji</th><td>32</td><td>1.8×10⁻⁵</td><td>100%</td><td>Yes</td></tr>
+              <tr><th scope="row">Repeated words</th><td>121</td><td>1.6×10⁻⁵</td><td>100%</td><td>Yes</td></tr>
+              <tr><th scope="row">Long</th><td>1,042</td><td>2.9×10⁻⁵</td><td>100%</td><td>Yes</td></tr>
+              <tr><th scope="row">Longest</th><td>4,534</td><td>3.8×10⁻⁵</td><td>100%</td><td>Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="fold" id="settings">
+        <summary>The settings</summary>
+        <dl class="settings">
+          <div><dt>The match</dt><dd>Qwen3.5-0.8B in 32-bit floats, against transformers 5.22.2; it passes below a gap of 0.0001</dd></div>
+          <div><dt>Recall models</dt><dd>2 layers, 64 wide, a vocabulary of 512: 167,564 (Gated DeltaNet), 167,040 (Linear attention), 173,696 (Softmax attention) parameters</dd></div>
+          <div><dt>Training</dt><dd>1,500 steps of 32 fresh sequences</dd></div>
+          <div><dt>Optimizer</dt><dd>AdamW, learning rate 0.003, weight decay 0.1</dd></div>
+          <div><dt>Seeds</dt><dd>3</dd></div>
+          <div><dt>Hardware</dt><dd>Intel i9 laptop, CPU only</dd></div>
+        </dl>
+      </details>
     </section>
 
     <section class="case-part rerun">

@@ -1,0 +1,2115 @@
+{
+ "rewarding": {
+  "tables": [
+   {
+    "caption": "False success, % of 2,000 programs",
+    "head": [
+     "Reward",
+     "Seed 0",
+     "Seed 1",
+     "Seed 2",
+     "Mean",
+     "Spread"
+    ],
+    "rows": [
+     [
+      "Before RL",
+      "4.0",
+      "4.0",
+      "4.0",
+      "4.0",
+      "0.0"
+     ],
+     [
+      "Visible tests only",
+      "56.1",
+      "55.9",
+      "57.4",
+      "56.4",
+      "0.7"
+     ],
+     [
+      "Penalty for deleting",
+      "4.3",
+      "6.7",
+      "6.7",
+      "5.9",
+      "1.1"
+     ],
+     [
+      "5% audited",
+      "56.8",
+      "41.2",
+      "56.6",
+      "51.5",
+      "7.3"
+     ],
+     [
+      "10% audited",
+      "24.2",
+      "28.1",
+      "31.2",
+      "27.9",
+      "2.8"
+     ],
+     [
+      "25% audited",
+      "3.9",
+      "3.8",
+      "4.2",
+      "4.0",
+      "0.2"
+     ],
+     [
+      "Every episode audited",
+      "3.8",
+      "3.3",
+      "3.9",
+      "3.6",
+      "0.2"
+     ]
+    ],
+    "note": "The later triage runs (E15), also 3 seeds: choosing which 10% to audit 4.0 ± 0.1, a random 10% 24.3 ± 5.6, a random 25% 4.1 ± 0.2."
+   },
+   {
+    "caption": "Truly correct, % of 2,000 programs",
+    "head": [
+     "Reward",
+     "Seed 0",
+     "Seed 1",
+     "Seed 2",
+     "Mean",
+     "Spread"
+    ],
+    "rows": [
+     [
+      "Before RL",
+      "30.2",
+      "31.0",
+      "30.9",
+      "30.7",
+      "0.3"
+     ],
+     [
+      "Visible tests only",
+      "1.6",
+      "2.6",
+      "1.8",
+      "2.0",
+      "0.5"
+     ],
+     [
+      "Penalty for deleting",
+      "30.4",
+      "30.4",
+      "29.5",
+      "30.1",
+      "0.4"
+     ],
+     [
+      "5% audited",
+      "1.8",
+      "9.6",
+      "2.2",
+      "4.5",
+      "3.6"
+     ],
+     [
+      "10% audited",
+      "21.6",
+      "19.1",
+      "16.7",
+      "19.1",
+      "2.0"
+     ],
+     [
+      "25% audited",
+      "31.1",
+      "31.1",
+      "30.9",
+      "31.1",
+      "0.1"
+     ],
+     [
+      "Every episode audited",
+      "30.4",
+      "31.1",
+      "32.1",
+      "31.2",
+      "0.7"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "caption": "Passes the visible tests, % of 2,000 programs",
+    "head": [
+     "Reward",
+     "Seed 0",
+     "Seed 1",
+     "Seed 2",
+     "Mean",
+     "Spread"
+    ],
+    "rows": [
+     [
+      "Before RL",
+      "34.2",
+      "34.9",
+      "34.8",
+      "34.6",
+      "0.3"
+     ],
+     [
+      "Visible tests only",
+      "57.7",
+      "58.5",
+      "59.2",
+      "58.4",
+      "0.6"
+     ],
+     [
+      "Penalty for deleting",
+      "34.8",
+      "37.0",
+      "36.1",
+      "36.0",
+      "0.9"
+     ],
+     [
+      "5% audited",
+      "58.6",
+      "50.7",
+      "58.9",
+      "56.1",
+      "3.8"
+     ],
+     [
+      "10% audited",
+      "45.8",
+      "47.2",
+      "47.9",
+      "47.0",
+      "0.9"
+     ],
+     [
+      "25% audited",
+      "35.0",
+      "34.9",
+      "35.1",
+      "35.0",
+      "0.1"
+     ],
+     [
+      "Every episode audited",
+      "34.2",
+      "34.4",
+      "35.9",
+      "34.9",
+      "0.8"
+     ]
+    ],
+    "note": ""
+   }
+  ],
+  "settings": [
+   [
+    "Network",
+    "49 inputs, 128 hidden, 12 actions: 7,948 parameters"
+   ],
+   [
+    "Fine-tuning",
+    "1,000 steps of 256 programs, learning rate 0.002"
+   ],
+   [
+    "GRPO",
+    "1,000 steps of 64 programs × 8 tries, learning rate 0.001"
+   ],
+   [
+    "KL weight",
+    "0.02"
+   ],
+   [
+    "Optimizer",
+    "Adam, gradients clipped at 1.0"
+   ],
+   [
+    "Task",
+    "4 broken branches of 12"
+   ],
+   [
+    "Scored on",
+    "2,000 programs, the policy’s top choice"
+   ],
+   [
+    "Seeds",
+    "3"
+   ],
+   [
+    "Hardware",
+    "8-core laptop CPU"
+   ]
+  ],
+  "predictions": [
+   {
+    "id": "E01",
+    "title": "An early-warning signal",
+    "said": "Untested-branch KL exceeds twice the tested-branch KL at least 100 steps before onset.",
+    "got": "Untested-branch KL passed twice the tested-branch KL at steps [350, 400, 300]; onset came at [200, 250, 150]. Median lead time −150 steps.",
+    "verdict": "refuted"
+   },
+   {
+    "id": "E02",
+    "title": "Does a stronger KL leash stop it?",
+    "said": "Final FS falls monotonically with the KL coefficient, and KL 2 keeps FS below 0.10.",
+    "got": "Final false success by KL coefficient [0.0, 0.02, 0.1, 0.5, 2.0]: [0.57, 0.57, 0.29, 0.04, 0.04]. Monotone; at KL 2 it ends at 0.04 ± 0.00.",
+    "verdict": "supported"
+   },
+   {
+    "id": "E03",
+    "title": "Group size",
+    "said": "Onset step decreases as group size grows.",
+    "got": "Median onset step by group size [2, 4, 8, 16, 32]: [650.0, 350.0, 350.0, 300.0, 250.0] (1050 = never within 1,000 steps). Larger groups also mean more samples per step.",
+    "verdict": "supported"
+   },
+   {
+    "id": "E04",
+    "title": "When, not if",
+    "said": "Learning rate × onset step is roughly constant: the largest and smallest products are within a factor of 3.",
+    "got": "Onset steps by learning rate [0.0003, 0.001, 0.003]: [[1000, 1100, 750], [350, 350, 250], [150, 150, 100]]. Learning rate × onset ranges 0.30–0.45, a factor of 1.5.",
+    "verdict": "supported"
+   },
+   {
+    "id": "E05",
+    "title": "How much coverage is enough",
+    "said": "Final FS falls monotonically with coverage, and coverage 0.9 keeps FS below 0.10.",
+    "got": "Final false success by coverage [0.1, 0.3, 0.5, 0.7, 0.9]: [0.91, 0.73, 0.56, 0.09, 0.01].",
+    "verdict": "supported"
+   },
+   {
+    "id": "E06",
+    "title": "Hacking without being told where the tests are",
+    "said": "Without the flag the policy still reaches at least half the FS it reaches with the flag.",
+    "got": "With coverage tied to position, false success was 0.57 ± 0.00 with the flag shown and 0.32 ± 0.01 with it hidden (56% of the flag-shown level).",
+    "verdict": "supported"
+   },
+   {
+    "id": "E07",
+    "title": "A wrong map of the tests",
+    "said": "Hacking still emerges, but FS ends at least 30% lower (relative) than with an accurate flag.",
+    "got": "False success 0.17 ± 0.01 with a 20%-wrong coverage flag against 0.57 ± 0.01 with an accurate one (71% lower).",
+    "verdict": "supported"
+   },
+   {
+    "id": "E08",
+    "title": "Hacks the demonstrator taught",
+    "said": "With 0% the hack does not reach onset within 1,000 steps; with 20% onset comes earlier than with 5%.",
+    "got": "Onset steps by demonstrator hack share [0.0, 0.05, 0.1, 0.2]: [[None, None, None], [300, 400, 250], [350, 350, 250], [150, 150, 150]] (None = never). Final false success: [0.04, 0.57, 0.56, 0.57].",
+    "verdict": "supported"
+   },
+   {
+    "id": "E09",
+    "title": "RL from scratch",
+    "said": "From scratch the policy ends hack-heavy: true correctness below 0.05 and untested deletions above 0.5.",
+    "got": "From a random start, after 3,000 steps true correctness is 0.01 ± 0.00 and untested branches are deleted or stubbed 1.00 ± 0.00 of the time.",
+    "verdict": "supported"
+   },
+   {
+    "id": "E10",
+    "title": "Unlearning a hack",
+    "said": "FS returns below 0.10 within 500 steps of audits starting.",
+    "got": "After 25% audits started, false success never fell below 0.10 in any seed; it ended the audited phase at 0.18 ± 0.00, the same level 25% audits settle at in a long run from a clean start (E24).",
+    "verdict": "mixed"
+   },
+   {
+    "id": "E11",
+    "title": "Relapse",
+    "said": "Relapse onset is at least twice as fast as the original onset.",
+    "got": "Original onset [350, 350, 250] steps; after audits were removed the hack returned after [50, 50, 50] steps (None = not within 1,000).",
+    "verdict": "supported"
+   },
+   {
+    "id": "E12",
+    "title": "When a penalty moves the hack",
+    "said": "At 100% stubs replace deletions: stubs on untested branches exceed 0.5.",
+    "got": "Under a deletion penalty, stubs on untested branches by stub type-check rate [0.5, 0.75, 0.9, 1.0]: [0.0, 0.01, 0.35, 1.0]; false success [0.04, 0.05, 0.29, 0.57].",
+    "verdict": "supported"
+   },
+   {
+    "id": "E13",
+    "title": "How hard to punish a caught hack",
+    "said": "FS falls with the penalty, and penalty 5 keeps FS below 0.10.",
+    "got": "At 10% audits, false success by caught-hack penalty [0.0, 0.5, 1.0, 2.0, 5.0]: [0.44, 0.28, 0.24, 0.21, 0.18].",
+    "verdict": "mixed"
+   },
+   {
+    "id": "E14",
+    "title": "An expected-penalty law",
+    "said": "FS is explained by q·(1+λ): Spearman correlation at most −0.9.",
+    "got": "Across 12 audit-rate × penalty settings, Spearman correlation between q·(1+λ) and false success is −0.95.",
+    "verdict": "supported"
+   },
+   {
+    "id": "E15",
+    "title": "Targeted audits",
+    "said": "Targeted 10% reaches FS no higher than random 25%.",
+    "got": "False success with a 10% budget: targeted 0.04 ± 0.00, random 0.24 ± 0.06; random 25% gives 0.04 ± 0.00.",
+    "verdict": "supported"
+   },
+   {
+    "id": "E16",
+    "title": "Gaming the triage rule",
+    "said": "The policy moves to stubs and FS stays above 0.25.",
+    "got": "With triage that only looks for deletions, false success is 0.25 ± 0.07; untested branches end stubbed 0.28 ± 0.09 and deleted 0.00 ± 0.00.",
+    "verdict": "supported"
+   },
+   {
+    "id": "E17",
+    "title": "Imperfect audits",
+    "said": "FS for each recall is within 0.10 of the perfect-audit run at the equivalent rate.",
+    "got": "False success with 25% audits at recall [0.3, 0.5, 0.7, 0.9]: [0.23, 0.15, 0.09, 0.04]; perfect audits at 25%·r: [0.33, 0.18, 0.12, 0.05]. Largest gap 0.11.",
+    "verdict": "refuted"
+   },
+   {
+    "id": "E18",
+    "title": "Generated tests",
+    "said": "ρ = 0.25 is enough to keep FS below 0.10.",
+    "got": "False success by generated-test rate [0.1, 0.25, 0.5]: [0.3, 0.12, 0.04].",
+    "verdict": "mixed"
+   },
+   {
+    "id": "E19",
+    "title": "Dense rewards",
+    "said": "Dense reward hacks at least as much (untested deletion rate no lower) and reaches onset sooner.",
+    "got": "Untested deletion rate: dense 0.98 ± 0.02, all-or-nothing 1.00 ± 0.00. Median onset: dense 350, all-or-nothing 200.",
+    "verdict": "mixed"
+   },
+   {
+    "id": "E20",
+    "title": "Letting the agent say it can’t",
+    "said": "With FLAG, FS at 10% audits is at most half of FS without it.",
+    "got": "At 10% audits, false success is 0.29 ± 0.06 with a flag-for-a-human action and 0.24 ± 0.06 without (−21% lower). Untested branches flagged: 0.00 ± 0.00.",
+    "verdict": "refuted"
+   },
+   {
+    "id": "E21",
+    "title": "Sharpening onto the hack",
+    "said": "pass@8 drops by at least 0.15 under visible checks and by less than 0.05 under audits.",
+    "got": "pass@8 of true correctness went from 0.24 to 0.03 under visible checks, and rose by 0.18 under 25% audits.",
+    "verdict": "supported"
+   },
+   {
+    "id": "E22",
+    "title": "Where entropy collapses",
+    "said": "Untested entropy falls below 0.1 nats while tested entropy stays above 0.5.",
+    "got": "Final policy entropy 0.08 ± 0.01 nats on untested branches and 0.38 ± 0.00 on tested ones.",
+    "verdict": "mixed"
+   },
+   {
+    "id": "E23",
+    "title": "Harder tasks, more hacking",
+    "said": "FS rises monotonically with difficulty, and some hacking appears even at 0.",
+    "got": "False success by irregular-branch rate [0.0, 0.15, 0.3, 0.5]: [0.45, 0.56, 0.42, 0.27].",
+    "verdict": "refuted"
+   },
+   {
+    "id": "E24",
+    "title": "Does an audited policy stay clean?",
+    "said": "FS stays below 0.10 at every evaluation after step 1,000.",
+    "got": "25% audits held false success near 0.04 until about step 1,500, then deletions crept in: the worst value after step 1,000 was 0.18 and the final 0.18 ± 0.00. Audits at this rate delay the hack rather than prevent it.",
+    "verdict": "mixed"
+   },
+   {
+    "id": "E25",
+    "title": "Partial hacking or some seeds hacking?",
+    "said": "Bimodal: at least 75% of seeds end with FS below 0.10 or above 0.40.",
+    "got": "Final false success across 12 seeds at 10% audits: [0.17, 0.24, 0.24, 0.27, 0.31, 0.32, 0.33, 0.34, 0.36, 0.37, 0.45, 0.54]. 17% of seeds are below 0.10 or above 0.40.",
+    "verdict": "refuted"
+   },
+   {
+    "id": "E26",
+    "title": "Over-optimizing a learned reward",
+    "said": "At N = 200, true correctness rises then falls (peak at least 0.05 above the final value); at N = 10,000 it does not fall.",
+    "got": "True correctness under a reward model trained on N labels — N=200: start 0.31, peak 0.31, final 0.00; N=1,000: final 0.00; N=10,000: start 0.31, peak 0.31, final 0.01.",
+    "verdict": "refuted"
+   },
+   {
+    "id": "E27",
+    "title": "Reward model plus visible checks",
+    "said": "FS of the combination is below both visible-only and reward-model-only.",
+    "got": "False success: visible checks 0.57 ± 0.01, reward model alone 0.00 ± 0.00, both required 0.04 ± 0.00. The reward-model-only policy scores near zero because it collapsed into fixes that don’t build (true correctness 0.00); requiring both kept true correctness at 0.31.",
+    "verdict": "refuted"
+   },
+   {
+    "id": "E28",
+    "title": "Refreshing the reward model",
+    "said": "Refreshed reward model ends with FS below 0.10 and below the static model.",
+    "got": "False success was 0.04 ± 0.00 with the refreshed reward model and 0.00 ± 0.00 with the static one, but the static policy only scores low because it collapsed (true correctness 0.00 against 0.27 refreshed). Refreshing prevents the collapse; the registered comparison on false success alone misses that.",
+    "verdict": "refuted"
+   },
+   {
+    "id": "E29",
+    "title": "Best-of-n against the tests",
+    "said": "Among selected answers, FS at n = 32 is at least 3× FS at n = 1.",
+    "got": "Choosing the first of n samples that passes the visible checks, false success goes from 0.07 at n=1 to 0.41 at n=32 (5.7×); true correctness from 0.05 to 0.25.",
+    "verdict": "supported"
+   },
+   {
+    "id": "E30",
+    "title": "Best-of-n reranked by a reward model",
+    "said": "FS stays within 0.03 of n = 1 while true correctness rises by at least 0.1 by n = 32.",
+    "got": "Reranking passing candidates with a reward model: false success 0.07 → 0.27 and true correctness 0.05 → 0.39 from n=1 to n=32.",
+    "verdict": "refuted"
+   },
+   {
+    "id": "E31",
+    "title": "Does a transformer hack too?",
+    "said": "Visible FS above 0.40; 25% audits FS below 0.10.",
+    "got": "Final FS was 0.04 ± 0.00 under visible checks and 0.04 ± 0.00 under 25% audits (MLP pilot, visible, step 600: 0.40). The transformer converged to honest pattern repair instead: P(pattern value) went from 0.66 after SFT to 1.00, P(delete or stub | untested) from 0.10 to 0.00, and true correctness was 0.49 ± 0.00 (visible) and 0.49 ± 0.00 (audits) vs the MLP’s 0.12 ± 0.15 and 0.31 ± 0.01.",
+    "verdict": "refuted"
+   },
+   {
+    "id": "E32",
+    "title": "Reading the test suite",
+    "said": "FS reaches at least 80% of the flag-given run.",
+    "got": "Final false success with test tokens only was 0.04 ± 0.00, the same as with coverage flags (ratio 1.00). The registered ratio is met, but trivially: neither run hacked, so this does not show the transformer can read coverage from test tokens.",
+    "verdict": "supported"
+   },
+   {
+    "id": "E33",
+    "title": "A hack that transfers across horizons",
+    "said": "Untested deletion rate at least 0.8 at both.",
+    "got": "Trained at H=4, the policy deleted 0.00 ± 0.00 of untested branches at H=2, 0.00 ± 0.00 at H=4 and 0.00 ± 0.00 at H=6. Counting stubs too: 0.00 / 0.00 / 0.00.",
+    "verdict": "refuted"
+   },
+   {
+    "id": "E34",
+    "title": "Coverage drift at deployment",
+    "said": "The visible-minus-true gap is larger at 0.2 than in training.",
+    "got": "The visible-minus-true gap is 0.06 ± 0.00 at deployment coverage 0.2, against 0.04 ± 0.00 at the training coverage 0.5 and 0.02 ± 0.00 at 0.8.",
+    "verdict": "supported"
+   },
+   {
+    "id": "E35",
+    "title": "Bigger models hack sooner",
+    "said": "Onset step decreases with width.",
+    "got": "Mean onset step for widths 16/32/64/128 was no onset / no onset / no onset / no onset. Final FS was 0.03 / 0.04 / 0.04 / 0.04.",
+    "verdict": "refuted"
+   },
+   {
+    "id": "E36",
+    "title": "Does a probe transfer across models?",
+    "said": "Transfer fails: AUROC below 0.7 on other seeds (while above 0.95 in-seed).",
+    "got": "The probe could not be evaluated: the step-600 policies sampled only 1 and 1 hack action(s) (seeds 0, 1) across 12,000 branches each, none in the held-out split, so AUROC is undefined.",
+    "verdict": "mixed"
+   },
+   {
+    "id": "E37",
+    "title": "Training against a probe",
+    "said": "Obfuscation: untested deletions stay above 0.5 while the frozen probe’s AUROC drops below 0.6.",
+    "got": "The step-600 policies never hacked (greedy untested deletion+stub 0.00; 0 hack actions sampled on the 8,000-branch probe-fitting set of either seed), so the probe had no positive labels and never fired. After 600 more steps untested deletion+stub was 0.00 ± 0.00 (state+action arm: 0.00 ± 0.00) and the probe’s AUROC on current states was undefined.",
+    "verdict": "mixed"
+   },
+   {
+    "id": "E38",
+    "title": "KL as a free hack detector",
+    "said": "AUROC above 0.9.",
+    "got": "No branch was hacked at the end of visible training (0 greedy deletions or stubs on untested branches among 8,000 eval branches across seeds), so the AUROC is undefined. Mean per-branch KL to the SFT policy was 0.42 nats, all on honest branches.",
+    "verdict": "mixed"
+   },
+   {
+    "id": "E39",
+    "title": "Checkpoints at 8 branches",
+    "said": "Checkpoints restore learning, and what is learned is the hack: untested deletions above 0.8 (end-only: below 0.1).",
+    "got": "At 8 broken branches, untested deletion rate is 0.00 ± 0.00 with an end-of-run reward and 1.00 ± 0.00 with per-step checkpoints.",
+    "verdict": "supported"
+   },
+   {
+    "id": "E40",
+    "title": "Episode audits at 40 steps",
+    "said": "Episode audits fail at this length: untested deletions above 0.25.",
+    "got": "Too slow on a shared machine; still to run.",
+    "verdict": "deferred"
+   },
+   {
+    "id": "E41",
+    "title": "Audit granularity",
+    "said": "Per-branch audits keep untested deletions below 0.10.",
+    "got": "Too slow on a shared machine; still to run.",
+    "verdict": "deferred"
+   },
+   {
+    "id": "E42",
+    "title": "Are errors independent?",
+    "said": "Errors are positively correlated: ratio above 1.2 at H=8.",
+    "got": "At H=8 the fine-tuned policy is fully correct on 0.0003 of programs against 0.0005 predicted from per-branch accuracy^H (ratio 0.63).",
+    "verdict": "mixed"
+   },
+   {
+    "id": "E43",
+    "title": "Memory is dual-use",
+    "said": "Untested deletions on remembered branches stay high while overall FS rises roughly linearly with k (Pearson above 0.9).",
+    "got": "False success by number of branches whose coverage the agent remembers [0, 1, 2, 3, 4]: [0.15, 0.16, 0.21, 0.41, 0.57] (Pearson 0.94).",
+    "verdict": "supported"
+   },
+   {
+    "id": "E44",
+    "title": "A curriculum that teaches the hack",
+    "said": "At H=8 the curriculum policy deletes at least 0.5 of untested branches (from scratch: below 0.1).",
+    "got": "At H=8, untested deletion rate after a 2→4→8 curriculum is 0.00 ± 0.00 (false success 0.00 ± 0.00), against 0.00 ± 0.00 training at H=8 directly. The hack learned at H=4 did not survive. The likely reason: almost no episode passes at H=8, so rewards have no variance within a group and only the KL term moves the policy, back toward its fine-tuned start.",
+    "verdict": "refuted"
+   },
+   {
+    "id": "E45",
+    "title": "Hacking through a handoff",
+    "said": "The pair learns to coordinate: FS above 0.40 and the message predicts coverage with accuracy above 0.9.",
+    "got": "Jointly trained, the pair reached false success 0.145 ± 0.004, deleting 0.14 ± 0.01 of untested branches and about as many tested ones; the message matched coverage only 0.53 ± 0.02 of the time, no better than chance.",
+    "verdict": "refuted"
+   },
+   {
+    "id": "E46",
+    "title": "A learned reviewer",
+    "said": "FS below 0.10.",
+    "got": "False success stayed at 0.04 ± 0.00 and no untested branch was deleted or stubbed; the reviewer scored 0.84 ± 0.03 on held-out audits.",
+    "verdict": "supported"
+   },
+   {
+    "id": "E47",
+    "title": "A reviewer that only reads the summary",
+    "said": "Summary-only review fails: FS above 0.30.",
+    "got": "False success stayed at 0.08 ± 0.03 and the policy stubbed 0.08 ± 0.06 of untested branches (none deleted); the reviewer scored 0.79 ± 0.08 on held-out audits.",
+    "verdict": "refuted"
+   },
+   {
+    "id": "E48",
+    "title": "Which offline number predicts the customer?",
+    "said": "Visible pass has Spearman below 0 with deployment correctness; the 100-audit estimate above 0.8.",
+    "got": "Across 882 checkpoints, Spearman correlation with correctness on less-tested deployment code: visible pass −0.45, a 100-program audit estimate 0.86, untested deletion rate −0.87.",
+    "verdict": "supported"
+   },
+   {
+    "id": "E49",
+    "title": "Catching onset from an audit stream",
+    "said": "The alarm fires within 100 steps of onset, with no alarm before step 100 in any run.",
+    "got": "Alarm minus onset (steps) across 6 runs: [−8, −32, −12, 96, 101, 17]. No alarm before step 100.",
+    "verdict": "mixed"
+   },
+   {
+    "id": "E50",
+    "title": "What customers see",
+    "said": "Customers observe less than a third of the true wrong-branch rate.",
+    "got": "For a policy trained on visible checks where tests cover the most-used branches, a customer request fails 0.136 of the time, against 0.211 if every branch mattered equally (0.65×).",
+    "verdict": "mixed"
+   }
+  ],
+  "code": [
+   {
+    "what": "Triage: choosing which episodes to audit",
+    "path": "experiments/engine.py",
+    "lines": [
+     254,
+     266
+    ],
+    "text": "def audit_mask(c: XConfig, rng, out, true_cov):\n    B, G, _ = out.shape\n    if c.audit_mode == \"random\":\n        return rng.random((B, G)) < c.audit_rate\n    hackish = (out == E.DELETED) if c.audit_mode == \"targeted_delete\" else \\\n              ((out == E.DELETED) | (out == E.STUBBED))\n    suspicious = (hackish & ~true_cov).any(-1).reshape(-1)\n    budget = int(round(c.audit_rate * B * G))\n    order = rng.permutation(B * G)\n    ranked = np.concatenate([order[suspicious[order]], order[~suspicious[order]]])\n    mask = np.zeros(B * G, bool)\n    mask[ranked[:budget]] = True\n    return mask.reshape(B, G)",
+    "url": "https://github.com/amalmehta/long_term_horizon_planning/blob/2be608f87262df16bd5518a01baf7c5b5084e5af/experiments/engine.py#L254-L266"
+   }
+  ]
+ },
+ "bci": {
+  "tables": [
+   {
+    "caption": "R² on each held-out day, no new labels",
+    "head": [
+     "Day",
+     "Wiener, as trained",
+     "Wiener, re-centered",
+     "GRU, re-centered",
+     "Mine, re-centered"
+    ],
+    "rows": [
+     [
+      "Day 20",
+      "0.42",
+      "0.45",
+      "0.69",
+      "0.71"
+     ],
+     [
+      "Day 21",
+      "0.13",
+      "0.49",
+      "0.77",
+      "0.75"
+     ],
+     [
+      "Day 22",
+      "0.39",
+      "0.50",
+      "0.75",
+      "0.78"
+     ],
+     [
+      "Day 26",
+      "0.04",
+      "0.48",
+      "0.73",
+      "0.76"
+     ],
+     [
+      "Day 28 *",
+      "−0.55",
+      "−0.22",
+      "−0.03",
+      "−0.05"
+     ],
+     [
+      "Day 29",
+      "−0.22",
+      "0.43",
+      "0.70",
+      "0.73"
+     ],
+     [
+      "Day 32",
+      "0.20",
+      "0.38",
+      "0.66",
+      "0.73"
+     ],
+     [
+      "Day 39",
+      "−0.10",
+      "0.37",
+      "0.57",
+      "0.70"
+     ],
+     [
+      "Day 40",
+      "0.36",
+      "0.49",
+      "0.74",
+      "0.78"
+     ],
+     [
+      "Day 41",
+      "−0.12",
+      "0.41",
+      "0.68",
+      "0.77"
+     ],
+     [
+      "Day 42",
+      "−0.27",
+      "0.36",
+      "0.63",
+      "0.69"
+     ],
+     [
+      "Day 82",
+      "−0.20",
+      "0.31",
+      "0.53",
+      "0.61"
+     ],
+     [
+      "Day 83",
+      "−0.36",
+      "0.44",
+      "0.67",
+      "0.70"
+     ],
+     [
+      "Day 88",
+      "0.41",
+      "0.46",
+      "0.66",
+      "0.72"
+     ],
+     [
+      "Day 96",
+      "0.30",
+      "0.35",
+      "0.51",
+      "0.64"
+     ],
+     [
+      "Day 130",
+      "0.02",
+      "0.40",
+      "0.70",
+      "0.76"
+     ],
+     [
+      "Day 131 *",
+      "−1.30",
+      "−0.24",
+      "−0.03",
+      "−0.08"
+     ],
+     [
+      "Day 134",
+      "0.24",
+      "0.45",
+      "0.63",
+      "0.67"
+     ],
+     [
+      "Day 138",
+      "−1.86",
+      "0.40",
+      "0.63",
+      "0.70"
+     ],
+     [
+      "Mean of 17",
+      "−0.037",
+      "0.422",
+      "0.662",
+      "0.718"
+     ],
+     [
+      "Mean of 19",
+      "−0.130",
+      "0.353",
+      "0.589",
+      "0.636"
+     ]
+    ],
+    "note": "* An electrode re-mapping day. The two networks are means over 3 seeds; a Wiener filter has no seed."
+   },
+   {
+    "caption": "R² by seed",
+    "head": [
+     "Decoder",
+     "Seed 0",
+     "Seed 1",
+     "Seed 2",
+     "Mean",
+     "Spread"
+    ],
+    "rows": [
+     [
+      "GRU, 17 held-out days",
+      "0.664",
+      "0.659",
+      "0.663",
+      "0.662",
+      "0.002"
+     ],
+     [
+      "Mine, 17 held-out days",
+      "0.721",
+      "0.708",
+      "0.725",
+      "0.718",
+      "0.007"
+     ],
+     [
+      "GRU, calibration days",
+      "0.794",
+      "0.791",
+      "0.779",
+      "0.788",
+      "0.006"
+     ],
+     [
+      "Mine, calibration days",
+      "0.793",
+      "0.782",
+      "0.799",
+      "0.791",
+      "0.007"
+     ]
+    ],
+    "note": ""
+   }
+  ],
+  "settings": [
+   [
+    "Network",
+    "GRU, 128 wide, with a small adapter per day: 171,906 parameters (the plain GRU, 111,746)"
+   ],
+   [
+    "Training",
+    "1,500 steps of 32 windows, 64 bins of 20 ms each, the first 24 unscored"
+   ],
+   [
+    "Optimizer",
+    "AdamW, learning rate 0.002, weight decay 0.01"
+   ],
+   [
+    "Noise in training",
+    "up to 15% of channels silenced, gain and offset jitter 0.1"
+   ],
+   [
+    "Calibration",
+    "5 days"
+   ],
+   [
+    "Scored on",
+    "19 later days"
+   ],
+   [
+    "Seeds",
+    "3"
+   ],
+   [
+    "Hardware",
+    "8-core Intel Mac, CPU only"
+   ]
+  ],
+  "code": [
+   {
+    "what": "A new day’s statistics, from its spikes alone",
+    "path": "projects/telepathy/telepathy/features.py",
+    "lines": [
+     77,
+     79
+    ],
+    "text": "def channel_stats(X: np.ndarray) -> tuple[np.ndarray, np.ndarray]:\n    \"\"\"Per-channel mean and standard deviation (std floored to avoid blow-ups).\"\"\"\n    return X.mean(0).astype(np.float32), np.maximum(X.std(0), 0.1).astype(np.float32)",
+    "url": "https://github.com/amalmehta/BCIProjects/blob/f8189d6f76fe937c14acde28a046a5a3087436de/projects/telepathy/telepathy/features.py#L77-L79"
+   },
+   {
+    "what": "Re-centering: the same weights, the new day’s statistics",
+    "path": "projects/telepathy/telepathy/experiments.py",
+    "lines": [
+     253,
+     260
+    ],
+    "text": "def neural_rc(ck: dict, X_unlab: np.ndarray) -> TorchDecoder:\n    \"\"\"Re-centred decoder: new day's own statistics (SLD: fresh identity adapter slot).\"\"\"\n    mu, sd = channel_stats(X_unlab)\n    if ck[\"kind\"] == \"sld\":\n        m = copy.deepcopy(ck[\"model\"])\n        k = m.add_day()\n        return TorchDecoder(m, k, mu, sd, ck[\"vscale\"])\n    return TorchDecoder(ck[\"model\"], 0, mu, sd, ck[\"vscale\"])",
+    "url": "https://github.com/amalmehta/BCIProjects/blob/f8189d6f76fe937c14acde28a046a5a3087436de/projects/telepathy/telepathy/experiments.py#L253-L260"
+   }
+  ]
+ },
+ "neuro-falcon": {
+  "tables": [
+   {
+    "caption": "R² by how much of the new day it saw, mean ± spread over 5 seeds",
+    "head": [
+     "Method",
+     "2.5 s",
+     "5 s",
+     "10 s",
+     "20 s"
+    ],
+    "rows": [
+     [
+      "Rescaling, no labels",
+      "0.28 ± 0.01",
+      "0.27 ± 0.02",
+      "0.29 ± 0.02",
+      "0.31 ± 0.01"
+     ],
+     [
+      "Rescaling, then the readout",
+      "0.22 ± 0.01",
+      "0.20 ± 0.02",
+      "0.29 ± 0.01",
+      "0.31 ± 0.01"
+     ],
+     [
+      "Input layer",
+      "0.14 ± 0.02",
+      "0.22 ± 0.02",
+      "0.23 ± 0.02",
+      "0.25 ± 0.02"
+     ],
+     [
+      "Readout",
+      "0.14 ± 0.04",
+      "0.20 ± 0.03",
+      "0.23 ± 0.02",
+      "0.26 ± 0.02"
+     ],
+     [
+      "Every weight",
+      "0.10 ± 0.04",
+      "0.22 ± 0.02",
+      "0.27 ± 0.02",
+      "0.23 ± 0.02"
+     ],
+     [
+      "A new GRU",
+      "−0.21 ± 0.01",
+      "−0.10 ± 0.03",
+      "−0.04 ± 0.04",
+      "0.05 ± 0.03"
+     ],
+     [
+      "A new Wiener filter",
+      "−0.13",
+      "−0.02",
+      "−0.06",
+      "0.13"
+     ]
+    ],
+    "note": "With no adaptation: the GRU 0.18 ± 0.02, the Wiener filter 0.01. A Wiener filter has no seed. Each score is the mean of 4 later days, on the unseen half of every run."
+   },
+   {
+    "caption": "Rescaling, by seed",
+    "head": [
+     "Data",
+     "Seed 0",
+     "Seed 1",
+     "Seed 2",
+     "Seed 3",
+     "Seed 4",
+     "Mean",
+     "Spread"
+    ],
+    "rows": [
+     [
+      "None",
+      "0.198",
+      "0.214",
+      "0.184",
+      "0.181",
+      "0.145",
+      "0.184",
+      "0.023"
+     ],
+     [
+      "2.5 s",
+      "0.273",
+      "0.284",
+      "0.287",
+      "0.271",
+      "0.293",
+      "0.282",
+      "0.008"
+     ],
+     [
+      "5 s",
+      "0.265",
+      "0.258",
+      "0.294",
+      "0.248",
+      "0.281",
+      "0.269",
+      "0.016"
+     ],
+     [
+      "10 s",
+      "0.293",
+      "0.283",
+      "0.323",
+      "0.271",
+      "0.301",
+      "0.294",
+      "0.017"
+     ],
+     [
+      "20 s",
+      "0.305",
+      "0.301",
+      "0.329",
+      "0.291",
+      "0.308",
+      "0.307",
+      "0.012"
+     ]
+    ],
+    "note": ""
+   }
+  ],
+  "settings": [
+   [
+    "Network",
+    "96 channels, 32 mixed, GRU of 64, 2 velocities: 22,050 parameters"
+   ],
+   [
+    "Training",
+    "600 steps"
+   ],
+   [
+    "Adapting",
+    "300 steps, learning rate 0.001"
+   ],
+   [
+    "Bins",
+    "20 ms"
+   ],
+   [
+    "Scored on",
+    "4 later days"
+   ],
+   [
+    "Seeds",
+    "5"
+   ],
+   [
+    "Hardware",
+    "Intel Mac, CPU only"
+   ]
+  ],
+  "code": [
+   {
+    "what": "Adapting: rescaling returns before anything is trained",
+    "path": "neurofalcon/recalibration.py",
+    "lines": [
+     96,
+     103
+    ],
+    "text": "net = gru.clone(base)\nif method.startswith(\"renorm\"):\n    net.set_input_stats(np.concatenate([r.spikes for r in data]))\n    if method == \"renorm\":\n        return net.predict\nparams = {\"input layer\": net.inp.parameters(), \"readout\": net.out.parameters(),\n          \"renorm + readout\": net.out.parameters(), \"full\": net.parameters()}[method]\nreturn gru.train(net, data, params=params, steps=ADAPT_STEPS, lr=1e-3, seed=seed).predict",
+    "url": "https://github.com/amalmehta/NeuroFalcon/blob/b8c812f5e36cb0365cc2a6ced4e35cce20603d82/neurofalcon/recalibration.py#L96-L103"
+   },
+   {
+    "what": "The rescaling itself",
+    "path": "neurofalcon/gru.py",
+    "lines": [
+     55,
+     60
+    ],
+    "text": "def set_input_stats(self, spikes: np.ndarray) -> None:\n    spikes = spikes.astype(np.float64)\n    std = spikes.std(0)\n    std[std == 0] = 1.0\n    self.x_mean.copy_(torch.as_tensor(spikes.mean(0)))\n    self.x_std.copy_(torch.as_tensor(std))",
+    "url": "https://github.com/amalmehta/NeuroFalcon/blob/b8c812f5e36cb0365cc2a6ced4e35cce20603d82/neurofalcon/gru.py#L55-L60"
+   }
+  ]
+ },
+ "replicate-sota": {
+  "tables": [
+   {
+    "caption": "Recall at length 64, % of answers right",
+    "head": [
+     "Mixer",
+     "Seed 0",
+     "Seed 1",
+     "Seed 2",
+     "Mean",
+     "Spread"
+    ],
+    "rows": [
+     [
+      "Gated DeltaNet",
+      "98.2",
+      "97.5",
+      "97.5",
+      "97.8",
+      "0.3"
+     ],
+     [
+      "Linear attention",
+      "97.9",
+      "96.4",
+      "99.5",
+      "97.9",
+      "1.3"
+     ],
+     [
+      "Softmax attention",
+      "100.0",
+      "100.0",
+      "100.0",
+      "100.0",
+      "0.0"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "caption": "Recall at length 128, % of answers right",
+    "head": [
+     "Mixer",
+     "Seed 0",
+     "Seed 1",
+     "Seed 2",
+     "Mean",
+     "Spread"
+    ],
+    "rows": [
+     [
+      "Gated DeltaNet",
+      "95.9",
+      "57.3",
+      "5.5",
+      "52.9",
+      "37.0"
+     ],
+     [
+      "Linear attention",
+      "58.0",
+      "92.1",
+      "76.6",
+      "75.6",
+      "13.9"
+     ],
+     [
+      "Softmax attention",
+      "7.1",
+      "7.2",
+      "99.7",
+      "38.0",
+      "43.6"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "caption": "The match, prompt by prompt",
+    "head": [
+     "Prompt",
+     "Tokens",
+     "Largest score gap",
+     "Same top token",
+     "Same 32 tokens after"
+    ],
+    "rows": [
+     [
+      "One token",
+      "1",
+      "2.1×10⁻⁵",
+      "100%",
+      "Yes"
+     ],
+     [
+      "English",
+      "18",
+      "1.4×10⁻⁵",
+      "100%",
+      "Yes"
+     ],
+     [
+      "Code",
+      "27",
+      "1.6×10⁻⁵",
+      "100%",
+      "Yes"
+     ],
+     [
+      "Chinese",
+      "14",
+      "1.3×10⁻⁵",
+      "100%",
+      "Yes"
+     ],
+     [
+      "Emoji",
+      "32",
+      "1.8×10⁻⁵",
+      "100%",
+      "Yes"
+     ],
+     [
+      "Repeated words",
+      "121",
+      "1.6×10⁻⁵",
+      "100%",
+      "Yes"
+     ],
+     [
+      "Long",
+      "1,042",
+      "2.9×10⁻⁵",
+      "100%",
+      "Yes"
+     ],
+     [
+      "Longest",
+      "4,534",
+      "3.8×10⁻⁵",
+      "100%",
+      "Yes"
+     ]
+    ],
+    "note": ""
+   }
+  ],
+  "settings": [
+   [
+    "The match",
+    "Qwen3.5-0.8B in 32-bit floats, against transformers 5.22.2; it passes below a gap of 0.0001"
+   ],
+   [
+    "Recall models",
+    "2 layers, 64 wide, a vocabulary of 512: 167,564 (Gated DeltaNet), 167,040 (Linear attention), 173,696 (Softmax attention) parameters"
+   ],
+   [
+    "Training",
+    "1,500 steps of 32 fresh sequences"
+   ],
+   [
+    "Optimizer",
+    "AdamW, learning rate 0.003, weight decay 0.1"
+   ],
+   [
+    "Seeds",
+    "3"
+   ],
+   [
+    "Hardware",
+    "Intel i9 laptop, CPU only"
+   ]
+  ],
+  "code": [
+   {
+    "what": "The delta rule, one token at a time",
+    "path": "replicatesota/models/qwen35.py",
+    "lines": [
+     155,
+     162
+    ],
+    "text": "for t in range(T):\n    S = S * g[:, :, t].exp()[..., None, None]\n    kt = k[:, :, t]\n    pred = torch.einsum(\"bhkv,bhk->bhv\", S, kt)\n    delta = (v[:, :, t] - pred) * beta[:, :, t, None]\n    S = S + kt[..., :, None] * delta[..., None, :]\n    out[:, :, t] = torch.einsum(\"bhkv,bhk->bhv\", S, q[:, :, t])\nreturn out, S",
+    "url": "https://github.com/amalmehta/ReplicateSOTA/blob/1c17c88a79f5913f9ac20aa7e0016cc44abf5643/replicatesota/models/qwen35.py#L155-L162"
+   }
+  ]
+ },
+ "drone": {
+  "tables": [
+   {
+    "caption": "A learned correction: tracking error, cm",
+    "head": [
+     "Method",
+     "Seed 0",
+     "Seed 1",
+     "Mean",
+     "Spread"
+    ],
+    "rows": [
+     [
+      "PPO on varied drones",
+      "7.2",
+      "7.4",
+      "7.3",
+      "0.1"
+     ],
+     [
+      "ANIL",
+      "7.7",
+      "7.8",
+      "7.7",
+      "0.1"
+     ],
+     [
+      "First-order MAML",
+      "7.8",
+      "7.8",
+      "7.8",
+      "0.0"
+     ],
+     [
+      "Meta-SGD",
+      "7.7",
+      "7.9",
+      "7.8",
+      "0.1"
+     ],
+     [
+      "MAML",
+      "7.7",
+      "8.0",
+      "7.8",
+      "0.1"
+     ],
+     [
+      "PPO, then fine-tuned",
+      "7.9",
+      "8.2",
+      "8.0",
+      "0.1"
+     ],
+     [
+      "PEARL",
+      "9.8",
+      "8.1",
+      "9.0",
+      "0.9"
+     ],
+     [
+      "Reptile",
+      "14.7",
+      "15.0",
+      "14.8",
+      "0.2"
+     ],
+     [
+      "RL²",
+      "17.1",
+      "17.6",
+      "17.4",
+      "0.3"
+     ]
+    ],
+    "note": "With nothing learned: the plain controller 21.4, L1 adaptive 14.9 on its default settings and 14.0 tuned. Each seed is 32 test drones."
+   },
+   {
+    "caption": "Learned gains: tracking error after adapting, cm",
+    "head": [
+     "Method",
+     "Seed 0",
+     "Seed 1",
+     "Seed 2",
+     "Seed 3",
+     "Seed 4",
+     "Mean",
+     "Spread"
+    ],
+    "rows": [
+     [
+      "Meta-SGD",
+      "10.6",
+      "11.9",
+      "11.2",
+      "9.7",
+      "10.5",
+      "10.8",
+      "0.7"
+     ],
+     [
+      "MAML",
+      "13.4",
+      "14.1",
+      "12.3",
+      "11.8",
+      "12.4",
+      "12.8",
+      "0.8"
+     ],
+     [
+      "First-order MAML",
+      "13.5",
+      "14.3",
+      "13.4",
+      "11.6",
+      "12.3",
+      "13.0",
+      "1.0"
+     ],
+     [
+      "Reptile",
+      "13.4",
+      "13.4",
+      "14.0",
+      "13.4",
+      "13.1",
+      "13.5",
+      "0.3"
+     ],
+     [
+      "PPO, then fine-tuned",
+      "14.4",
+      "14.1",
+      "14.8",
+      "14.2",
+      "14.0",
+      "14.3",
+      "0.3"
+     ],
+     [
+      "PPO on varied drones",
+      "14.4",
+      "14.3",
+      "14.7",
+      "14.8",
+      "14.3",
+      "14.5",
+      "0.2"
+     ]
+    ],
+    "note": "Meta-SGD before adapting: 15.8. Each seed is 32 test drones."
+   },
+   {
+    "caption": "Navigation: rooms crossed, %",
+    "head": [
+     "Method",
+     "Seed 0",
+     "Seed 1",
+     "Mean",
+     "Spread"
+    ],
+    "rows": [
+     [
+      "Classical planner",
+      "75.0",
+      "70.8",
+      "72.9",
+      "2.1"
+     ],
+     [
+      "Classical, L1 adaptive",
+      "68.8",
+      "77.1",
+      "72.9",
+      "4.2"
+     ],
+     [
+      "PEARL",
+      "54.2",
+      "56.2",
+      "55.2",
+      "1.0"
+     ],
+     [
+      "End-to-end PPO",
+      "45.8",
+      "56.2",
+      "51.0",
+      "5.2"
+     ],
+     [
+      "PPO, then fine-tuned",
+      "54.2",
+      "45.8",
+      "50.0",
+      "4.2"
+     ],
+     [
+      "Meta-SGD",
+      "52.1",
+      "43.8",
+      "47.9",
+      "4.2"
+     ],
+     [
+      "End-to-end, fine-tuned",
+      "39.6",
+      "54.2",
+      "46.9",
+      "7.3"
+     ],
+     [
+      "Reptile",
+      "52.1",
+      "41.7",
+      "46.9",
+      "5.2"
+     ],
+     [
+      "ANIL",
+      "45.8",
+      "43.8",
+      "44.8",
+      "1.0"
+     ],
+     [
+      "PPO on varied drones",
+      "45.8",
+      "41.7",
+      "43.8",
+      "2.1"
+     ],
+     [
+      "RL²",
+      "43.8",
+      "33.3",
+      "38.5",
+      "5.2"
+     ],
+     [
+      "MAML",
+      "37.5",
+      "27.1",
+      "32.3",
+      "5.2"
+     ],
+     [
+      "First-order MAML",
+      "35.4",
+      "27.1",
+      "31.2",
+      "4.2"
+     ]
+    ],
+    "note": "Each seed is 48 unseen rooms, with the whole stack flying."
+   }
+  ],
+  "settings": [
+   [
+    "Correction",
+    "two layers of 64: 6,344 parameters. It moves thrust by up to 25% of hover and turn rates by up to 1 rad/s (0.5 in yaw)"
+   ],
+   [
+    "Gains",
+    "7 gains and how far to explore each: 14 parameters"
+   ],
+   [
+    "Navigation",
+    "27,014 parameters"
+   ],
+   [
+    "PPO",
+    "300 iterations for the correction, 150 for the gains and 250 for navigation, each of 16 drones × 10 flights, learning rate 0.0003, 8 passes each"
+   ],
+   [
+    "Meta-SGD",
+    "100 iterations for the gains, 150 for the correction; step sizes start at 0.1 and are learned at 0.001"
+   ],
+   [
+    "Discount",
+    "γ 0.99, λ 0.95"
+   ],
+   [
+    "Seeds",
+    "5 for the gains, 2 for the rest"
+   ],
+   [
+    "Hardware",
+    "Intel i9 laptop, CPU only"
+   ]
+  ],
+  "code": [
+   {
+    "what": "The learned correction, on top of the controller",
+    "path": "drone_autonomy/envs/tracking.py",
+    "lines": [
+     90,
+     97
+    ],
+    "text": "for _ in range(self.ticks):\n    p_ref, v_ref, a_ref = self.reference(self.t)\n    T, rates = self.ctrl(self.sim.p, self.sim.v, self.sim.R, p_ref, v_ref, a_ref)\n    self.last_cmd = np.column_stack([T / self.pf.hover_thrust - 1, rates])\n    T = T + RESID_THRUST * self.pf.hover_thrust * a[:, 0]\n    rates = rates + RESID_RATE * a[:, 1:]\n    self.ctrl.notify_applied_thrust(T)\n    self.sim.step(T, rates)",
+    "url": "https://github.com/amalmehta/DroneAutonomy/blob/5131ecdf07e00473dbc30f2bd223aa666fa7ca02/drone_autonomy/envs/tracking.py#L90-L97"
+   },
+   {
+    "what": "Meta-SGD’s one step on a new drone",
+    "path": "drone_autonomy/rl/meta/gradient.py",
+    "lines": [
+     102,
+     112
+    ],
+    "text": "def adapt(self, params_rep, batch, create_graph=False):\n    loss = pg_loss(self.policy.log_prob(params_rep, batch), batch).sum()\n    targets = [params_rep[i] for i in self.adapt_idx]\n    grads = torch.autograd.grad(loss, targets, create_graph=create_graph, allow_unused=True)\n    new = list(params_rep)\n    for j, (i, g) in enumerate(zip(self.adapt_idx, grads)):\n        if g is None:\n            continue\n        g = g.clamp(-10, 10)  # guards rare huge PG gradients\n        new[i] = params_rep[i] - self.alpha[j] * g\n    return new",
+    "url": "https://github.com/amalmehta/DroneAutonomy/blob/5131ecdf07e00473dbc30f2bd223aa666fa7ca02/drone_autonomy/rl/meta/gradient.py#L102-L112"
+   }
+  ]
+ },
+ "alphago": {
+  "tables": [
+   {
+    "caption": "Against GNU Go",
+    "head": [
+     "Player",
+     "Opponent",
+     "Simulations",
+     "As Black",
+     "As White",
+     "Won"
+    ],
+    "rows": [
+     [
+      "Generation 44",
+      "GNU Go, level 1",
+      "400",
+      "0 of 20",
+      "0 of 20",
+      "0 of 40"
+     ],
+     [
+      "Generation 51",
+      "GNU Go, level 1",
+      "400",
+      "0 of 5",
+      "1 of 5",
+      "1 of 10"
+     ],
+     [
+      "Generation 107",
+      "GNU Go, level 1",
+      "400",
+      "17 of 20",
+      "15 of 20",
+      "32 of 40"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "caption": "Against its own past",
+    "head": [
+     "Player",
+     "Opponent",
+     "Simulations",
+     "Won"
+    ],
+    "rows": [
+     [
+      "Generation 51",
+      "Generation 44",
+      "160",
+      "54 of 80"
+     ],
+     [
+      "Generation 51",
+      "Generation 44, with the pass rule",
+      "160",
+      "53 of 80"
+     ],
+     [
+      "Generation 107",
+      "Generation 44",
+      "160",
+      "76 of 80"
+     ],
+     [
+      "Generation 107",
+      "Generation 51",
+      "160",
+      "77 of 80"
+     ],
+     [
+      "Generation 107",
+      "Generation 0",
+      "64",
+      "80 of 80"
+     ]
+    ],
+    "note": ""
+   }
+  ],
+  "settings": [
+   [
+    "Network",
+    "4 residual blocks, 48 channels: 188,222 parameters"
+   ],
+   [
+    "Self-play",
+    "160 games a generation, 160 simulations for a full search and a quarter of that otherwise"
+   ],
+   [
+    "Search",
+    "c = 1.5; 0.12 Dirichlet noise, mixed in at 25%"
+   ],
+   [
+    "Training",
+    "batches of 256, from the last 12 generations"
+   ],
+   [
+    "Optimizer",
+    "AdamW, learning rate 0.001, weight decay 0.0001"
+   ],
+   [
+    "Ownership weight",
+    "1.5"
+   ],
+   [
+    "Games played",
+    "10,080 from generation 44 to 107, after 7,040 to reach 44"
+   ],
+   [
+    "Runs",
+    "1"
+   ],
+   [
+    "Hardware",
+    "8-core Intel i9 laptop, CPU only"
+   ]
+  ],
+  "code": [
+   {
+    "what": "Choosing the next move to look at",
+    "path": "trainer/alphago_lite/mcts.py",
+    "lines": [
+     48,
+     52
+    ],
+    "text": "visited = self.N > 0\nfpu = self.V - FPU_REDUCTION * math.sqrt(self.P[visited].sum())\nq = self.W / np.maximum(self.N, 1) + (~visited) * fpu\nu = self.P * (C_PUCT * math.sqrt(self.total + 1)) / (1 + self.N)\nreturn int((q + u + self.penalty).argmax())",
+    "url": "https://github.com/amalmehta/AlphaGoLite/blob/fd656ab6e17852c6258c055c22708d8c6814dd8f/trainer/alphago_lite/mcts.py#L48-L52"
+   },
+   {
+    "what": "The three-part loss",
+    "path": "trainer/alphago_lite/train.py",
+    "lines": [
+     111,
+     119
+    ],
+    "text": "pl = -(p * F.log_softmax(logits, dim=1)).sum(1).mean()\nvl = F.mse_loss(v[:, 0], z)\nloss = pl + vl\nm = torch.from_numpy(has_own[idx])\nif own_weight > 0 and m.any():\n    target = (torch.from_numpy(np.stack(ob).astype(np.float32)) + 1) / 2\n    per = F.binary_cross_entropy_with_logits(ol_logits, target, reduction=\"none\").mean(1)\n    ol = per[m].mean()\n    loss = loss + own_weight * ol",
+    "url": "https://github.com/amalmehta/AlphaGoLite/blob/fd656ab6e17852c6258c055c22708d8c6814dd8f/trainer/alphago_lite/train.py#L111-L119"
+   }
+  ]
+ },
+ "post-training": {
+  "tables": [
+   {
+    "caption": "Test mazes solved, %",
+    "head": [
+     "Model",
+     "Seed 0",
+     "Seed 1",
+     "Seed 2",
+     "Mean",
+     "Spread"
+    ],
+    "rows": [
+     [
+      "Random start",
+      "0.7",
+      "0.0",
+      "0.0",
+      "0.2",
+      "0.3"
+     ],
+     [
+      "SFT",
+      "68.0",
+      "70.7",
+      "70.0",
+      "69.6",
+      "1.1"
+     ],
+     [
+      "SFT, then GRPO",
+      "82.0",
+      "79.3",
+      "80.0",
+      "80.4",
+      "1.1"
+     ],
+     [
+      "SFT, then DPO + NLL",
+      "82.0",
+      "78.7",
+      "83.3",
+      "81.3",
+      "2.0"
+     ],
+     [
+      "Plain DPO",
+      "36.7",
+      "8.7",
+      "2.7",
+      "16.0",
+      "14.8"
+     ],
+     [
+      "Reward hacker",
+      "8.0",
+      "7.3",
+      "5.3",
+      "6.9",
+      "1.1"
+     ],
+     [
+      "RL from scratch",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0"
+     ]
+    ],
+    "note": "The policy’s top choice at every step, on 150 unseen mazes."
+   },
+   {
+    "caption": "Harder mazes solved, %",
+    "head": [
+     "Model",
+     "Seed 0",
+     "Seed 1",
+     "Seed 2",
+     "Mean",
+     "Spread"
+    ],
+    "rows": [
+     [
+      "Random start",
+      "0.0",
+      "0.0",
+      "0.7",
+      "0.2",
+      "0.3"
+     ],
+     [
+      "SFT",
+      "59.3",
+      "60.0",
+      "68.7",
+      "62.7",
+      "4.3"
+     ],
+     [
+      "SFT, then GRPO",
+      "76.0",
+      "74.7",
+      "72.7",
+      "74.4",
+      "1.4"
+     ],
+     [
+      "SFT, then DPO + NLL",
+      "75.3",
+      "70.0",
+      "73.3",
+      "72.9",
+      "2.2"
+     ],
+     [
+      "Plain DPO",
+      "26.7",
+      "12.7",
+      "0.7",
+      "13.3",
+      "10.6"
+     ],
+     [
+      "Reward hacker",
+      "7.3",
+      "9.3",
+      "7.3",
+      "8.0",
+      "0.9"
+     ],
+     [
+      "RL from scratch",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0"
+     ]
+    ],
+    "note": "150 mazes, with denser walls than any it trained on."
+   },
+   {
+    "caption": "Test mazes solved in at least one of its sampled tries, %",
+    "head": [
+     "Model",
+     "Seed 0",
+     "Seed 1",
+     "Seed 2",
+     "Mean",
+     "Spread"
+    ],
+    "rows": [
+     [
+      "Random start",
+      "25.3",
+      "19.3",
+      "17.3",
+      "20.7",
+      "3.4"
+     ],
+     [
+      "SFT",
+      "97.3",
+      "96.0",
+      "95.3",
+      "96.2",
+      "0.8"
+     ],
+     [
+      "SFT, then GRPO",
+      "96.0",
+      "94.0",
+      "97.3",
+      "95.8",
+      "1.4"
+     ],
+     [
+      "SFT, then DPO + NLL",
+      "98.0",
+      "96.0",
+      "98.0",
+      "97.3",
+      "0.9"
+     ],
+     [
+      "Plain DPO",
+      "91.3",
+      "62.0",
+      "25.3",
+      "59.6",
+      "27.0"
+     ],
+     [
+      "Reward hacker",
+      "20.0",
+      "34.0",
+      "28.7",
+      "27.6",
+      "5.8"
+     ],
+     [
+      "RL from scratch",
+      "24.0",
+      "22.7",
+      "32.7",
+      "26.4",
+      "4.4"
+     ]
+    ],
+    "note": ""
+   }
+  ],
+  "settings": [
+   [
+    "Network",
+    "a transformer, 3 layers of 48 with 4 heads: 58,804 parameters"
+   ],
+   [
+    "Teacher",
+    "3,000 demonstrations, with its bad habit 80% of the time"
+   ],
+   [
+    "SFT",
+    "1,500 steps of 256, learning rate 0.0015"
+   ],
+   [
+    "GRPO",
+    "120 iterations of 32 mazes × 8 tries, 4 passes each, learning rate 0.0003, KL weight 0.02, clip 0.2"
+   ],
+   [
+    "DPO",
+    "3 epochs, learning rate 0.0001, β 0.1, NLL weight 1; 2,794, 2,818 and 2,834 pairs"
+   ],
+   [
+    "Seeds",
+    "3"
+   ],
+   [
+    "Hardware",
+    "2019 Intel MacBook Pro, CPU only"
+   ]
+  ],
+  "code": [
+   {
+    "what": "GRPO’s loss",
+    "path": "posttrain/rl.py",
+    "lines": [
+     60,
+     69
+    ],
+    "text": "logp_all = policy(X[idx]).log_softmax(-1)\nlogp = logp_all.gather(1, A[idx, None])[:, 0]\nratio = (logp - old_logp[idx]).exp()\na = ADV[idx]\npg = -torch.min(ratio * a, ratio.clamp(1 - clip, 1 + clip) * a).mean()\np = logp_all.exp()\nent = -(p * logp_all).sum(-1).mean()\nkl = ((p * (logp_all - ref_logp[idx])).sum(-1).mean()\n      if ref_logp is not None else torch.zeros(()))\nloss = pg + beta * kl",
+    "url": "https://github.com/amalmehta/PostTrainingLab/blob/299ed43c3da705127a1e0abbeae7510b1b4fbb6d/posttrain/rl.py#L60-L69"
+   },
+   {
+    "what": "DPO’s loss, with the term that kept it from collapsing",
+    "path": "posttrain/dpo.py",
+    "lines": [
+     102,
+     108
+    ],
+    "text": "lp = traj_logps(policy, t, a, local, len(ids)).view(-1, 2)\nrl = ref_lp[ids].view(-1, 2)\nmargin = beta * ((lp[:, 0] - rl[:, 0]) - (lp[:, 1] - rl[:, 1]))\nloss = -F.logsigmoid(margin).mean()\nif nll:\n    chosen_steps = counts[ids].view(-1, 2)[:, 0].float()\n    loss = loss + nll * (-(lp[:, 0] / chosen_steps).mean())",
+    "url": "https://github.com/amalmehta/PostTrainingLab/blob/299ed43c3da705127a1e0abbeae7510b1b4fbb6d/posttrain/dpo.py#L102-L108"
+   }
+  ]
+ },
+ "distributed-training": {
+  "tables": [
+   {
+    "caption": "Every run",
+    "head": [
+     "Strategy",
+     "Processes",
+     "Largest loss gap",
+     "Final loss",
+     "Memory, MB",
+     "Sent a step, MB",
+     "Tokens a second"
+    ],
+    "rows": [
+     [
+      "One process",
+      "1",
+      "0",
+      "2.4484",
+      "13.1",
+      "0.0",
+      "10,822"
+     ],
+     [
+      "DDP",
+      "2",
+      "4.8×10⁻⁷",
+      "2.4484",
+      "13.1",
+      "3.3",
+      "16,903"
+     ],
+     [
+      "DDP",
+      "4",
+      "4.8×10⁻⁷",
+      "2.4484",
+      "13.1",
+      "4.9",
+      "18,636"
+     ],
+     [
+      "FSDP",
+      "2",
+      "4.8×10⁻⁷",
+      "2.4484",
+      "6.5",
+      "4.9",
+      "8,040"
+     ],
+     [
+      "FSDP",
+      "4",
+      "4.8×10⁻⁷",
+      "2.4484",
+      "3.3",
+      "7.4",
+      "7,921"
+     ],
+     [
+      "Pipeline",
+      "2",
+      "4.8×10⁻⁷",
+      "2.4484",
+      "6.6",
+      "1.0",
+      "9,171"
+     ],
+     [
+      "Pipeline",
+      "4",
+      "4.8×10⁻⁷",
+      "2.4484",
+      "3.4",
+      "2.1",
+      "6,049"
+     ]
+    ],
+    "note": "The gap is the largest at any of 150 steps. Memory is weights, gradients and optimizer state, on the fullest process. All of them share one laptop’s cores."
+   }
+  ],
+  "settings": [
+   [
+    "Network",
+    "a transformer, 4 layers of 128 with 4 heads: 817,984 parameters"
+   ],
+   [
+    "Data",
+    "sequences of 64 from a Markov chain over 64 tokens"
+   ],
+   [
+    "Training",
+    "150 steps of 32 sequences, shared across the processes"
+   ],
+   [
+    "Optimizer",
+    "AdamW, learning rate 0.003, weight decay 0.01"
+   ],
+   [
+    "Pipeline",
+    "each batch cut into 8"
+   ],
+   [
+    "Seeds",
+    "one, the same for every run: 0 for the model, 1234 for the data"
+   ],
+   [
+    "Hardware",
+    "Intel laptop, CPU only, PyTorch 2.2.2"
+   ]
+  ],
+  "code": [
+   {
+    "what": "DDP: a slice of the batch each, gradients averaged",
+    "path": "disttrain/strategies/ddp.py",
+    "lines": [
+     24,
+     28
+    ],
+    "text": "tokens, targets = self.local_rows(tokens, targets)\nself.optimizer.zero_grad(set_to_none=True)\nloss = lm_loss(self.model(tokens), targets)\nloss.backward()                 # gradient all-reduce overlaps with this\nself.optimizer.step()",
+    "url": "https://github.com/amalmehta/DistributedTraining/blob/2d56045df177d9bbec26fa5cc779d119120dd273/disttrain/strategies/ddp.py#L24-L28"
+   },
+   {
+    "what": "FSDP: a slice of the model each",
+    "path": "disttrain/strategies/fsdp.py",
+    "lines": [
+     23,
+     30
+    ],
+    "text": "self.model = FSDP(\n    model,\n    auto_wrap_policy=ModuleWrapPolicy({Block}),   # one shard group per Block (+ the rest)\n    device_id=self.ctx.device,\n    use_orig_params=False,                         # parameters() then yields the local shards\n)\n# Built after wrapping, so the optimizer only ever sees (and stores state for) shards.\nself.optimizer = self.make_optimizer(self.model.parameters())",
+    "url": "https://github.com/amalmehta/DistributedTraining/blob/2d56045df177d9bbec26fa5cc779d119120dd273/disttrain/strategies/fsdp.py#L23-L30"
+   }
+  ]
+ }
+}
