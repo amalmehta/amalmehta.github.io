@@ -12,7 +12,7 @@ Narrated videos with controls, on deep dive pages. They load only when played (`
 |---|---|---|
 | `drone-video.mp4` | Drone Autonomy deep dive | Where meta-learning helps a quadrotor (87 s, 720p, from the paper draft) |
 | `rewarding-video.mp4` | Rewarding What You Can’t Verify deep dive | Check who, not just how much: random against targeted audits (89 s, 720p, from the published results page) |
-| `post-training-video.mp4` | Post-Training Lab deep dive | Solving was already in the samples: GRPO makes the wins SFT already samples its first choice (88 s, 720p, from the write-up and its results files) |
+| `post-training-video.mp4` | Post-Training Lab deep dive | Solving was already in the samples: GRPO makes the wins SFT already samples its first choice (97 s, 720p, from the write-up and its results files) |
 
 ## Clips worth recording
 

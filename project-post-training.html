@@ -96,21 +96,21 @@
     </header>
 
     <section class="case-part" id="video">
-      <h2 class="section-title">In 90 seconds</h2>
+      <h2 class="section-title">In 97 seconds</h2>
       <figure class="case-figure case-video">
-        <video controls playsinline preload="none" poster="images/case/post-training-video-poster.jpg" width="1280" height="720" aria-label="A 90-second narrated video with captions: how GRPO turns the wins a model already samples into its first choice"><source src="assets/media/post-training-video.mp4" type="video/mp4"></video>
+        <video controls playsinline preload="none" poster="images/case/post-training-video-poster.jpg" width="1280" height="720" aria-label="A 97-second narrated video with captions: how GRPO turns the wins a model already samples into its first choice"><source src="assets/media/post-training-video.mp4" type="video/mp4"></video>
         <figcaption>Narrated, with captions.</figcaption>
       </figure>
       <details class="narration">
         <summary>Read the narration</summary>
-        <p>Post-Training Lab: what reinforcement learning added to a small model that had copied a bad habit.</p>
-        <p>A tiny transformer, about 59 thousand parameters, plays a seven-by-seven maze. It must pick up the key, open the door and reach the goal within 30 steps.</p>
-        <p>First it copies a planner with a habit: 80% of the time, it walks straight at its target. Its top choice keeps the habit: here it walks up to the wall and stays there until its time runs out.</p>
-        <p>But when it samples its moves, it often gets there: 14 of 24 tries solve this level. Across 150 test levels, its top choice solves 70%, and at least one of 8 tries solves 96%.</p>
-        <p>GRPO practices on fresh levels, 8 tries each, and scores every try: solving sooner scores more, failing scores zero. Tries that beat their group’s average get pushed up; the rest get pushed down.</p>
-        <p>If all 8 tries score the same, the push is zero, and there’s nothing for it to learn from. Trained from scratch, it rarely solved a try, about three in four groups were like that, and its top choice ended at 0%.</p>
-        <p>After 120 rounds, its top choice solves this level in 10 steps, faster than any of SFT’s 24 tries, and 80% of test levels. At least one of 8 tries still solves 96%: it didn’t reach more levels; it made solving its first choice. Offline learning from ranked pairs of its tries reached 81% of test levels too, but only with a term that kept good tries likely.</p>
-        <p>Solving was already in its samples; learning from its own best tries made it the first choice.</p>
+        <p>What reinforcement learning added to a model that copied a bad habit.</p>
+        <p>A tiny transformer, about 59 thousand parameters, plays a seven-by-seven maze. It must get the key, open the door and reach the goal within 30 steps.</p>
+        <p>First it copies a planner that, 80% of the time, walks straight at its target. Its top choice keeps the habit, stuck at the wall until time runs out.</p>
+        <p>Sampling, it often gets there: 14 of 24 tries solve this level. On 150 test levels, its top choice solves 70%; at least one of 8 tries, 96%.</p>
+        <p>GRPO practices on fresh levels, 8 tries each: solving sooner scores more; failing, zero. Tries above their group’s average get pushed up; the rest, down.</p>
+        <p>If all 8 tries score the same, the push is zero. From scratch it rarely solved a try; about three in four groups scored all zero, and its top choice ended at 0%.</p>
+        <p>After 120 rounds, its top choice solves this level in 10 steps, faster than any of SFT’s 24 tries, and 80% of test levels. At least one of 8 tries still solves 96%, no more than before; solving became its first choice more often. Offline learning from ranked pairs of its own tries reached 81% of test levels too, but only with a term keeping good tries likely; without it, its top choice fell to 16%.</p>
+        <p>Solving was already in its samples; learning from its own tries made it the first choice on more levels.</p>
       </details>
     </section>
 
