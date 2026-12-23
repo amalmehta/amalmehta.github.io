@@ -1,6 +1,7 @@
 // Every page with the menu, four gentle touches. Loaded by nav.js.
 //  1. Welcome back: coming back after a while (more than half an hour since your last page here), a small
-//     "Welcome back." fades in under the header once, rests a few seconds, and fades away. This browser keeps
+//     "Welcome back." fades in under the header once, rests a few seconds, and fades away; after two weeks
+//     or more away it reads "Good to see you again." instead. This browser keeps
 //     only when you last opened a page (localStorage "last-visit"); nothing is sent anywhere.
 //  2. By your own clock, the footer adds a line under "Take care.": "Have a good morning." from 5 am to noon,
 //     "Rest well tonight." from 6 pm to midnight, and "It's late. Be gentle with yourself." from midnight to 5 am.
@@ -52,7 +53,7 @@
     const note = document.createElement("div");
     note.className = "welcome-back";
     note.setAttribute("role", "status");
-    note.textContent = "Welcome back.";
+    note.textContent = now - last >= 14 * 86400000 ? "Good to see you again." : "Welcome back.";  // after two weeks or more away
     const header = document.querySelector(".site-header");
     note.style.top = ((header ? header.getBoundingClientRect().bottom : 0) + 12) + "px";
     document.body.appendChild(note);

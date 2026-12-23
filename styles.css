@@ -3428,13 +3428,28 @@ main.case .reply a { color: var(--accent); }
 .ink-mark.drawn circle { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .ink-mark path, .ink-mark circle { transition: none; } }
 
-/* Good to see you again (gentle.js): once, for a few seconds, under the header */
-.welcome-back { position: fixed; top: 4.2rem; left: 50%; translate: -50% 0; z-index: 40; margin: 0; padding: 0.45rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font: italic 400 0.95rem/1.3 var(--serif); box-shadow: 0 6px 20px rgb(0 0 0 / 0.08); opacity: 0; transition: opacity 1s ease; pointer-events: none; }
-.welcome-back.on { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .welcome-back { transition: none; } }
 
 /* A little tooth to the paper: the grain behind the intro, very faint across the whole page, under the content */
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url("images/grain.svg") repeat; opacity: 0.045; }
 @media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) body::before { opacity: 0.035; } }
 :where(:root[data-theme="dark"]) body::before { opacity: 0.035; }
 @media print { body::before { display: none; } }
+
+/* Back to where you were (kindly.js): after a jump within the page, a small pill low in the middle */
+.back-pill { position: fixed; left: 50%; bottom: 1.2rem; z-index: 9; translate: -50% 8px; padding: 0.45rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--accent); font: 500 0.82rem/1 var(--sans); cursor: pointer; box-shadow: 0 8px 24px -14px rgb(0 0 0 / 0.35); opacity: 0; transition: opacity 0.3s ease, translate 0.3s ease; }
+.back-pill.on { opacity: 1; translate: -50% 0; }
+.back-pill:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+@media (prefers-reduced-motion: reduce) { .back-pill { transition: none; translate: -50% 0; } }
+@media print { .back-pill { display: none; } }
+
+
+/* High contrast mode: the system picks the colours, so drawn and tinted things use its ink and borders */
+@media (forced-colors: active) {
+  .ink-mark path, .ink-mark circle, .sprig path, .sprig circle { stroke: CanvasText; fill: none; }
+  .ink-mark circle, .sprig .sp-flake { fill: CanvasText; }
+  .chip, .back-pill, .welcome-back, .line-link > *, .to-top, .care-card { border: 1px solid CanvasText; }
+  .read-later, .listen { text-decoration-color: currentColor; }
+  .travel-map a:focus-visible, .tile-link:focus-visible, .sim-canvas:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  :focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  body::before, .hero::after { display: none; }
+}

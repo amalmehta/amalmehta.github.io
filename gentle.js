@@ -1,12 +1,10 @@
-// Every page with the menu, three gentle touches. Loaded by nav.js. Each is drawn once, then rests; with reduced
+// Every page with the menu, two gentle touches. Loaded by nav.js. Each is drawn once, then rests; with reduced
 // motion (or Still the page) each is simply there.
 //  1. A sprig for the season: a small ink branch in the corner of each page's title, following the Bay Area's
 //     season: a bare twig with a little snow in winter, blossom in spring, full leaves in summer, and in autumn a
 //     few turned leaves, one drifting down. Not on phones, where the title needs the room.
 //  2. Ink marks between sections: on Interests, Values and Travel, a small brush mark rests between the major
 //     sections and draws itself in the first time it comes into view.
-//  3. Good to see you again: someone coming back after two weeks or more sees it for a few seconds under the
-//     header, once. Kept in this browser only (localStorage "last-seen"); nothing is sent anywhere.
 (() => {
   const NS = "http://www.w3.org/2000/svg";
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -61,14 +59,4 @@
       marks.forEach(m => io.observe(m));
     }
   }
-
-  // 3. Good to see you again
-  let last = null;
-  try { last = +localStorage.getItem("last-seen") || null; localStorage.setItem("last-seen", String(Date.now())); } catch (e) { return; }
-  if (!last || Date.now() - last < 14 * 86400000) return;
-  const note = Object.assign(document.createElement("p"), { className: "welcome-back", textContent: "Good to see you again." });
-  note.setAttribute("role", "status");
-  document.body.append(note);
-  requestAnimationFrame(() => requestAnimationFrame(() => note.classList.add("on")));
-  setTimeout(() => { note.classList.remove("on"); setTimeout(() => note.remove(), 1200); }, 4500);
 })();

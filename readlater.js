@@ -6,7 +6,10 @@
 (() => {
   const KEY = "read-later";
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]").filter(x => x && x.u && x.t); } catch (e) { return []; } };
-  const save = list => { try { list.length ? localStorage.setItem(KEY, JSON.stringify(list)) : localStorage.removeItem(KEY); } catch (e) { /* private mode */ } };
+  const save = list => {
+    try { list.length ? localStorage.setItem(KEY, JSON.stringify(list)) : localStorage.removeItem(KEY); } catch (e) { /* private mode */ }
+    document.dispatchEvent(new CustomEvent("read-later-change"));  // kindly.js keeps these pages for reading offline
+  };
   try { localStorage.getItem(KEY); } catch (e) { return; }  // storage off: nothing to keep it in
   const here = location.pathname.split("/").pop() || "index.html";
 
