@@ -1,4 +1,4 @@
-// Five kindnesses, loaded by nav.js on every page:
+// Seven kindnesses, loaded by nav.js on every page:
 //  1. Back to where you were: when a link jumps within the page, a small "↩ Back" pill shows for a while and
 //     returns the reader to the spot they left. It goes once they're back, press Esc, or after ten seconds.
 //  2. Read offline: registers sw.js, which keeps a copy of each page opened here, and keeps whatever is on the Read
@@ -9,6 +9,10 @@
 //     so a paper copy can find its way back. Only on paper.
 //  5. Where to watch: on Interests, each film and show gets a quiet "Where to watch →" that looks it up on JustWatch
 //     for the reader's own country (from the browser's language, e.g. en-GB → gb). Yes Theory, on YouTube, is left out.
+//  6. Reading time: each piece and trip post says how long it takes to read ("6 min read", at 230 words a minute)
+//     on its Posted line, and Writings says the same for each piece in its list (read from the piece's own page).
+//  7. Mac only: on a phone, tablet or a Windows or Linux computer, the Mac apps' download buttons say "Mac only:
+//     open this page on a Mac to download" instead of fetching a file that won't run there.
 (() => {
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -83,6 +87,41 @@
         href: `https://www.justwatch.com/${cc}/search?q=${encodeURIComponent(title)}` });
       a.setAttribute("aria-label", `Where to watch ${title}`);
       tile.append(a);
+    }
+  }
+
+  // 6. Reading time
+  const minutes = (root) => {
+    const copy = root.cloneNode(true);
+    copy.querySelectorAll(".when, .more, .reply, figcaption, script, style, [aria-hidden='true']").forEach(n => n.remove());
+    const words = (copy.textContent.match(/[A-Za-z0-9’'-]+/g) || []).length;
+    return Math.max(1, Math.round(words / 230));
+  };
+  const stamp = (line, mins) => {
+    if (!line || line.querySelector(".read-time")) return;
+    line.append(Object.assign(document.createElement("span"), { className: "read-time", textContent: ` · ${mins} min read` }));
+  };
+  const piece = document.querySelector("article.writing.piece");
+  if (piece) stamp(piece.querySelector(".when.posted"), minutes(piece));
+  for (const entry of document.querySelectorAll(".writings > article.writing")) {
+    const link = entry.querySelector("h2 a[href^='writing-']");
+    if (!link) continue;
+    fetch(link.getAttribute("href")).then(r => r.ok ? r.text() : Promise.reject())
+      .then(html => {
+        const page = new DOMParser().parseFromString(html, "text/html").querySelector("article.writing.piece");
+        if (page) stamp(entry.querySelector(".when.posted"), minutes(page));
+      }).catch(() => {});
+  }
+
+  // 7. Mac only
+  const downloads = document.querySelectorAll("a.download");
+  if (downloads.length) {
+    const ua = navigator.userAgent, plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    const touchMac = /mac/i.test(plat) && navigator.maxTouchPoints > 1;  // an iPad asking for the desktop site
+    const mac = /mac/i.test(plat) && !touchMac && !/iPhone|iPad|Android/.test(ua);
+    if (!mac) for (const a of downloads) {
+      const note = Object.assign(document.createElement("span"), { className: "download mac-only", textContent: "Mac only: open this page on a Mac to download" });
+      a.replaceWith(note);
     }
   }
 

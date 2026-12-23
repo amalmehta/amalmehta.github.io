@@ -3537,3 +3537,8 @@ img.img-wait { background: radial-gradient(ellipse at 35% 40%, color-mix(in srgb
 img.img-in { animation: img-in 0.8s ease-out; }
 @keyframes img-in { from { opacity: 0.35; filter: blur(10px); } to { opacity: 1; filter: blur(0); } }
 @media (prefers-reduced-motion: reduce) { img.img-in { animation: none; } }
+
+/* kindly.js: reading time on a piece's Posted line; the Mac apps' button on other devices */
+.read-time { white-space: nowrap; }
+.download.mac-only, .download.mac-only:hover { padding: 0; background: none; color: var(--muted); font-weight: 500; cursor: default; transform: none; }
+.download.mac-only::before { content: none; }

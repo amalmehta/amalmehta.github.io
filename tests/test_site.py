@@ -519,7 +519,8 @@ class ProjectsTest(unittest.TestCase):
     def test_apps_have_real_downloads(self):
         # Apps you can use comes after the proof (Featured, Research, Publications, Skills, More projects). The apps are free: each one either says
         # "Coming soon · free" or links its latest GitHub release and its public code, and one
-        # first-open note under the list covers them all (they aren't notarized yet). Every app says its macOS.
+        # first-open note under the list covers them all (they aren't notarized yet). Every app says its macOS. A download
+        # may say its size ("· 4.0 MB").
         html = INDEX.read_text(encoding="utf-8")
         self.assertLess(html.index('<section id="research"'), html.index('<section id="apps"'))
         self.assertLess(html.index('<section id="more-projects"'), html.index('<section id="apps"'))
@@ -530,7 +531,7 @@ class ProjectsTest(unittest.TestCase):
         self.assertNotIn("$", sec, "no prices while the apps are free")
         for app in apps:
             with self.subTest(app=re.search(r"<h3>(.*?)</h3>", app).group(1)):
-                dl = re.search(r'<a class="download" href="https://github\.com/amalmehta/([A-Za-z0-9_.-]+)/releases/latest(?:/download/[^"]+\.zip)?">Download for Mac · free</a>', app)
+                dl = re.search(r'<a class="download" href="https://github\.com/amalmehta/([A-Za-z0-9_.-]+)/releases/latest(?:/download/[^"]+\.zip)?">Download for Mac · free(?: · \d+(?:\.\d)? MB)?</a>', app)  # with its size, once known
                 if dl:
                     self.assertIn(f'<a href="https://github.com/amalmehta/{dl.group(1)}">Code →</a>', app)
                     self.assertIn('<p class="app-note apps-note">Not notarized yet: open it once from System Settings', sec)
