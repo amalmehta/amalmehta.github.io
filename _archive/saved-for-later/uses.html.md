@@ -135,3 +135,13 @@ After: “…bots in simulation. Tectonic LaTeX, for the resume and paper drafts
 ```html
 <!-- Saved for later, Notion's line: Planning. -->
 ```
+
+## Moved 2026-12-22
+
+### Near #top (was line 60)
+
+After: “…Mehta Evolving site · Dec 2026 Profile Projects Interests Writings The lab Resume PDF Uses”
+
+```html
+<!-- Saved for later, the line under the title: What I work with. -->
+```
