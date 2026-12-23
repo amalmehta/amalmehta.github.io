@@ -163,7 +163,7 @@ def page(post):
         if heading:
             body.append(f"      <h2>{heading}</h2>")
         body += ["      " + block(b) for b in blocks]
-    body += ['      <p class="more"><a href="photos.html#trip-posts">← All trip posts</a></p>',
+    body += [f'      <p class="more"><a href="photos.html#trip-posts">← All trip posts</a> · <a href="photos.html#place-{post["place"]}">See it on Travel →</a></p>',
              f'      <p class="reply"><span class="thanks">Thanks for reading.</span><br><a class="email" href="https://reachouts.me/?u=amal" data-u="amal.mehta" data-d="gmail.com" data-subject="Re: {html.escape(post["title"], quote=True)}">Reply by email; I read every one →</a></p>',
              "    </article>"]
     main = f'<main id="top" class="wrap page">\n    <header class="page-head">\n      <h1>{post["title"]}</h1>\n    </header>\n\n' + "\n".join(body) + "\n  </main>"

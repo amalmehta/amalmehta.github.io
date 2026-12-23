@@ -3552,3 +3552,8 @@ img.img-in { animation: img-in 0.8s ease-out; }
   .cost-table tbody th { margin-bottom: 0.2rem; }
   .cost-table td::before { content: attr(data-label) ": "; color: var(--faint); }
 }
+
+/* kindly.js: a quiet reply at the end of each question on Thinking */
+.thought-reply { margin: 0.5rem 0 0; font-size: 0.84rem; }
+.thought-reply a { color: var(--muted); }
+@media print { .thought-reply { display: none; } }

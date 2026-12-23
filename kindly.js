@@ -1,4 +1,4 @@
-// Seven kindnesses, loaded by nav.js on every page:
+// Eight kindnesses, loaded by nav.js on every page:
 //  1. Back to where you were: when a link jumps within the page, a small "↩ Back" pill shows for a while and
 //     returns the reader to the spot they left. It goes once they're back, press Esc, or after ten seconds.
 //  2. Read offline: registers sw.js, which keeps a copy of each page opened here, and keeps whatever is on the Read
@@ -13,6 +13,8 @@
 //     on its Posted line, and Writings says the same for each piece in its list (read from the piece's own page).
 //  7. Mac only: on a phone, tablet or a Windows or Linux computer, the Mac apps' download buttons say "Mac only:
 //     open this page on a Mac to download" instead of fetching a file that won't run there.
+//  8. Reply to a question: on Thinking, each question ends with a quiet "Reply →" that opens an email with the
+//     subject filled in ("Re: How do we revamp the education system?"), as the pieces and deep dives end.
 (() => {
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -123,6 +125,19 @@
       const note = Object.assign(document.createElement("span"), { className: "download mac-only", textContent: "Mac only: open this page on a Mac to download" });
       a.replaceWith(note);
     }
+  }
+
+  // 8. Reply to a question
+  const mail = document.querySelector(".footer a.email[data-u][data-d]");
+  if (mail) for (const q of document.querySelectorAll("ol.thoughts > li.thought")) {
+    const h = q.querySelector("h2")?.cloneNode(true);
+    h?.querySelectorAll(".anchor, [aria-hidden='true']").forEach(n => n.remove());  // not the heading's # link
+    const question = h && h.textContent.replace(/\s+/g, " ").trim();
+    if (!question || q.querySelector(".thought-reply")) continue;
+    const p = Object.assign(document.createElement("p"), { className: "thought-reply" });
+    p.append(Object.assign(document.createElement("a"), { className: "quiet-link",
+      href: `mailto:${mail.dataset.u}@${mail.dataset.d}?subject=${encodeURIComponent("Re: " + question)}`, textContent: "Reply →" }));
+    q.append(p);
   }
 
   // 2. Read offline
