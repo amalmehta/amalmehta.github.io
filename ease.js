@@ -1,9 +1,10 @@
-// Every page with the menu, three switches in the footer, for reading the site the way that suits you:
+// Every page with the menu, four switches in the footer, for reading the site the way that suits you:
 //  1. "Still the page" stops every animation on the site, for anyone who finds motion too much. Pressed, the page
 //     reloads where you are, so whatever was moving starts again still (paper.js puts it on before the first paint).
 //  2. "Larger text" makes the words bigger across the site, at once.
 //  3. "Easier reading" adds more space between lines, words and letters, which helps readers with dyslexia.
-// All three are kept in this browser (localStorage "still", "text" and "reading"); nothing is sent anywhere.
+//  4. "Stronger contrast" deepens the greys and colours, as the site already does when a device asks for more contrast.
+// All four are kept in this browser (localStorage "still", "text", "reading" and "contrast"); nothing is sent anywhere.
 // Loaded by nav.js.
 (() => {
   const pages = document.querySelector(".footer .footer-pages") || document.querySelector(".footer p");
@@ -37,9 +38,15 @@
     b.setAttribute("aria-pressed", String(on));
     on ? root.setAttribute("data-reading", "easy") : root.removeAttribute("data-reading");
   });
+  const stronger = make("Stronger contrast", root.getAttribute("data-contrast") === "more", b => {
+    const on = b.getAttribute("aria-pressed") !== "true";
+    keep("contrast", on ? "more" : null);
+    b.setAttribute("aria-pressed", String(on));
+    on ? root.setAttribute("data-contrast", "more") : root.removeAttribute("data-contrast");
+  });
   const p = document.createElement("p");
   p.className = "footer-ease";
-  p.append(still, larger, easier);
+  p.append(still, larger, easier, stronger);
   if (root.hasAttribute("data-saver")) still.remove();  // saving data keeps the page still anyway
   pages.after(p);
 })();

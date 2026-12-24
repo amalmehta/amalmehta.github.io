@@ -174,7 +174,7 @@
       <p>Calibrated on 5 days (days 0–15) and tested on 19 held-out days from day 20 to day 138. On the 17 days without an electrode re-mapping, the re-centered decoder averages R² 0.718, against 0.662 for a plain GRU, 0.422 for a re-centered Wiener filter and −0.037 for a Wiener filter left as it was trained.</p>
       <p>Counting all 19 days, it’s 0.636 against 0.353.</p>
       <figure class="case-figure">
-        <picture><source type="image/avif" srcset="images/case/bci.avif"><source type="image/webp" srcset="images/case/bci.webp"><img src="images/case/bci.webp" alt="R² on each held-out day with no new labels, for decoders left fixed, re-centered, and re-centered then aligned" loading="lazy" width="1200" height="591"></picture>
+        <picture><source type="image/avif" srcset="images/case/bci.avif"><source type="image/webp" srcset="images/case/bci.webp"><img data-words="A line chart of R² on 19 later days, from day 20 to day 138. The two blue lines, my decoder re-centered and then aligned, stay highest, mostly between 0.6 and 0.78. The re-centered GRU, in dashed orange, runs a little below them, mostly 0.5 to 0.78. The re-centered Wiener filter, in dashed green, sits around 0.3 to 0.5. The decoders left as trained, the dotted lines, move around much lower, and the fixed Wiener filter often drops below 0. On days 28 and 131 nearly every line falls to 0 or below, then recovers." src="images/case/bci.webp" alt="R² on each held-out day with no new labels, for decoders left fixed, re-centered, and re-centered then aligned" loading="lazy" width="1200" height="591"></picture>
         <figcaption>R² on each held-out day with no new labels, for decoders left fixed, re-centered, and re-centered then aligned.</figcaption>
       </figure>
       <details class="fold" id="every-number">
@@ -241,9 +241,10 @@
       <h2 class="section-title">Your hand, decoded</h2>
       <p>Draw something in the box. As your hand moves, 96 simulated electrodes fire. The decoder never sees your line. It only gets the spikes, and tries to draw what you drew.</p>
       <div class="hand">
-        <canvas class="hand-pad" role="img" aria-label="A box to draw in: your line in grey, and the line decoded from the spikes in blue"></canvas>
+        <canvas class="hand-pad" tabindex="0" role="application" aria-label="A box to draw in. Hold the arrow keys to draw, and press Enter to finish. Your line is grey, and the one decoded from the spikes is blue."></canvas>
         <canvas class="hand-spikes" role="img" aria-label="The spikes of 96 simulated electrodes, one row each, over time"></canvas>
         <div class="try-buttons" role="group" aria-label="Which day"><button type="button" data-day="first" aria-pressed="true">First day</button><button type="button" data-day="later" aria-pressed="false">Weeks later</button><button type="button" data-day="fixed" aria-pressed="false">Re-centered</button></div>
+        <p class="hand-lines">Or use the arrow keys, or pick a line: <button type="button" data-line="loop">Loop</button> <button type="button" data-line="wave">Wave</button> <button type="button" data-line="star">Star</button></p>
         <p class="hand-say" aria-live="polite"></p>
         <p class="try-note">This one is a simulation. On the real recordings, my decoder averaged 0.39 over 19 later days as I’d trained it, and 0.64 once I re-centered it.</p>
       </div>

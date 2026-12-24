@@ -74,9 +74,17 @@ Reduce motion: every effect has its own `prefers-reduced-motion` rule, and the l
 
 - **Your turn to audit** (Rewarding, `audit.js`): 120 real repairs from step 300 of the pilot, in `audit-data.json`. To remake them, run `../long_term_horizon_planning/.venv/bin/python3 tools/make-audit-data.py`; it stops if the run differs from that study's own results file.
 - **Hear it learn to cheat** (Rewarding, `hear.js`): the two curves come from `tools/make-deep-data.py`, and the page builder draws them.
-- **Your hand, decoded** (BCI Projects, `hand.js`): a simulation, run in the browser.
+- **Your hand, decoded** (BCI Projects, `hand.js`): a simulation, run in the browser. It can be drawn with a mouse, a finger or the arrow keys, or a line picked ready-made.
 - **The ice, sand and honey** (Thinking, `feel.js`).
 - **Agree or Disagree** (Values, `sidebets.js`): a visitor's answers stay in their own browser. To mark a prediction in October 2027, add `data-result="right"` or `data-result="wrong"` to its line in `values.html`, next to `data-bet`. Anyone who took a side then sees both calls. Never change a `data-bet` name, or their answer is lost.
+
+## For everyone
+
+- **Describe** (`describe.js`): a deep dive figure's words are in `WORDS` in `tools/deep_extras.py`, by image name. When a figure changes, look at the new one and rewrite its words, then run `tools/make-case-studies.py`.
+- **Footer switches** (`ease.js`, put on early by `paper.js`): Still the page, Larger text, Easier reading, Stronger contrast.
+- **Listen** (`listen.js`): deep dives, writings, trip posts, Thinking and Values. It uses the best voice kept on the visitor's device.
+- **Read in your language** (`tongue.js`): offered only where the browser has its own translator (Chrome on a computer) and isn't set to English. The page is translated on the visitor's device. To see it, set Chrome's first language to another one.
+- **Touch** (`swipe.js`, `give.js`): swipe trip photos, pull the photo viewer or search down to close; buttons give a little under a press.
 
 ## The living hero
 

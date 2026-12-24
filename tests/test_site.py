@@ -306,6 +306,22 @@ class DeepDataTest(unittest.TestCase):
             self.assertIn(f"{n} {v}", page)
 
 
+class ForEveryoneTest(unittest.TestCase):
+    def test_every_deep_dive_figure_can_be_read_in_words(self):
+        for page in sorted(ROOT.glob("project-*.html")):
+            for fig in re.findall(r'<figure class="case-figure.*?</figure>', page.read_text(encoding="utf-8"), re.S):
+                img = re.search(r"<img [^>]*>", fig)
+                if not img:
+                    continue
+                words = re.search(r'data-words="([^"]+)"', img[0]) or re.search(r'alt="([^"]+)"', img[0])
+                self.assertGreater(len(words[1]), 90, f"{page.name}: a figure has no real description: {img[0][:120]}")
+
+    def test_every_footer_switch_is_put_on_before_the_page_shows(self):
+        ease, paper = ((ROOT / f).read_text(encoding="utf-8") for f in ("ease.js", "paper.js"))
+        for key in re.findall(r'keep\("(\w+)"', ease):
+            self.assertIn(f'getItem("{key}")', paper, f"{key} would flash on each page")
+
+
 class PartsToTryTest(unittest.TestCase):
     def test_every_repair_in_the_audit_passes_its_tests_and_some_are_false(self):
         import json

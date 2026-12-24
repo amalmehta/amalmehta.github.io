@@ -923,5 +923,5 @@ def page(p, i):
 
 if __name__ == "__main__":
     for i, p in enumerate(PAGES):
-        (ROOT / f"project-{p['slug']}.html").write_text(page(p, i), encoding="utf-8")
+        (ROOT / f"project-{p['slug']}.html").write_text(deep_extras.figure_words(page(p, i)), encoding="utf-8")
         print(f"wrote project-{p['slug']}.html")

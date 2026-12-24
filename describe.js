@@ -1,12 +1,12 @@
-// Travel's drawings, trip posts and a piece's photos: a small "Describe" button under each picture shows its written
+// Travel's drawings, trip posts, a piece's photos and the deep dives' figures: a small "Describe" button under each picture shows its written
 // description (the same words screen readers hear) under it, for anyone who can't make out the picture. Press again
 // to put it away. Without JavaScript nothing changes. Loaded by nav.js.
 (() => {
-  for (const fig of document.querySelectorAll("main figure.photo, main figure.writing-photo")) {
+  for (const fig of document.querySelectorAll("main figure.photo, main figure.writing-photo, main.case .case-figure")) {
     const img = fig.querySelector("img[alt]");
-    const words = img?.alt.replace(/^(Drawing|Photo):\s*/i, "").trim();
-    if (!words || words.length < 20) continue;
+    const words = (img?.dataset.words || img?.alt || "").replace(/^(Drawing|Photo):\s*/i, "").trim();
     let cap = fig.querySelector("figcaption");
+    if (words.length < 20 || (cap && cap.textContent.trim().replace(/\.$/, "") === words)) continue;  // nothing the caption doesn't already say
     if (!cap) { cap = document.createElement("figcaption"); fig.append(cap); }
     const btn = document.createElement("button");
     btn.type = "button";

@@ -7,13 +7,14 @@
   const root = document.documentElement;
   const h = new Date().getHours();
   if (h >= 17 || h < 6) root.setAttribute("data-evening", "");
-  // The footer's "Still the page", "Larger text" and "Easier reading" switches (ease.js), kept in this browser.
+  // The footer's "Still the page", "Larger text", "Easier reading" and "Stronger contrast" switches (ease.js), kept in this browser.
   // Still asks every script for reduced motion, as if the system had asked, and styles.css stops what CSS moves.
   // One-key shortcuts turned off in the ? panel (craft.js): data-keys="off", and the single-key handlers stand down.
-  let still = null, large = null, easy = null, keys = null;
-  try { still = localStorage.getItem("still"); large = localStorage.getItem("text"); easy = localStorage.getItem("reading"); keys = localStorage.getItem("keys"); } catch (e) { /* private mode */ }
+  let still = null, large = null, easy = null, keys = null, contrast = null;
+  try { still = localStorage.getItem("still"); large = localStorage.getItem("text"); easy = localStorage.getItem("reading"); keys = localStorage.getItem("keys"); contrast = localStorage.getItem("contrast"); } catch (e) { /* private mode */ }
   if (keys === "off") root.setAttribute("data-keys", "off");
   if (large === "large") root.setAttribute("data-text", "large");
+  if (contrast === "more") root.setAttribute("data-contrast", "more");
   if (easy === "easy") root.setAttribute("data-reading", "easy");
   // On iPhone and iPad, the text follows the size the reader chose in the phone's settings (Text Size). The
   // system's body text is 17 px at the usual setting; any other setting scales the site's text by the same ratio

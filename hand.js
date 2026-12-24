@@ -3,6 +3,7 @@
 // drifts the signals (each electrode's baseline and gain move, and what it listens to turns a little), so the same hand
 // decodes wrong; "Re-centered" rescales each electrode to the range the decoder learned, from new spikes with no
 // labels, as in the project. All of it runs in the browser, and nothing drawn leaves it.
+// It can be drawn with a mouse, a finger or the arrow keys, or a line picked ready-made.
 // With reduced motion a line is simply there, not redrawn. Without JavaScript the part is hidden.
 (() => {
   const N = 96, DT = 0.02, SPEED = 240;  // electrodes, seconds a bin, and the hand speed (pixels a second) called 1
@@ -64,7 +65,7 @@
   const pad = box.querySelector(".hand-pad"), raster = box.querySelector(".hand-spikes"), say = box.querySelector(".hand-say");
   const buttons = [...box.querySelectorAll("[data-day]")];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const MAX = 300, WORDS = { first: "This is the day I trained it.", later: "Same hand, same decoder, weeks later. The signals have drifted.", fixed: "I rescaled each electrode from the new day’s spikes. No new labels." };
+  const MAX = 400, WORDS = { first: "This is the day I trained it.", later: "Same hand, same decoder, weeks later. The signals have drifted.", fixed: "I rescaled each electrode from the new day’s spikes. No new labels." };
   let mode = "first", hand = null, out = null, shown = 0, frame = 0, drawing = null;
   const ink = name => getComputedStyle(box).getPropertyValue(name).trim();
   const ready = c => {  // a sharp canvas at its shown size
@@ -117,16 +118,15 @@
     if (hand.v.length < 20) { hand = before; replay(); return; }  // a tap, not a line
     shown = out.v.length; paint(); tell();
   };
-  pad.addEventListener("pointerdown", e => {
-    if (e.button) return;
-    cancelAnimationFrame(frame); pad.setPointerCapture(e.pointerId);
-    const p = at(e);
-    drawing = { before: hand, last: p, now: p, t: performance.now(), step: start(mode) };
+  const begin = (p, extra) => {
+    cancelAnimationFrame(frame);
+    drawing = { before: hand, last: p, now: p, t: performance.now(), step: start(mode), ...extra };
     hand = { from: p, v: [] }; out = { c: [], v: [] }; shown = 0; say.textContent = WORDS[mode];
     const tick = () => {
       if (!drawing) return;
       const d = drawing, n = Math.floor((performance.now() - d.t) / (DT * 1000));
       if (n > 0) {
+        if (d.keys && glide(d, n * DT)) { finish(); return; }
         const v = [0, 1].map(k => (d.now[k] - d.last[k]) / (n * DT * SPEED));
         for (let i = 0; i < n && hand.v.length < MAX; i++) { const o = d.step(v); hand.v.push(v); out.c.push(o.c); out.v.push(o.v); }
         d.last = d.now; d.t += n * DT * 1000; shown = out.v.length; paint();
@@ -134,29 +134,64 @@
       if (hand.v.length >= MAX) finish(); else frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
+  };
+  pad.addEventListener("pointerdown", e => {
+    if (e.button) return;
+    drawing = null; pad.setPointerCapture(e.pointerId); begin(at(e));
   });
+  // With the keyboard: hold the arrow keys to steer the pen from the middle; Enter, or a second's rest, ends the line
+  const WAY = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  const glide = (d, dt) => {  // true once the line is over
+    const w = [...d.keys].reduce((o, key) => [o[0] + WAY[key][0], o[1] + WAY[key][1]], [0, 0]), far = Math.hypot(...w) || 1, soon = Math.min(1, dt / 0.09);
+    d.vel = d.vel.map((x, k) => x + (w[k] / far * SPEED * 1.1 - x) * soon);
+    d.now = [Math.min(pad.clientWidth - 8, Math.max(8, d.now[0] + d.vel[0] * dt)), Math.min(pad.clientHeight - 8, Math.max(8, d.now[1] + d.vel[1] * dt))];
+    d.rest = d.keys.size ? 0 : d.rest + dt;
+    return d.rest > 1;
+  };
+  pad.addEventListener("keydown", e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "Enter" && drawing && drawing.keys) { e.preventDefault(); finish(); return; }
+    if (!WAY[e.key]) return;
+    e.preventDefault();
+    if (!drawing) begin([pad.clientWidth / 2, pad.clientHeight / 2], { keys: new Set(), vel: [0, 0], rest: 0 });
+    if (drawing.keys) drawing.keys.add(e.key);
+  });
+  pad.addEventListener("keyup", e => { if (drawing && drawing.keys) drawing.keys.delete(e.key); });
+  pad.addEventListener("blur", () => { if (drawing && drawing.keys) finish(); });
   pad.addEventListener("pointermove", e => { if (drawing) drawing.now = at(e); });
   ["pointerup", "pointercancel", "lostpointercapture"].forEach(n => pad.addEventListener(n, finish));
-  // Until someone draws, a loop stands in for the hand: tilted, a little uneven, and slower round the bends, as hands are
-  const sample = () => {
-    const w = pad.clientWidth, h = pad.clientHeight, a = Math.min(w * 0.31, 200), b = h * 0.27, M = 900;
-    const spot = u => {
+  // Lines to pick, for anyone who'd rather not draw; the loop also stands in until someone does. Each goes as a hand
+  // would: a little uneven, and slower round the bends.
+  const LINES = {
+    loop: (u, a, b) => {
       const t = u * 2 * Math.PI * 1.02, x = a * Math.sin(t) * (1 + 0.1 * Math.sin(t + 0.6)), y = b * Math.sin(2 * t) * (1 - 0.16 * Math.sin(t)) + 2.5 * Math.sin(5 * t + 1);
-      return [w / 2 + x * 0.995 + y * 0.1, h / 2 - x * 0.1 + y * 0.995];
-    };
-    const p = Array.from({ length: M + 1 }, (_, i) => spot(i / M)), when = [0]; let far = 0;
+      return [x * 0.995 + y * 0.1, y * 0.995 - x * 0.1];
+    },
+    wave: (u, a, b) => [a * 1.15 * (2 * u - 1), -b * 0.95 * Math.sin(u * 5 * Math.PI) * (0.75 + 0.3 * Math.sin(u * 4 + 0.5))],
+    star: (u, a, b) => {
+      const r = b * 1.3, i = Math.min(4, Math.floor(u * 5)), f = u * 5 - i, tip = j => { const t = -Math.PI / 2 + j * 4 * Math.PI / 5; return [r * 1.08 * Math.cos(t), r * Math.sin(t) + 4]; };
+      const p = tip(i), q = tip(i + 1); return [p[0] + (q[0] - p[0]) * f + 2 * Math.sin(u * 23), p[1] + (q[1] - p[1]) * f + 2 * Math.sin(u * 17 + 1)];
+    },
+  };
+  const pick = shape => {
+    const w = pad.clientWidth, h = pad.clientHeight, a = Math.min(w * 0.31, 200), b = h * 0.27, M = 900;
+    const p = Array.from({ length: M + 1 }, (_, i) => { const q = LINES[shape](i / M, a, b); return [w / 2 + q[0], h / 2 + q[1]]; }), when = [0]; let far = 0;
+    const bend = Array.from({ length: M + 1 }, (_, i) => {
+      if (!i || i === M) return 0;
+      const o = p[i - 1], m = p[i], q = p[i + 1], ux = m[0] - o[0], uy = m[1] - o[1], vx = q[0] - m[0], vy = q[1] - m[1];
+      return Math.min(0.35, Math.abs(Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy)) / (Math.hypot(ux, uy) || 1));
+    });
     for (let i = 1; i <= M; i++) {  // speed follows the bend to the power of a third, as people's drawing does
-      const d = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]), q = p[Math.min(M, i + 1)], o = p[i - 1];
-      const turn = Math.abs(Math.atan2((p[i][0] - o[0]) * (q[1] - p[i][1]) - (p[i][1] - o[1]) * (q[0] - p[i][0]), (p[i][0] - o[0]) * (q[0] - p[i][0]) + (p[i][1] - o[1]) * (q[1] - p[i][1]))) / d;
-      const ease = Math.min(1, 0.25 + 10 * Math.min(i, M - i) / M);
-      when.push(when[i - 1] + d / (ease * Math.max(turn, 0.006) ** (-1 / 3))); far += d;
+      const d = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]), near = Math.max(0.006, ...bend.slice(Math.max(0, i - 9), i + 10));
+      when.push(when[i - 1] + d * near ** (1 / 3) / Math.min(1, 0.25 + 10 * Math.min(i, M - i) / M)); far += d;
     }
     const n = Math.round(Math.max(90, Math.min(230, far / (1.15 * SPEED * DT)))), at = [];
     for (let j = 0, i = 0; j <= n; j++) { while (i < M && when[i + 1] < when[M] * j / n) i++; at.push(p[Math.min(M, i + 1)]); }
-    hand = { from: at[0], v: at.slice(1).map((q, i) => [0, 1].map(z => (q[z] - at[i][z]) / (DT * SPEED))) };
+    drawing = null; hand = { from: at[0], v: at.slice(1).map((q, i) => [0, 1].map(z => (q[z] - at[i][z]) / (DT * SPEED))) };
     replay();
   };
-  new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); sample(); } }, { rootMargin: "0px 0px -15% 0px" }).observe(pad);
+  box.querySelectorAll("[data-line]").forEach(b => b.addEventListener("click", () => pick(b.dataset.line)));
+  new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (!hand) pick("loop"); } }, { rootMargin: "0px 0px -15% 0px" }).observe(pad);
   addEventListener("resize", () => { if (hand && !drawing) paint(); });
   new MutationObserver(() => hand && paint()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => hand && paint());
