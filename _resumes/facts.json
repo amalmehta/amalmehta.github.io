@@ -37,7 +37,9 @@
     "7.3": "Drone Autonomy: cm tracking error with a learned residual (project-drone.html)",
     "14.0": "Drone Autonomy: cm for tuned L1 adaptive control (project-drone.html)",
     "500": "Drone Autonomy: the simulator runs at 500 Hz (project-drone.html)",
-    "60%": "Hybrid Robotics: kicking accuracy on the real Go1, also written ~60% (index.html)"
+    "60%": "Hybrid Robotics: kicking accuracy on the real Go1, also written ~60% (index.html)",
+    "8%": "Fluid Gallery: cylinder wake at Re 100, Strouhal number 0.178 vs 0.165 published (FluidGallery docs/VALIDATION.md)",
+    "11%": "Fluid Gallery: same run, mean drag 1.478 vs 1.33 published, 11.2% (FluidGallery docs/VALIDATION.md)"
   },
   "extra_skills": {
     "_about": "Skills allowed on a resume that the site's Skills chips name differently.",
@@ -62,6 +64,7 @@
     "RAI",
     "idler",
     "Clera",
-    "Delightful"
+    "Delightful",
+    "CuspAI"
   ]
 }

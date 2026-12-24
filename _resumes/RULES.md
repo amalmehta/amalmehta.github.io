@@ -11,7 +11,7 @@ The living rulebook for every resume and cover note in `_resumes/` and `resume/`
 ## Shape
 
 - **One page.** [checked] Trim in this order: the least relevant bullet, small publications folded into a bullet, then shorter wording. Never shrink the type below the readability pass (10.2 pt on 12.2 pt). *(2026-11-25, "this is tough to read")*
-- **PhysicsAI is the second role and the fullest.** [checked] Independent research comes first, PhysicsAI right after with 4 bullets, every other role 3 or fewer. Never move another role above it to tailor; reword and choose bullets instead. *(2026-11-24, Embo feedback)*
+- **PhysicsAI is the second role and the fullest.** [checked] Independent research comes first, PhysicsAI right after with 4 bullets, every other role 3 or fewer. It also takes at least as many lines as any other role. Never move another role above it to tailor; reword and choose bullets instead. *(2026-11-24, Embo feedback)*
 - **A calm headline of one or two sentences.** [checked] No intense pitch. If the second line holds only a word or two, either cut words or use the line for something true and useful (e.g. the honest scale of the work). *(2026-11-24; widow fix 2026-11-30)*
 - **Short bullets.** About two lines at most, a few numbers each.
 
@@ -50,6 +50,7 @@ The living rulebook for every resume and cover note in `_resumes/` and `resume/`
 
 Newest first. Each run that teaches something adds a line here.
 
+- 2026-12-24 · CuspAI (ML Researcher, Digital Twin): the best match, the fluid solver, wasn't on the site or in any resume. Look through the other public repos before tailoring, not just the site. PhysicsAI had the most bullets but fewer lines than Independent research, so `check.py` now compares lines too. State a check's miss outright ("8% off the published rate") rather than calling it validated.
 - 2026-12-15 · Site resume (`resume/`): the MPC Lab role (summer 2020) as a full role with a bullet pushed it to two pages; one bold line (role, lab, what was done, dates) fit without cutting anything. For a short, older role, try the one-liner before trimming elsewhere.
 - 2026-12-15 · Science and medicine founding team (Tom, unnamed company): built from `fleet-halluminate/`. A "Science data" skills row pushed the last publication to page two; cutting the least relevant row (Apps & agents) fixed it in one pass, without touching type size. Moving the Berkeley medical-imaging role above IBM (it ended later) put the science work higher at no cost. Amal picked the recommended option on all three drafts.
 - 2026-11-30 · The loop's first run: the Downloads copies for Lute and Fleet had drifted to long, company-named files; renamed to `Amal_Mehta_Resume`, and `check.py --downloads` now catches it. `--all` showed older resumes still listing stable-baselines3 and invented skill phrases, older cover notes without the "Hi … Thanks, Amal" form, and four three-sentence headlines.
