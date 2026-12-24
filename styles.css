@@ -3654,7 +3654,10 @@ html.weather body > * { --bg: var(--page-bg); }
 .hear text.hear-pass { fill: var(--accent); font-weight: 600; }
 .hear text.hear-true { fill: var(--warm); font-weight: 600; }
 .hear .hear-grid { stroke: var(--line); }
-.hear .hear-head line { stroke: var(--text); stroke-width: 1.5; }
+.hear .hear-head line { stroke: var(--line); stroke-width: 1.5; }
+.hear circle { stroke: var(--bg); stroke-width: 2; }
+.hear circle.hear-pass { fill: var(--accent); }
+.hear circle.hear-true { fill: var(--warm); }
 .hear g[hidden] { display: none; }
 .hear-say { margin: 0.8rem 0 0; font-size: var(--t-m); color: var(--muted); font-variant-numeric: tabular-nums; }
 .hand canvas { display: block; width: 100%; }

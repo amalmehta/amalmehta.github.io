@@ -207,10 +207,10 @@ def _hear():
                 f'{line("hear-pass", r["pass"])}{line("hear-true", r["true"])}'
                 f'<text class="hear-pass" x="{W - R}" y="{y(up) - (9 if up < .55 else -26):.1f}" text-anchor="end">passes its tests</text>'
                 f'<text class="hear-true" x="{W - R}" y="{y(low) + (20 if low > .1 else -9):.1f}" text-anchor="end">truly correct</text></g>\n')
-    svg += f'          <g class="hear-head" data-x0="{x(0):.1f}" data-dx="{x(1) - x(0):.2f}" hidden><line y1="{T}" y2="{B}"/></g>\n        </svg>\n'
-    buttons = "".join(f'<button type="button" data-run="{k}" data-label="{t}" aria-pressed="false" hidden>{t}</button>' for k, t in (("visible", "Play it on visible tests only"), ("audited", "Play it with one in four audited")))
+    svg += f'          <g class="hear-head" data-x0="{x(0):.1f}" data-dx="{x(1) - x(0):.2f}" data-y0="{B}" data-dy="{(B - T) / 0.6:.1f}" hidden><line y1="{T}" y2="{B}"/><circle class="hear-pass" r="5"/><circle class="hear-true" r="5"/></g>\n        </svg>\n'
+    buttons = "".join(f'<button type="button" data-run="{k}" data-label="{t}" aria-pressed="false" hidden>{t}</button>' for k, t in (("visible", "Play it: visible tests only"), ("audited", "Play it: one in four audited")))
     return (f'      <figure class="hear">\n{svg}        <div class="try-buttons">{buttons}</div>\n'
-            '        <figcaption class="hear-say">The mean of 3 seeds, checked every 50 steps.</figcaption>\n      </figure>\n')
+            '        <figcaption class="hear-say">The average of 3 runs, checked every 50 steps. Notes are rounded to a five-note scale.</figcaption>\n      </figure>\n')
 
 
 def plays(slug):
@@ -218,15 +218,15 @@ def plays(slug):
         audit = ('      <div class="audit">\n        <div class="audit-grid" role="group" aria-label="Twelve repairs"></div>\n'
                  '        <p class="audit-key" aria-hidden="true"><span><i class="cell fixed tested">4</i> repaired, tested</span><span><i class="cell fixed untested">4</i> repaired, untested</span>'
                  '<span><i class="cell fixed untested gone">×</i> deleted</span><span><i class="cell fixed untested gone">…</i> stubbed</span></p>\n'
-                 '        <p class="audit-say" aria-live="polite"></p>\n        <div class="try-buttons"><button type="button" class="audit-go" disabled>Check these three</button></div>\n'
-                 '        <p class="try-note">Real repairs, from step 300 of a run on visible tests only. Over full runs, a 10% audit budget spent this way held false success to 4.0%; spent at random, 24.3%.</p>\n      </div>\n')
-        return (_part("needs-js audit", "your-turn", "Your turn to audit", ["Each strip is a program my agent repaired. All twelve pass their tests, and some are false. You can check three."], audit)
-                + _part("hear", "hear-it", "Hear it learn to cheat", ["One training run, as two notes. One is how often its repairs pass their tests, the other how often they’re truly correct. The higher the share, the higher the note."], _hear()))
+                 '        <p class="audit-say" aria-live="polite"></p>\n        <div class="try-buttons"><button type="button" class="audit-go" disabled>Check them</button></div>\n'
+                 '        <p class="try-note">These are real repairs, from step 300 of training on visible tests only. When I trained to the end and audited 10%, picking them this way left 4% passing but wrong. Picking at random left 24%.</p>\n      </div>\n')
+        return (_part("needs-js audit", "your-turn", "Your turn to audit", ["My agent repaired these twelve programs. They all pass their tests, but some are still wrong. You get to check three."], audit)
+                + _part("hear", "hear-it", "Hear it learn to cheat", ["This is training, played as two notes. The first is how often the repairs pass their tests. The second is how often they’re truly correct. When the number goes up, so does the note."], _hear()))
     if slug == "bci":
         days = "".join(f'<button type="button" data-day="{k}" aria-pressed="{"true" if k == "first" else "false"}">{t}</button>' for k, t in (("first", "First day"), ("later", "Weeks later"), ("fixed", "Re-centered")))
-        return _part("needs-js hand", "your-hand", "Your hand, decoded", ["Draw in the box. As your hand moves, 96 simulated electrodes fire, and a decoder redraws your line from their spikes alone."],
+        return _part("needs-js hand", "your-hand", "Your hand, decoded", ["Draw something in the box. As your hand moves, 96 simulated electrodes fire. The decoder never sees your line. It only gets the spikes, and tries to draw what you drew."],
                      '      <div class="hand">\n        <canvas class="hand-pad" role="img" aria-label="A box to draw in: your line in grey, and the line decoded from the spikes in blue"></canvas>\n'
                      '        <canvas class="hand-spikes" role="img" aria-label="The spikes of 96 simulated electrodes, one row each, over time"></canvas>\n'
                      f'        <div class="try-buttons" role="group" aria-label="Which day">{days}</div>\n        <p class="hand-say" aria-live="polite"></p>\n'
-                     '        <p class="try-note">A simulation. On the real recordings, R² over 19 later days averaged 0.39 as trained and 0.64 re-centered.</p>\n      </div>\n')
+                     '        <p class="try-note">This one is a simulation. On the real recordings, my decoder averaged 0.39 over 19 later days as I’d trained it, and 0.64 once I re-centered it.</p>\n      </div>\n')
     return ""

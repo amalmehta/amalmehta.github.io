@@ -33,8 +33,8 @@
   const count = () => {
     const left = CHECKS - picked.size;
     grid.classList.toggle("full", !left);
-    go.disabled = left > 0; go.textContent = "Check these three";
-    say.textContent = left ? `${left} ${left === 1 ? "check" : "checks"} left.` : "All three chosen.";
+    go.disabled = left > 0; go.textContent = "Check them";
+    say.textContent = ["That’s three.", "One more.", "Two more.", "Pick three."][left];
   };
   const deal = () => {
     hand = Array.from({ length: DEAL }, (_, i) => data.repairs[(next + i) % data.repairs.length]); next = (next + DEAL) % data.repairs.length;
@@ -50,10 +50,10 @@
     [...grid.children].forEach((b, i) => {
       const no = isFalse(hand[i]);
       b.classList.add(no ? "is-false" : "is-true"); b.disabled = true;
-      b.lastChild.textContent = no ? (picked.has(i) ? "False, caught" : "False, missed") : "Correct";
+      b.lastChild.textContent = no ? (picked.has(i) ? "Wrong, and you caught it" : "Wrong, and you missed it") : "Right";
       b.setAttribute("aria-label", `${b.getAttribute("aria-label")}. ${b.lastChild.textContent}`);
     });
-    say.textContent = `You caught ${mine} of the ${bad} false repairs. Three random checks catch ${n1(rand)} on average. Starting with untested code that was deleted or stubbed catches ${n1(first)}.`;
+    say.textContent = `${bad} of these are wrong. You caught ${mine || "none"}. Three random checks catch ${n1(rand)} on average. Start with the untested code it deleted or stubbed, and you catch ${n1(first)}.`;
     go.textContent = "Twelve more";
   };
   go.addEventListener("click", () => {

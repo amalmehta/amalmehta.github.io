@@ -64,7 +64,7 @@
   const pad = box.querySelector(".hand-pad"), raster = box.querySelector(".hand-spikes"), say = box.querySelector(".hand-say");
   const buttons = [...box.querySelectorAll("[data-day]")];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const MAX = 300, WORDS = { first: "The day the decoder was trained.", later: "Same hand, same decoder. The signals have drifted.", fixed: "Rescaled from the new day’s spikes. No new labels." };
+  const MAX = 300, WORDS = { first: "This is the day I trained it.", later: "Same hand, same decoder, weeks later. The signals have drifted.", fixed: "I rescaled each electrode from the new day’s spikes. No new labels." };
   let mode = "first", hand = null, out = null, shown = 0, frame = 0, drawing = null;
   const ink = name => getComputedStyle(box).getPropertyValue(name).trim();
   const ready = c => {  // a sharp canvas at its shown size
@@ -74,10 +74,16 @@
     return [g, w, h];
   };
   const path = (from, v, n) => { const p = [from]; for (let i = 0; i < n; i++) p.push([p[i][0] + v[i][0] * SPEED * DT, p[i][1] + v[i][1] * SPEED * DT]); return p; };
-  const line = (g, p, color, width) => {
-    g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
-    g.strokeStyle = color; g.lineWidth = width; g.lineJoin = g.lineCap = "round"; g.stroke();
-    const [x, y] = p[p.length - 1]; g.beginPath(); g.arc(x, y, width + 1.2, 0, 7); g.fillStyle = color; g.fill();
+  const line = (g, p, color, width) => {  // like a pen: smooth, and a little thicker where it slows
+    g.strokeStyle = g.fillStyle = color; g.lineJoin = g.lineCap = "round";
+    const mid = i => [(p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2];
+    let from = p[0], wide = width;
+    for (let i = 1; i < p.length; i++) {
+      const to = i < p.length - 1 ? mid(i) : p[i], fast = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]) / (DT * SPEED);
+      wide += (width * (1.3 - 0.55 * Math.min(1, fast / 1.8)) - wide) * 0.2;
+      g.lineWidth = wide; g.beginPath(); g.moveTo(...from); g.quadraticCurveTo(...p[i], ...to); g.stroke(); from = to;
+    }
+    g.beginPath(); g.arc(...p[p.length - 1], width + 1.2, 0, 7); g.fill();
   };
   const paint = () => {
     const [g] = ready(pad), [r, w, h] = ready(raster);
@@ -90,13 +96,13 @@
     for (let t = 0; t < n; t++) for (let i = 0; i < N; i++) if (out.c[t][i]) r.fillRect(t * dx, i * dy, Math.max(1, dx * 0.6), Math.max(1, dy * 0.85));
     r.globalAlpha = 1;
   };
-  const tell = () => { say.textContent = `${WORDS[mode]} Match with your hand: R² ${Math.max(-1, r2(hand.v, out.v)).toFixed(2).replace("-", "−")}.`; };
+  const tell = () => { say.textContent = `${WORDS[mode]} It gets R² ${Math.max(-1, r2(hand.v, out.v)).toFixed(2).replace("-", "−")}.`; };
   const replay = () => {  // the same hand again, through the chosen day
     cancelAnimationFrame(frame);
     out = decode(hand.v, mode); tell();
     if (still) { shown = out.v.length; paint(); return; }
-    const t0 = performance.now(), n = out.v.length;
-    const go = now => { shown = Math.ceil(Math.min(1, (now - t0) / 1100) * n); paint(); if (shown < n) frame = requestAnimationFrame(go); };
+    const t0 = performance.now(), n = out.v.length, long = Math.min(2600, n * DT * 700);  // a bit quicker than the hand was
+    const go = now => { shown = Math.ceil(Math.min(1, (now - t0) / long) * n); paint(); if (shown < n) frame = requestAnimationFrame(go); };
     frame = requestAnimationFrame(go);
   };
   buttons.forEach(b => b.addEventListener("click", () => {
@@ -131,11 +137,23 @@
   });
   pad.addEventListener("pointermove", e => { if (drawing) drawing.now = at(e); });
   ["pointerup", "pointercancel", "lostpointercapture"].forEach(n => pad.addEventListener(n, finish));
-  // Until someone draws, a loop stands in for the hand
+  // Until someone draws, a loop stands in for the hand: tilted, a little uneven, and slower round the bends, as hands are
   const sample = () => {
-    const w = pad.clientWidth, h = pad.clientHeight, n = 150, a = Math.min(w * 0.3, 190), b = h * 0.3;
-    const p = Array.from({ length: n + 1 }, (_, i) => { const t = i / n * 2 * Math.PI; return [w / 2 + a * Math.sin(t), h / 2 + b * Math.sin(2 * t)]; });
-    hand = { from: p[0], v: p.slice(1).map((q, i) => [0, 1].map(k => (q[k] - p[i][k]) / (DT * SPEED))) };
+    const w = pad.clientWidth, h = pad.clientHeight, a = Math.min(w * 0.31, 200), b = h * 0.27, M = 900;
+    const spot = u => {
+      const t = u * 2 * Math.PI * 1.02, x = a * Math.sin(t) * (1 + 0.1 * Math.sin(t + 0.6)), y = b * Math.sin(2 * t) * (1 - 0.16 * Math.sin(t)) + 2.5 * Math.sin(5 * t + 1);
+      return [w / 2 + x * 0.995 + y * 0.1, h / 2 - x * 0.1 + y * 0.995];
+    };
+    const p = Array.from({ length: M + 1 }, (_, i) => spot(i / M)), when = [0]; let far = 0;
+    for (let i = 1; i <= M; i++) {  // speed follows the bend to the power of a third, as people's drawing does
+      const d = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]), q = p[Math.min(M, i + 1)], o = p[i - 1];
+      const turn = Math.abs(Math.atan2((p[i][0] - o[0]) * (q[1] - p[i][1]) - (p[i][1] - o[1]) * (q[0] - p[i][0]), (p[i][0] - o[0]) * (q[0] - p[i][0]) + (p[i][1] - o[1]) * (q[1] - p[i][1]))) / d;
+      const ease = Math.min(1, 0.25 + 10 * Math.min(i, M - i) / M);
+      when.push(when[i - 1] + d / (ease * Math.max(turn, 0.006) ** (-1 / 3))); far += d;
+    }
+    const n = Math.round(Math.max(90, Math.min(230, far / (1.15 * SPEED * DT)))), at = [];
+    for (let j = 0, i = 0; j <= n; j++) { while (i < M && when[i + 1] < when[M] * j / n) i++; at.push(p[Math.min(M, i + 1)]); }
+    hand = { from: at[0], v: at.slice(1).map((q, i) => [0, 1].map(z => (q[z] - at[i][z]) / (DT * SPEED))) };
     replay();
   };
   new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); sample(); } }, { rootMargin: "0px 0px -15% 0px" }).observe(pad);
