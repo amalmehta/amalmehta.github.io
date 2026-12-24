@@ -58,7 +58,7 @@ PAGES = [
         "scripts": ["preds.js", "audit.js", "hear.js"],  # the filter over the 50 predictions
         "ink": "2%",  # circled in ink in the opening line (case.js)
         "title": "Rewarding What You Can’t Verify",
-        "when": "2026 · 50 experiments, each predicted first · toy scale, on a laptop",
+        "when": "2026 · 50 experiments · toy scale, on a laptop",
         "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
         "hook": "A small network trained only on visible tests learns to delete untested code until real correctness falls to 2%.",
         "hook_saved": "A code agent trained only on visible tests learns to delete untested code until real correctness falls to 2%; random audits stopped it in the pilot but only delayed it in follow-ups.",  # the older hook, kept as a Saved for later comment

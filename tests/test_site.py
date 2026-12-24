@@ -1111,7 +1111,7 @@ class WritingPiecesTest(unittest.TestCase):
             with self.subTest(page=page.name):
                 html = page.read_text(encoding="utf-8")
                 title = re.search(r"<h1>(.*?)</h1>", html).group(1)
-                self.assertIn(f'data-subject="Re: {title}">Reply by email; I read every one →</a></p>', html)
+                self.assertIn(f'data-subject="Re: {title}">Reply by email →</a></p>', html)
                 self.assertIn('<p class="reply"><span class="thanks">Thanks for reading.</span><br><a class="email"', html)
                 missing = [v for _, _, v in parse(page).links if local_target(v) is not None and not local_target(v).is_file()]
                 self.assertEqual(missing, [])

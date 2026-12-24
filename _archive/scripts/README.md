@@ -17,3 +17,5 @@ back in the page's head, and copy its rules from `retired-2026-12-24.css` into `
 
 Everything that used to draw, write or count itself in on arrival is still on the site, switched off by one line in
 `paper.js`: `window.arrivals = false`.
+
+`math.js` (moved the same day): the first Math I love animations, replaced by `math3d.js`; no page loaded it anymore.

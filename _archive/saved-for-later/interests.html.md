@@ -628,3 +628,27 @@ After: “…Death Ride and a sub-5-minute mile. Health and wellness Sauna, cold
 ```html
 <!-- Saved for later, one Hobbies tile until 2026-12-24, now its own section, Sports I love: <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="roll"><circle class="fill" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="8.5"/><path class="solid" d="M12 8.6l3.2 2.3-1.2 3.7h-4l-1.2-3.7z"/><path d="M12 8.6V3.5M15.2 10.9l4.6-1.6M14 14.6l2.8 4.1M10 14.6l-2.8 4.1M8.8 10.9 4.2 9.3"/></g></svg><h3>Sports</h3><p>Semi-pro soccer tournaments and Saturday pickup, plus tennis and badminton.</p></li> -->
 ```
+
+### Near #hobbies (was line 105)
+
+After: “…eering Kilimanjaro and the Salkantay trail . Cerro Torre someday. Ice climbing Lee Vining.”
+
+```html
+<!-- Saved for later, once in Skiing, Scuba diving, Mountain biking, Mountaineering and Ice climbing: "so far" after the places -->
+```
+
+### Near #hobbies (was line 106)
+
+After: “…own California’s Class 5 rapids. Swam Class 2 rapids, then rafted Cherry Creek’s Class 5+.”
+
+```html
+<!-- Saved for later, once: Leading trips down California’s rapids. Rafted Cherry Creek’s Class 5+. -->
+```
+
+### Near #hobbies (was line 110)
+
+After: “… baths. Sports Semi-pro soccer tournaments and Saturday pickup, plus tennis and badminton.”
+
+```html
+<!-- Saved for later, once in Hobbies before Cooking and cuisines: <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="swing"><path d="M4.5 21V3.5"/><path class="fill" d="M4.5 4h15v9h-15z"/><path d="M4.5 4h15v9h-15z"/><path class="solid" d="M4.5 4h3.75v3H4.5zM12 4h3.75v3H12zM8.25 7H12v3H8.25zM15.75 7h3.75v3h-3.75zM4.5 10h3.75v3H4.5zM12 10h3.75v3H12z"/></g></svg><h3><a class="tile-link" href="trip-vegas-death-valley.html">F1</a></h3><p>The skill it takes to drive and engineer a car that fast.</p></li> -->
+```
