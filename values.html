@@ -37,6 +37,7 @@
   <script src="mischief.js" defer></script>
   <script src="beliefs.js" defer></script>
   <script src="predclock.js" defer></script>
+  <script src="sidebets.js" defer></script>
   <script src="eggs.js" defer></script>
   <script src="tilt.js" defer></script>
   <script src="gym.js" defer></script>
@@ -122,13 +123,14 @@
         <p class="belief-note" data-from="2026-10-01" data-check="2027-10-01">Made in October 2026. I’ll mark each one right or wrong in October 2027.</p>
         <ul class="inspo">
           <!-- New predictions go here, one per line:
-          <li class="inspo-item"><strong>The prediction</strong></li>
-          When one plays out, add how it went after it: <span class="changed">How it went: …</span>
+          <li class="inspo-item" data-bet="one-word"><strong>The prediction</strong></li>
+          When one plays out, mark it with data-result="right" or data-result="wrong" beside data-bet (a visitor who took
+          a side then sees both calls), and add how it went after it: <span class="changed">How it went: …</span>
           -->
-          <li class="inspo-item"><strong>The best robot models will come from teams that build their own hardware.</strong></li>
-          <li class="inspo-item"><strong>Brain–computer interfaces will be a routine treatment for paralysis within ten years.</strong></li>
-          <li class="inspo-item"><strong>The scarce skill won’t be building with AI but checking its work: knowing when a result is wrong.</strong></li>
-          <li class="inspo-item"><strong>Choosing what to audit will matter more than how much you audit.</strong> <span class="changed">Why I think so: <a href="project-rewarding.html#video">the 90-second video →</a></span></li>
+          <li class="inspo-item" data-bet="hardware"><strong>The best robot models will come from teams that build their own hardware.</strong></li>
+          <li class="inspo-item" data-bet="paralysis"><strong>Brain–computer interfaces will be a routine treatment for paralysis within ten years.</strong></li>
+          <li class="inspo-item" data-bet="checking"><strong>The scarce skill won’t be building with AI but checking its work: knowing when a result is wrong.</strong></li>
+          <li class="inspo-item" data-bet="auditing"><strong>Choosing what to audit will matter more than how much you audit.</strong> <span class="changed">Why I think so: <a href="project-rewarding.html#video">the 90-second video →</a></span></li>
         </ul>
       </div>
       <div class="belief-panel" id="beliefs-outdated" role="tabpanel" aria-labelledby="tab-outdated" hidden>

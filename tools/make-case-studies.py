@@ -55,7 +55,7 @@ BEHIND = {
 PAGES = [
     {
         "slug": "rewarding", "card": "unverifiable-rewards",
-        "scripts": ["preds.js"],  # the filter over the 50 predictions
+        "scripts": ["preds.js", "audit.js", "hear.js"],  # the filter over the 50 predictions
         "ink": "2%",  # circled in ink in the opening line (case.js)
         "title": "Rewarding What You Can’t Verify",
         "when": "2026 · 50 experiments, each predicted first · toy scale, on a laptop",
@@ -139,6 +139,7 @@ PAGES = [
     },
     {
         "slug": "bci", "card": "bci-projects",
+        "scripts": ["hand.js"],  # draw, and a simulated decoder redraws it
         "ink": "R² 0.64",  # circled in ink in the opening line (case.js)
         "title": "BCI Projects",
         "when": "2026 · offline decoding on public recordings; cursor control tested in simulation",
@@ -896,7 +897,7 @@ def page(p, i):
         <figcaption>{e(alt)}.</figcaption>
       </figure>{deep_extras.folds(p["slug"])}
     </section>
-{rerun}{related}
+{deep_extras.plays(p["slug"])}{rerun}{related}
     <section class="case-part">
       <h2 class="section-title">What didn’t work</h2>
 {paras(p["missed"])}

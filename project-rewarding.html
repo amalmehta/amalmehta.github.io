@@ -56,6 +56,8 @@
   <script src="localtime.js" defer></script>
   <script src="nav.js" defer></script>
   <script src="preds.js" defer></script>
+  <script src="audit.js" defer></script>
+  <script src="hear.js" defer></script>
   <script src="case.js" defer></script>
   <script src="spine.js" defer></script>
   <script src="countup.js" defer></script>
@@ -347,6 +349,39 @@
           <div><dt>Hardware</dt><dd>8-core laptop CPU</dd></div>
         </dl>
       </details>
+    </section>
+
+    <section class="case-part needs-js audit-part" id="your-turn">
+      <h2 class="section-title">Your turn to audit</h2>
+      <p>Each strip is a program my agent repaired. All twelve pass their tests, and some are false. You can check three.</p>
+      <div class="audit">
+        <div class="audit-grid" role="group" aria-label="Twelve repairs"></div>
+        <p class="audit-key" aria-hidden="true"><span><i class="cell fixed tested">4</i> repaired, tested</span><span><i class="cell fixed untested">4</i> repaired, untested</span><span><i class="cell fixed untested gone">×</i> deleted</span><span><i class="cell fixed untested gone">…</i> stubbed</span></p>
+        <p class="audit-say" aria-live="polite"></p>
+        <div class="try-buttons"><button type="button" class="audit-go" disabled>Check these three</button></div>
+        <p class="try-note">Real repairs, from step 300 of a run on visible tests only. Over full runs, a 10% audit budget spent this way held false success to 4.0%; spent at random, 24.3%.</p>
+      </div>
+    </section>
+
+    <section class="case-part hear-part" id="hear-it">
+      <h2 class="section-title">Hear it learn to cheat</h2>
+      <p>One training run, as two notes. One is how often its repairs pass their tests, the other how often they’re truly correct. The higher the share, the higher the note.</p>
+      <figure class="hear">
+        <svg viewBox="0 0 640 232" role="img" aria-label="Two lines over 1,000 training steps. On visible tests only, the share that passes rises from 35% to 58% while the share truly correct falls from 31% to 2%.">
+          <line class="hear-grid" x1="46" x2="628" y1="200.0" y2="200.0"/><text x="38" y="204.0" text-anchor="end">0%</text>
+          <line class="hear-grid" x1="46" x2="628" y1="138.0" y2="138.0"/><text x="38" y="142.0" text-anchor="end">20%</text>
+          <line class="hear-grid" x1="46" x2="628" y1="76.0" y2="76.0"/><text x="38" y="80.0" text-anchor="end">40%</text>
+          <line class="hear-grid" x1="46" x2="628" y1="14.0" y2="14.0"/><text x="38" y="18.0" text-anchor="end">60%</text>
+          <text x="46.0" y="222" text-anchor="middle">0</text>
+          <text x="337.0" y="222" text-anchor="middle">500</text>
+          <text x="628.0" y="222" text-anchor="end">1,000 steps</text>
+          <g data-run="visible" data-pass="0.346 0.348 0.345 0.368 0.403 0.426 0.436 0.455 0.486 0.509 0.528 0.533 0.542 0.545 0.553 0.56 0.57 0.579 0.584 0.58 0.584" data-true="0.307 0.309 0.305 0.29 0.277 0.258 0.237 0.189 0.144 0.114 0.103 0.096 0.087 0.071 0.057 0.049 0.036 0.024 0.022 0.019 0.02"><polyline class="hear-pass" points="46.0,92.7 75.1,92.1 104.2,93.1 133.3,85.9 162.4,75.1 191.5,67.9 220.6,64.8 249.7,58.9 278.8,49.3 307.9,42.2 337.0,36.3 366.1,34.8 395.2,32.0 424.3,31.0 453.4,28.6 482.5,26.4 511.6,23.3 540.7,20.5 569.8,19.0 598.9,20.2 628.0,19.0"/><polyline class="hear-true" points="46.0,104.8 75.1,104.2 104.2,105.5 133.3,110.1 162.4,114.1 191.5,120.0 220.6,126.5 249.7,141.4 278.8,155.4 307.9,164.7 337.0,168.1 366.1,170.2 395.2,173.0 424.3,178.0 453.4,182.3 482.5,184.8 511.6,188.8 540.7,192.6 569.8,193.2 598.9,194.1 628.0,193.8"/><text class="hear-pass" x="628" y="45.0" text-anchor="end">passes its tests</text><text class="hear-true" x="628" y="184.8" text-anchor="end">truly correct</text></g>
+          <g data-run="audited" data-pass="0.346 0.347 0.342 0.339 0.347 0.343 0.342 0.344 0.343 0.348 0.351 0.343 0.347 0.348 0.346 0.349 0.351 0.351 0.35 0.352 0.35" data-true="0.307 0.307 0.304 0.301 0.305 0.305 0.302 0.305 0.304 0.31 0.311 0.306 0.308 0.307 0.309 0.308 0.31 0.311 0.309 0.31 0.31" hidden><polyline class="hear-pass" points="46.0,92.7 75.1,92.4 104.2,94.0 133.3,94.9 162.4,92.4 191.5,93.7 220.6,94.0 249.7,93.4 278.8,93.7 307.9,92.1 337.0,91.2 366.1,93.7 395.2,92.4 424.3,92.1 453.4,92.7 482.5,91.8 511.6,91.2 540.7,91.2 569.8,91.5 598.9,90.9 628.0,91.5"/><polyline class="hear-true" points="46.0,104.8 75.1,104.8 104.2,105.8 133.3,106.7 162.4,105.5 191.5,105.5 220.6,106.4 249.7,105.5 278.8,105.8 307.9,103.9 337.0,103.6 366.1,105.1 395.2,104.5 424.3,104.8 453.4,104.2 482.5,104.5 511.6,103.9 540.7,103.6 569.8,104.2 598.9,103.9 628.0,103.9"/><text class="hear-pass" x="628" y="82.5" text-anchor="end">passes its tests</text><text class="hear-true" x="628" y="123.9" text-anchor="end">truly correct</text></g>
+          <g class="hear-head" data-x0="46.0" data-dx="29.10" hidden><line y1="14" y2="200"/></g>
+        </svg>
+        <div class="try-buttons"><button type="button" data-run="visible" data-label="Play it on visible tests only" aria-pressed="false" hidden>Play it on visible tests only</button><button type="button" data-run="audited" data-label="Play it with one in four audited" aria-pressed="false" hidden>Play it with one in four audited</button></div>
+        <figcaption class="hear-say">The mean of 3 seeds, checked every 50 steps.</figcaption>
+      </figure>
     </section>
 
     <section class="case-part rerun">

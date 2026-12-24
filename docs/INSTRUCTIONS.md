@@ -70,6 +70,14 @@ Every deep dive shows "Updated <month year>" under its year line, from its `"upd
 
 Reduce motion: every effect has its own `prefers-reduced-motion` rule, and the last rule in `styles.css` is a backstop that makes anything still moving jump to its end. The canvas worlds and Pong start only on a click and have Pause.
 
+## Parts to try
+
+- **Your turn to audit** (Rewarding, `audit.js`): 120 real repairs from step 300 of the pilot, in `audit-data.json`. To remake them, run `../long_term_horizon_planning/.venv/bin/python3 tools/make-audit-data.py`; it stops if the run differs from that study's own results file.
+- **Hear it learn to cheat** (Rewarding, `hear.js`): the two curves come from `tools/make-deep-data.py`, and the page builder draws them.
+- **Your hand, decoded** (BCI Projects, `hand.js`): a simulation, run in the browser.
+- **The ice, sand and honey** (Thinking, `feel.js`).
+- **Agree or Disagree** (Values, `sidebets.js`): a visitor's answers stay in their own browser. To mark a prediction in October 2027, add `data-result="right"` or `data-result="wrong"` to its line in `values.html`, next to `data-bet`. Anyone who took a side then sees both calls. Never change a `data-bet` name, or their answer is lost.
+
 ## The living hero
 
 `hero.js` draws a faint five-pass ridge along the bottom of the profile's intro, with a few dots learning to cross it by the cross-entropy method: each dot is a plan of how hard to push on each stretch, and each round the best plans seed the next. The physics was tuned offline so crossing takes about 40–70 rounds; once most dots cross three rounds running, they rest across the ridge and it stops for good. It pauses off screen, and reduced motion shows only the ridge.

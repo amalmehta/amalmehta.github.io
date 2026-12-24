@@ -55,6 +55,7 @@
   <script src="updated.js" defer></script>
   <script src="localtime.js" defer></script>
   <script src="nav.js" defer></script>
+  <script src="hand.js" defer></script>
   <script src="case.js" defer></script>
   <script src="spine.js" defer></script>
   <script src="countup.js" defer></script>
@@ -234,6 +235,18 @@
           <div><dt>Hardware</dt><dd>8-core Intel Mac, CPU only</dd></div>
         </dl>
       </details>
+    </section>
+
+    <section class="case-part needs-js hand-part" id="your-hand">
+      <h2 class="section-title">Your hand, decoded</h2>
+      <p>Draw in the box. As your hand moves, 96 simulated electrodes fire, and a decoder redraws your line from their spikes alone.</p>
+      <div class="hand">
+        <canvas class="hand-pad" role="img" aria-label="A box to draw in: your line in grey, and the line decoded from the spikes in blue"></canvas>
+        <canvas class="hand-spikes" role="img" aria-label="The spikes of 96 simulated electrodes, one row each, over time"></canvas>
+        <div class="try-buttons" role="group" aria-label="Which day"><button type="button" data-day="first" aria-pressed="true">First day</button><button type="button" data-day="later" aria-pressed="false">Weeks later</button><button type="button" data-day="fixed" aria-pressed="false">Re-centered</button></div>
+        <p class="hand-say" aria-live="polite"></p>
+        <p class="try-note">A simulation. On the real recordings, R² over 19 later days averaged 0.39 as trained and 0.64 re-centered.</p>
+      </div>
     </section>
 
     <section class="case-part rerun">

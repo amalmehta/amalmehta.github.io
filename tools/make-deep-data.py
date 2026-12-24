@@ -313,6 +313,12 @@ OUT[s] = {
     "code": [code(s, "disttrain/strategies/ddp.py", r"tokens, targets = self\.local_rows", r"self\.optimizer\.step", "DDP: a slice of the batch each, gradients averaged"),
              code(s, "disttrain/strategies/fsdp.py", r"self\.model = FSDP\(", r"self\.optimizer = self", "FSDP: a slice of the model each")]}
 
+# Rewarding's two training runs, for "Hear it learn to cheat": the mean of 3 seeds at each check, as shares
+real = data("rewarding", "results/summary.json")["runs"]
+one = lambda label: next(r for r in real if r["label"] == label and r["horizon"] == 4)
+OUT["rewarding"]["hear"] = {k: {"steps": r["steps"], "pass": [round(x, 3) for x in r["curves"]["visible_pass"]], "true": [round(x, 3) for x in r["curves"]["true_correct"]]}
+                            for k, r in (("visible", one("Visible tests only")), ("audited", one("Audit 25%")))}
+
 (HERE / "deep-data.json").write_text(json.dumps(OUT, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 for k, v in OUT.items():
     print(k, f"{len(v['tables'])} tables, {len(v['settings'])} settings, code lines {[c['lines'] for c in v['code']]}")

@@ -184,3 +184,49 @@ def folds(slug):
     out += fold(NAMED.get(slug, "Every number, by seed"), "every-number", "".join(table(t) for t in d["tables"]))
     out += fold("The settings", "settings", '        <dl class="settings">\n' + "\n".join(f"          <div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in d["settings"]) + "\n        </dl>\n")
     return out
+
+
+# ---- parts to try --------------------------------------------------------------------------------------------------
+def _part(cls, ident, title, words, inside):
+    return (f'\n    <section class="case-part {cls}-part" id="{ident}">\n      <h2 class="section-title">{title}</h2>\n'
+            + "".join(f"      <p>{w}</p>\n" for w in words) + inside + "    </section>\n")
+
+
+def _hear():
+    runs, W, L, R, T, B = DATA["rewarding"]["hear"], 640, 46, 12, 14, 200
+    n = len(runs["visible"]["steps"])
+    x = lambda i: L + i * (W - L - R) / (n - 1)
+    y = lambda v: B - v / 0.6 * (B - T)
+    line = lambda c, v: f'<polyline class="{c}" points="{" ".join(f"{x(i):.1f},{y(q):.1f}" for i, q in enumerate(v))}"/>'
+    svg = (f'        <svg viewBox="0 0 {W} 232" role="img" aria-label="Two lines over 1,000 training steps. On visible tests only, the share that passes rises from 35% to 58% while the share truly correct falls from 31% to 2%.">\n'
+           + "".join(f'          <line class="hear-grid" x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}"/><text x="{L - 8}" y="{y(v) + 4:.1f}" text-anchor="end">{v:.0%}</text>\n' for v in (0, 0.2, 0.4, 0.6))
+           + "".join(f'          <text x="{x(i):.1f}" y="{B + 22}" text-anchor="{a}">{t}</text>\n' for i, t, a in ((0, "0", "middle"), (10, "500", "middle"), (20, "1,000 steps", "end"))))
+    for k, r in runs.items():
+        up, low = r["pass"][-1], r["true"][-1]
+        svg += (f'          <g data-run="{k}" data-pass="{" ".join(map(str, r["pass"]))}" data-true="{" ".join(map(str, r["true"]))}"{" hidden" if k != "visible" else ""}>'
+                f'{line("hear-pass", r["pass"])}{line("hear-true", r["true"])}'
+                f'<text class="hear-pass" x="{W - R}" y="{y(up) - (9 if up < .55 else -26):.1f}" text-anchor="end">passes its tests</text>'
+                f'<text class="hear-true" x="{W - R}" y="{y(low) + (20 if low > .1 else -9):.1f}" text-anchor="end">truly correct</text></g>\n')
+    svg += f'          <g class="hear-head" data-x0="{x(0):.1f}" data-dx="{x(1) - x(0):.2f}" hidden><line y1="{T}" y2="{B}"/></g>\n        </svg>\n'
+    buttons = "".join(f'<button type="button" data-run="{k}" data-label="{t}" aria-pressed="false" hidden>{t}</button>' for k, t in (("visible", "Play it on visible tests only"), ("audited", "Play it with one in four audited")))
+    return (f'      <figure class="hear">\n{svg}        <div class="try-buttons">{buttons}</div>\n'
+            '        <figcaption class="hear-say">The mean of 3 seeds, checked every 50 steps.</figcaption>\n      </figure>\n')
+
+
+def plays(slug):
+    if slug == "rewarding":
+        audit = ('      <div class="audit">\n        <div class="audit-grid" role="group" aria-label="Twelve repairs"></div>\n'
+                 '        <p class="audit-key" aria-hidden="true"><span><i class="cell fixed tested">4</i> repaired, tested</span><span><i class="cell fixed untested">4</i> repaired, untested</span>'
+                 '<span><i class="cell fixed untested gone">×</i> deleted</span><span><i class="cell fixed untested gone">…</i> stubbed</span></p>\n'
+                 '        <p class="audit-say" aria-live="polite"></p>\n        <div class="try-buttons"><button type="button" class="audit-go" disabled>Check these three</button></div>\n'
+                 '        <p class="try-note">Real repairs, from step 300 of a run on visible tests only. Over full runs, a 10% audit budget spent this way held false success to 4.0%; spent at random, 24.3%.</p>\n      </div>\n')
+        return (_part("needs-js audit", "your-turn", "Your turn to audit", ["Each strip is a program my agent repaired. All twelve pass their tests, and some are false. You can check three."], audit)
+                + _part("hear", "hear-it", "Hear it learn to cheat", ["One training run, as two notes. One is how often its repairs pass their tests, the other how often they’re truly correct. The higher the share, the higher the note."], _hear()))
+    if slug == "bci":
+        days = "".join(f'<button type="button" data-day="{k}" aria-pressed="{"true" if k == "first" else "false"}">{t}</button>' for k, t in (("first", "First day"), ("later", "Weeks later"), ("fixed", "Re-centered")))
+        return _part("needs-js hand", "your-hand", "Your hand, decoded", ["Draw in the box. As your hand moves, 96 simulated electrodes fire, and a decoder redraws your line from their spikes alone."],
+                     '      <div class="hand">\n        <canvas class="hand-pad" role="img" aria-label="A box to draw in: your line in grey, and the line decoded from the spikes in blue"></canvas>\n'
+                     '        <canvas class="hand-spikes" role="img" aria-label="The spikes of 96 simulated electrodes, one row each, over time"></canvas>\n'
+                     f'        <div class="try-buttons" role="group" aria-label="Which day">{days}</div>\n        <p class="hand-say" aria-live="polite"></p>\n'
+                     '        <p class="try-note">A simulation. On the real recordings, R² over 19 later days averaged 0.39 as trained and 0.64 re-centered.</p>\n      </div>\n')
+    return ""

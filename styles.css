@@ -231,7 +231,7 @@ h3 { font-family: var(--serif); font-weight: 600; font-size: var(--t-xxl); line-
 .card-results { font-size: var(--t-m); color: var(--muted); }
 /* The honest miss on each Featured card, and the current bet under each thought */
 .card-miss, .bet { font-size: var(--t-m); color: var(--muted); }
-.card-miss span, .bet span { display: block; font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--warm); }
+:is(.card-miss, .bet) > span:first-child { display: block; font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--warm); }
 /* The image opens the live demo too; the text link is the one for keyboards and screen readers. */
 .shot-link { display: contents; }
 /* "Try it live" on cards whose demo runs in the browser */
@@ -3613,3 +3613,64 @@ html.weather body > * { --bg: var(--page-bg); }
   .preds tr { padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
   .preds :is(th, td) { padding: 0.1rem 0; border: 0; }
 }
+
+/* Parts to try: Your turn to audit and Hear it learn to cheat (Rewarding), Your hand, decoded (BCI), the strip of ice,
+   sand and honey (Thinking), and Agree or Disagree beside My predictions (Values) */
+@media (scripting: none) { .needs-js { display: none; } }
+.try-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.9rem 0 0; }
+.try-buttons button, .side-bet button { min-height: 38px; padding: 0.35rem 1rem; font: 600 var(--t-s)/1.4 var(--sans); color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+:is(.try-buttons, .side-bet) button:hover:not(:disabled) { border-color: var(--accent); }
+:is(.try-buttons, .side-bet) button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.try-buttons button:disabled { color: var(--muted); cursor: default; }
+.try-buttons button[hidden] { display: none; }
+.case-part .try-note { margin: 1.1rem 0 0; font-size: var(--t-m); color: var(--muted); }
+.audit { min-height: 48rem; }
+.audit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+.audit-card { display: flex; flex-direction: column; gap: 0.45rem; padding: 0.7rem 0.8rem; font: 500 var(--t-s)/1.4 var(--sans); text-align: left; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.audit-card:hover:not(:disabled) { border-color: var(--accent); }
+.audit-card[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.audit-grid.full .audit-card[aria-pressed="false"] { cursor: default; border-color: var(--line); }
+.audit-card:disabled { cursor: default; }
+.audit-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; }
+.cell { display: grid; place-items: center; min-width: 0; aspect-ratio: 4 / 5; font: 500 var(--t-s)/1 var(--sans); font-style: normal; font-variant-numeric: tabular-nums; color: var(--muted); border: 1px solid transparent; border-radius: 4px; }
+.cell.fixed { color: var(--text); font-weight: 600; }
+.cell.tested { background: var(--accent-soft); border-color: var(--accent); }
+.cell.untested { border: 1px dashed var(--muted); }
+.cell.gone { color: var(--warm); }
+.audit-card.is-true .audit-mark { color: var(--accent); font-weight: 600; }
+.audit-card.is-false { background: var(--warm-soft); }
+.audit-card.is-false .audit-mark { color: var(--warm); font-weight: 600; }
+.case-part .audit-key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 1rem 0 0; font-size: var(--t-s); color: var(--muted); }
+.audit-key span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.audit-key .cell { width: 1.35rem; }
+.case-part :is(.audit-say, .hand-say) { margin: 0.9rem 0 0; min-height: 3.4em; }
+.audit-say + .try-buttons { margin-top: 0.3rem; }
+.hear { margin: 0.4rem 0 0; }
+.hear svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hear text { font: 500 12px var(--sans); fill: var(--muted); }
+.hear polyline { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.hear polyline.hear-pass { stroke: var(--accent); }
+.hear polyline.hear-true { stroke: var(--warm); }
+.hear text.hear-pass { fill: var(--accent); font-weight: 600; }
+.hear text.hear-true { fill: var(--warm); font-weight: 600; }
+.hear .hear-grid { stroke: var(--line); }
+.hear .hear-head line { stroke: var(--text); stroke-width: 1.5; }
+.hear g[hidden] { display: none; }
+.hear-say { margin: 0.8rem 0 0; font-size: var(--t-m); color: var(--muted); font-variant-numeric: tabular-nums; }
+.hand canvas { display: block; width: 100%; }
+.hand-pad { height: 280px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px 10px 0 0; cursor: crosshair; touch-action: none; }
+.hand-spikes { height: 120px; background: var(--surface); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px; }
+.case-part .hand-say { min-height: 1.7em; }
+.feel { margin: 1.2rem 0 1rem; }
+.feel canvas { display: block; width: 100%; height: 128px; border: 1px solid var(--line); border-radius: 12px; cursor: none; touch-action: pan-y; }
+.feel-say { margin: 0.5rem 0 0; font-size: var(--t-m); color: var(--muted); }
+.side-bet { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; font-size: var(--t-m); color: var(--muted); }
+.side-foot { min-height: 1.7em; margin: 1rem 0 0; font-size: var(--t-m); color: var(--muted); }
+@media (max-width: 640px) {
+  .audit-grid { grid-template-columns: 1fr; }
+  .audit { min-height: 87rem; }
+  .try-buttons button, .side-bet button { min-height: 44px; }
+  .hear text { font-size: 19px; }
+  .hand-pad { height: 240px; }
+}
+@media print { .needs-js, .side-bet, .side-foot, .try-buttons { display: none; } }

@@ -306,6 +306,40 @@ class DeepDataTest(unittest.TestCase):
             self.assertIn(f"{n} {v}", page)
 
 
+class PartsToTryTest(unittest.TestCase):
+    def test_every_repair_in_the_audit_passes_its_tests_and_some_are_false(self):
+        import json
+        repairs = json.loads((ROOT / "audit-data.json").read_text(encoding="utf-8"))["repairs"]
+        self.assertEqual(len(repairs) % 12, 0, "dealt twelve at a time")
+        false = 0
+        for r in repairs:
+            self.assertEqual([len(r["v"]), len(r["at"]), len(r["did"]), len(r["want"]), len(r["tested"])], [12, 4, 4, 4, 4])
+            self.assertTrue(all(d == w for d, w, t in zip(r["did"], r["want"], r["tested"]) if t), "a tested branch is wrong, so this one doesn't pass")
+            false += r["did"] != r["want"]
+        self.assertTrue(0 < false < len(repairs))
+        for i in range(0, len(repairs), 12):
+            self.assertTrue(any(r["did"] != r["want"] for r in repairs[i:i + 12]), f"the deal at {i} has nothing to catch")
+
+    def test_the_two_notes_play_the_studys_own_curves(self):
+        import json
+        page = (ROOT / "project-rewarding.html").read_text(encoding="utf-8")
+        hear = json.loads((ROOT / "tools/deep-data.json").read_text(encoding="utf-8"))["rewarding"]["hear"]
+        for name, run in hear.items():
+            self.assertEqual(len(run["pass"]), len(run["true"]))
+            self.assertIn(f'data-run="{name}" data-pass="{" ".join(map(str, run["pass"]))}" data-true="{" ".join(map(str, run["true"]))}"', page)
+
+    def test_every_prediction_can_be_agreed_with_and_marked(self):
+        page = re.sub(r"<!--.*?-->", "", (ROOT / "values.html").read_text(encoding="utf-8"), flags=re.S)
+        part = page[page.index('id="beliefs-predictions"'):]
+        lines = re.findall(r'<li class="inspo-item"[^>]*>', part[:part.index("</ul>")])
+        names = [re.search(r'data-bet="([^"]+)"', x) for x in lines]
+        self.assertTrue(names and all(names), "a prediction has no data-bet name")
+        self.assertEqual(len({n[1] for n in names}), len(names))
+        for x in lines:
+            marked = re.search(r'data-result="([^"]*)"', x)
+            self.assertTrue(marked is None or marked[1] in ("right", "wrong"), x)
+
+
 class SearchTest(unittest.TestCase):
     def test_each_page_names_its_canonical_address(self):
         for name in ("index.html", "interests.html", "photos.html", "thinking.html", "values.html"):
