@@ -1,9 +1,9 @@
 // Every page with the menu: pictures that load as you scroll (loading="lazy") fade in softly when they arrive,
 // instead of popping in. Ones already loaded show at once. Pictures with their own entrance are left alone: Travel's
 // developing drawings and a piece's photos (develop.js), Little joys (joys.js), the portrait (portrait.js).
-// With reduced motion nothing changes. Loaded by nav.js.
+// With arrivals off (paper.js) or reduced motion they simply show. Loaded by nav.js.
 (() => {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.arrivals || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const own = ".photos-page .photo, .writing-photo, #joys, .portrait, .trip-peek, .zoom-layer";
   for (const img of document.querySelectorAll('img[loading="lazy"]')) {
     if (img.complete || img.closest(own)) continue;

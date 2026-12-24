@@ -618,3 +618,13 @@ After: “…so far. Whitewater Leading trips down California’s rapids. Rafted
 ```html
 <!-- Saved for later, Whitewater's old wording: Leading trips down California’s hardest rapids. -->
 ```
+
+## Moved 2026-12-24
+
+### Near #hobbies (was line 109)
+
+After: “…Death Ride and a sub-5-minute mile. Health and wellness Sauna, cold plunges and ice baths.”
+
+```html
+<!-- Saved for later, one Hobbies tile until 2026-12-24, now its own section, Sports I love: <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="roll"><circle class="fill" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="8.5"/><path class="solid" d="M12 8.6l3.2 2.3-1.2 3.7h-4l-1.2-3.7z"/><path d="M12 8.6V3.5M15.2 10.9l4.6-1.6M14 14.6l2.8 4.1M10 14.6l-2.8 4.1M8.8 10.9 4.2 9.3"/></g></svg><h3>Sports</h3><p>Semi-pro soccer tournaments and Saturday pickup, plus tennis and badminton.</p></li> -->
+```

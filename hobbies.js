@@ -1,8 +1,7 @@
-// Interests, Hobbies: ten tiles do a little of what they're about when you point at them (or tap them):
+// Interests, Hobbies and Sports I love: some tiles do a little of what they're about when you point at them (or tap them):
 // Scuba diving lets a few bubbles rise, Skiing lets snow drift down, Photojournalism goes off like a shutter,
 // Mountain biking kicks up dust behind a passing wheel, Ice climbing sheds a few ice chips, and Whitewater
-// throws spray that arcs up and falls back. Endurance traces a heartbeat beside its icon, Sports takes its sports in
-// turn (a soccer ball rolls across, then a tennis ball bounces, then a shuttlecock arcs over a net), F1 leaves speed streaks past its flag, and steam rises off the Cooking and cuisines pot. Each plays once per point or tap.
+// throws spray that arcs up and falls back. Endurance traces a heartbeat beside its icon, F1 leaves speed streaks past its flag, and steam rises off the Cooking and cuisines pot. Each plays once per point or tap.
 // Added only with JavaScript; reduced motion leaves the tiles still.
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -52,12 +51,12 @@
     s.addEventListener("animationend", e => { if (e.target === s) s.remove(); });  // not when the line finishes drawing
     tile.appendChild(s);
   };
-  let sport = 0;  // soccer, tennis, badminton, in turn
-  effects["sports"] = tile => {
-    const k = sport++ % 3;
-    if (k === 0) return bit(tile, "ball", {});  // a soccer ball rolls
-    if (k === 1) return bit(tile, "tennis", {});  // a tennis ball bounces across
-    bit(tile, "net", {});  // a shuttlecock arcs over a net
+  // Sports I love: a soccer ball rolls, a tennis ball bounces, and a shuttlecock and a volleyball arc over a net
+  effects["soccer"] = tile => bit(tile, "ball", {});
+  effects["tennis"] = tile => bit(tile, "tennis", {});
+  effects["volleyball"] = tile => { bit(tile, "net", {}); bit(tile, "volley", {}); };
+  effects["badminton"] = tile => {
+    bit(tile, "net", {});
     const s = document.createElementNS(NS, "svg");
     s.setAttribute("class", "fx shuttle");
     s.setAttribute("viewBox", "0 0 20 12");
