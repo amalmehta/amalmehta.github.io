@@ -772,7 +772,7 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .stars[data-stars="0"] { --stars: 0; } .stars[data-stars="0.5"] { --stars: 0.5; } .stars[data-stars="1"] { --stars: 1; } .stars[data-stars="1.5"] { --stars: 1.5; } .stars[data-stars="2"] { --stars: 2; } .stars[data-stars="2.5"] { --stars: 2.5; } .stars[data-stars="3"] { --stars: 3; } .stars[data-stars="3.5"] { --stars: 3.5; } .stars[data-stars="4"] { --stars: 4; } .stars[data-stars="4.5"] { --stars: 4.5; } .stars[data-stars="5"] { --stars: 5; }
 @media (prefers-reduced-motion: reduce) { .book { transition: none; } .book:hover { transform: none; } }
 /* Live interests: hobbies as tiles */
-/* Math I love (math.js): small dark canvases in a 3Blue1Brown-like style; without JS they stay dark panels above their text */
+/* Math I love: small dark canvases in a 3Blue1Brown-like style; without JS they stay dark panels above their text */
 .math-grid { list-style: none; padding: 0; margin: 0 0 3rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .math-card canvas { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; background: #15171c; cursor: pointer; box-shadow: 0 10px 26px -16px rgb(0 0 0 / 0.5); }
 .math-card h3 { margin: 0.65rem 0 0.2rem; font-family: var(--serif); font-size: var(--t-l); font-weight: 600; }

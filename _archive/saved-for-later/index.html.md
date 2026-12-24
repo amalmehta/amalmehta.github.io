@@ -1641,3 +1641,13 @@ After: “…lowly stops working unless someone recalibrates it. Mine keeps work
 <article class="project" id="bci-projects" data-ink-note="R² 0.64|no new labels" …>
 <article class="project" id="drone-autonomy" data-ink-note="7.3 cm|the learned correction" …>
 ```
+
+## Moved 2026-12-24
+
+### Near #unverifiable-rewards (was line 268)
+
+After: “…esearch Publications Apps Outside work Featured projects Try it live 2026 · 50 experiments”
+
+```html
+<!-- Saved for later, once after 50 experiments: , each predicted first -->
+```

@@ -50,7 +50,7 @@
     for (const l of whenLines(post)) lines.push("      " + l);
     for (const c of post.comments || []) lines.push("      " + c);
     for (const b of post.blocks) lines.push("      " + (b.type === "p" ? `<p>${b.html}</p>` : b.html));
-    lines.push(`      <p class="reply"><span class="thanks">Thanks for reading.</span><br><a class="email" ${EMAIL} data-subject="${escAttr("Re: " + curl(post.title))}">Reply by email; I read every one →</a></p>`);
+    lines.push(`      <p class="reply"><span class="thanks">Thanks for reading.</span><br><a class="email" ${EMAIL} data-subject="${escAttr("Re: " + curl(post.title))}">Reply by email →</a></p>`);
     lines.push("    </article>");
     return lines.join("\n");
   }

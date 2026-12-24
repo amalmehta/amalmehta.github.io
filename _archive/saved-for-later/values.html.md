@@ -668,3 +668,13 @@ After: “…, and why you aren’t working on it. The Art of Doing Science and 
 ```html
 <!-- Saved for later, Chris Nolan's line: Puzzles you feel. -->
 ```
+
+## Moved 2026-12-24
+
+### Near #beliefs-predictions (was line 132)
+
+After: “…ng. Choosing what to audit will matter more than how much you audit. The 90-second video →”
+
+```html
+<!-- Saved for later, once: Why I think so: the 90-second video → -->
+```
