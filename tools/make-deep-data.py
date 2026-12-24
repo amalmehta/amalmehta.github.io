@@ -242,6 +242,13 @@ OUT[s] = {
 s = "alphago"
 gnu = data(s, "trainer/runs/main/gnugo.json")["matches"] + data(s, "trainer/runs/v2/gnugo.json")["matches"]
 strength = data(s, "trainer/runs/v2/strength.json")
+# those matches were played before a fix to how games end: take the score each one has when it stops where it should
+fixed = json.loads(subprocess.run(["git", "-C", str(UP / REPOS[s][0]), "show", "e3de5d08b3b44d59e2f82332bc76591b4eb17d92:paper/alphago-lite/data/rescored.json"],
+                                  check=True, capture_output=True, text=True).stdout)
+for m in strength:
+    r = fixed[f"strength_v2:{m['gen']}:{m['vs']}" + (":both" if m["vs_pass_rule"] and m["vs"] == 44 else "")]
+    assert (r["recorded_a"], r["games"], r["sims"], r["reproduced"]) == (m["wins"], m["games"], m["sims"], True)
+    m["wins"] = r["correct_a"]
 met = data(s, "trainer/runs/v2/metrics.json")
 c2, last = met["config"], met["generations"][-1]
 def gnurow(m):
