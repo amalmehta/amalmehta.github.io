@@ -47,3 +47,11 @@ After: “…g about · Travel · Interests · Writings · The lab · What I try
 ```html
 <!-- Saved for later, cut 2026-12-22: <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl> -->
 ```
+
+## Reworded 2026-12-24
+
+### Near the question
+
+```html
+<!-- Saved for later, until 2026-12-24: The question is whether one training loop can switch between all four with a single flag and still train exactly the same model. -->
+```

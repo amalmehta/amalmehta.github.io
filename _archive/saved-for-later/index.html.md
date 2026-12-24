@@ -1586,3 +1586,35 @@ After: “…lowly stops working unless someone recalibrates it. Mine keeps work
 ```html
 <!-- Saved for later, the Brain–computer interfaces paragraph's last sentence, which the BCI card says too: Mine holds R² 0.64 across 19 later days with no new labels, against 0.35 for the classic linear decoder. -->
 ```
+
+## Reworded 2026-12-24
+
+### Near top
+
+```html
+<!-- Saved for later, until 2026-12-24: I study how a learner improves when the true signal can’t be checked: in RL post-training, in robots trained only in simulation, and in decoding movement from neural recordings without new labels. -->
+```
+
+### Near unverifiable-rewards
+
+```html
+<!-- Saved for later, until 2026-12-24: A small network trained only on visible tests learns to delete untested code until real correctness falls to 2%; auditing the attempts that delete or stub untested code first holds false passes to 4%, against 24% for random audits. -->
+```
+
+### Near drone-autonomy
+
+```html
+<!-- Saved for later, until 2026-12-24: A simulated quadrotor that maps unknown rooms, plans paths with A* and adapts to payload, wind and worn motors; a learned residual roughly halves tuned adaptive control’s error on held-out tasks (7.3 cm vs 14.0 cm). -->
+```
+
+### Near physicsai
+
+```html
+<!-- Saved for later, until 2026-12-24: infers a probabilistic embedding of each task from off-policy experience, so it adapts to a new one -->
+```
+
+### Near physicsai
+
+```html
+<!-- Saved for later, until 2026-12-24: Real labels were scarce, so I combined synthetic and real data with gradient-reversal domain adaptation I implemented from scratch, on 10–15 GB of mostly synthetic data, to keep the detector accurate. -->
+```

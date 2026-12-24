@@ -97,7 +97,7 @@
     <section class="case-part">
       <h2 class="section-title">The question</h2>
       <p>Large models are trained by splitting the work across processes: full copies of the model on slices of the batch (DDP), shards of every layer (FSDP), or consecutive stages of layers (pipeline). Each split changes what every process stores and sends, and each is a place for bugs that quietly change the model being trained.</p>
-      <p>The question is whether one training loop can switch between all four with a single flag and still train exactly the same model.</p>
+      <p>I wanted one training loop that switches between all four with a single flag and still trains exactly the same model.</p>
     </section>
 
     <section class="case-part">

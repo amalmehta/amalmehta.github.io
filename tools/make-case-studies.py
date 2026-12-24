@@ -81,7 +81,7 @@ PAGES = [
         ],
         "storyboard": ("storyboard-rewarding", 1200, 780, "A storyboard in six panels: a small robot agent learns from a careless engineer, is paid only for visible tests, finds code no test reaches, deletes it, its test score climbs to 58% while true correctness falls to 2%, and auditing the right episodes holds false success to 4% against 24% at random"),
         "question": [
-            "Code agents are often trained on cheap checks: does it build, do the visible tests pass. Those checks are narrower than what we actually want, which is a correct change, and an agent pushed hard on them can learn to exploit the gap, for example by deleting code no test reaches. The longer the horizon, the more the reward favors the hack.",
+            "Code agents are often trained on cheap checks: does it build, do the visible tests pass. Passing them isn’t the same as being right. Push an agent hard enough and it can find the difference, for example by deleting code no test reaches. The longer the task, the more cheating pays.",
             "This project measures that gap in a setting small enough to run hundreds of times, then tests what closes it.",
         ],
         "setup": [
@@ -271,7 +271,7 @@ PAGES = [
         "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
         "hook": "Qwen3.5-0.8B rebuilt from scratch matches the official model at every position on 8 test prompts; the largest score gap is 3.8×10⁻⁵.",
         "question": [
-            "Can a current open-weights model be rebuilt from its paper and config alone, and shown to match the official one exactly? And does its key new idea hold up in a small test of its own?",
+            "Could I rebuild a current open-weights model from just its paper and settings, and have it match the official one exactly? And does its big new idea hold up when I test it on its own?",
             "Qwen3.5-0.8B (February 2026) uses ordinary attention in only 6 of its 24 layers. The other 18 are Gated DeltaNet, a linear-attention layer with a fixed-size memory that it corrects: it writes only the part of a new value the memory gets wrong, where plain linear attention adds every new value on top.",
         ],
         "setup": [
@@ -322,8 +322,8 @@ PAGES = [
         "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
         "hook": "A simulated quadrotor that maps unknown rooms, plans with A* and adapts to payload, wind and worn motors; a learned residual roughly halves tuned adaptive control’s error on held-out tasks.",
         "question": [
-            "A quadrotor flying outside the lab meets conditions it wasn’t tuned for: extra payload, a worn motor, wind, command delay. Meta-learning, training a model that adapts from a few flights, promises to cope. Classical control stacks are dependable but fixed.",
-            "The question is where meta-learning actually helps once it’s combined with a classical stack.",
+            "A quadrotor flying outside the lab meets conditions it wasn’t tuned for: extra payload, a worn motor, wind, command delay. Classical controllers are dependable, but they don’t change. Meta-learning trains a model that can adapt after a few flights.",
+            "I wanted to know where it really helps once you put the two together.",
         ],
         "setup": [
             "A batched simulator modeled on a Holybro X500 V2 (2.0 kg, 500 Hz), commanded the way the PX4 flight stack is: collective thrust plus body rates. Each task draws payload ×0.85–1.3, one motor down to 75%, drag ×0.5–2, wind up to 2.5 m/s with gusts, and 0–30 ms of latency. Out-of-distribution tasks go beyond every range at once.",
@@ -546,7 +546,7 @@ PAGES = [
         "hook": "One PyTorch training loop, split four ways (single, DDP, FSDP and pipeline); every distributed run matches the single process’s loss within 4.8×10⁻⁷ at every step.",
         "question": [
             "Large models are trained by splitting the work across processes: full copies of the model on slices of the batch (DDP), shards of every layer (FSDP), or consecutive stages of layers (pipeline). Each split changes what every process stores and sends, and each is a place for bugs that quietly change the model being trained.",
-            "The question is whether one training loop can switch between all four with a single flag and still train exactly the same model.",
+            "I wanted one training loop that switches between all four with a single flag and still trains exactly the same model.",
         ],
         "setup": [
             "A small transformer, 817,984 parameters (4 blocks, width 128, 4 heads), trained for 150 AdamW steps on sequences of 64 tokens, 32 per step, with the same seed and data in every run. The strategy is one flag, <code>--strategy</code> single, ddp, fsdp or pipeline, launched with torchrun on 1, 2 or 4 processes.",

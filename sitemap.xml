@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Every public page; pages marked noindex (Writings until its first piece, 404) stay out. Built by tools/make-sitemap.py; the tests check this list. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://amalmehta.com/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://amalmehta.com/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://amalmehta.com/changes.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://amalmehta.com/colophon.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://amalmehta.com/interests.html</loc><lastmod>2026-12-22</lastmod></url>

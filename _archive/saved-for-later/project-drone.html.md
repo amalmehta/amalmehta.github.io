@@ -47,3 +47,17 @@ After: “…g about · Travel · Interests · Writings · The lab · What I try
 ```html
 <!-- Saved for later, cut 2026-12-22: <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl> -->
 ```
+
+## Reworded 2026-12-24
+
+### Near the question
+
+```html
+<!-- Saved for later, until 2026-12-24: Meta-learning, training a model that adapts from a few flights, promises to cope. Classical control stacks are dependable but fixed. -->
+```
+
+### Near the question
+
+```html
+<!-- Saved for later, until 2026-12-24: The question is where meta-learning actually helps once it’s combined with a classical stack. -->
+```

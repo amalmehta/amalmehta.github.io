@@ -578,14 +578,14 @@ class ProjectsTest(unittest.TestCase):
         self.assertEqual(len(PAGE.projects), len(cards), [p["title"] for p in PAGE.projects])
 
     def test_featured_cards_have_avif_hook_and_source(self):
-        # Each Featured card: an AVIF image, a one-sentence hook, its stack and its public source, plus a live demo
+        # Each Featured card: an AVIF image, a hook of one or two sentences, its stack and its public source, plus a live demo
         # where one exists. Featured is for the most vetted research, so the code must be checkable.
         for card in re.findall(r'<article class="project".*?</article>', self.section("featured"), flags=re.S):
             title = re.search(r"<h3>(.*?)</h3>", card).group(1)
             with self.subTest(project=title):
                 self.assertRegex(card, r'<source type="image/avif" srcset="images/[^"]+\.avif')
                 hook = re.search(r"</h3>\s*<p>(.*?)</p>", card, flags=re.S).group(1)
-                self.assertEqual(len(re.findall(r"[.!?](\s|$)", hook)), 1, "one sentence")
+                self.assertIn(len(re.findall(r"[.!?](\s|$)", hook)), (1, 2), "one or two sentences")
                 links = re.search(r'<p class="links">(.*?)</p>', card).group(1)
                 self.assertRegex(links, r'<a href="https://github\.com/amalmehta/[^"]+">[^<]*GitHub')
                 demo = re.search(r'<a href="([^"]+)">Live demo', links)
