@@ -6,7 +6,7 @@ Posting: https://jobs.ashbyhq.com/cuspai/df31da23-6e4c-4df7-918e-f4df4cb1db09
 
 Hi CuspAI team,
 
-I'd like to work on the digital twin team. Your models go into real experiments, and you learn from where they disagree. That's the kind of work I like most.
+I'd like to work on the digital twin team. I'm in the Bay Area and would move to London for this. Your models go into real experiments, and you learn from where they disagree.
 
 I recently built a fluid solver that runs on the GPU and checked it against published data. The vortex shedding rate came out 8% off and the drag 11% off. A few other checks failed, and I wrote those down too. I also built a simulator of a real drone, where a learned correction cut tracking error from 14.0 cm to 7.3 cm.
 
