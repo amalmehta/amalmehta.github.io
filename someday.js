@@ -16,7 +16,7 @@
     + '<circle class="here" cx="21.4" cy="11.2" r="1.5"/>';
   s.querySelectorAll(".step, .here").forEach((c, i) => c.style.setProperty("--i", i));  // not a style attribute: the CSP forbids those
   cap.appendChild(s);
-  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.arrivals || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   s.classList.add("to-draw");
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;

@@ -25,7 +25,7 @@
     }
   };
   // The lines draw out from the questions, once
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (window.arrivals && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     for (const e of edges) {
       const q = [e.dataset.a, e.dataset.b].find(k => /^q\d+$/.test(k));
       e.setAttribute("pathLength", "1");

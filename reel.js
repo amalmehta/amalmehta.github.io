@@ -1,4 +1,5 @@
-// Travel: the Trip timeline marks trips whose last day has passed as past, rests on the next trip for a moment when it comes into view, then rolls past on its own,
+// Travel: the Trip timeline marks trips whose last day has passed as past and opens resting on the next trip; you scroll
+// it yourself. With arrivals on (paper.js), it rests there for a moment when it comes into view, then rolls past on its own,
 // looping, and rests there again each time round. It holds while a cursor or keyboard is on it, for a
 // few seconds after anything else moves it (a drag, a swipe, a map pin's link), and when Pause is pressed.
 // Without JS, or with reduced motion, it's a row you scroll by hand.
@@ -21,6 +22,10 @@
   }
   if (reel.children.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (getComputedStyle(reel).display !== "flex") return;  // an older cached stylesheet: leave the plain grid alone
+  if (!window.arrivals) {  // it rests on the next trip, and moves only when you scroll it
+    if (upcoming && !location.hash) reel.scrollLeft = Math.max(0, upcoming.offsetLeft - reel.firstElementChild.offsetLeft);
+    return;
+  }
   const SPEED = 28, HOLD = 6000, REST = 2500, EDGE = 24;  // pixels a second; milliseconds; milliseconds; the edge fade's width
   const cards = [...reel.children];
   reel.classList.add("rolling");

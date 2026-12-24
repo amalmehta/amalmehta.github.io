@@ -5,7 +5,7 @@
 // With reduced motion, or without JavaScript, nothing moves and the words are simply there.
 (() => {
   const t = document.querySelector(".reply .thanks");
-  if (!t || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!t || !window.arrivals || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   t.classList.add("ink-ready");
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;

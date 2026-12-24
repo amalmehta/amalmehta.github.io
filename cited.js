@@ -80,7 +80,7 @@
     }
   });
   // Counting up, once each
-  const countUp = matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window) ? null
+  const countUp = matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals ? null
     : new IntersectionObserver(es => {
       for (const e of es) {
         if (!e.isIntersecting) continue;

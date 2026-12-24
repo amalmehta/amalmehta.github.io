@@ -3,7 +3,7 @@
 // a tray, the first time it comes into view (cards rolling in on the Trip timeline develop as they arrive).
 // Without JS, or with reduced motion, the drawings are simply shown in colour.
 (() => {
-  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.arrivals || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cards = [...document.querySelectorAll(".photos-page .photo, .writing-photo")].filter((c) => c.querySelector("img"));
   const io = new IntersectionObserver((es) => {
     for (const e of es) {

@@ -1,30 +1,16 @@
-// Every page with the menu, four gentle touches. Loaded by nav.js.
+// Every page with the menu, three gentle touches. Loaded by nav.js.
 //  1. Welcome back: coming back after a while (more than half an hour since your last page here), a small
 //     "Welcome back." fades in under the header once, rests a few seconds, and fades away; after two weeks
 //     or more away it reads "Good to see you again." instead. This browser keeps
 //     only when you last opened a page (localStorage "last-visit"); nothing is sent anywhere.
-//  2. By your own clock, the footer adds a line under "Take care.": "Have a good morning." from 5 am to noon,
-//     "Rest well tonight." from 6 pm to midnight, and "It's late. Be gentle with yourself." from midnight to 5 am.
-//  3. "Take care." writes itself in, left to right like a pen, the first time you reach the footer. With reduced
-//     motion, or without JavaScript, it's simply there.
-//  4. Offline: if the connection drops, a note the same way says "You're offline. This page will keep working.",
+//  2. With arrivals on (paper.js), "Take care." writes itself in, left to right like a pen, the first time you
+//     reach the footer. Otherwise it's simply there.
+//  3. Offline: if the connection drops, a note the same way says "You're offline. This page will keep working.",
 //     and "Back online." when it returns.
 (() => {
-  // 2. A line for the time of day
-  const hour = new Date().getHours();
   const care = document.querySelector(".footer .take-care");
-  const note = hour < 5 ? "It’s late. Be gentle with yourself."
-    : hour < 12 ? "Have a good morning."
-    : hour >= 18 ? "Rest well tonight." : "";
-  if (care && note) {
-    const p = document.createElement("p");
-    p.className = "late-note";
-    p.textContent = note;
-    care.after(p);
-  }
-
-  // 3. Take care writes itself in (the words go in an inner span, so the line itself stays visible to watch for)
-  if (care && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  // 2. Take care writes itself in (the words go in an inner span, so the line itself stays visible to watch for)
+  if (care && window.arrivals && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const ink = document.createElement("span");
     ink.className = "ink";
     ink.textContent = care.textContent;

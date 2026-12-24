@@ -13,7 +13,7 @@ const navScriptAt = f => new URL(f, document.currentScript.src).href;  // beside
 { const s = document.createElement("script"); s.src = navScriptAt("craft.js"); s.defer = true; document.head.append(s); }  // ink focus rings, lamplight, shortcuts, redline
 if (!document.documentElement.hasAttribute("data-saver")) { const s = document.createElement("script"); s.src = navScriptAt("latest.js"); s.defer = true; document.head.append(s); }  // the header lists the last three changes when you point at it
 if (!document.documentElement.hasAttribute("data-saver")) { const s = document.createElement("script"); s.src = navScriptAt("labnew.js"); s.defer = true; document.head.append(s); }  // a dot on The lab when it has an update since your last visit
-if (!document.documentElement.hasAttribute("data-saver")) { const s = document.createElement("script"); s.src = navScriptAt("somewhere.js"); s.defer = true; document.head.append(s); }  // the footer's "Somewhere new →": a deep dive or piece you haven't read
+if (document.querySelector(".col-more")) { const s = document.createElement("script"); s.src = navScriptAt("somewhere.js"); s.defer = true; document.head.append(s); }  // Colophon's "Somewhere new →": a deep dive or piece you haven't read
 { const s = document.createElement("script"); s.src = navScriptAt("wave.js"); s.defer = true; document.head.append(s); }  // the footer's "Say hi": a small ink hand waves once
 { const s = document.createElement("script"); s.src = navScriptAt("oasis.js"); s.defer = true; document.head.append(s); }  // "Welcome back." on a return visit, and a gentle line late at night
 { const s = document.createElement("script"); s.src = navScriptAt("lean.js"); s.defer = true; document.head.append(s); }  // a link's "→" leans onward when you point at it
@@ -114,12 +114,12 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
   if (location.hash) setTimeout(land, 350);  // after the page has scrolled there
 })();
 
-// The footer's top edge is the five-pass ridge from the Seattle-to-DC ride. The first time you reach the bottom
-// of a page, the little bike signed on every drawing rides along it once, climbing and descending each pass. It
-// slows a little on each climb and picks up a little speed on the way down, like the real ride.
+// The footer's top edge is the five-pass ridge from the Seattle-to-DC ride. Point at (or tap) the
+// ridge and the little bike signed on every drawing rides along it, climbing and descending each pass. It slows
+// a little on each climb and picks up a little speed on the way down, like the real ride.
 (() => {
   const footer = document.querySelector(".footer");
-  if (!footer || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!footer || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const NS = "http://www.w3.org/2000/svg";
   const bike = document.createElementNS(NS, "svg");
   bike.setAttribute("class", "footer-bike");
@@ -128,7 +128,7 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
   bike.innerHTML = '<g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'
     + '<circle cx="14" cy="30" r="12"/><circle cx="58" cy="30" r="12"/><path d="M14 30 L28 30 L22 13 M28 30 L46 13 L22 13 M46 13 L58 30 M28 30 L36 13"/>'
     + '<path d="M19 8 H27 M22 13 L21 8"/><path d="M46 13 L47 7 Q52 6 53 10 Q53 13 50 13"/><path d="M4 15 H20 M5 15 V25 H18 V15"/><path d="M51 19 H62 V27 H52 Z"/></g>';
-  let ridge = null;
+  let ridge = null, riding = false;
   const go = () => {
     footer.appendChild(bike);
     const w = footer.clientWidth - 32, H = 20, DURATION = 7000, start = performance.now();
@@ -162,15 +162,16 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
       const slope = ((at(Math.min(x + 6, 1000)) - at(Math.max(x - 6, 0))) / 24 * H) / (12 / 1000 * w);
       bike.style.transform = `translate(${(px - 14).toFixed(1)}px, ${(py - 19).toFixed(1)}px) rotate(${(Math.atan(slope) * 180 / Math.PI).toFixed(1)}deg)`;
       bike.style.opacity = t < 0.04 ? (t / 0.04).toFixed(2) : t > 0.96 ? ((1 - t) / 0.04).toFixed(2) : "1";
-      if (t < 1) requestAnimationFrame(step); else bike.remove();
+      if (t < 1) requestAnimationFrame(step); else { bike.remove(); riding = false; }
     };
     requestAnimationFrame(step);
   };
-  const io = new IntersectionObserver(es => {
-    if (!es.some(e => e.isIntersecting) || !ridge) return;
-    io.disconnect();
+  const point = e => {
+    const y = e.clientY - footer.getBoundingClientRect().top;
+    if (!ridge || riding || e.target !== footer || y < 0 || y > 28) return;  // the ridge's own strip, not a link pressed below it
+    riding = true;
     go();
-  }, { threshold: 0.9 });
+  };
   fetch(new URL("images/ridge.svg", document.querySelector('link[rel="stylesheet"]')?.href || location.href))
     .then(r => r.text())
     .then(text => {
@@ -178,7 +179,9 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
       const pts = [...d.matchAll(/[ML]\s*([\d.]+)[ ,]([\d.]+)/g)].map(m => [+m[1], +m[2]]);
       const end = pts.findIndex((p, i) => i > 0 && p[0] < pts[i - 1][0]);  // the top line only, not the way back
       ridge = end > 0 ? pts.slice(0, end) : pts;
-      if (ridge.length > 1) io.observe(footer);
+      if (ridge.length < 2) return;
+      footer.addEventListener("pointermove", e => { if (e.pointerType === "mouse") point(e); });
+      footer.addEventListener("click", point);
     })
     .catch(() => {});
 })();
@@ -186,7 +189,7 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
 // Section titles: the brush stroke under each paints itself in as it scrolls into view. styles.css does this
 // with scroll-driven animation where browsers support it; elsewhere (Safari, Firefox) this does the same.
 (() => {
-  if (CSS.supports("animation-timeline: view()") || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  if (!window.arrivals || CSS.supports("animation-timeline: view()") || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
   const io = new IntersectionObserver(es => {
     for (const e of es) if (e.isIntersecting) { e.target.classList.add("brushed"); io.unobserve(e.target); }
   }, { rootMargin: "0px 0px -15% 0px" });
@@ -209,18 +212,8 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
   update();
 })();
 
-// Every page, the header: a tiny sun or moon rides the header's bottom line, sitting where it is in the sky for
-// the visitor's own clock (sunrise at the left edge around 6 am, sunset at the right around 6 pm, then the moon
-// crosses overnight), with a soft glow that warms at dawn and dusk and cools at night. It moves on its own a
-// little each minute. Decoration only.
+// Every page, by the visitor's own clock: the paper warms in the evening, and the tab icon follows the sky.
 (() => {
-  const header = document.querySelector(".site-header");
-  if (!header) return;
-  const sky = document.createElement("span");
-  sky.className = "sky";
-  sky.setAttribute("aria-hidden", "true");
-  sky.innerHTML = '<span class="sky-glow"></span><span class="sky-body"></span>';
-  header.appendChild(sky);
   const NAMES = ["--bg", "--surface", "--line", "--page", "--faint"];
   const rgb = v => { const m = v.trim().match(/^#([0-9a-f]{6})$/i); return m ? [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16)) : null; };
   let blending = 0, watch = null;
@@ -244,12 +237,7 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
   const place = () => {
     const d = new Date(), h = d.getHours() + d.getMinutes() / 60;
     const day = h >= 6 && h < 18;
-    const t = day ? (h - 6) / 12 : ((h + 6) % 24) / 12;   // 0 → 1 across the sky
     const phase = h >= 5 && h < 7.5 ? "dawn" : h >= 7.5 && h < 17 ? "day" : h >= 17 && h < 19.5 ? "dusk" : "night";
-    sky.style.setProperty("--sky-x", `${(3 + t * 94).toFixed(2)}%`);
-    sky.style.setProperty("--sky-lift", (Math.sin(Math.PI * t)).toFixed(3));
-    sky.dataset.phase = phase;
-    sky.classList.toggle("moon", !day);
     // Evening paper (2026-11-30): after sunset the page's paper warms and dims a shade, like lamplight
     // If it turns while someone is reading, the paper's colours shift over about a minute, like light fading or
     // coming up, instead of all at once: the old and new colours are blended frame by frame on the page's own
@@ -259,7 +247,7 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
       && !matchMedia("(prefers-reduced-motion: reduce)").matches) dusk(root, evening);
     else root.toggleAttribute("data-evening", evening);
     requestAnimationFrame(() => root.classList.add("paper-live"));  // later changes fade slowly
-    // The tab icon follows the same sky: a sun by day, a low orange sun at dawn and dusk, the moon at night.
+    // The tab icon follows the sky: a sun by day, a low orange sun at dawn and dusk, the moon at night.
     // (Browsers that only show the PNG icon keep the plain monogram.)
     if (icon) {
       const want = `${root}favicon-${!day ? "night" : phase === "day" ? "day" : "dusk"}.svg`;
@@ -270,23 +258,6 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
   const root = icon ? icon.getAttribute("href").replace(/favicon[^/]*\.svg$/, "") : "";
   place();
   setInterval(place, 60000);
-  // Shooting star (2026-12-20): at night, once a visit, a faint streak crosses the header sky a moment after the
-  // page opens, then it's gone. Reduced motion skips it.
-  let seen = true;
-  try { seen = sessionStorage.getItem("shooting-star") === "1"; } catch (e) { /* private mode: none */ }
-  if (!seen && sky.classList.contains("moon") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    try { sessionStorage.setItem("shooting-star", "1"); } catch (e) { /* fine */ }
-    setTimeout(() => {
-      const star = document.createElement("span");
-      star.className = "sky-star";
-      const x = parseFloat(sky.style.getPropertyValue("--sky-x")) || 50;
-      const left = x > 50 ? 12 + Math.random() * 25 : 55 + Math.random() * 25;   // across the sky from the moon
-      star.style.setProperty("left", `${left.toFixed(1)}%`);
-      star.style.setProperty("top", `${(10 + Math.random() * 25).toFixed(1)}%`);
-      star.addEventListener("animationend", () => star.remove());
-      sky.appendChild(star);
-    }, 2200);
-  }
 })();
 
 // Every page, calm (2026-11-30): every longer CSS animation and transition (anything over 0.4 s: reveals,
@@ -296,7 +267,7 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
   const soften = e => {
     const el = e.target;
     if (!el || !el.getAnimations) return;
-    if (el.closest && el.closest(".chaos-loader, .zoom-layer")) return;  // timed by their scripts, which remove them on schedule
+    if (el.closest && el.closest(".zoom-layer")) return;  // timed by its script, which removes it on schedule
     for (const a of el.getAnimations({ subtree: true })) {
       if (a.playbackRate !== 1 || !("animationName" in a || "transitionProperty" in a)) continue;
       const d = a.effect && a.effect.getTiming().duration;
@@ -307,7 +278,7 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
   addEventListener("transitionrun", soften, true);
 })();
 
-// Every page's header: pointing at (or focusing) "Evolving site · updated …" shows a small card with the most
+// Every page's header: pointing at (or focusing) "Updated <month>" shows a small card with the most
 // recent change, in its own words, from the What changed page. Fetched once, the first time it's wanted.
 (() => {
   const status = document.querySelector(".nav-status");

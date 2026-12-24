@@ -1,7 +1,7 @@
 // The hand-drawn topic icons on Things I'm thinking about trace their own lines in, one after another, the first
 // time their group comes into view. Without JS, or with reduced motion, the icons are simply shown.
 (() => {
-  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.arrivals || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const groups = document.querySelectorAll(".topics");
   for (const group of groups) {
     if (!group || group.closest("[hidden]")) continue;

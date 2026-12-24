@@ -111,7 +111,7 @@
   span.className = "case-q";
   tail.replaceWith(span);
   span.append(tail);
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { span.classList.add("drawn"); return; }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) { span.classList.add("drawn"); return; }
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     io.disconnect();
@@ -133,7 +133,7 @@
   s.setAttribute("aria-hidden", "true");
   s.innerHTML = '<path class="na-trail" d="M2 7.5C12 9 22 3.5 34 6" pathLength="1"/><path class="na-head" d="M30 2.2 36.5 6.2 30.5 9.8"/>';
   last.append(s);
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { s.classList.add("drawn"); return; }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) { s.classList.add("drawn"); return; }
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     io.disconnect();
@@ -147,7 +147,7 @@
 // "deleted" branches are struck through last. Plays once; with reduced motion, or without JS, the table is just there.
 (() => {
   const t = document.querySelector(".hack-table");
-  if (!t || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  if (!t || matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) return;
   const rows = [...t.tBodies[0].rows];
   rows.forEach((r, i) => r.style.setProperty("--d", `${(i * 0.55).toFixed(2)}s`));
   t.style.setProperty("--s", `${(rows.length * 0.55 + 0.2).toFixed(2)}s`);

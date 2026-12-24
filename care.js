@@ -23,7 +23,7 @@
   }
 
   const someday = document.querySelector("#someday .inspo");
-  if (!someday || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  if (!someday || matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) return;
   someday.classList.add("to-rise");
   const io = new IntersectionObserver(entries => {
     if (!entries.some(e => e.isIntersecting)) return;
@@ -44,7 +44,7 @@
   s.setAttribute("aria-hidden", "true");
   s.innerHTML = '<path pathLength="1" d="M10 16.5 C4 12 1.5 9 1.5 5.8 C1.5 3.3 3.4 1.5 5.7 1.5 C7.6 1.5 9.1 2.7 10 4.4 C10.9 2.7 12.4 1.5 14.3 1.5 C16.6 1.5 18.5 3.3 18.5 5.8 C18.5 9 16 12 10 16.5 Z"/>';
   li.appendChild(s);
-  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return s.classList.add("drawn");
+  if (!window.arrivals || matchMedia("(prefers-reduced-motion: reduce)").matches) return s.classList.add("drawn");
   s.classList.add("to-draw");
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;

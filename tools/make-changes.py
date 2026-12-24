@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the What changed page (changes.html): the site's latest changes, newest first, grouped by day, written
-straight from the commit messages (they're already plain sentences). "Evolving site · updated …" in every header
+straight from the commit messages (they're already plain sentences). "Updated <month>" in every header
 links here. Above the list, a strip of the last eight weeks: a dot per day, sized by how many changes went live
 (activity.js fills it in, left to right); a day's dot links to that day's changes. A change with several parts
 (joined by semicolons) gets a line for each part. Also writes changes.xml, an RSS feed of the same changes by day.
@@ -11,7 +11,7 @@ unpublished files is left out.
 
 Run from the repo root after committing, then fold the page into that commit before pushing:
   python3 tools/make-changes.py && git add -u && git commit --amend --no-edit
-It also keeps the site's month labels (the Now chip, "Evolving site · <month>", "Updated <month>") current; see the end of this file.
+It also keeps the site's month labels (the Now chip, "Updated <month>") current; see the end of this file.
 """
 import datetime, email.utils, html, pathlib, re, subprocess
 
@@ -153,15 +153,15 @@ print(f"wrote {len(changes)} changes across {sum(1 for l in out if 'change-day' 
 
 
 # Month labels that say how current the site is, kept true by this script (it runs after every commit): the
-# Now chip and every header's "Evolving site · <Mon YYYY>" take the month of the latest change to the site; the
+# Now chip and every header's "Updated <Month YYYY>" take the month of the latest change to the site; the
 # "Updated <Month YYYY>" lines under Skills and on Live interests take the month that page last changed.
 def last_month(*path):
     day = subprocess.run(["git", "log", "-1", "--format=%cs", "--", *path], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     return datetime.date.fromisoformat(day) if day else datetime.date.today()
 
 
-def set_month(text, before, when, short=False):
-    label = when.strftime("%b %Y" if short else "%B %Y")
+def set_month(text, before, when):
+    label = when.strftime("%B %Y")
     return re.sub(rf'({re.escape(before)}<time datetime=")\d{{4}}-\d{{2}}(">)[^<]*(</time>)',
                   lambda m: f"{m.group(1)}{when:%Y-%m}{m.group(2)}{label}{m.group(3)}", text)
 
@@ -169,7 +169,7 @@ def set_month(text, before, when, short=False):
 latest = last_month()
 for path in sorted(ROOT.glob("*.html")):
     text = path.read_text(encoding="utf-8")
-    new = set_month(text, "Evolving site · ", latest, short=True)
+    new = set_month(text, 'title="What changed lately">Updated ', latest)
     if path.name == "index.html":
         new = set_month(new, "Now, ", latest)
         new = set_month(new, 'class="skills-updated">Updated ', last_month("index.html"))

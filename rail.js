@@ -3,7 +3,7 @@
 // where the rail shows.
 // Added only with JavaScript; without it, or with reduced motion, the rail stays as drawn.
 (() => {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.arrivals || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const roles = [];
   for (const section of [document.getElementById("research"), document.getElementById("writeups")]) {
     const mine = section ? [...section.querySelectorAll(".role")] : [];

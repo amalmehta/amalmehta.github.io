@@ -28,7 +28,7 @@
   aside.querySelector("strong").textContent = title;
   aside.querySelector(".next-line").textContent = line;
   main.appendChild(aside);
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { aside.classList.add("risen"); return; }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) { aside.classList.add("risen"); return; }
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); aside.classList.add("risen"); } }, { threshold: 0.35 });
   io.observe(aside);
 })();

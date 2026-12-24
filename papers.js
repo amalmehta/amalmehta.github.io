@@ -57,7 +57,7 @@
   });
   (list.previousElementSibling?.matches(".paper-group") ? list.previousElementSibling : list).before(line);
   const drop = () => line.classList.add("dropped");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { line.classList.add("still"); return; }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) { line.classList.add("still"); return; }
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); drop(); } }, { threshold: 1 });
   io.observe(line);
 })();

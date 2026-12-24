@@ -8,7 +8,6 @@
     ["#more-projects", ["gamebox.js"]],
     ["#apps", ["apps-live.js"]],
     ["#outside", ["games.js", "peaks.js", "outside.js"]],
-    [".footer", ["enso.js"]],
   ];
   const SETTLED = ["mischief.js"];
   const load = src => document.head.append(Object.assign(document.createElement("script"), { src }));

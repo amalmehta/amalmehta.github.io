@@ -17,7 +17,7 @@
   num.textContent = n;
   day.title = `Day ${n} since the run started`;
   title.append(day);
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) return;
   day.classList.add("run-day-wait");
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;

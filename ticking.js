@@ -34,7 +34,7 @@
     }
     lines.push({ p, days, say });
   }
-  if (!lines.length || reduce || !("IntersectionObserver" in window)) return;
+  if (!lines.length || reduce || !window.arrivals) return;
   const run = ({ p, days, say }) => {
     p.classList.add("ticking");
     const t0 = performance.now(), dur = 700 + Math.min(days, 120) * 6;

@@ -11,7 +11,7 @@
     a.addEventListener("pointerenter", on); a.addEventListener("pointerleave", off);
     a.addEventListener("focus", on); a.addEventListener("blur", off);
   }
-  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.arrivals || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (strip.getBoundingClientRect().top < innerHeight * 0.9) return;  // already on screen as the page opens
   strip.classList.add("filling");
   swatches.forEach((a, i) => { a.style.setProperty("--d", `${(i * 0.12).toFixed(2)}s`); });

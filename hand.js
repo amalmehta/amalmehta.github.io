@@ -98,10 +98,10 @@
     r.globalAlpha = 1;
   };
   const tell = () => { say.textContent = `${WORDS[mode]} It gets R² ${Math.max(-1, r2(hand.v, out.v)).toFixed(2).replace("-", "−")}.`; };
-  const replay = () => {  // the same hand again, through the chosen day
+  const replay = done => {  // the same hand again, through the chosen day
     cancelAnimationFrame(frame);
     out = decode(hand.v, mode); tell();
-    if (still) { shown = out.v.length; paint(); return; }
+    if (still || done === true) { shown = out.v.length; paint(); return; }
     const t0 = performance.now(), n = out.v.length, long = Math.min(2600, n * DT * 700);  // a bit quicker than the hand was
     const go = now => { shown = Math.ceil(Math.min(1, (now - t0) / long) * n); paint(); if (shown < n) frame = requestAnimationFrame(go); };
     frame = requestAnimationFrame(go);
@@ -173,7 +173,7 @@
       const p = tip(i), q = tip(i + 1); return [p[0] + (q[0] - p[0]) * f + 2 * Math.sin(u * 23), p[1] + (q[1] - p[1]) * f + 2 * Math.sin(u * 17 + 1)];
     },
   };
-  const pick = shape => {
+  const pick = (shape, done) => {
     const w = pad.clientWidth, h = pad.clientHeight, a = Math.min(w * 0.31, 200), b = h * 0.27, M = 900;
     const p = Array.from({ length: M + 1 }, (_, i) => { const q = LINES[shape](i / M, a, b); return [w / 2 + q[0], h / 2 + q[1]]; }), when = [0]; let far = 0;
     const bend = Array.from({ length: M + 1 }, (_, i) => {
@@ -188,10 +188,10 @@
     const n = Math.round(Math.max(90, Math.min(230, far / (1.15 * SPEED * DT)))), at = [];
     for (let j = 0, i = 0; j <= n; j++) { while (i < M && when[i + 1] < when[M] * j / n) i++; at.push(p[Math.min(M, i + 1)]); }
     drawing = null; hand = { from: at[0], v: at.slice(1).map((q, i) => [0, 1].map(z => (q[z] - at[i][z]) / (DT * SPEED))) };
-    replay();
+    replay(done);
   };
   box.querySelectorAll("[data-line]").forEach(b => b.addEventListener("click", () => pick(b.dataset.line)));
-  new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (!hand) pick("loop"); } }, { rootMargin: "0px 0px -15% 0px" }).observe(pad);
+  new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (!hand) pick("loop", !window.arrivals); } }, { rootMargin: "0px 0px -15% 0px" }).observe(pad);
   addEventListener("resize", () => { if (hand && !drawing) paint(); });
   new MutationObserver(() => hand && paint()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => hand && paint());

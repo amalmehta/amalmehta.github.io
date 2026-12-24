@@ -5,7 +5,7 @@
 //     dot lands as the line reaches it, and the best-lap time shows last.
 // Without JavaScript, or with reduced motion, both are simply there, already drawn. Decoration only.
 (() => {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) return;
   const prime = (svg, line, stops, dur, after) => {
     const len = line.getTotalLength();
     line.style.strokeDasharray = `${len}px`;

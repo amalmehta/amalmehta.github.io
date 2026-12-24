@@ -17,7 +17,7 @@
     return e;
   };
   const onView = (node, fn, threshold = 0.45) => {
-    if (reduce || !("IntersectionObserver" in window)) return fn();
+    if (reduce || !window.arrivals) return fn();
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } }, { threshold });
     io.observe(node);
   };
@@ -177,7 +177,7 @@
     draw();
   };
   const draw = () => {
-    if (reduce) { path.style.strokeDashoffset = "0"; return; }
+    if (reduce || !window.arrivals) { path.style.strokeDashoffset = "0"; return; }
     const k = Math.min(1, Math.max(0, (scrollY + innerHeight * 0.7 - top) / height));
     path.style.strokeDashoffset = String(1 - k);
   };

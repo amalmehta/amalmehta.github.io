@@ -1,4 +1,4 @@
-// Every page's footer: under the contact line, what time it is for me ("3:12 pm for me in the Bay Area"), with a
+// Colophon, under More: what time it is for me ("3:12 pm for me in the Bay Area"), with a
 // small ink sun by day or a moon by night. It changes quietly as each minute turns, and the sun gives way to the
 // moon at the Bay Area's real sunset (and back at sunrise), without any motion; in the last hour before sunset the
 // line says so ("sunset in 20 min"). Until the sunrise and sunset arrive, or if they don't, day is 6 am to 6 pm.
@@ -17,9 +17,9 @@
 // For a visitor in another time zone, the line adds their time too ("10:25 pm for you", with "tomorrow" or
 // "yesterday" when their date differs), so they can tell whether a note will reach me awake. Visitors whose
 // browser region uses Celsius see the temperature both ways ("52°F (11°C)").
-// Without JavaScript the footer reads as before.
+// Without JavaScript the page reads as before.
 (() => {
-  const first = document.querySelector(".footer p");
+  const first = document.querySelector(".col-more");
   if (!first || !window.Intl) return;
   const zone = "America/Los_Angeles";
   const FAHRENHEIT = ["US", "LR", "MM", "BS", "BZ", "KY", "PW", "FM", "MH", "PR", "GU", "VI", "AS", "MP", "UM"];
@@ -188,7 +188,7 @@
   // A clear sky: the sun turns its rays once, the first time the line is seen (the moon at night doesn't)
   let turned = false;
   const turnSun = () => {
-    if (turned || still || !("IntersectionObserver" in window)) return;
+    if (turned || still || !window.arrivals) return;
     turned = true;
     const io = new IntersectionObserver(es => {
       if (!es.some(e => e.isIntersecting)) return;

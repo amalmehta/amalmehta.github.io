@@ -94,6 +94,12 @@ Reduce motion: every effect has its own `prefers-reduced-motion` rule, and the l
 
 Every public page counts its visits with GoatCounter, cookieless, through `visits.js`; see them over time at https://amalmehta.goatcounter.com (sign in with your GoatCounter account). Visits from localhost and private networks aren't counted, and neither are browsers that send Do Not Track. To stop counting your own visits, open https://amalmehta.com/#toggle-goatcounter once in each browser you use (it asks to confirm), or add your IP under Settings › Tracking › Ignore IPs. A new page needs `<script src="visits.js" defer></script>` after `paper.js` and the same policy as the others (the tests check every page).
 
+## Arrivals (off)
+
+Since 2026-12-24 nothing draws, writes or counts itself in as a page opens or scrolls: pages show their finished drawings, lines and numbers, and those move only when someone points at or presses them. One line in `paper.js` decides it, `window.arrivals = false`; set it to `true` and every arrival comes back. A new script that wants to play on arrival should check `window.arrivals` first. The portrait and the stroke under the name still draw once as the profile opens. Small pieces taken off the same day are in `_archive/scripts/`, with how to bring each back.
+
+The footer keeps contact, the main pages and "Reading settings" (`ease.js`). Uses, RSS, What changed and Somewhere new are under More on Colophon, with the Bay Area time and weather.
+
 ## Security policy
 
 Every page has a content security policy (`<meta http-equiv="Content-Security-Policy">`) that lets it load and run only the site's own files, plus GoatCounter's visit counter (its script from `gc.zgo.at`, and sending to `amalmehta.goatcounter.com`): no other outside scripts, no inline scripts or styles, no `onclick` attributes. Keep scripts in their own `.js` files and styles in `styles.css`; the tests check every page. When capturing a link-preview image from a copy of a page, delete the policy from the copy first, since the capture adds an inline style.
@@ -189,7 +195,7 @@ git push
 
 ## What changed
 
-`changes.html` lists the site's latest changes, newest first, straight from the commit messages; "Evolving site · updated …" in every header links to it. `tools/make-changes.py` builds it, leaving out commits about tailored resumes or cover letters, merges, and commits that only touch tests, tools or docs. After committing a change to the site, rebuild the page and fold it into that same commit before pushing:
+`changes.html` lists the site's latest changes, newest first, straight from the commit messages; "Updated <month>" in every header links to it. `tools/make-changes.py` builds it, leaving out commits about tailored resumes or cover letters, merges, and commits that only touch tests, tools or docs. After committing a change to the site, rebuild the page and fold it into that same commit before pushing:
 
 ```
 python3 tools/make-changes.py && git add changes.html && git commit --amend --no-edit

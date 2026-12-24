@@ -1,23 +1,25 @@
-// What I try to live by, Kobe Bryant's drawing: the first time it comes into view, the gym's row of lights switches
+// What I try to live by, Kobe Bryant's drawing: point at it (or tap it) and the gym's row of lights switches
 // on one by one, then the ball leaves his hands, arcs to the hoop and drops through the net, and he has it again.
-// It plays once, on a copy of the drawing laid over the picture, which is then taken away, leaving the picture
+// It plays through, on a copy of the drawing laid over the picture, which is then taken away, leaving the picture
 // exactly as it was. Without JavaScript, or with reduced motion, the drawing is simply there. Decoration only.
 (() => {
   const img = document.querySelector('.inspo-card img[src$="kobe-gym.svg"]');
-  if (!img || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!img || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const fig = img.closest("figure");
   let svg = null;
-  const ready = fetch(img.getAttribute("src")).then(r => r.ok ? r.text() : Promise.reject()).then(text => {
+  let ready = null, playing = false;
+  const load = () => ready ||= fetch(img.getAttribute("src")).then(r => r.ok ? r.text() : Promise.reject()).then(text => {
     svg = new DOMParser().parseFromString(text, "image/svg+xml").documentElement;
     if (svg.nodeName !== "svg") return Promise.reject();
   });
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const io = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    io.disconnect();
-    ready.then(play, () => {});
-  }, { threshold: 0.6 });
-  io.observe(img);
+  const start = () => {
+    if (playing) return;
+    playing = true;
+    load().then(play).catch(() => {}).finally(() => { playing = false; });
+  };
+  fig.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") start(); });
+  fig.addEventListener("click", start);
 
   async function play() {
     const s = document.importNode(svg, true);

@@ -1,26 +1,12 @@
-// Home, two quiet touches.
-//   Open to: a small green light beside each line; it glows softly while you point at its card.
+// Home, a quiet touch.
 //   Outside work: "Kilimanjaro" and "past 130 feet" carry a small gauge that appears while you hover (or tap)
 //     them: a climb profile rising to the 5,895 m summit, and a depth gauge sinking past 40 m. "Cerro Torre"
 //     shows its needle while you point at it: a steep profile rising to 3,128 m, its ice mushroom on top.
-// Decoration only (hidden from screen readers). With reduced motion the lights are simply on and the gauges
-// appear finished.
+// Decoration only (hidden from screen readers). With reduced motion the gauges appear finished.
 (() => {
   const NS = "http://www.w3.org/2000/svg";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const el = (name, attrs, parent) => { const n = document.createElementNS(NS, name); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); if (parent) parent.appendChild(n); return n; };
-
-  // ------------------------------------------------ Open to: the lights
-  const items = [...document.querySelectorAll("#open-to .inspo-item")];
-  items.forEach((li, i) => {
-    const light = document.createElement("span");
-    light.className = "open-light";
-    light.setAttribute("aria-hidden", "true");
-    li.style.setProperty("--i", i);
-    li.appendChild(light);
-  });
-  const list = document.querySelector("#open-to .inspo");
-  if (list) list.classList.add("lights-on");
 
   // ------------------------------------------------ Outside work: a climb and a dive
   const para = [...document.querySelectorAll("#outside p")].find(p => p.textContent.includes("Kilimanjaro"));

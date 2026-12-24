@@ -322,6 +322,27 @@ class ForEveryoneTest(unittest.TestCase):
             self.assertIn(f'getItem("{key}")', paper, f"{key} would flash on each page")
 
 
+class CalmArrivalTest(unittest.TestCase):
+    def test_every_page_decides_about_arrivals_before_its_scripts_run(self):
+        self.assertRegex((ROOT / "paper.js").read_text(encoding="utf-8"), r"(?m)^window\.arrivals = (true|false);")
+        for page in sorted(ROOT.glob("*.html")):
+            with self.subTest(page=page.name):
+                scripts = re.findall(r'<script src="(?:https://amalmehta\.com/)?([^"]+)"( defer)?>', page.read_text(encoding="utf-8"))
+                at = [name for name, _ in scripts].index("paper.js")
+                self.assertFalse(scripts[at][1], "paper.js has to run before the page shows")
+                self.assertTrue(all(defer for _, defer in scripts[:at]), "a script runs before paper.js")
+
+    def test_publications_are_grouped_newest_first(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        section = html[html.index('<section id="writeups"'):]
+        section = section[:section.index("</section>")]
+        groups = section.split('<div class="pub-group"')[1:]
+        self.assertEqual(sum(g.count('<article class="role"') for g in groups), section.count('<article class="role"'))
+        for g in groups:
+            years = [int(y) for y in re.findall(r'<p class="when">(\d{4})</p>', g)]
+            self.assertEqual(years, sorted(years, reverse=True))
+
+
 class PartsToTryTest(unittest.TestCase):
     def test_every_repair_in_the_audit_passes_its_tests_and_some_are_false(self):
         import json
@@ -1146,13 +1167,13 @@ class LinkingTest(unittest.TestCase):
             self.assertIn(line, unescape(values))
 
     def test_header_says_when_the_site_last_changed(self):
-        # "Evolving site · <month>" in every header links to What changed (changes.html) and matches the newest page in the sitemap.
+        # "Updated <month>" in every header links to What changed (changes.html) and matches the newest page in the sitemap.
         newest = max(re.findall(r"<lastmod>(\d{4}-\d{2})", (ROOT / "sitemap.xml").read_text(encoding="utf-8")))
         for page in sorted(ROOT.glob("*.html")):
             with self.subTest(page=page.name):
                 html = page.read_text(encoding="utf-8")
                 href = "https://amalmehta.com/changes.html" if page.name == "404.html" else "changes.html"
-                self.assertIn(f'<a class="nav-status" href="{href}" title="What changed lately">Evolving site · <time datetime="{newest}">', html)
+                self.assertIn(f'<a class="nav-status" href="{href}" title="What changed lately">Updated <time datetime="{newest}">', html)
 
     def test_places_im_going_is_a_reel(self):
         # reel.js rolls the Trip timeline past on its own; without it the row still scrolls by hand.

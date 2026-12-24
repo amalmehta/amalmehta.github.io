@@ -2,7 +2,7 @@
 // from one corner to the other, then colours in. Once only. Without JS, or with reduced motion, the drawings are
 // simply there in colour.
 (() => {
-  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.arrivals || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const figs = [...document.querySelectorAll("#joys .inspo-card .photo")].filter(f => f.querySelector("img"));
   const io = new IntersectionObserver(es => {
     for (const e of es) {

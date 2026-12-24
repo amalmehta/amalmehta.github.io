@@ -2,7 +2,7 @@
 // to what's written (0.72, 138, 58%, 15.8 → 10.8 cm), keeping each number's decimals. Denominators (the 40 in
 // 32/40, the 3 in 1 of 3) and powers of ten stay as written. Without JS, or with reduced motion, the numbers are simply shown.
 (() => {
-  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.arrivals || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const NUM = /(\/|of )?(\d+(?:\.\d+)?)/g, DURATION = 1300;
   for (const stats of document.querySelectorAll(".stats")) {
     const cells = [...stats.querySelectorAll(".stat strong")].filter(s => !s.textContent.includes("×") && /\d/.test(s.textContent));

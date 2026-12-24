@@ -3,7 +3,7 @@
 // JavaScript; without it, or with reduced motion, the numbers are simply shown lit and there's no line.
 (() => {
   const list = document.querySelector(".thoughts");
-  if (!list || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!list || !window.arrivals || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const items = [...list.querySelectorAll(":scope > .thought")].filter(li => !li.hidden);
   if (items.length < 2) return;
   list.classList.add("threaded");

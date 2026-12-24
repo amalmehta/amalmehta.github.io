@@ -17,7 +17,7 @@
   letter.replaceWith(span);
   span.append(letter);
   first.classList.add("has-initial");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.arrivals || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   span.classList.add("to-write");
   requestAnimationFrame(() => requestAnimationFrame(() => span.classList.add("written")));
   void rest;

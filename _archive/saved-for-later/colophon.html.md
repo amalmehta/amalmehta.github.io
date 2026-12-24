@@ -131,3 +131,37 @@ After: “…ush: the links between pages, contrast in both themes, link preview
 ```html
 <!-- Saved for later, the end of Tested: link previews, the search index and more. -->
 ```
+
+## Moved 2026-12-24
+
+### Near #small-things (was line 111)
+
+After: “…cuts Press ? for all of them, or g then a letter to go to a page. Show them On the profile”
+
+```html
+<!-- Saved for later, cut 2026-12-24: <li class="inspo-item"><strong>The opening ensō</strong> The profile opens on one brush circle drawing itself, and the footer closes the visit with another. <a href="index.html">See it →</a></li> -->
+```
+
+### Near #small-things (was line 113)
+
+After: “…few dots learn to cross a five-pass ridge by the cross-entropy method, then rest. See it →”
+
+```html
+<!-- Saved for later, cut 2026-12-24: <li class="inspo-item"><strong>The rail</strong> The line beside Research &amp; work fills in as you read, and each year lights up as you reach it. <a href="index.html#research">See it →</a></li> -->
+```
+
+### Near #small-things (was line 119)
+
+After: “…eep dives open with a short narrated video, built from the project’s own results. See it →”
+
+```html
+<!-- Saved for later, cut 2026-12-24: <li class="inspo-item"><strong>Results</strong> The headline numbers count up from zero, keeping their decimals. <a href="project-bci.html">See it →</a></li> -->
+```
+
+### Near #small-things (was line 126)
+
+After: “…rn by hand. See it → Books Point at a cover and it swings open to the title page. See it →”
+
+```html
+<!-- Saved for later, cut 2026-12-24: <li class="inspo-item"><strong>The map</strong> Pins drop in from west to east, then the routes draw themselves. <a href="photos.html">See it →</a></li> -->
+```

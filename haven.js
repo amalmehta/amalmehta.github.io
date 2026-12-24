@@ -96,7 +96,7 @@
   if (document.fonts) document.fonts.ready.then(string);
 
   // ------------------------------------------------ each lantern lights in turn as it scrolls into view
-  if (!("IntersectionObserver" in window) || reduce) return;
+  if (!window.arrivals || reduce) return;
   // Lanterns that come into view together still light one after another, in page order, about 0.7 s apart
   const waiting = [];
   let lightingNow = false;

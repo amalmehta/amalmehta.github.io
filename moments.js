@@ -1,35 +1,37 @@
-// What I try to live by, two more Inspiration drawings play their moment once, the first time each comes into
-// view (like Kobe's shot, gym.js):
+// What I try to live by, two more Inspiration drawings play their moment when you point at or
+// tap them (like Kobe's shot, gym.js):
 //   Eliud Kipchoge: the finish clock ticks up its last ten seconds, 1:59:30 to 1:59:40, as he breaks the tape.
 //   Lionel Messi: the gold confetti falls into place over the trophy lift.
 // Each plays on a copy of the drawing laid over the picture, which is then taken away, leaving the picture exactly
 // as it was. Without JavaScript, or with reduced motion, the drawings are simply there. Decoration only.
 (() => {
-  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
   const overlay = (img, play) => {
-    const ready = fetch(img.getAttribute("src")).then(r => r.ok ? r.text() : Promise.reject()).then(text => {
+    let ready = null, playing = false;
+    const load = () => ready ||= fetch(img.getAttribute("src")).then(r => r.ok ? r.text() : Promise.reject()).then(text => {
       const svg = new DOMParser().parseFromString(text, "image/svg+xml").documentElement;
       return svg.nodeName === "svg" ? svg : Promise.reject();
     });
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      ready.then(async svg => {
+    const fig = img.closest("figure");
+    const start = () => {
+      if (playing) return;
+      playing = true;
+      load().then(async svg => {
         const s = document.importNode(svg, true);
         s.removeAttribute("width");
         s.removeAttribute("height");
         s.setAttribute("class", "gym-play");  // laid over the picture, tilting with it (styles shared with gym.js)
         s.setAttribute("aria-hidden", "true");
         Object.assign(s.style, { top: img.offsetTop + "px", left: img.offsetLeft + "px", width: img.offsetWidth + "px", height: img.offsetHeight + "px", borderRadius: getComputedStyle(img).borderRadius });
-        const fig = img.closest("figure");
         if (await play(s, () => { fig.classList.add("gym-host"); img.after(s); }) === false) return;
         s.remove();
         fig.classList.remove("gym-host");
-      }, () => {});
-    }, { threshold: 0.6 });
-    io.observe(img);
+      }).catch(() => {}).finally(() => { playing = false; });
+    };
+    fig.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") start(); });
+    fig.addEventListener("click", start);
   };
 
   // Kipchoge: the clock's last ten seconds

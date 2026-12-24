@@ -30,7 +30,7 @@
   svg.appendChild(dot);
   li.appendChild(svg);
   const draw = () => svg.classList.add("drawn");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { draw(); return; }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) { draw(); return; }
   const io = new IntersectionObserver(es => {
     if (!es.some(e => e.isIntersecting)) return;
     io.disconnect();

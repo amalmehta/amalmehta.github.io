@@ -9,7 +9,7 @@
 //     ("Last deployed 12 minutes ago, after its tests passed."). If GitHub doesn't answer, nothing is added.
 //     The first time the line comes into view, a small ink tick draws after each thing it checks, one after another.
 //  4. Thanks to: point at (or tab to) a name in the credits and a small card under it says what it's doing for the
-//     site right now: Open-Meteo, today's Bay Area weather (read from the footer clock); GitHub Pages, the last
+//     site right now: Open-Meteo, today's Bay Area weather (read from the clock under More); GitHub Pages, the last
 //     deploy (from 3); OpenAlex and GoatCounter, what they count. Without JavaScript the names are plain text.
 //  5. Keys: pressing d, r, ? or g dips the matching key printed on the page, like a real key going down.
 // Without JavaScript the specimens rest at their own weights and the swatches show their colours by name.
@@ -23,7 +23,7 @@
     set();
     // The specimens breathe once
     const box = document.querySelector(".specimens");
-    if (box && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (box && window.arrivals && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       let touched = false;
       slider.addEventListener("pointerdown", () => { touched = true; });
       slider.addEventListener("keydown", () => { touched = true; });
@@ -139,7 +139,7 @@
 (() => {
   const li = [...document.querySelectorAll("main .inspo-item")].find(l => l.querySelector("strong")?.textContent.trim() === "Tested");
   const text = li?.querySelector("strong")?.nextSibling;
-  if (!text || text.nodeType !== 3 || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!text || text.nodeType !== 3 || !window.arrivals || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const m = text.data.match(/^(\s*[^:]+:\s*)(.+?)( and more\.\s*)$/);
   if (!m) return;
   const items = m[2].split(", ");
@@ -173,7 +173,7 @@
   const says = {
     "Open-Meteo": () => {
       const w = document.querySelector(".footer-time")?.textContent.match(/(\d+°F and [a-z ]+?)(?=[.,]|\s*$|\s+sunset)/);
-      return w ? `Right now: ${w[1]} in the Bay Area, for the footer clock.` : "Brings the Bay Area weather to the footer clock.";
+      return w ? `Right now: ${w[1]} in the Bay Area, for the clock above.` : "Brings the Bay Area weather to the clock above.";
     },
     "OpenAlex": () => "Counts how often the papers on this site are cited, fresh each visit.",
     "GoatCounter": () => "Counts visits, with no cookies and nothing personal.",

@@ -1,4 +1,5 @@
-// The profile's North star: the Belief card fades through my current beliefs once, starting from a different one each
+// The profile's North star: the Belief card shows one of my current beliefs, a different one each visit, and a press
+// shows the next. With arrivals on (paper.js), it fades through my current beliefs once, starting from a different one each
 // visit, and comes to rest on the first. It holds while a cursor or keyboard is on it, and a tap holds or resumes it.
 // Without JS, or with reduced motion, it stays on the first line.
 (() => {
@@ -19,6 +20,20 @@
     line.style.minHeight = `${tallest}px`;
   };
 
+  if (!window.arrivals) {  // one belief a visit; a press shows the next
+    line.textContent = lines[at];
+    line.classList.add("rotating");
+    line.tabIndex = 0;
+    line.setAttribute("role", "button");
+    line.title = "Press for the next one";
+    line.setAttribute("aria-live", "polite");
+    fit();
+    new ResizeObserver(() => requestAnimationFrame(fit)).observe(line.parentElement);
+    const next = () => { at = (at + 1) % lines.length; line.textContent = lines[at]; };
+    line.addEventListener("click", next);
+    line.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); next(); } });
+    return;
+  }
   line.textContent = lines[at];
   line.classList.add("rotating");
   line.tabIndex = 0;

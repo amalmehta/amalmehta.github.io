@@ -2,7 +2,7 @@
 // counts climb from 0, then the routes draw themselves. Without JS, or with reduced motion, the map is simply shown.
 (() => {
   const map = document.querySelector(".travel-map");
-  if (!map || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!map || !window.arrivals || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const pins = [...map.querySelectorAll(".pin")];
   const xs = pins.map(p => +p.querySelector(".pin-dot").getAttribute("cx"));
   const lo = Math.min(...xs), hi = Math.max(...xs), SWEEP = 1100;  // milliseconds from the first pin to the last

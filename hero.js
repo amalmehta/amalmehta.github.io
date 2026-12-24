@@ -2,7 +2,8 @@
 // Each dot is a plan: how hard to push on each stretch of the ridge. Gravity slows them on the climbs
 // and pushing costs energy. After every round the best few plans become the starting point for the
 // next (the cross-entropy method), so the group gets further the longer you watch. Once they cross
-// reliably, they rest where they are and the page goes still. Pauses off screen; reduced motion shows just the ridge.
+// reliably, they rest where they are and the page goes still. They set off when you point at (or tap) the ridge;
+// until then, and with reduced motion, it is just the ridge. Pauses off screen.
 (() => {
   const hero = document.querySelector(".hero");
   if (!hero) return;
@@ -21,7 +22,7 @@
   const slope = x => (height(x + 0.001) - height(x - 0.001)) / 0.002;
 
   const SEGMENTS = 12, POP = 14, ELITE = 3, DT = 1 / 240, GRAVITY = 0.25, PUSH = 1, DRAG = 0.6;  // tuned offline: about 40–70 rounds to cross
-  let mean, spread, gen, plans, runners, best, wins, frame, w = 0, h = 0, visible = true, settled = false;
+  let mean, spread, gen, plans, runners, best, wins, frame, w = 0, h = 0, visible = true, settled = false, awake = !!window.arrivals;
 
   function reset() {
     mean = new Array(SEGMENTS).fill(0.1); spread = new Array(SEGMENTS).fill(0.35);
@@ -65,7 +66,7 @@
     ctx.globalAlpha = 0.5; ctx.strokeStyle = line; ctx.lineWidth = 1.5; ctx.beginPath();
     for (let i = 0; i <= 300; i++) { const x = i / 300; ctx[i ? "lineTo" : "moveTo"](px(x), py(x)); }
     ctx.stroke();
-    if (still || !runners) return;
+    if (still || !awake || !runners) return;
     for (const r of runners) {
       ctx.globalAlpha = r.crossed ? 0.9 : r.done ? 0.25 : 0.7;
       ctx.fillStyle = r.crossed ? line : dot;
@@ -87,9 +88,12 @@
     w = box.width; h = box.height; canvas.width = w * dpr; canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw();
   }
-  const go = () => { if (!still && !settled && !frame && visible && !document.hidden) frame = requestAnimationFrame(tick); };
+  const go = () => { if (!still && awake && !settled && !frame && visible && !document.hidden) frame = requestAnimationFrame(tick); };
   new ResizeObserver(resize).observe(canvas);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; go(); }).observe(hero);
   document.addEventListener("visibilitychange", go);
+  const wake = e => { if (!awake && e.clientY >= canvas.getBoundingClientRect().top) { awake = true; go(); } };
+  hero.addEventListener("pointermove", e => { if (e.pointerType === "mouse") wake(e); });
+  hero.addEventListener("click", e => { if (!e.target.closest("a, button")) wake(e); });
   reset(); resize(); go();
 })();

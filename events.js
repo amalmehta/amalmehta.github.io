@@ -15,7 +15,7 @@
     tag.className = "trip-countdown";
     const text = days === 0 ? "Tonight" : days === 1 ? "Tomorrow" : `In ${days} days`;
     time.before(tag);
-    if (days < 2 || reduce || !("IntersectionObserver" in window)) { tag.textContent = text; continue; }
+    if (days < 2 || reduce || !window.arrivals) { tag.textContent = text; continue; }
     // Far off: the number flips down like a departure board to the real count when it comes into view
     tag.setAttribute("aria-label", text);
     const num = document.createElement("span");

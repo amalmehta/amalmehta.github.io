@@ -14,7 +14,7 @@
 
   // 3. The Paid column writes in
   const cost = document.querySelector(".cost-table");
-  if (cost && !reduce && "IntersectionObserver" in window) {
+  if (cost && !reduce && window.arrivals) {
     const cells = [...cost.querySelectorAll("tbody tr")].map(r => r.cells[3]).filter(Boolean);
     cells.forEach((td, i) => {
       const ink = document.createElement("span");  // the inner span is clipped, so the cell itself stays observable
@@ -35,7 +35,7 @@
 
   // 2. The count
   const count = document.querySelector(".built-count[data-n]");
-  if (count && !reduce && "IntersectionObserver" in window) {
+  if (count && !reduce && window.arrivals) {
     const n = +count.dataset.n, fmt = new Intl.NumberFormat("en-US");
     const num = count.querySelector(".built-n");
     num.textContent = "0";
@@ -88,7 +88,7 @@
       for (const [k, v] of Object.entries({ x: 6, y: 7.5, width: 12, height: 7, rx: 0.6 })) glow.setAttribute(k, v);
       svg.prepend(glow);
       svg.appendChild(lid);
-      if (!reduce && "IntersectionObserver" in window) {
+      if (!reduce && window.arrivals) {
         const io = new IntersectionObserver(([e]) => {
           if (!e.isIntersecting) return;
           io.disconnect();

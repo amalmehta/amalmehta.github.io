@@ -31,7 +31,7 @@
     reset = setTimeout(() => { copy.textContent = "Copy"; }, 1800);
   });
 
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) return;
   const lines = text.split("\n");
   pre.setAttribute("aria-label", text);  // screen readers get the whole thing at once
   code.textContent = "";

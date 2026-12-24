@@ -8,7 +8,7 @@
   if (!section) return;
   const lists = section.querySelectorAll(".path-steps");
 
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (window.arrivals && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const io = new IntersectionObserver(es => {
       for (const e of es) if (e.isIntersecting) { e.target.classList.add("play"); io.unobserve(e.target); }
     }, { rootMargin: "0px 0px -15% 0px" });

@@ -3,6 +3,11 @@
 // in <head> without defer so the paper is right from the start; nav.js keeps it in step if the page stays open.
 // A light or dark theme picked with the header's switch (theme.js, kept in this browser) is put on here too,
 // so a chosen theme is there from the first paint.
+//
+// Arrivals (2026-12-24): one switch for everything that used to draw, write or count itself in the first time you
+// scrolled to it. Off, every page shows its drawings, lines and numbers finished, and they move only when someone
+// points at or presses them. Set it to true and the arrivals come back; each script asks for it by name.
+window.arrivals = false;
 (() => {
   const root = document.documentElement;
   const h = new Date().getHours();

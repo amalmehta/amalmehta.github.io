@@ -2,7 +2,7 @@
 // line at a time, from "Once upon a time" to "And ever since" (on opening the page, since it sits near the top). Without JS, or with reduced motion, it's all shown.
 (() => {
   const spine = document.querySelector(".spine");
-  if (!spine || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!spine || !window.arrivals || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (spine.getBoundingClientRect().bottom < 0) return;  // opened at a link further down: leave it be
   spine.classList.add("telling");
   [...spine.children].forEach((li, i) => { li.style.setProperty("--d", `${(0.25 + i * 0.45).toFixed(2)}s`); });

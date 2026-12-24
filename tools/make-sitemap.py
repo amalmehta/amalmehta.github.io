@@ -5,7 +5,7 @@ address, with the date it last changed, so search engines know what to recrawl.
 Run from the repo root after editing a page, before committing: python3 tools/make-sitemap.py
 A page with uncommitted changes gets today's date; any other, its last commit's.
 The tests check the list of pages and that every date is real and not in the future.
-It also sets "Evolving site · <month>" in every page's header (and the deep-dive template)
+It also sets "Updated <month>" in every page's header (and the deep-dive template)
 to the month of the newest change, so the header never falls behind.
 """
 import datetime, pathlib, re, subprocess
@@ -38,13 +38,13 @@ def build():
             + "</urlset>\n")
 
 
-HEADER = re.compile(r'(<a class="nav-status"[^>]*>Evolving site · <time datetime=")\d{4}-\d{2}(">)[A-Z][a-z]{2} \d{4}(</time>)')
+HEADER = re.compile(r'(<a class="nav-status"[^>]*>Updated <time datetime=")\d{4}-\d{2}(">)[A-Z][a-z]+ \d{4}(</time>)')
 
 
 def date_headers(sitemap):
-    """Point every header's "Evolving site · <month>" at the newest change in the sitemap; True if any page moved."""
+    """Point every header's "Updated <month>" at the newest change in the sitemap; True if any page moved."""
     newest = datetime.date.fromisoformat(max(re.findall(r"<lastmod>([\d-]+)</lastmod>", sitemap)))
-    label = newest.strftime("%b %Y")
+    label = newest.strftime("%B %Y")
     moved = False
     for path in sorted(ROOT.glob("*.html")) + [ROOT / "tools" / "make-case-studies.py"]:
         text = path.read_text(encoding="utf-8")

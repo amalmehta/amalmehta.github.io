@@ -32,7 +32,7 @@
       m.setAttribute("media", m.dataset.media.includes(theme) ? "all" : "not all");
     }
     show();
-    dispatchEvent(new Event("themechange"));  // canvases that read the colors (enso.js, pong.js) redraw
+    dispatchEvent(new Event("themechange"));  // canvases that read the colors (pong.js) redraw
   };
   const turn = () => { for (const b of [btn, foot]) b.querySelector("svg")?.classList.add("theme-turn"); };
   const toggle = (e) => {
@@ -64,6 +64,6 @@
     const p = document.createElement("p");
     p.className = "footer-theme";
     p.append(foot);
-    (document.querySelector(".footer-time") || first).after(p);  // under the Bay Area time when it is there
+    (document.querySelector(".footer-ease") || first).after(p);  // with the reading settings (ease.js moves it there if it comes later)
   }
 })();

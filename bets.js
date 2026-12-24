@@ -19,7 +19,7 @@
     svg.appendChild(path);
     bet.appendChild(svg);
     bet.classList.add("inked");
-    if (reduce || !("IntersectionObserver" in window)) { bet.classList.add("drawn"); return; }
+    if (reduce || !window.arrivals) { bet.classList.add("drawn"); return; }
     const io = new IntersectionObserver((es) => {
       if (es.some((e) => e.isIntersecting)) { io.disconnect(); bet.classList.add("drawn"); }
     }, { threshold: 1, rootMargin: "0px 0px -15% 0px" });

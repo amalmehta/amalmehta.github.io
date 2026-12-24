@@ -1618,3 +1618,26 @@ After: “…lowly stops working unless someone recalibrates it. Mine keeps work
 ```html
 <!-- Saved for later, until 2026-12-24: Real labels were scarce, so I combined synthetic and real data with gradient-reversal domain adaptation I implemented from scratch, on 10–15 GB of mostly synthetic data, to keep the detector accurate. -->
 ```
+
+## Calmer 2026-12-24
+
+### Near #open-to, as cards with icons and green lights (needs opento.js and the Open to styles in `_archive/scripts/`)
+
+```html
+<section id="open-to" class="wrap section">
+      <h2 class="section-title">Open to</h2>
+      <ul class="inspo">
+        <li class="inspo-item"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h8M9 20v-5l5-5"/><circle cx="9" cy="15" r="1.4"/><circle cx="14" cy="10" r="1.4"/><path d="M14 10l3-4M17 6l2 1M17 6l-1 2"/></svg><strong>Research engineer and applied research scientist roles in RL and robotics</strong></li>
+        <li class="inspo-item"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5a3 3 0 00-3 3 3 3 0 00-1.5 5.5A3 3 0 007.5 18a2.5 2.5 0 004.5 1V5.5A2 2 0 009 4.5z"/><path d="M15 4.5a3 3 0 013 3 3 3 0 011.5 5.5 3 3 0 01-3 5 2.5 2.5 0 01-4.5 1"/><path d="M12 12h3l1.5-2 1.5 4 1-2h1.5"/></svg><strong><a href="project-bci.html">Brain–computer interface research</a></strong></li>
+        <li class="inspo-item"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="12" r="4.5"/><circle cx="15.5" cy="12" r="4.5"/></svg><strong>Research collaborations</strong></li>
+          <li class="inspo-item"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7.5" r="2.5"/><path d="M3.5 19a4.5 4.5 0 019 0"/><path d="M16.5 4.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/><path d="M14 19a3 3 0 015-2.2"/></svg><strong>Mentoring people getting into RL, robotics or BCIs. Always willing to listen.</strong></li>
+          <li class="inspo-item"><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 016.5 4h11A2.5 2.5 0 0120 6.5v7a2.5 2.5 0 01-2.5 2.5H10l-4 3.5V16h0.5A2.5 2.5 0 014 13.5z"/><path d="M10.4 8.6a1.7 1.7 0 113.2.8c-.5.5-1.6.9-1.6 1.9"/><path d="M12 13.4v.1"/></svg><strong>Questions from anyone starting out.</strong></li><!-- Back 2026-12-20 (cut 2026-12-14), with: Always willing to listen. -->
+      </ul></section>
+```
+
+### Featured cards, the margin notes on Brain–computer interfaces and Drone autonomy
+
+```html
+<article class="project" id="bci-projects" data-ink-note="R² 0.64|no new labels" …>
+<article class="project" id="drone-autonomy" data-ink-note="7.3 cm|the learned correction" …>
+```

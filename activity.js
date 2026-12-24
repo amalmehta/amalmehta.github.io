@@ -5,7 +5,7 @@
 // underlines its day's date in the list. Mouse only.
 (() => {
   const strip = document.querySelector(".activity svg");
-  if (!strip || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  if (!strip || matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) return;
   [...strip.querySelectorAll("circle")].forEach((c, i) => c.style.setProperty("--i", i));
   strip.classList.add("a-wait");
   const io = new IntersectionObserver(es => {

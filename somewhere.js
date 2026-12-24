@@ -1,12 +1,12 @@
-// Every page's footer: "Somewhere new →" at the end of the page links opens a deep dive or Writings piece picked
+// Colophon: "Somewhere new →" at the end of the More links opens a deep dive or Writings piece picked
 // at random, from those this browser hasn't read to the end yet (the read marks deep-peek.js and writings.js
 // already show: localStorage "read-case:<page>" and "read-writing:<id>"); once everything's been read, any of
 // them. The list comes from the site's search index (search.json). Pointing at the link (or tabbing to it) picks
 // where it'll go and shows that page's title in a small card above it first, so you know before you go; a click
 // goes there. Once you've read them all, it says "You've read everything here. Thank you." instead. Loaded by
-// nav.js. Without JavaScript the footer reads as before.
+// nav.js. Without JavaScript the links read as before.
 (() => {
-  const pages = document.querySelector(".footer .footer-pages");
+  const pages = document.querySelector(".col-more");
   if (!pages) return;
   const base = new URL(".", document.currentScript.src);  // the site's root, at any depth (the 404 page)
   const here = location.pathname.split("/").pop();

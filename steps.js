@@ -3,7 +3,7 @@
 // through the pipeline. Steps at the end of a row get no line (the next one starts a new row).
 // Added only with JavaScript; without it, or with reduced motion, the steps stay as drawn.
 (() => {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) return;
   for (const list of document.querySelectorAll(".case ol.flow")) {
     const steps = [...list.children];
     if (steps.length < 2) continue;

@@ -24,7 +24,7 @@
   clock.append(track, label);
   note.after(clock);
   const set = () => fill.style.setProperty("--frac", frac.toFixed(3));
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { set(); return; }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) { set(); return; }
   // The predictions sit in a tab, so this waits until that tab is open and the line is on screen
   const io = new IntersectionObserver(es => {
     if (!es.some(e => e.isIntersecting)) return;

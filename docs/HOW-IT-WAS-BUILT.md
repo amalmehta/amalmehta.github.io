@@ -67,7 +67,7 @@ flowchart TD
 |---|---|---|
 | Hand-edited pages | `index.html`, `interests.html`, `photos.html`, `thinking.html`, `values.html`, `writings.html` | The content itself, written as plain HTML with no framework. |
 | Stylesheet | `styles.css` | Layout, fonts, and colour tokens that switch with the system's dark mode. |
-| Section builders | `tools/make-books.py`, `tools/make-map.py`, `tools/make-case-studies.py`, `tools/make-sitemap.py` | Rebuild the Books section from `books.json`, the Travel map, the `project-*.html` deep dives, and `sitemap.xml` plus the "Evolving site" month in every header. |
+| Section builders | `tools/make-books.py`, `tools/make-map.py`, `tools/make-case-studies.py`, `tools/make-sitemap.py` | Rebuild the Books section from `books.json`, the Travel map, the `project-*.html` deep dives, and `sitemap.xml` plus the "Updated" month in every header. |
 | Art and image tools | `tools/draw-places.py`, `tools/draw-research-art.py`, `tools/make-images.sh` | Draw the SVG illustrations in code, and turn JPEGs into the AVIF and WebP copies the pages serve. |
 | Search index | `tools/make-search.py`, `search.js` | Builds `search.json` from every public page (sections, projects, roles, papers, math scenes, books, notes; hidden parts and comments stay out). `search.js`, loaded by `nav.js`, adds a Search button to the top menu and opens a box on ⌘K, Ctrl+K or /. |
 | Feed builder, Python | `tools/make-feed.py` | Builds `feed.xml` from the thoughts in `thinking.html` and the pieces in `writings.html`. |
@@ -76,8 +76,8 @@ flowchart TD
 | GitHub API | used in `write/write.js` | The editor's only network connection: it reads files and writes blobs, trees, commits and the branch ref. |
 | Site tests | `tests/test_site.py`, `.github/workflows/tests.yml` | Standard-library checks run on every push to main and on every pull request. |
 | Weekly checks | `.github/workflows/links.yml`, `tools/check-links.py`, `tools/check-staleness.py` | Every Monday, checks external links and flags "kept current" dates older than six months. |
-| Ink loader gate | `chaos.js` | Runs in `<head>` before the first paint. It decides whether to show the opening scene and which one. |
-| Seven ink scenes | `chaos-scenes.js` | Simulates each scene up front, then draws it on a canvas in about two seconds. |
+| Ink loader gate (retired 2026-12-24) | `_archive/scripts/chaos.js` | Runs in `<head>` before the first paint. It decides whether to show the opening scene and which one. |
+| Seven ink scenes (retired 2026-12-24) | `_archive/scripts/chaos-scenes.js` | Simulates each scene up front, then draws it on a canvas in about two seconds. |
 | Small page scripts | `email.js`, `pong.js`, `messi.js`, `tiles.js`, and others | Restore the hidden email address, run the hidden games, and play the tile animations. |
 | Resumes | `resume/`, `_resumes/build.sh` | LaTeX sources built to PDF with Tectonic and to Word with pandoc, with a check that each fits on one page. |
 

@@ -48,7 +48,7 @@
   el("text", { class: "rw-name", x: (x(own) + 8).toFixed(1), y: base - 17, transform: `rotate(-32 ${(x(own) + 8).toFixed(1)} ${base - 17})` }, me).textContent = "this work";
   dots.push(me);
   part.querySelector(".section-title").after(svg);
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { svg.classList.add("rw-shown"); return; }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) { svg.classList.add("rw-shown"); return; }
   dots.forEach((g, k) => g.style.setProperty("--k", k));
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); svg.classList.add("rw-play"); } }, { threshold: 0.6 });
   io.observe(svg);

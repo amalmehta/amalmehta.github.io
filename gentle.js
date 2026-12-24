@@ -1,5 +1,5 @@
-// Every page with the menu, five gentle touches. Loaded by nav.js. Each is drawn once, then rests; with reduced
-// motion (or Still the page) each is simply there.
+// Every page with the menu, five gentle touches. Loaded by nav.js. Each is simply there; with arrivals on
+// (paper.js) and no reduced motion, each is drawn once, then rests.
 //  1. A sprig for the season: a small ink branch in the corner of each page's title, following the Bay Area's
 //     season: a bare twig with a little snow in winter, blossom in spring, full leaves in summer, and in autumn a
 //     few turned leaves, one drifting down. Not on phones, where the title needs the room.
@@ -43,9 +43,9 @@
         + `<g class="sp-falling">${leaf(40, 52, 30, "sp-leaf sp-turned")}</g>`,
     };
     const sprig = svg(`sprig sprig-${season}`, "0 0 64 64", branch + parts[season]);
-    if (still) sprig.classList.add("drawn");
+    if (still || !window.arrivals) sprig.classList.add("drawn");
     head.append(sprig);
-    if (!still) requestAnimationFrame(() => requestAnimationFrame(() => sprig.classList.add("drawn")));
+    if (!still && window.arrivals) requestAnimationFrame(() => requestAnimationFrame(() => sprig.classList.add("drawn")));
   }
 
   // 2. Ink marks between sections
@@ -61,7 +61,7 @@
       sec.before(mark);
       marks.push(mark);
     });
-    if (still || !("IntersectionObserver" in window)) marks.forEach(m => m.classList.add("drawn"));
+    if (still || !window.arrivals) marks.forEach(m => m.classList.add("drawn"));
     else {
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("drawn"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -15% 0px" });
       marks.forEach(m => io.observe(m));
@@ -106,7 +106,7 @@
         star.style.top = `${(-up - size / 2).toFixed(1)}px`;
         star.style.width = star.style.height = `${size.toFixed(1)}px`;
         star.style.setProperty("--glow", glow.toFixed(2));
-        if (!still) star.style.transitionDelay = `${(0.4 + i * 0.75 + (i % 3) * 0.2).toFixed(2)}s`;
+        if (!still && window.arrivals) star.style.transitionDelay = `${(0.4 + i * 0.75 + (i % 3) * 0.2).toFixed(2)}s`;
         footer.append(star);
       });
       requestAnimationFrame(() => requestAnimationFrame(() => footer.querySelectorAll(".ridge-star").forEach(s => s.classList.add("out"))));
@@ -116,7 +116,7 @@
 
   // 4. First light
   const h = new Date().getHours(), title = document.querySelector("main .page-head h1, main .hero h1");
-  if (title && h >= 5 && h < 10 && !still) {
+  if (title && h >= 5 && h < 10 && !still && window.arrivals) {
     const words = document.createRange();
     words.selectNodeContents(title);  // the title's words, not the full width of its line
     const box = title.parentElement, a = box.getBoundingClientRect(), b = words.getBoundingClientRect();
@@ -138,7 +138,7 @@
     img.classList.add("img-wait");
     const done = () => {
       img.classList.remove("img-wait");
-      if (!still && img.naturalWidth) {
+      if (!still && window.arrivals && img.naturalWidth) {
         img.classList.add("img-in");
         img.addEventListener("animationend", () => img.classList.remove("img-in"), { once: true });
       }

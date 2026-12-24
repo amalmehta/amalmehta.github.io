@@ -1,11 +1,10 @@
-// Interests, People I'm watching: each drawing plays its moment once as it scrolls into view, and again on
-// hover or tap. Yamal's ball weaves between the two defenders, its dotted path drawing in behind it;
+// Interests, People I'm watching: each drawing plays its moment on hover or tap. Yamal's ball weaves between the two defenders, its dotted path drawing in behind it;
 // Bellingham drags the ball back under his sole as two swooshes trace the roulette's spin.
 // The drawings are swapped for copies without the ball (images/watching/*-still.svg) and the ball is drawn
 // live on top, in the drawing's own 1200 × 800 coordinates. Without JS, or with reduced motion, the original
 // drawings show the finished moment.
 (() => {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const NS = "http://www.w3.org/2000/svg";
   const el = (name, attrs, parent) => {
     const n = document.createElementNS(NS, name);
@@ -77,12 +76,14 @@
       wrap.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") start(); });
       wrap.addEventListener("click", () => start());
     };
-    const io = new IntersectionObserver(es => {
-      if (!es.some(e => e.isIntersecting)) return;
-      io.disconnect();
+    let ready = false;
+    const first = () => {
+      if (ready) return;
+      ready = true;
       prepare();
       requestAnimationFrame(() => start());
-    }, { threshold: 0.6 });
-    io.observe(img);
+    };
+    img.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") first(); });
+    img.addEventListener("click", first);
   }
 })();

@@ -1,4 +1,4 @@
-// Header: point at (or tab to) "Evolving site · updated 2 hr. ago" and a small card under it lists the last three
+// Header: point at (or tab to) "Updated <month>" and a small card under it lists the last three
 // changes, read from What changed the first time. Mouse and keyboard only; phones follow the link as written.
 // The card is decoration (aria-hidden): the link itself goes to What changed. Loaded by nav.js; not on What changed.
 (() => {

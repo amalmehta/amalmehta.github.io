@@ -34,7 +34,7 @@
     box.append(title, list, all);
     section.append(box);
     // The stars fill in one by one, the first time the row comes into view
-    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.arrivals || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     box.querySelectorAll(".watched-stars .star").forEach((st, i) => st.style.setProperty("--i", i));
     box.classList.add("stars-ready");
     const io = new IntersectionObserver(([e]) => {
