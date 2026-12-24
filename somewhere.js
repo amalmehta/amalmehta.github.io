@@ -59,6 +59,8 @@
   });
   wrap.append(a, card);
   pages.append(" · ", wrap);
+  // When the row wraps, each "·" stays at the end of its line rather than starting the next one
+  for (const n of pages.childNodes) if (n.nodeType === Node.TEXT_NODE) n.data = n.data.replace(/ · /g, "\u00a0· ");
 
   // All caught up: once every deep dive and piece has been read here, the link gives way to a thank-you. The list
   // of them is kept from the last time the index was read (localStorage "somewhere-list"), and checked against a

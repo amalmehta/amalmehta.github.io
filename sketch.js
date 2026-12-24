@@ -1,9 +1,8 @@
-// The hand-drawn icons trace their own lines in, one after another, the first time their group comes into view:
-// Skills and Open to on the profile, and the topics on Things I'm thinking about. In Skills the pen's lighter
-// second pass follows. Without JS, or with reduced motion, the icons are simply shown.
+// The hand-drawn topic icons on Things I'm thinking about trace their own lines in, one after another, the first
+// time their group comes into view. Without JS, or with reduced motion, the icons are simply shown.
 (() => {
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const groups = [document.getElementById("skills"), document.getElementById("open-to"), ...document.querySelectorAll(".topics")];
+  const groups = document.querySelectorAll(".topics");
   for (const group of groups) {
     if (!group || group.closest("[hidden]")) continue;
     const icons = [...group.querySelectorAll(".skill-icon")];

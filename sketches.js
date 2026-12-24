@@ -1,4 +1,4 @@
-// Profile: two small working sketches that play when they scroll into view, and again on hover.
+// Profile: small working sketches, shown finished; each plays when you point at it.
 //   Publications, the melanoma paper: a slice of tissue, pink with purple nuclei, and the tumour's outline
 //     tracing itself around the dense cells, then filling in, like the model drawing its mask.
 //   Earlier research: a star flares into a supernova beside the cosmology line, and particle tracks spray out
@@ -28,13 +28,11 @@
   };
   let seed = 11;
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  // Play a sketch when it's fully on screen, and again on hover; `go` restarts its animations
-  const playOnView = (svg, go) => {
-    const run = () => { svg.classList.remove("played"); void svg.getBoundingClientRect(); svg.classList.add("played"); go(); };
-    if (reduce || !("IntersectionObserver" in window)) { svg.classList.add("played", "still"); return; }
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); run(); } }, { threshold: 1 });
-    io.observe(svg);
-    svg.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && svg.classList.contains("played")) run(); });
+  // A sketch rests in its finished state and plays when you point at it; `go` restarts its animations
+  const playOnHover = (svg, go) => {
+    const run = () => { svg.classList.remove("played", "still"); void svg.getBoundingClientRect(); svg.classList.add("played"); go(); };
+    svg.classList.add("played", "still");
+    if (!reduce) svg.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") run(); });
   };
 
   // ---------------------------------------------------------------- the tissue slice and its mask
@@ -56,7 +54,7 @@
     el("path", { class: "seg-outline", d: tumour, pathLength: 1 }, svg);
     paper.prepend(svg);
     paper.classList.add("has-sketch");
-    playOnView(svg, () => {});
+    playOnHover(svg, () => {});
   }
 
   // ---------------------------------------------------------------- Edmodo: documents drifting into topics
@@ -78,7 +76,7 @@
       doc.style.setProperty("--k", (rand() * 0.5).toFixed(2));
     }
     edmodo.prepend(svg);
-    playOnView(svg, () => {});
+    playOnHover(svg, () => {});
   }
 
   // ---------------------------------------------------------------- the drone and its planned path
@@ -99,7 +97,7 @@
     if (reduce) quad.setAttribute("transform", "translate(142 22)");
     else quad.setAttribute("transform", "translate(18 20)");
     drone.prepend(svg);
-    playOnView(svg, () => { quad.removeAttribute("transform"); try { fly.beginElement(); } catch { /* not ready */ } });
+    playOnHover(svg, () => { quad.removeAttribute("transform"); try { fly.beginElement(); } catch { /* not ready */ } });
   }
 
   // ---------------------------------------------------------------- Neuro Falcon: drift, then re-normalising
@@ -115,7 +113,7 @@
     el("path", { class: "nf-snap", d: `M118,${y(0.16)} C128,${y(0.16)} 132,${y(0.31)} 142,${y(0.31)}`, pathLength: 1 }, svg);
     el("circle", { class: "nf-end", cx: 142, cy: y(0.31), r: 3 }, svg);
     falcon.prepend(svg);
-    playOnView(svg, () => {});
+    playOnHover(svg, () => {});
   }
 
   // ---------------------------------------------------------------- earlier research: a supernova and particle tracks
@@ -134,7 +132,7 @@
       el("circle", { class: "vertex", cx: 4, cy: 20, r: 1.6 }, svg);
     }
     li.lastElementChild.appendChild(svg);
-    playOnView(svg, () => {});
+    playOnHover(svg, () => {});
   }
 
   // ---------------------------------------------------------------- publications & reports
@@ -181,6 +179,6 @@
       el("circle", { class: "sumo-b", cx: 14, cy: 13, r: 2.6 }, svg);
     }
     h.appendChild(svg);
-    playOnView(svg, () => {});
+    playOnHover(svg, () => {});
   }
 })();

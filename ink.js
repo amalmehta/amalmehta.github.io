@@ -1,10 +1,10 @@
 // Ink: three hand-drawn touches on the profile, added only with JavaScript so the plain page stays as written.
 //  1. Margin notes: a Featured card with data-ink-note="phrase|note" gets the phrase circled in ink and a
-//     handwritten note in its corner, joined by an arrow; they ink themselves in when the card comes into view.
+//     handwritten note in its corner, joined by an arrow.
 //  2. Result drawn live: a card with data-ink-live="a0,a1,b0,b1" gets a small chart whose two lines draw
-//     themselves (visible tests passed a0→a1%, actually correct b0→b1%) while the numbers count.
+//     themselves (visible tests passed a0→a1%, actually correct b0→b1%) over the numbers, which stay as written.
 //  2b. Comparison drawn: a card with data-ink-bars="mine|what it is|baseline|what it is" gets two ink bars that grow
-//     once in view while their numbers count (R² 0.64 against 0.35; 7.3 cm against 14.0 cm). Bars share one scale.
+//     once in view beside their numbers (R² 0.64 against 0.35; 7.3 cm against 14.0 cm). Bars share one scale.
 //  3. Ink thread: one pen line runs down the page's left margin, looping past each section title, and draws
 //     itself as you scroll. Wide screens only; with reduced motion everything is simply shown, already drawn.
 (() => {
@@ -89,7 +89,7 @@
     let placedAt = innerWidth;  // iPhone Safari fires resize as its address bar shrinks on scroll; only a new width moves the note
     addEventListener("resize", () => { if (innerWidth !== placedAt) { placedAt = innerWidth; place(); } });
     document.fonts?.ready.then(place);
-    onView(card, () => card.classList.add("inked"));
+    card.classList.add("inked");  // there from the start: the card's one move is its result drawing itself, below
   }
 
   // 2. Result drawn live
@@ -109,20 +109,7 @@
     cap.innerHTML = `<span class="ink-pass-key"><b>${a1}%</b> pass the visible tests</span><span class="ink-true-key"><b>${b1}%</b> are actually correct</span>`;
     fig.appendChild(cap);
     hook.after(fig);
-    const [pb, tb] = cap.querySelectorAll("b");
-    onView(fig, () => {
-      fig.classList.add("drawn");
-      if (reduce) return;
-      const t0 = performance.now(), dur = 1600;
-      const tick = (now) => {
-        const k = Math.min(1, (now - t0) / dur), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
-        pb.textContent = Math.round(a0 + (a1 - a0) * e) + "%";
-        tb.textContent = Math.round(b0 + (b1 - b0) * e) + "%";
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      pb.textContent = a0 + "%"; tb.textContent = b0 + "%";
-      requestAnimationFrame(tick);
-    }, 0.6);
+    onView(fig, () => fig.classList.add("drawn"), 0.6);
     void pass; void truth;
   }
 
@@ -152,20 +139,9 @@
       key.append(bold, " " + r.text);
       row.append(bar, key);
       fig.append(row);
-      r.bold = bold;
     }
     hook.after(fig);
-    onView(fig, () => {
-      fig.classList.add("drawn");
-      if (reduce) return;
-      const t0 = performance.now(), dur = 1300;
-      const tick = (now) => {
-        const k = Math.min(1, (now - t0) / dur), e = 1 - (1 - k) ** 3;
-        for (const r of rows) r.bold.textContent = (r.num * e).toFixed(r.dec) + r.unit;
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }, 0.6);
+    onView(fig, () => fig.classList.add("drawn"), 0.6);
   }
 
   // 3. Ink thread
