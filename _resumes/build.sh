@@ -13,6 +13,7 @@ find . -name amal-mehta-resume.tex | grep -- "${1:-}" | while read -r tex; do
   python3 - "$tex" "$TMP/docx.tex" <<'PY'
 import re, sys
 s = open(sys.argv[1]).read().split(r"\begin{document}")[1]
+s = "\n".join(l for l in s.split("\n") if not l.lstrip().startswith("%"))  # or a saved \\role leaks into the Word copy
 s = re.sub(r"\\fontsize\{[\d.]+\}\{[\d.]+\}\\selectfont", "", s).replace(r"\begin{center}", "").replace(r"\end{center}", "")
 s = s.replace(r"{\LARGE\bfseries Amal Mehta}\\[3pt]", r"\section*{Amal Mehta}")
 s = re.sub(r"\\quad\$\\cdot\$\\quad", " | ", s)
