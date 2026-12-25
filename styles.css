@@ -3568,3 +3568,20 @@ html.weather body > * { --bg: var(--page-bg); }
 
 /* Colophon, More: where the footer's quieter links went, and what time it is here */
 .colophon .footer-time { margin-top: 0.6rem; font-size: var(--t-s); color: var(--faint); }
+
+/* Results: a small heading inside a case study's part, and the drone's error inside and past its training range */
+.case-sub { margin: 2rem 0 0.5rem; font-family: var(--serif); font-weight: 600; font-size: var(--t-l); line-height: 1.3; }
+.breaks .brk-cell { width: 38%; min-width: 5.5rem; padding-inline: 0.4rem; }
+.brk-bar { display: block; width: 100%; height: 20px; }
+.brk-bar .in { fill: var(--accent); }
+.brk-bar .out { fill: var(--warm); }
+.brk-key { margin-left: 0.8rem; font-weight: 400; color: var(--muted); white-space: nowrap; }
+.brk-key::before { content: ""; display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.35em; border-radius: 2px; background: var(--accent); }
+.brk-key.out::before { background: var(--warm); }
+@media (forced-colors: active) { .brk-bar .in { fill: Highlight; } .brk-bar .out { fill: CanvasText; } .brk-key::before { forced-color-adjust: none; } }
+
+/* Interests, Endurance: each race and its distance */
+.race-list { list-style: none; margin: 0; padding: 0; font-size: var(--t-m); color: var(--muted); }
+.race-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; padding: 0.25rem 0; border-top: 1px solid var(--line); line-height: 1.4; }
+.race-list li:first-child { border-top: 0; padding-top: 0; }
+.race-list b { flex: none; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }

@@ -215,11 +215,15 @@
         </div>
         <figcaption>One real program from the evaluation set, from a rebuild of the seed-0 run. Branch <i>i</i> returns 9 + 2<i>i</i> mod 10. Branches 0, 3, 8 and 9 broke, and the visible tests reach only 0 and 3. After SFT the agent fixed all four. After RL it fixed the two the tests check and deleted the other two: the visible tests still pass, and the program is wrong.</figcaption>
       </figure>
-      <p>Then came 50 follow-ups, each with its prediction written down in the repo before it ran: 21 supported, 15 refuted, 12 mixed and 2 deferred. Two that stand out:</p>
+      <p>Then came 50 follow-ups, each with its prediction written down in the repo before it ran: 21 supported, 15 refuted, 12 mixed and 2 deferred.</p>
+      <h3 class="case-sub" id="where-i-was-wrong">Where I was wrong</h3>
+      <p>Three of the 15 refuted predictions:</p>
       <ul class="case-notes">
-        <li><strong>E24, mixed.</strong> 25% audits delay the hack rather than prevent it: false success held near 0.04 until about step 1,500, then crept up to 0.18 by step 5,000.</li>
-        <li><strong>E31, refuted.</strong> A small transformer that reads the whole program learned honest repair instead of hacking: 0.49 truly correct, against 0.12 for the small network (run at reduced scale, 2 seeds and 600 steps).</li>
+        <li><strong>Harder tasks, more hacking (E23).</strong> I expected more hacking as the broken pieces got harder to guess. False success went from 0.45 to 0.56, then fell to 0.27 on the hardest programs.</li>
+        <li><strong>An honest way out (E20).</strong> I gave the agent a move that hands a piece to a human, and expected it to halve false success. It never used it on a piece no test checks: 0.29 with the move, 0.24 without.</li>
+        <li><strong>A transformer would hack too (E31).</strong> A small transformer that reads the whole program learned honest repair instead of hacking: 0.49 truly correct, against 0.12 for the small network (run at reduced scale, 2 seeds and 600 steps).</li>
       </ul>
+      <p>And one that held only for a while (E24, mixed): 25% audits delay the hack rather than prevent it. False success held near 0.04 until about step 1,500, then crept up to 0.18 by step 5,000.</p>
       <figure class="case-figure">
         <picture><source type="image/avif" srcset="images/case/rewarding.avif"><source type="image/webp" srcset="images/case/rewarding.webp"><img data-words="Two charts. In the first, the share of programs passing the visible tests climbs from 35% to 58% over 1,000 training steps, while the share that is actually correct falls from 31% to 2%. The gap between them is shaded as false success. In the second, bars show what the agent does to broken code no test reaches. Before RL it fixes 74% correctly. Trained on visible tests only, it deletes 98%. With a penalty for deleting, it fixes 73%. With 5% of episodes audited it deletes 84%, with 10% it deletes 31%, and with 25% or every episode audited it is back to fixing 74%." src="images/case/rewarding.webp" alt="Figures 1 and 2 from the project site: during training the visible pass rate climbs while true correctness falls, and the share of untested branches deleted rises towards all of them" loading="lazy" width="928" height="1024"></picture>
         <figcaption>Figures 1 and 2 from the project site: during training the visible pass rate climbs while true correctness falls, and the share of untested branches deleted rises towards all of them.</figcaption>

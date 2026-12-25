@@ -202,6 +202,22 @@
         <picture><source type="image/avif" srcset="images/case/drone.avif"><source type="image/webp" srcset="images/case/drone.webp"><img data-words="Two rooms seen from above, 14 by 8 meters each. Grey shapes are the real obstacles, and black dots are what the drone mapped from its depth camera. In Room 1, a teal line shows the drone flying almost straight from right to left, reaching the goal in 11.8 seconds. In Room 4, with a heavier load, a little wind and weaker motors, it flies left to right, turns up between obstacles, makes a small loop halfway, and reaches the goal in 15.3 seconds." src="images/case/drone.webp" alt="Two recorded flights: the map built from depth, the final A* plan and the track flown" loading="lazy" width="1200" height="441"></picture>
         <figcaption>Two recorded flights: the map built from depth, the final A* plan and the track flown.</figcaption>
       </figure>
+      <h3 class="case-sub" id="where-it-breaks">Where it breaks</h3>
+      <p>Then I pushed every condition past the training range at once: 30–40% extra weight, one motor down to 65–75%, wind of 2.5–4 m/s, stronger gusts, more drag and longer delays. Nothing held up.</p>
+      <div class="nums-scroll" tabindex="0" role="region" aria-label="Tracking error inside and past the training range">
+        <table class="nums breaks">
+          <caption>Tracking error, cm <span class="brk-key in">inside the training range</span> <span class="brk-key out">past it</span></caption>
+          <thead><tr><th scope="col">Method</th><td class="brk-cell"></td><th scope="col">Inside</th><th scope="col">Past</th><th scope="col">Crashed</th></tr></thead>
+          <tbody>
+              <tr><th scope="row">Plain controller</th><td class="brk-cell"><svg class="brk-bar" viewBox="0 0 80 12" preserveAspectRatio="none" aria-hidden="true"><rect class="in" x="0" y="1" width="21.3" height="4"/><rect class="out" x="0" y="7" width="78.7" height="4"/></svg></td><td>21.3</td><td class="mean">78.7</td><td>34%</td></tr>
+              <tr><th scope="row">L1 adaptive, untuned</th><td class="brk-cell"><svg class="brk-bar" viewBox="0 0 80 12" preserveAspectRatio="none" aria-hidden="true"><rect class="in" x="0" y="1" width="15.5" height="4"/><rect class="out" x="0" y="7" width="72.1" height="4"/></svg></td><td>15.5</td><td class="mean">72.1</td><td>52%</td></tr>
+              <tr><th scope="row">PEARL</th><td class="brk-cell"><svg class="brk-bar" viewBox="0 0 80 12" preserveAspectRatio="none" aria-hidden="true"><rect class="in" x="0" y="1" width="9.0" height="4"/><rect class="out" x="0" y="7" width="69.3" height="4"/></svg></td><td>9.0</td><td class="mean">69.3</td><td>49%</td></tr>
+              <tr><th scope="row">Meta-SGD</th><td class="brk-cell"><svg class="brk-bar" viewBox="0 0 80 12" preserveAspectRatio="none" aria-hidden="true"><rect class="in" x="0" y="1" width="7.8" height="4"/><rect class="out" x="0" y="7" width="69.3" height="4"/></svg></td><td>7.8</td><td class="mean">69.3</td><td>48%</td></tr>
+              <tr><th scope="row">PPO on varied drones</th><td class="brk-cell"><svg class="brk-bar" viewBox="0 0 80 12" preserveAspectRatio="none" aria-hidden="true"><rect class="in" x="0" y="1" width="7.3" height="4"/><rect class="out" x="0" y="7" width="63.1" height="4"/></svg></td><td>7.3</td><td class="mean">63.1</td><td>44%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fold-note">Crashes are past the range; inside it there were none. These are 5 of the 11 methods, and all 11 landed between 63.1 and 78.7 cm.</p>
       <details class="fold" id="every-number">
         <summary>Every number, by seed</summary>
         <div class="nums-scroll" tabindex="0" role="region" aria-label="A learned correction: tracking error, cm">
@@ -287,7 +303,7 @@ uv venv --python 3.11 .venv &amp;&amp; uv pip install --python .venv/bin/python 
 
     <section class="case-part">
       <h2 class="section-title">What didn’t work</h2>
-      <p>Out of distribution, every method fails: tracking error of at least 63.1 cm and navigation success of at most 17%, and the learned residuals crash more often (43–49% of episodes) than the plain controller (34%). Gradient adaptation at the meta-trained step size makes learned planners worse.</p>
+      <p>Out of distribution, every method fails: tracking error of at least 63.1 cm and navigation success of at most 17%, and the learned corrections crash more often (36–49% of episodes) than the plain controller (34%). L1 adaptive control crashes most, at 52%. Gradient adaptation at the meta-trained step size makes learned planners worse.</p>
       <p>Everything is in simulation, with no real flights yet. Thrust-to-weight, motor lag and drag are estimates, state estimation is perfect, and the number of seeds was limited.</p>
     </section>
 

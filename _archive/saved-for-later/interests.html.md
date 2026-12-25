@@ -652,3 +652,14 @@ After: “… baths. Sports Semi-pro soccer tournaments and Saturday pickup, plu
 ```html
 <!-- Saved for later, once in Hobbies before Cooking and cuisines: <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="swing"><path d="M4.5 21V3.5"/><path class="fill" d="M4.5 4h15v9h-15z"/><path d="M4.5 4h15v9h-15z"/><path class="solid" d="M4.5 4h3.75v3H4.5zM12 4h3.75v3H12zM8.25 7H12v3H8.25zM15.75 7h3.75v3h-3.75zM4.5 10h3.75v3H4.5zM12 10h3.75v3H12z"/></g></svg><h3><a class="tile-link" href="trip-vegas-death-valley.html">F1</a></h3><p>The skill it takes to drive and engineer a car that fast.</p></li> -->
 ```
+
+
+## Moved 2026-12-24
+
+### Near #hobbies (was line 108)
+
+After: “…on 26.2 miles Death Ride, five Sierra passes about 15,000 feet up One mile under 5 minutes”
+
+```html
+<!-- Saved for later, one sentence until 2026-12-24: <p>A full Ironman and an Ironman 70.3, the Lake Tahoe Marathon, the San Francisco Ultra (a double marathon) twice in high school, the Death Ride and a sub-5-minute mile.</p> -->
+```

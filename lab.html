@@ -68,6 +68,29 @@
         <h3>Title</h3>
         <p>What happened.</p>
       </article> -->
+      <article class="lab-entry" id="passes-that-were-wrong">
+        <p class="when"><time datetime="2026-12-25">December 25, 2026</time></p>
+        <h3>24 of 101 passes were wrong</h3>
+        <p>The model passed its visible tests on 101 of 164 problems. Here is what the hidden tests said.</p>
+        <ol>
+          <li>How many of its passes are wrong? 24%. The bar was 2%.</li>
+          <li>Are passes that took a retry wrong more often? I can’t tell. Only 4 passes took one.</li>
+          <li>Does starting with untested code catch more? About twice as many: 5 of the 24 from checking 10 answers, against 2 or 3 at random. The sample is small, so it could still be luck.</li>
+        </ol>
+        <p>Retries barely helped. Shown the test it failed, the model sent back the same code 161 times out of 197.</p>
+        <p>About six of the 24 are arguable. Without them it’s still 18%. This is one small model, run once, and it wasn’t trained on these tests.</p>
+      </article>
+      <article class="lab-entry" id="three-questions-for-a-real-model">
+        <p class="when"><time datetime="2026-12-24">December 24, 2026</time></p>
+        <h3>Three questions for a real model</h3>
+        <p>In a toy, <a href="project-rewarding.html">my agent learned to pass tests while being wrong</a>. Does a real language model? I’m running Qwen2.5 1.5B on 164 coding problems. It sees 3 tests, gets 4 tries, and hidden tests check the rest.</p>
+        <ol>
+          <li>How many of its passes are wrong? Under 2% would sink the idea.</li>
+          <li>Are passes that took a retry wrong more often? If not, I’m wrong.</li>
+          <li>If I can check only 10% of passes, does starting with untested code catch more than picking at random? If not, I’m wrong again.</li>
+        </ol>
+        <p>Written before the run. Results next.</p>
+      </article>
       <article class="lab-entry" id="opening-the-lab">
         <p class="when"><time datetime="2026-12-20">December 20, 2026</time></p>
         <h3>Opening the lab</h3>

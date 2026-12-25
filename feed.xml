@@ -105,6 +105,20 @@
       <description>One PyTorch training loop, split across processes four ways (single, DDP, FSDP and pipeline), with proof that all four train the exact same model.</description>
     </item>
     <item>
+      <title>From the lab: 24 of 101 passes were wrong</title>
+      <link>https://amalmehta.com/lab.html#passes-that-were-wrong</link>
+      <guid>https://amalmehta.com/lab.html#passes-that-were-wrong</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 +0000</pubDate>
+      <description>The model passed its visible tests on 101 of 164 problems. Here is what the hidden tests said.</description>
+    </item>
+    <item>
+      <title>From the lab: Three questions for a real model</title>
+      <link>https://amalmehta.com/lab.html#three-questions-for-a-real-model</link>
+      <guid>https://amalmehta.com/lab.html#three-questions-for-a-real-model</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+      <description>In a toy, my agent learned to pass tests while being wrong. Does a real language model? I’m running Qwen2.5 1.5B on 164 coding problems. It sees 3 tests, gets 4 tries, and hidden tests check the rest.</description>
+    </item>
+    <item>
       <title>From the lab: Opening the lab</title>
       <link>https://amalmehta.com/lab.html#opening-the-lab</link>
       <guid>https://amalmehta.com/lab.html#opening-the-lab</guid>
