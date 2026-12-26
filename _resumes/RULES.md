@@ -50,6 +50,7 @@ The living rulebook for every resume and cover note in `_resumes/` and `resume/`
 
 Newest first. Each run that teaches something adds a line here.
 
+- 2026-12-26 · Kaon (Applied AI Scientist, brain decoding): for a team of experts in the exact field, give the weak number with its limits (one run, on a CPU) and say in the note that it's far from clinical systems; they'll know. The sibling speech role fit the topic better but required a PhD and a year of speech BCI work.
 - 2026-12-26 · Biohub (Research Engineer, AI): check for a sibling posting before building. The Scientist and Engineer roles had the same duties and pay, but the Scientist one asked for a PhD or equivalent and required a Google Scholar link; the Engineer one asked for neither.
 - 2026-12-26 · Lila Sciences (Environments & Harnesses): read the application form too, not just the posting (Greenhouse: add `?questions=true` to the job's API address). This one requires "Why Lila, why this role, and why at this moment in your life?", which needs Amal's own words.
 - 2026-12-26 · Prime Intellect (RL Research Engineer / Scientist): pull `main` first; the lab's real-model result (24 of 101 passes wrong) had landed the day before and was the best new evidence. Other public repos filled a skills row the site doesn't show (DDP, FSDP). The line-count check caught the Allen Institute resume with PhysicsAI a line short, and a reread caught it calling the toy network "a code model": say "small" or "toy" wherever the reward-hacking numbers appear.

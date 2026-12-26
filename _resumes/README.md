@@ -41,6 +41,7 @@ Copy `general/` to `companies/<company>/`, tailor it to the posting, add a `cove
 | Delightful Labs (via HR National) | Founding technical team, RL environments and graders for science and medicine, SF | [`companies/science-rl-graders/`](companies/science-rl-graders/) | 2026-12-15 | Sent to Tom 2026-12-15; put forward to Delightful Labs |
 | idler | [Research Engineer](https://jobs.ashbyhq.com/idler/cce9ab39-0ab0-489d-bbf9-4df74c2baeee) | [`companies/idler/`](companies/idler/) | 2026-11-17 | Not sent |
 | Biohub | [Research Engineer, AI](https://job-boards.greenhouse.io/biohub/jobs/7793665), Redwood City (hybrid) | [`companies/biohub/`](companies/biohub/) | 2026-12-26 | Not sent |
+| Kaon (was Echo Neurotechnologies) | [Applied AI Scientist](https://job-boards.greenhouse.io/echo/jobs/4320979009), San Francisco | [`companies/kaon/`](companies/kaon/) | 2026-12-26 | Not sent |
 | Lila Sciences | [ML Research Scientist, Environments & Harnesses](https://job-boards.greenhouse.io/lilasciences/jobs/4462270009), San Francisco | [`companies/lila/`](companies/lila/) | 2026-12-26 | Not sent |
 | Lute | Forward Deployed Engineer, on-site San Mateo | [`companies/lute-fde/`](companies/lute-fde/) | 2026-11-25 | Not sent |
 | Lute | Robotics Engineer (Integrator), Warsaw | [`companies/lute-integrator/`](companies/lute-integrator/) | 2026-11-25 | Not sent |
