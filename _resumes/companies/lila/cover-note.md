@@ -14,7 +14,7 @@ This month I built a small harness for a real model. Qwen2.5 1.5B writes code in
 
 I've worked with scientific data too. At Berkeley I segmented melanoma in gigapixel tissue slides, published at SPIE Medical Imaging. This year I decoded movement from motor cortex recordings.
 
-In science, a wrong grader can look like a discovery. That's the problem I'd like to work on at Lila.
+I want to understand how intelligence learns from experience, in brains and machines. At Lila, the science and the RL are the same project, and I'd like to work on both.
 
 My resume is attached.
 
