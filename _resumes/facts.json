@@ -1,6 +1,7 @@
 {
   "_about": "Every number a resume may state, with where it comes from. check.py fails a resume whose bullets state a number that isn't here. Add a number here (with its source) before using it.",
   "numbers": {
+    "8": "Replicate SOTA: test prompts on which the Qwen3.5-0.8B rebuild matches the official model (amalmehta/ReplicateSOTA README, results/verify.json)",
     "24": "The lab, real model: visible-test passes that failed the hidden tests (lab.html; real_model/README.md)",
     "101": "The lab, real model: answers that passed the visible tests (lab.html)",
     "164": "The lab, real model: HumanEval+ problems (lab.html)",
@@ -72,6 +73,7 @@
     "Delightful",
     "Allen Institute",
     "Prime Intellect",
-    "Lila"
+    "Lila",
+    "Biohub"
   ]
 }
