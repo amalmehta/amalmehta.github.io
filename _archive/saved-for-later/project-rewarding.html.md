@@ -63,3 +63,13 @@ After: “…g about · Travel · Interests · Writings · The lab · What I try
 ```html
 <!-- Saved for later, until 2026-12-24: Those checks are narrower than what we actually want, which is a correct change, and an agent pushed hard on them can learn to exploit the gap, for example by deleting code no test reaches. The longer the horizon, the more the reward favors the hack. -->
 ```
+
+## Moved 2026-12-25
+
+### Near #the-code (was line 201)
+
+After: “…ed 4% false success when choosing which 10% to audit, against 33% at random, over 12 seeds”
+
+```html
+<!-- Saved for later: <p>In the pilot, auditing a random 25% of episodes held false success to 4%, while 10% audits left it at 28%, against 56% with none.</p> -->
+```

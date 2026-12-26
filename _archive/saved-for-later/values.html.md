@@ -678,3 +678,37 @@ After: “…ng. Choosing what to audit will matter more than how much you audit
 ```html
 <!-- Saved for later, once: Why I think so: the 90-second video → -->
 ```
+
+## Moved 2026-12-25
+
+### Near #how-i-lead (was line 205)
+
+After: “…, then protein folding. Richard Feynman The pleasure of finding things out. Eliud Kipchoge”
+
+```html
+<!-- Saved for later: No human is limited. -->
+```
+
+### Near #how-i-lead (was line 223)
+
+After: “…choge Alex Honnold Fear shrinks with preparation. Carlos Alcaraz Joy on court. Kobe Bryant”
+
+```html
+<!-- Saved for later: Love the work. -->
+```
+
+### Near #how-i-lead (was line 229)
+
+After: “…nold Fear shrinks with preparation. Carlos Alcaraz Joy on court. Kobe Bryant Casey Neistat”
+
+```html
+<!-- Saved for later: Do more. -->
+```
+
+### Near #how-i-lead (was line 235)
+
+After: “…hrinks with preparation. Carlos Alcaraz Joy on court. Kobe Bryant Casey Neistat Steve Jobs”
+
+```html
+<!-- Saved for later: Stay hungry, stay foolish. -->
+```
