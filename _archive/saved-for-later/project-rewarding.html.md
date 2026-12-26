@@ -73,3 +73,24 @@ After: “…ed 4% false success when choosing which 10% to audit, against 33% a
 ```html
 <!-- Saved for later: <p>In the pilot, auditing a random 25% of episodes held false success to 4%, while 10% audits left it at 28%, against 56% with none.</p> -->
 ```
+
+## Moved 2026-12-26
+
+### Near #related-work (was line 423)
+
+After: “…zon of 8 almost nothing passes, so the reward carries no signal. The training is toy scale”
+
+```html
+<!-- Saved for later: , with 3 seeds per setting -->
+```
+
+### Near #related-work (was line 426)
+
+After: “…e intervals. Two follow-ups (E40, E41) are deferred: too slow on a heavily shared machine.”
+
+```html
+<!-- Saved for later: <section class="case-part">
+      <h2 class="section-title">What’s next</h2>
+      <p>An 18-month plan in five phases: measure false success, extend the verifier, budget audits inside RL, go to long horizons, and build evaluations that predict the hack before it happens.</p>
+    </section> -->
+```

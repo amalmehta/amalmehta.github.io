@@ -420,13 +420,9 @@ uv venv --python 3.11 .venv &amp;&amp; uv pip install --python .venv/bin/python 
     <section class="case-part">
       <h2 class="section-title">What didn’t work</h2>
       <p>RL never improved honest repair above the fine-tuned starting point when the agent picks its single best answer. The hidden check is a perfect oracle, which real code doesn’t have. At a horizon of 8 almost nothing passes, so the reward carries no signal.</p>
-      <p>The training is toy scale, with 3 seeds per setting, and the error bars are spread across seeds, not confidence intervals. Two follow-ups (E40, E41) are deferred: too slow on a heavily shared machine.</p>
+      <p>The training is toy scale, and the error bars are spread across seeds, not confidence intervals. Two follow-ups (E40, E41) are deferred: too slow on a heavily shared machine.</p>
     </section>
 
-    <section class="case-part">
-      <h2 class="section-title">What’s next</h2>
-      <p>An 18-month plan in five phases: measure false success, extend the verifier, budget audits inside RL, go to long horizons, and build evaluations that predict the hack before it happens.</p>
-    </section>
 
     <nav class="case-nav" aria-label="Other projects">
       <a href="project-path-finder.html">← Path Finder</a>

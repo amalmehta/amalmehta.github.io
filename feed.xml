@@ -53,7 +53,7 @@
       <link>https://amalmehta.com/thinking.html#brains-and-robots</link>
       <guid>https://amalmehta.com/thinking.html#brains-and-robots</guid>
       <pubDate>Sun, 11 Oct 2026 12:00:00 +0000</pubDate>
-      <description>Animals pick up new movements from a handful of tries, keep perceiving while they act, and correct themselves mid-motion. Most robot learning still leans on huge amounts of data and separate stages for seeing, planning and moving. Sensorimotor AI asks what changes if perception and action are learned together, as one loop. It’s the thread running through the Sensorimotor AI journal club at Berkeley’s Redwood Center and through my own work building brain–computer interfaces, such as decoding hand movement from motor-cortex spikes. I want to know which of the brain’s tricks (prediction, fast feedback, learning from little) carry over to agents, and which are just biology.</description>
+      <description>Animals pick up new movements from a handful of tries, keep perceiving while they act, and correct themselves mid-motion. Most robot learning still leans on huge amounts of data and separate stages for seeing, planning and moving. Sensorimotor AI asks what changes if perception and action are learned together, as one loop. I want to know which of the brain’s tricks (prediction, fast feedback, learning from little) carry over to agents, and which are just biology.</description>
     </item>
     <item>
       <title>Where do vision-language-action models meet physical intelligence?</title>

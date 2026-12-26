@@ -1661,3 +1661,21 @@ After: “…nly 2% of programs are truly right. On a real language model, 24 of
 ```html
 <!-- Saved for later, once the card’s second sentence: Checking the suspicious attempts first holds false passes to 4%, against 24% when checking at random. -->
 ```
+
+## Moved 2026-12-26
+
+### Near #physicsai (was line 327)
+
+After: “…es instead of starting from scratch. I ran its multi-week GPU training. Domain adaptation.”
+
+```html
+<!-- Saved for later: Real labels were scarce, so I trained -->
+```
+
+### Near #open-to (was line 616)
+
+After: “…llaborations Mentoring people getting into RL, robotics or BCIs. Always willing to listen.”
+
+```html
+<!-- Saved for later: <li>Questions from anyone starting out.</li> -->
+```
