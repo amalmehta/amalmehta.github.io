@@ -989,7 +989,8 @@ class TravelMapTest(unittest.TestCase):
         cards = re.findall(r'<figure class="photo" id="(place-[a-z-]+)">', html)
         self.assertEqual(len(cards), html.count('src="images/places/'), "a place card without an id")
         linked = re.findall(r'<a href="#(place-[a-z-]+)"><g class="pin pin-(?:expedition|going|want|been)"(?: data-ll="-?[\d.]+,-?[\d.]+")?>', html)
-        self.assertEqual(sorted(linked), sorted(cards))
+        self.assertEqual(len(cards), len(set(cards)), "two place cards share an id")
+        self.assertEqual(sorted(set(linked)), sorted(cards))  # a trip card can have several pins, one per city
 
 
 class ArtSectionTest(unittest.TestCase):

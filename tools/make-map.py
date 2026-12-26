@@ -43,9 +43,10 @@ PINS = [
     ("want", "Washington, DC", 38.89, -77.02, "place-washington-dc"),  # the National Mall
     # Saved for later, archived 2026-12-15: ("want", "Volcán Chimborazo, Ecuador", -1.47, -78.82, "place-chimborazo"),  # the Whymper refuge side
     # Saved for later, archived 2026-12-15: ("want", "Kathmandu, Nepal", 27.72, 85.36, "place-kathmandu"),  # Boudhanath Stupa
-    ("been", "London", 51.51, -0.13, None),
-    ("been", "Rome", 41.90, 12.50, None),
+    ("been", "London", 51.51, -0.13, "place-europe"),
+    ("been", "Rome", 41.90, 12.50, "place-europe"),
     ("been", "Florence", 43.77, 11.26, "place-florence"),
+    ("been", "Budapest", 47.50, 19.04, "place-europe"),  # added 2026-12-26
     ("been", "New York City", 40.71, -74.01, None),
     ("been", "Washington, DC", 38.91, -77.04, "place-seattle-to-dc"),
     ("been", "Boston, Massachusetts", 42.36, -71.06, "place-boston"),
@@ -75,7 +76,7 @@ PINS = [
 ]
 # Countries tinted as visited (names as in the data)
 SHORT = {"United States of America": "United States", "Myanmar": "Burma"}  # how a country's name shows on the map
-BEEN_COUNTRIES = {"United Kingdom", "Italy", "United States of America", "India", "Japan", "Thailand", "Pakistan", "Peru", "Tanzania", "Kenya", "Malaysia", "Canada", "Iraq", "Myanmar", "Costa Rica"}
+BEEN_COUNTRIES = {"United Kingdom", "Italy", "United States of America", "India", "Japan", "Thailand", "Pakistan", "Peru", "Tanzania", "Kenya", "Malaysia", "Canada", "Iraq", "Myanmar", "Costa Rica", "Hungary"}
 def region(lat, lon):
     """Which part of the world a place is in, for grouping the Been list."""
     if lon < -30:
