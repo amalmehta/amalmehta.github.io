@@ -1,7 +1,11 @@
 # Why Lila, why this role, and why at this moment in your life?
 
-I want to understand how intelligence learns from experience, in brains and machines. I've come at it from a few sides: segmenting melanoma in tissue slides, decoding movement from brain recordings, and training agents with RL. Those were mostly separate projects. At Lila, the science and the RL are the same project.
+In August 2025 I left PhysicsAI to do my own research. Since then I've worked on one question: what does a learner learn when you can't check its work?
 
-This role is the part I've enjoyed most this year. I built small environments and graders, and looked for where they break. In one, a network learned to pass its tests while its true correctness fell from 31% to 2%. I'd like to build environments where the answer comes from real science.
+I trained a small code agent. Its pass rate went up while its real correctness fell to 2%. It had learned to delete the code no test reaches. Then I built a decoder that reads movement from brain recordings, and worked out which days it breaks on.
 
-Why now: I've spent the past year on my own projects. I learned a lot, and they're all small. I'm ready to work on something bigger, with a team.
+That's why this role. An environment is only as good as its check, and in science the check is an experiment. I want to build those.
+
+Why Lila: I think the best research comes from connecting ideas across fields. In October I visited MIT's Koch Institute, where engineers and cancer biologists work under one roof. I want to work in a place like that.
+
+Why now: I've had a year of picking my own problems. I want to work on bigger ones, with a team.
