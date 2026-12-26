@@ -3515,6 +3515,21 @@ html.weather body > * { --bg: var(--page-bg); }
 .hand-pad { height: 280px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px 10px 0 0; cursor: crosshair; touch-action: none; }
 .hand-spikes { height: 120px; background: var(--surface); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px; }
 .case-part .hand-say { min-height: 1.7em; }
+.fly canvas { display: block; width: 100%; background: var(--surface); border: 1px solid var(--line); }
+.fly-view { height: 330px; cursor: grab; touch-action: none; }
+.fly-view:active { cursor: grabbing; }
+.fly .fly-miss { height: 110px; border-top: 0; border-radius: 0 0 10px 10px; }
+.fly-names { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; }
+.case-part .fly-names p { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 0.8rem; margin: 0; padding: 0.55rem 0.9rem; font: 600 var(--t-s)/1.5 var(--sans); color: var(--warm); }
+.case-part .fly-names .fly-learned { color: var(--accent); border-left: 1px solid var(--line); }
+.fly-names strong { font-size: var(--t-xl); font-variant-numeric: tabular-nums; }
+.case-part .fly-key { margin: 0.5rem 0 0; font-size: var(--t-s); color: var(--muted); }
+.fly-set { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem 1.6rem; margin: 1rem 0 0; }
+.fly-set label { display: flex; flex-wrap: wrap; justify-content: space-between; font: 500 var(--t-s)/1.6 var(--sans); }
+.fly-set output { color: var(--muted); font-variant-numeric: tabular-nums; }
+.fly-set .past output { color: var(--warm); font-weight: 600; }
+.fly-set input { flex: 1 0 100%; width: 100%; min-height: 28px; margin: 0; accent-color: var(--accent); }
+.case-part .fly-say { min-height: 1.7em; margin: 0.8rem 0 0; }
 .feel { margin: 1.2rem 0 1rem; }
 .feel canvas { display: block; width: 100%; height: 128px; border: 1px solid var(--line); border-radius: 12px; cursor: none; touch-action: pan-y; }
 .feel-say { margin: 0.5rem 0 0; font-size: var(--t-m); color: var(--muted); }
@@ -3526,6 +3541,8 @@ html.weather body > * { --bg: var(--page-bg); }
   .try-buttons button, .side-bet button { min-height: 44px; }
   .hear text { font-size: 19px; }
   .hand-pad { height: 240px; }
+  .fly-view { height: 250px; }
+  .fly-set input { min-height: 44px; }
 }
 @media print { .needs-js, .side-bet, .side-foot, .try-buttons { display: none; } }
 :where(a, button, summary, li, figure, article, .project, .role, .app, .tile, .card, [tabindex]):is(:hover, :focus-visible) { --pace: 1; }

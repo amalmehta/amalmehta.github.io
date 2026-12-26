@@ -315,7 +315,7 @@ PAGES = [
         "slug": "drone", "card": "drone-autonomy",
         "ink": "roughly halves",  # circled in ink in the opening line (case.js)
         # The key figure opens the project's own flight simulator in place (simicon.js)
-        "scripts": ["simicon.js"], "figure_attrs": ' data-embed="/DroneAutonomy/" data-icon="drone" data-label="Fly the drone simulator here"',
+        "scripts": ["simicon.js", "fly.js"], "figure_attrs": ' data-embed="/DroneAutonomy/" data-icon="drone" data-label="Fly the drone simulator here"',
         "title": "Drone Autonomy",
         "desc": "A simulated quadrotor that maps unknown rooms, plans with A* and adapts to payload, wind and worn motors; a learned residual roughly halves tuned adaptive control’s error on held-out tasks (7.3 cm vs 14.0 cm).",
         "when": "2026 · simulation only; paper draft",

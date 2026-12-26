@@ -54,6 +54,7 @@
   <script src="email.js" defer></script>
   <script src="nav.js" defer></script>
   <script src="simicon.js" defer></script>
+  <script src="fly.js" defer></script>
   <script src="case.js" defer></script>
   <script src="spine.js" defer></script>
   <script src="countup.js" defer></script>
@@ -313,6 +314,21 @@
           <div><dt>Hardware</dt><dd>Intel i9 laptop, CPU only</dd></div>
         </dl>
       </details>
+    </section>
+
+    <section class="case-part needs-js fly-part" id="fly-it">
+      <h2 class="section-title">Fly it yourself</h2>
+      <p>Two copies of my drone chase the same dot through the same wind. The left one uses the tuned classic controller. The right one uses my learned correction. Make it harder, or drag in the picture to lead them yourself.</p>
+      <div class="fly">
+        <div class="fly-names"><p class="fly-classic">Classic <strong data-miss="classic">–</strong></p><p class="fly-learned">Learned correction <strong data-miss="learned">–</strong></p></div>
+        <canvas class="fly-view" tabindex="0" role="application" aria-label="Two simulated drones side by side, following the same dot. Drag, or hold the arrow keys, to lead them."></canvas>
+        <canvas class="fly-miss" role="img" aria-label="How far each drone is from the dot, in centimeters, over the last 12 seconds"></canvas>
+        <p class="fly-key">How far each is from the dot, in cm. The numbers up top average the last 5 seconds.</p>
+        <div class="fly-set"><label><span>Wind</span> <output></output><input type="range" name="wind" min="0" max="4" step="0.1" value="2"></label><label><span>Extra weight</span> <output></output><input type="range" name="load" min="0" max="40" step="5" value="20"></label><label><span>Worn motor</span> <output></output><input type="range" name="motor" min="65" max="100" step="1" value="80"></label><label><span>Delay</span> <output></output><input type="range" name="delay" min="0" max="50" step="10" value="20"></label></div>
+        <div class="try-buttons"><button type="button" class="fly-go">Fly</button><button type="button" class="fly-new">New path</button></div>
+        <p class="fly-say" aria-live="polite"></p>
+        <p class="try-note">This is my simulator and one of my two trained networks, running in your browser. It isn’t a recording, and it isn’t a real drone. On my 32 test drones, the correction strayed 7.3 cm and the classic controller 14.0. The settings here start out harder than most of those.</p>
+      </div>
     </section>
 
     <section class="case-part rerun">

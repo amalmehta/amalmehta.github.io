@@ -357,6 +357,20 @@ class PartsToTryTest(unittest.TestCase):
         for i in range(0, len(repairs), 12):
             self.assertTrue(any(r["did"] != r["want"] for r in repairs[i:i + 12]), f"the deal at {i} has nothing to catch")
 
+    def test_the_drones_fly_as_they_do_in_the_projects_own_simulator(self):
+        # fly.js copies the simulator, both controllers and the network. Without gusts each of 32 drones must land where
+        # the project's Python put it; with gusts, the average error must match.
+        import json, shutil, subprocess
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node isn't installed")
+        r = subprocess.run([node, str(ROOT / "tools/check-fly.js")], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        got = json.loads(r.stdout)
+        for name in ("learned", "classic"):
+            self.assertLess(got["worst"][name], 1e-5, f"{name}: a drone strayed from the Python flight, in meters")
+            self.assertAlmostEqual(got["rmse"][name] / got["python"][name], 1, delta=0.06)
+
     def test_the_two_notes_play_the_studys_own_curves(self):
         import json
         page = (ROOT / "project-rewarding.html").read_text(encoding="utf-8")

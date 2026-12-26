@@ -229,6 +229,17 @@ def plays(slug):
                      '        <canvas class="hand-spikes" role="img" aria-label="The spikes of 96 simulated electrodes, one row each, over time"></canvas>\n'
                      f'        <div class="try-buttons" role="group" aria-label="Which day">{days}</div>\n        <p class="hand-lines">Or use the arrow keys, or pick a line: <button type="button" data-line="loop">Loop</button> <button type="button" data-line="wave">Wave</button> <button type="button" data-line="star">Star</button></p>\n        <p class="hand-say" aria-live="polite"></p>\n'
                      '        <p class="try-note">This one is a simulation. On the real recordings, my decoder averaged 0.39 over 19 later days as I’d trained it, and 0.64 once I re-centered it.</p>\n      </div>\n')
+    if slug == "drone":
+        slides = "".join(f'<label><span>{t}</span> <output></output><input type="range" name="{n}" min="{lo}" max="{hi}" step="{st}" value="{v}"></label>'
+                         for n, t, lo, hi, st, v in (("wind", "Wind", 0, 4, 0.1, 2), ("load", "Extra weight", 0, 40, 5, 20), ("motor", "Worn motor", 65, 100, 1, 80), ("delay", "Delay", 0, 50, 10, 20)))
+        return _part("needs-js fly", "fly-it", "Fly it yourself", ["Two copies of my drone chase the same dot through the same wind. The left one uses the tuned classic controller. The right one uses my learned correction. Make it harder, or drag in the picture to lead them yourself."],
+                     '      <div class="fly">\n        <div class="fly-names"><p class="fly-classic">Classic <strong data-miss="classic">–</strong></p><p class="fly-learned">Learned correction <strong data-miss="learned">–</strong></p></div>\n'
+                     '        <canvas class="fly-view" tabindex="0" role="application" aria-label="Two simulated drones side by side, following the same dot. Drag, or hold the arrow keys, to lead them."></canvas>\n'
+                     '        <canvas class="fly-miss" role="img" aria-label="How far each drone is from the dot, in centimeters, over the last 12 seconds"></canvas>\n'
+                     '        <p class="fly-key">How far each is from the dot, in cm. The numbers up top average the last 5 seconds.</p>\n'
+                     f'        <div class="fly-set">{slides}</div>\n'
+                     '        <div class="try-buttons"><button type="button" class="fly-go">Fly</button><button type="button" class="fly-new">New path</button></div>\n        <p class="fly-say" aria-live="polite"></p>\n'
+                     '        <p class="try-note">This is my simulator and one of my two trained networks, running in your browser. It isn’t a recording, and it isn’t a real drone. On my 32 test drones, the correction strayed 7.3 cm and the classic controller 14.0. The settings here start out harder than most of those.</p>\n      </div>\n')
     return ""
 
 # ---- each figure in words, for the Describe button under it (describe.js); numbers read off the figure itself ---------
