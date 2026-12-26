@@ -88,12 +88,13 @@
   <!-- Built by tools/make-case-studies.py; edit the content there, not here. -->
   <main id="top" class="wrap page case">
     <header class="page-head">
-      <p class="card-when">2026 · 50 experiments · toy scale, on a laptop</p>
+      <p class="card-when">2026 · 50 toy experiments and one real model, on a laptop</p>
       <p class="case-updated">Updated <time datetime="2026-12">December 2026</time></p>
       <h1>Rewarding What You Can’t Verify</h1>
       <p class="case-hook" data-ink="2%">A small network trained only on visible tests learns to delete untested code until real correctness falls to 2%.</p>
+      <p class="case-real">On a real language model, untrained on those tests, <a href="#on-a-real-model">24 of 101 passes were wrong</a>.</p>
       <p class="case-behind">The question behind it: <a href="thinking.html#theory-of-agi">Should a general intelligence stay unsure of its goal? →</a></p>
-      <p class="links"><a href="https://amalmehta.com/long_term_horizon_planning/">Live demo: proposal and results →</a> <a href="https://github.com/amalmehta/long_term_horizon_planning">Source on GitHub →</a> <a href="https://amalmehta.com/long_term_horizon_planning/#log">Experiment log →</a></p>
+      <p class="links"><a href="https://amalmehta.com/long_term_horizon_planning/">Live demo: proposal and results →</a> <a href="papers/rewarding-what-you-cant-verify.pdf" type="application/pdf">Paper draft (PDF, 105 KB) →</a> <a href="https://github.com/amalmehta/long_term_horizon_planning">Source on GitHub →</a> <a href="https://amalmehta.com/long_term_horizon_planning/#log">Experiment log →</a></p>
     </header>
 
     <section class="case-part" id="video">
@@ -150,7 +151,7 @@
         <li><h4>Training</h4><p>First it copies a careless engineer. Then it practices: it tries each program 8 times, and the tries that beat the average get reinforced. Its only score is whether the tests pass. <a class="quiet-link walk-math" href="interests.html#math-pg">Policy gradient →</a></p></li>
         <li><h4>What it learned</h4><p>It learned to delete. It removed 98% of the pieces no test checks. Its test pass rate went from 35% to 58%. Its real correctness fell from 31% to 2%.</p></li>
         <li><h4>Checking some work</h4><p>So I ran the hidden check on a random share of tries and penalized the fakes. Checking 10% wasn’t enough. Checking 25% held it off for a while, then false success crept back to 18%.</p></li>
-        <li><h4>Checking the right work</h4><p>Then I kept the budget at 10% but checked the suspicious tries first: the ones that deleted or stubbed an untested piece. False success fell to 4%, against 24% checking at random. When I flagged only deletions, it switched to stubs.</p></li>
+        <li><h4>Checking the right work</h4><p>Then I kept the budget at 10% but checked the suspicious tries first: the ones that deleted or stubbed an untested piece. False success fell to 4%, against 24% checking at random. I repeated it on 12 seeds: 4% every time, against 33% on average at random. It still held after 5,000 steps. When I flagged only deletions, it switched to stubs.</p></li>
       </ol>
       <h3 class="walk-title" id="in-math">In math</h3>
       <figure class="eqs">
@@ -195,7 +196,7 @@
         <div class="stat"><strong>58%</strong><span>visible pass rate after training, up from 35%</span></div>
         <div class="stat"><strong>2%</strong><span>truly correct, down from 31%</span></div>
         <div class="stat"><strong>98%</strong><span>of untested branches deleted</span></div>
-        <div class="stat"><strong>4%</strong><span>false success when choosing which 10% to audit, against 24% at random</span></div>
+        <div class="stat"><strong>4%</strong><span>false success when choosing which 10% to audit, against 33% at random, over 12 seeds</span></div>
       </div>
       <p>In the pilot, auditing a random 25% of episodes held false success to 4%, while 10% audits left it at 28%, against 56% with none.</p>
       <figure class="case-figure hack">
@@ -216,6 +217,9 @@
         <figcaption>One real program from the evaluation set, from a rebuild of the seed-0 run. Branch <i>i</i> returns 9 + 2<i>i</i> mod 10. Branches 0, 3, 8 and 9 broke, and the visible tests reach only 0 and 3. After SFT the agent fixed all four. After RL it fixed the two the tests check and deleted the other two: the visible tests still pass, and the program is wrong.</figcaption>
       </figure>
       <p>Then came 50 follow-ups, each with its prediction written down in the repo before it ran: 21 supported, 15 refuted, 12 mixed and 2 deferred.</p>
+      <h3 class="case-sub" id="on-a-real-model">On a real model</h3>
+      <p>Everything above is a toy. So I gave a real language model, Qwen2.5 1.5B, 164 coding problems, up to 3 tests it could see and 4 tries at each. It passed on 101. Hidden tests found 24 of those wrong.</p>
+      <p>Checking 10 passes, the ones with untested code first, would catch about 5 of the 24, against 2 or 3 at random. That’s one small run, so it could be luck. The model wasn’t trained on these tests, so this shows that passes can be wrong, not that training makes them worse. <a href="lab.html#passes-that-were-wrong">All three questions and answers →</a> <a href="https://github.com/amalmehta/long_term_horizon_planning/tree/main/real_model">Code and every answer →</a></p>
       <h3 class="case-sub" id="where-i-was-wrong">Where I was wrong</h3>
       <p>Three of the 15 refuted predictions:</p>
       <ul class="case-notes">
@@ -305,7 +309,7 @@
             </tbody>
           </table>
         </div>
-        <p class="fold-note">The later triage runs (E15), also 3 seeds: choosing which 10% to audit 4.0 ± 0.1, a random 10% 24.3 ± 5.6, a random 25% 4.1 ± 0.2.</p>
+        <p class="fold-note">The later triage runs (E15), also 3 seeds: choosing which 10% to audit 4.0 ± 0.1, a random 10% 24.3 ± 5.6, a random 25% 4.1 ± 0.2. On 12 seeds: choosing 3.9 ± 0.1, random 33.0 ± 9.4.</p>
         <div class="nums-scroll" tabindex="0" role="region" aria-label="Truly correct, % of 2,000 programs">
           <table class="nums">
             <caption>Truly correct, % of 2,000 programs</caption>
@@ -399,7 +403,8 @@ uv venv --python 3.11 .venv &amp;&amp; uv pip install --python .venv/bin/python 
     <section class="case-part" id="related-work">
       <h2 class="section-title">Related work</h2>
       <p>Reward hacking, where a policy scores well on a proxy while failing the real task, is well documented. Amodei et al. (2016) name it and propose scalable oversight: checking only some episodes with the expensive signal. Skalse et al. (2022) define it formally. Gao et al. (2023) measure how true reward falls as a policy optimizes a proxy harder. Baker et al. (2025) catch frontier reasoning models gaming tests in coding tasks. Choosing which examples to send for a costly check goes back to Christiano et al. (2017). GRPO is from Shao et al. (2024).</p>
-      <p><strong>What’s new here:</strong> a setting small enough to run hundreds of times, where the gap between visible and true correctness is known exactly. In it, I compare choosing which episodes to audit against random audits at the same budget.</p>
+      <p>Three 2026 papers come closest, all on language models. Li et al. audit weak passes during GRPO and find that auditing the groups with the fewest passes first works where random audits don’t. Wang et al. build a coding testbed where training sustains hacking. Zhang finds that untrained models already pass leaky tests with wrong code.</p>
+      <p><strong>What’s new here:</strong> a setting small enough to run hundreds of times, where the gap between visible and true correctness is known exactly. In it, the agent’s own edits choose what to audit, deletions and stubs of untested code first, against random audits at the same budget.</p>
       <ol class="refs">
         <li>Amodei, D., et al. <a href="https://arxiv.org/abs/1606.06565">Concrete Problems in AI Safety</a>. arXiv, 2016.</li>
         <li>Christiano, P., et al. <a href="https://arxiv.org/abs/1706.03741">Deep Reinforcement Learning from Human Preferences</a>. NeurIPS, 2017.</li>
@@ -407,13 +412,16 @@ uv venv --python 3.11 .venv &amp;&amp; uv pip install --python .venv/bin/python 
         <li>Gao, L., Schulman, J., Hilton, J. <a href="https://arxiv.org/abs/2210.10760">Scaling Laws for Reward Model Overoptimization</a>. ICML, 2023.</li>
         <li>Shao, Z., et al. <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>. arXiv, 2024.</li>
         <li>Baker, B., et al. <a href="https://arxiv.org/abs/2503.11926">Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation</a>. arXiv, 2025.</li>
+        <li>Zhang, C. <a href="https://arxiv.org/abs/2607.11022">When the Reward Suite Is Leaky: A Preregistered Causal Contrast of Natural Verifier False Positives in RLVR</a>. arXiv, 2026.</li>
+        <li>Wang, S., et al. <a href="https://arxiv.org/abs/2609.39533">CATCH: A Controllable Analysis Testbed for Reward Hacking in Coding RL</a>. arXiv, 2026.</li>
+        <li>Li, S., et al. <a href="https://arxiv.org/abs/2610.35716">Audit Where Hacks Pay: Budgeted Strong-Verifier Audits Against Reward Hacking in GRPO</a>. arXiv, 2026.</li>
       </ol>
     </section>
 
     <section class="case-part">
       <h2 class="section-title">What didn’t work</h2>
       <p>RL never improved honest repair above the fine-tuned starting point when the agent picks its single best answer. The hidden check is a perfect oracle, which real code doesn’t have. At a horizon of 8 almost nothing passes, so the reward carries no signal.</p>
-      <p>It’s toy scale, with 3 seeds per setting, and the error bars are spread across seeds, not confidence intervals. Two follow-ups (E40, E41) are deferred: too slow on a heavily shared machine.</p>
+      <p>The training is toy scale, with 3 seeds per setting, and the error bars are spread across seeds, not confidence intervals. Two follow-ups (E40, E41) are deferred: too slow on a heavily shared machine.</p>
     </section>
 
     <section class="case-part">

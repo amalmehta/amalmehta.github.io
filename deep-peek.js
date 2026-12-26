@@ -20,7 +20,7 @@
     .concat([...document.querySelectorAll('main a[href^="interests.html#paper-"], main a[href^="thinking.html#"], main .path-steps a[href^="#paper-"]')])
     .concat([...document.querySelectorAll("main a.latest-writing")])
     .concat([...document.querySelectorAll('main a[href$=".pdf"]')]);
-  const PDFS = new Set(["amal-mehta-resume", "robot-soccer-thesis", "drone-meta-learning-quadrotor", "aa273-pose-graph-optimization", "cs285-defensive-iterative-retraining", "cs330-few-shot-imitation-learning"]);
+  const PDFS = new Set(["amal-mehta-resume", "robot-soccer-thesis", "drone-meta-learning-quadrotor", "rewarding-what-you-cant-verify", "aa273-pose-graph-optimization", "cs285-defensive-iterative-retraining", "cs330-few-shot-imitation-learning"]);
   const pdfParts = a => {  // what the link is, from the entry it sits in, and its first page
     const name = a.getAttribute("href").split("/").pop().replace(/\.pdf$/, "");
     if (!PDFS.has(name)) return null;

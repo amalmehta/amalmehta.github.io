@@ -1651,3 +1651,13 @@ After: “…esearch Publications Apps Outside work Featured projects Try it liv
 ```html
 <!-- Saved for later, once after 50 experiments: , each predicted first -->
 ```
+
+## Moved 2026-12-25
+
+### Near #unverifiable-rewards (was line 271)
+
+After: “…nly 2% of programs are truly right. On a real language model, 24 of 101 passes were wrong.”
+
+```html
+<!-- Saved for later, once the card’s second sentence: Checking the suspicious attempts first holds false passes to 4%, against 24% when checking at random. -->
+```
