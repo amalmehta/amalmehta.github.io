@@ -40,14 +40,14 @@ Copy `general/` to `companies/<company>/`, tailor it to the posting, add a `cove
 | Fleet (via HR National) | [Member of Technical Staff, Applied Research Scientist](https://www.fleetai.com/careers/mts-applied-research), SF or NYC | [`companies/fleet/`](companies/fleet/) | 2026-11-30 | Not sent |
 | Delightful Labs (via HR National) | Founding technical team, RL environments and graders for science and medicine, SF | [`companies/science-rl-graders/`](companies/science-rl-graders/) | 2026-12-15 | Sent to Tom 2026-12-15; put forward to Delightful Labs |
 | idler | [Research Engineer](https://jobs.ashbyhq.com/idler/cce9ab39-0ab0-489d-bbf9-4df74c2baeee) | [`companies/idler/`](companies/idler/) | 2026-11-17 | Not sent |
-| Biohub | [Research Engineer, AI](https://job-boards.greenhouse.io/biohub/jobs/7793665), Redwood City (hybrid) | [`companies/biohub/`](companies/biohub/) | 2026-12-26 | Not sent |
-| Kaon (was Echo Neurotechnologies) | [Applied AI Scientist](https://job-boards.greenhouse.io/echo/jobs/4320979009), San Francisco | [`companies/kaon/`](companies/kaon/) | 2026-12-26 | Not sent |
-| Lila Sciences | [ML Research Scientist, Environments & Harnesses](https://job-boards.greenhouse.io/lilasciences/jobs/4462270009), San Francisco | [`companies/lila/`](companies/lila/) | 2026-12-26 | Not sent |
+| Biohub | [Research Engineer, AI](https://job-boards.greenhouse.io/biohub/jobs/7793665), Redwood City (hybrid) | [`companies/biohub/`](companies/biohub/) | 2026-12-25 | Not sent |
+| Kaon (was Echo Neurotechnologies) | [Applied AI Scientist](https://job-boards.greenhouse.io/echo/jobs/4320979009), San Francisco | [`companies/kaon/`](companies/kaon/) | 2026-12-25 | Not sent |
+| Lila Sciences | [ML Research Scientist, Environments & Harnesses](https://job-boards.greenhouse.io/lilasciences/jobs/4462270009), San Francisco | [`companies/lila/`](companies/lila/) | 2026-12-25 | Not sent |
 | Lute | Forward Deployed Engineer, on-site San Mateo | [`companies/lute-fde/`](companies/lute-fde/) | 2026-11-25 | Not sent |
 | Lute | Robotics Engineer (Integrator), Warsaw | [`companies/lute-integrator/`](companies/lute-integrator/) | 2026-11-25 | Not sent |
 | Meta (contract via Spectraforce) | Software Engineer III, Simulation CV/ML, Sunnyvale | [`companies/meta-simulation/`](companies/meta-simulation/) | 2026-11-19 | Not sent |
 | Odyssey | [Member of Technical Staff, Forward Deployed Machine Learning Engineer](https://jobs.ashbyhq.com/odysseyml/1b82838a-f5c9-4246-86bf-f6f40993736b), Palo Alto | [`companies/odyssey/`](companies/odyssey/) | 2026-11-20 | Not sent |
-| Prime Intellect | [Research Engineer / Scientist, Reinforcement Learning](https://jobs.ashbyhq.com/PrimeIntellect/7bd4beca-6c73-4a38-9a6b-09dfa855dcf0), SF or remote | [`companies/prime-intellect/`](companies/prime-intellect/) | 2026-12-26 | Not sent |
+| Prime Intellect | [Research Engineer / Scientist, Reinforcement Learning](https://jobs.ashbyhq.com/PrimeIntellect/7bd4beca-6c73-4a38-9a6b-09dfa855dcf0), SF or remote | [`companies/prime-intellect/`](companies/prime-intellect/) | 2026-12-25 | Not sent |
 | RAI Institute | [Sim2Real Robotics Research Scientist, Manipulation](https://jobs.lever.co/rai/893052e9-0607-4e74-a44a-e5536eb08ad2), Cambridge MA | [`companies/rai/`](companies/rai/) | 2026-11-22 | Not sent |
 | Physical-AI simulation startup (via Adapt Talent) | Head of Simulation, Real2Sim and Robot Learning | [`companies/head-of-simulation/`](companies/head-of-simulation/) | 2026-11-25 | Not sent |
 | Pre-seed SF robotics startup (via recruiter) | Robot learning, electronics manufacturing | [`companies/robotics-startup/`](companies/robotics-startup/) | 2026-11-19 | Not sent |
