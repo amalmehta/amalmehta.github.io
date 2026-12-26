@@ -673,3 +673,13 @@ After: “…wellness Yoga, sauna and cold plunges. Cooking and cuisines Cooking
 ```html
 <!-- Saved for later, cut 2026-12-26, the end of the cooking line: , and seeking out food wherever I am. -->
 ```
+
+## Moved 2026-12-26
+
+### Near #hobbies (was line 102)
+
+After: “…eko and Whistler , Chamonix in January. Scuba diving Caves and wrecks. Sipadan and Palau .”
+
+```html
+<!-- Saved for later, cut 2026-12-26, the scuba line: Caves, wrecks and past 130 feet. -->
+```

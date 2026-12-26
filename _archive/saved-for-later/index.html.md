@@ -1679,3 +1679,21 @@ After: “…llaborations Mentoring people getting into RL, robotics or BCIs. Al
 ```html
 <!-- Saved for later: <li>Questions from anyone starting out.</li> -->
 ```
+
+## Moved 2026-12-26
+
+### Near #vip-lab (was line 353)
+
+After: “…er the previous best, from 0.14 to 0.44. Published: SPIE Medical Imaging 2023 · USCAP 2022”
+
+```html
+<!-- Saved for later, cut 2026-12-26, the end of the USCAP link in the melanoma role: , Stowell-Orbison Award Poster Session -->
+```
+
+### Near #earlier-research (was line 376)
+
+After: “…rlier research 2018 Perlmutter Cosmology Group, UC Berkeley Located supernovae in the sky.”
+
+```html
+<!-- Saved for later, cut 2026-12-26, the end of the 2018 line: , with Prof. Saul Perlmutter -->
+```

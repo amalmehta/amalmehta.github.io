@@ -290,3 +290,13 @@ After: “…anc. January 12 – 18, 2027 Places I’d like to go Drawings, not 
 ```html
 <!-- Saved for later, the Been note's old wording: Drawings, not photos: one iconic spot from each. -->
 ```
+
+## Moved 2026-12-26
+
+### Near #place-scuba (was line 472)
+
+After: “…ravel. Learned to party in the jungle. Read the post → Sipadan and Palau Caves and wrecks.”
+
+```html
+<!-- Saved for later, cut 2026-12-26, the Sipadan and Palau caption: Caves, wrecks and past 130 feet. -->
+```
