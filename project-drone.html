@@ -218,6 +218,26 @@
         </table>
       </div>
       <p class="fold-note">Crashes are past the range; inside it there were none. These are 5 of the 11 methods, and all 11 landed between 63.1 and 78.7 cm.</p>
+      <h3 class="case-sub" id="on-real-flights">On real flights</h3>
+      <p>Then I checked my simulator’s physics against a drone that really flew. Researchers in Switzerland <a href="https://arxiv.org/abs/2512.14450">published 15 flights</a> of a 45 g Crazyflie, with the speed of every motor. I gave the simulator the drone’s starting state and its motor speeds, let it run for half a second, and measured how far off it ended up. I wrote down three predictions first.</p>
+      <div class="nums-scroll" tabindex="0" role="region" aria-label="Distance from the real drone after half a second">
+        <table class="nums">
+          <caption>Distance from the real drone after half a second, cm</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Error</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Assuming it never moves</th><td class="mean">67.6</td></tr>
+            <tr><th scope="row">My simulator, nothing fitted</th><td class="mean">75.4</td></tr>
+            <tr><th scope="row">The same, without turning forces</th><td class="mean">11.4</td></tr>
+            <tr><th scope="row">My simulator, four numbers fitted</th><td class="mean">10.7</td></tr>
+            <tr><th scope="row">Fitted, plus a learned correction</th><td class="mean">10.9</td></tr>
+            <tr><th scope="row">The paper’s physics model</th><td class="mean">12.7</td></tr>
+            <tr><th scope="row">The paper’s best model</th><td class="mean">11.2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Two predictions were wrong. I expected the simulator, with nothing fitted, to come within 1.5 times the paper’s physics model. It was 6 times worse. I expected a learned correction to cut the error by a fifth. It didn’t help. The third was unclear: giving it the drone’s true angles cut the error by 30%, and I’d expected at least half.</p>
+      <p>The trouble was turning. Working out the turn from the motor speeds sent my simulator off course. When I took that out and let the drone keep turning at the rate it started with, the error fell to 11.4 cm. I found this after seeing the results. The paper’s authors had the same problem, and left it out of their model too.</p>
+      <p>So on real flights, for half a second, my lift and drag hold up and my turning doesn’t. This drone is much smaller than the one I simulate, and my controllers haven’t flown a real one.</p>
       <details class="fold" id="every-number">
         <summary>Every number, by seed</summary>
         <div class="nums-scroll" tabindex="0" role="region" aria-label="A learned correction: tracking error, cm">
@@ -304,7 +324,7 @@ uv venv --python 3.11 .venv &amp;&amp; uv pip install --python .venv/bin/python 
     <section class="case-part">
       <h2 class="section-title">What didn’t work</h2>
       <p>Out of distribution, every method fails: tracking error of at least 63.1 cm and navigation success of at most 17%, and the learned corrections crash more often (36–49% of episodes) than the plain controller (34%). L1 adaptive control crashes most, at 52%. Gradient adaptation at the meta-trained step size makes learned planners worse.</p>
-      <p>Everything is in simulation, with no real flights yet. Thrust-to-weight, motor lag and drag are estimates, state estimation is perfect, and the number of seeds was limited.</p>
+      <p>My controllers have only flown in simulation. Thrust-to-weight, motor lag and drag are estimates, state estimation is perfect, and the number of seeds was limited.</p>
     </section>
 
     <section class="case-part">
@@ -320,6 +340,7 @@ uv venv --python 3.11 .venv &amp;&amp; uv pip install --python .venv/bin/python 
         <li>Rakelly, K., et al. <a href="https://arxiv.org/abs/1903.08254">Efficient Off-Policy Meta-Reinforcement Learning via Probabilistic Context Variables</a>. ICML, 2019.</li>
         <li>Lee, T., Leok, M., McClamroch, N. H. <a href="https://arxiv.org/abs/1003.2005">Control of Complex Maneuvers for a Quadrotor UAV using Geometric Methods on SE(3)</a>. arXiv, 2010.</li>
         <li>O’Connell, M., et al. <a href="https://doi.org/10.1126/scirobotics.abm6597">Neural-Fly enables rapid learning for agile flight in strong winds</a>. <i>Science Robotics</i>, 2022.</li>
+        <li>Busetto, R., et al. <a href="https://arxiv.org/abs/2512.14450">Nonlinear System Identification Nano-drone Benchmark</a>. arXiv, 2025.</li>
       </ol>
     </section>
 
