@@ -44,6 +44,7 @@ Copy `general/` to `companies/<company>/`, tailor it to the posting, add a `cove
 | Lute | Robotics Engineer (Integrator), Warsaw | [`companies/lute-integrator/`](companies/lute-integrator/) | 2026-11-25 | Not sent |
 | Meta (contract via Spectraforce) | Software Engineer III, Simulation CV/ML, Sunnyvale | [`companies/meta-simulation/`](companies/meta-simulation/) | 2026-11-19 | Not sent |
 | Odyssey | [Member of Technical Staff, Forward Deployed Machine Learning Engineer](https://jobs.ashbyhq.com/odysseyml/1b82838a-f5c9-4246-86bf-f6f40993736b), Palo Alto | [`companies/odyssey/`](companies/odyssey/) | 2026-11-20 | Not sent |
+| Prime Intellect | [Research Engineer / Scientist, Reinforcement Learning](https://jobs.ashbyhq.com/PrimeIntellect/7bd4beca-6c73-4a38-9a6b-09dfa855dcf0), SF or remote | [`companies/prime-intellect/`](companies/prime-intellect/) | 2026-12-26 | Not sent |
 | RAI Institute | [Sim2Real Robotics Research Scientist, Manipulation](https://jobs.lever.co/rai/893052e9-0607-4e74-a44a-e5536eb08ad2), Cambridge MA | [`companies/rai/`](companies/rai/) | 2026-11-22 | Not sent |
 | Physical-AI simulation startup (via Adapt Talent) | Head of Simulation, Real2Sim and Robot Learning | [`companies/head-of-simulation/`](companies/head-of-simulation/) | 2026-11-25 | Not sent |
 | Pre-seed SF robotics startup (via recruiter) | Robot learning, electronics manufacturing | [`companies/robotics-startup/`](companies/robotics-startup/) | 2026-11-19 | Not sent |

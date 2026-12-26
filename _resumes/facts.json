@@ -1,6 +1,10 @@
 {
   "_about": "Every number a resume may state, with where it comes from. check.py fails a resume whose bullets state a number that isn't here. Add a number here (with its source) before using it.",
   "numbers": {
+    "24": "The lab, real model: visible-test passes that failed the hidden tests (lab.html; real_model/README.md)",
+    "101": "The lab, real model: answers that passed the visible tests (lab.html)",
+    "164": "The lab, real model: HumanEval+ problems (lab.html)",
+    "59k": "Post Training Lab: parameters in the transformer policy (project-post-training.html)",
     "35%": "Rewarding What You Can't Verify: visible-test pass rate before GRPO (project-rewarding.html)",
     "58%": "Rewarding: visible-test pass rate after GRPO (project-rewarding.html)",
     "31%": "Rewarding: true correctness before GRPO (project-rewarding.html)",
@@ -41,6 +45,9 @@
   },
   "extra_skills": {
     "_about": "Skills allowed on a resume that the site's Skills chips name differently.",
+    "DDP": "amalmehta/DistributedTraining: one PyTorch loop split with DDP",
+    "FSDP": "amalmehta/DistributedTraining: the same loop split with FSDP",
+    "pipeline parallelism": "amalmehta/DistributedTraining: the same loop split into pipeline stages",
     "PEARL meta-RL": "site chip Meta-RL (MAML, PEARL)",
     "MCTS self-play": "site chip MCTS self-play",
     "Three.js simulators": "site chip Three.js; the jet and soccer sims on amalmehta.com",
@@ -63,6 +70,7 @@
     "idler",
     "Clera",
     "Delightful",
-    "Allen Institute"
+    "Allen Institute",
+    "Prime Intellect"
   ]
 }

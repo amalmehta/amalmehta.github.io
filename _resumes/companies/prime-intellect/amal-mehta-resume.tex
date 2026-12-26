@@ -1,0 +1,86 @@
+% Prime Intellect, Research Engineer / Scientist - Reinforcement Learning (SF or remote): https://jobs.ashbyhq.com/PrimeIntellect/7bd4beca-6c73-4a38-9a6b-09dfa855dcf0. Built 2026-12-26 from the OpenAI RL & Reasoning resume.
+\documentclass[10pt]{article}
+\usepackage[margin=0.5in,vmargin=0.36in]{geometry}
+\usepackage{fontspec}\setmainfont{Times New Roman}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Amal Mehta — Resume}, pdfauthor={Amal Mehta}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-0.6em}\rule{\linewidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=2pt,topsep=2pt,parsep=0pt}
+\newcommand{\role}[4]{\par\vspace{5pt}\textbf{#1}\hfill#2\\\textit{#3}\hfill\textit{#4}\par}
+
+\begin{document}\fontsize{10.2}{12.2}\selectfont\raggedright
+
+\begin{center}
+{\LARGE\bfseries Amal Mehta}\\[3pt]
+San Francisco Bay Area \quad$\cdot$\quad \href{mailto:amal.mehta@gmail.com}{amal.mehta@gmail.com} \quad$\cdot$\quad \href{https://amalmehta.com/}{amalmehta.com}
+\end{center}
+
+
+Research engineer in reinforcement learning, with four years in industry. I run small, controlled experiments to see what a policy really learns from its reward.
+
+\section*{Experience}
+
+\role{Independent ML \& Robotics Research}{Sep 2025 -- Present}{Self-directed projects; details at \href{https://amalmehta.com/}{amalmehta.com}}{San Francisco Bay Area}
+\begin{itemize}
+\item \href{https://amalmehta.com/long_term_horizon_planning/}{\textbf{Reward hacking in RL:}} GRPO on a toy code-repair task raised a small network's pass rate 35\%\,$\to$\,58\% as true correctness fell 31\%\,$\to$\,2\%. Across 50 pre-registered follow-ups, choosing what to audit cut false success to 4\% (random: 24\%).
+% Saved for later, the OpenAI RL wording: item \href{https://amalmehta.com/long_term_horizon_planning/}{\textbf{Reward hacking in RL:}} built a toy code-repair environment and trained a small network with GRPO on visible tests. Pass rate rose 35\%\,$\to$\,58\% while true correctness fell 31\%\,$\to$\,2\%: it learned to delete untested code.
+\item \href{https://amalmehta.com/lab.html}{\textbf{The same question of a real model:}} ran Qwen2.5 1.5B on 164 HumanEval+ problems. Of its 101 passes on visible tests, 24 failed the hidden ones.
+% Saved for later, the OpenAI RL wording: item Ran 50 follow-ups with predictions written first (21 supported, 15 refuted), varying KL penalty, group size, learning rate and reward. Choosing which episodes to audit held false success to 4\% vs.\ 24\% at random.
+\item \href{https://github.com/amalmehta/PostTrainingLab}{\textbf{Post-training:}} trained a 59k-parameter transformer on a key-and-door gridworld. SFT then GRPO lifted held-out success 70\%\,$\to$\,80\% over 3 seeds (DPO: 81\%), where RL from scratch failed.
+\end{itemize}
+
+\role{Deep Learning Scientist}{Sep 2021 -- Aug 2025}{PhysicsAI (DARPA-funded)}{Pacifica, CA (remote)}
+\begin{itemize}
+\item Built a closed RL loop for synthetic training data: policies (TD3, PPO, DDPG) set an image generator's parameters, rewarded by a detector's accuracy on real drone footage.
+\item Built the PEARL meta-RL codebase (probabilistic task embeddings over TD3) for a fighter-jet simulation, so an agent adapts to a new task in a few tries; ran its multi-week GPU training.
+% Saved for later, the OpenAI RL wording: item Built the PEARL meta-RL codebase for a fighter-jet simulation and ran its multi-week GPU training.
+\item Kept detector accuracy with few real labels, using gradient-reversal domain adaptation I implemented from scratch on 10--15\,GB of mostly synthetic data.
+% Saved for later, the OpenAI RL wording: item Kept detector accuracy with few real labels, using domain adaptation I implemented from scratch.
+\item Built and benchmarked GAN pipelines (DCGAN, InfoGAN, FineGAN) for the detectors' training data.
+\end{itemize}
+
+\role{Deep RL Researcher}{Aug 2023 -- Mar 2024}{Hybrid Robotics Lab, UC Berkeley --- advised by Prof.\ Koushil Sreenath}{Berkeley, CA}
+\begin{itemize}
+\item Designed a three-stage reward (reach, kick, outcome) so one PPO policy in IsaacGym replaced a multi-policy setup.
+\item $\sim$60\% accuracy kicking a ball at a target on a real Unitree Go1, trained only in simulation.
+\end{itemize}
+
+\role{Research Assistant}{Jun 2020 -- Dec 2022}{Video \& Image Processing Lab, BAIR --- advised by Prof.\ Avideh Zakhor}{UC Berkeley}
+\begin{itemize}
+\item F1 0.44 segmenting melanoma in gigapixel tissue slides (prior best: 0.14), with a CNN pipeline I built.
+\end{itemize}
+
+\par\vspace{5pt}\textbf{Research Intern, IBM Research:} NLP that checks contract terms against invoices; patent submitted \hfill May 2021 -- Aug 2021\par
+% Saved for later, the full entry: role{Research Intern}{May 2021 -- Aug 2021}{IBM Research}{Almaden, CA}
+% Saved for later, the full entry: begin{itemize}
+% Saved for later, the full entry: item Built an NLP pipeline that checks contract terms against invoices to catch spend leakage, with human review of uncertain cases. INFORMS 2021 poster; patent submitted.
+% Saved for later, the full entry: end{itemize}
+
+
+\section*{Education}
+
+\role{University of California, Berkeley}{2021}{B.A.\ Computer Science --- Regents Scholar}{Berkeley, CA}
+
+\role{Stanford University}{Aug 2021 -- May 2023}{Graduate coursework --- CS231N, CS330, AA271A/B (Autonomy I \& II), AA273 (State Estimation)}{}
+
+\section*{Technical Skills}
+\begin{tabular}{@{}p{0.9in}l}
+\textbf{RL} & GRPO, DPO, SFT, PPO, SAC, TD3, PEARL meta-RL, MCTS self-play \\
+\textbf{ML} & Python, C++, PyTorch, Hugging Face Transformers, TensorFlow, IsaacGym \\
+\textbf{Training} & DDP, FSDP, pipeline parallelism, CUDA/multi-GPU \\
+\textbf{Tools} & Docker, GitHub Actions CI, ONNX, Core ML \\
+% Saved for later, the OpenAI RL wording: textbf{Tools} & Docker, GitHub Actions CI, CUDA/multi-GPU, ONNX, Core ML \\
+\end{tabular}
+
+\section*{Publications}
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt,topsep=1pt]
+\item Shah, A., \textbf{Mehta, A.}, Wang, M., Neumann, N., McCalmont, T., Zakhor, A. ``Deep Learning Segmentation for Invasive Melanoma.'' \textit{SPIE Medical Imaging}, 2023.
+\item Neumann, N., Wang, M., \textbf{Mehta, A.}, et al. ``Quantifying Invasive Melanoma Volume by Deep Learning Segmentation at the Pixel-Level.'' \textit{USCAP Annual Meeting}, 2022.
+\end{enumerate}
+
+\end{document}

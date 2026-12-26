@@ -11,7 +11,7 @@ The living rulebook for every resume and cover note in `_resumes/` and `resume/`
 ## Shape
 
 - **One page.** [checked] Trim in this order: the least relevant bullet, small publications folded into a bullet, then shorter wording. Never shrink the type below the readability pass (10.2 pt on 12.2 pt). *(2026-11-25, "this is tough to read")*
-- **PhysicsAI is the second role and the fullest.** [checked] Independent research comes first, PhysicsAI right after with 4 bullets, every other role 3 or fewer. Never move another role above it to tailor; reword and choose bullets instead. *(2026-11-24, Embo feedback)*
+- **PhysicsAI is the second role and the fullest.** [checked] Independent research comes first, PhysicsAI right after with 4 bullets, every other role 3 or fewer. It also takes at least as many lines as any other role. Never move another role above it to tailor; reword and choose bullets instead. *(2026-11-24, Embo feedback)*
 - **A calm headline of one or two sentences.** [checked] No intense pitch. If the second line holds only a word or two, either cut words or use the line for something true and useful (e.g. the honest scale of the work). *(2026-11-24; widow fix 2026-11-30)*
 - **Short bullets.** About two lines at most, a few numbers each.
 
@@ -50,6 +50,7 @@ The living rulebook for every resume and cover note in `_resumes/` and `resume/`
 
 Newest first. Each run that teaches something adds a line here.
 
+- 2026-12-26 · Prime Intellect (RL Research Engineer / Scientist): pull `main` first; the lab's real-model result (24 of 101 passes wrong) had landed the day before and was the best new evidence. Other public repos filled a skills row the site doesn't show (DDP, FSDP). The line-count check caught the Allen Institute resume with PhysicsAI a line short, and a reread caught it calling the toy network "a code model": say "small" or "toy" wherever the reward-hacking numbers appear.
 - 2026-12-24 · Allen Institute (AI Research Scientist II): the link was the general careers page, so the role was picked from all 39 openings. Turning IBM and UCSF into one-liners fixed the page length. The Word copies were leaking commented-out `\role` lines (a second Stanford line); `build.sh` now strips comments first, so read the .docx text as well as the PDF. Skills row labels must be true of everything in the row ("Biology data" became "Methods").
 - 2026-12-15 · Site resume (`resume/`): the MPC Lab role (summer 2020) as a full role with a bullet pushed it to two pages; one bold line (role, lab, what was done, dates) fit without cutting anything. For a short, older role, try the one-liner before trimming elsewhere.
 - 2026-12-15 · Science and medicine founding team (Tom, unnamed company): built from `fleet-halluminate/`. A "Science data" skills row pushed the last publication to page two; cutting the least relevant row (Apps & agents) fixed it in one pass, without touching type size. Moving the Berkeley medical-imaging role above IBM (it ended later) put the science work higher at no cost. Amal picked the recommended option on all three drafts.
