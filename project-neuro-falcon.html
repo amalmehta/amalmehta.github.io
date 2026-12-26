@@ -184,6 +184,9 @@ return gru.train(net, data, params=params, steps=ADAPT_STEPS, lr=1e-3, seed=seed
         <picture><source type="image/avif" srcset="images/case/neuro-falcon.avif"><source type="image/webp" srcset="images/case/neuro-falcon.webp"><img src="images/case/neuro-falcon.webp" alt="Recalibration curve: R² on each day’s held-back half against seconds of new-day data, for rescaling (re-normalizing), fine-tuning parts of the decoder, and training from scratch" loading="lazy" width="1125" height="630"></picture>
         <figcaption>Recalibration curve: R² on each day’s held-back half against seconds of new-day data, for rescaling (re-normalizing), fine-tuning parts of the decoder, and training from scratch.</figcaption>
       </figure>
+      <h3 class="case-sub" id="ready-for-a-new-day">Trained to expect a new day</h3>
+      <p>Then I trained the network to expect the change. Each training day is rescaled on its own, a random 20% of channels go silent in each training window, and the GRU is twice as wide and trains longer. I averaged five of them. With the same 20 s of unlabeled spikes, R² on the later days is 0.41, up from 0.31. One network alone reaches 0.39.</p>
+      <p>I picked these changes using only the training days. The biggest gains there were silencing channels, 0.35 to 0.39, and the wider network with longer training, 0.39 to 0.41. This is my own score on the public recordings, not a leaderboard score. <a href="https://github.com/amalmehta/NeuroFalcon/blob/main/neurofalcon/daynorm.py">Code →</a></p>
       <details class="fold" id="every-number">
         <summary>Every number, by seed</summary>
         <div class="nums-scroll" tabindex="0" role="region" aria-label="R² by how much of the new day it saw, mean ± spread over 5 seeds">
@@ -242,12 +245,12 @@ uv venv -p 3.11 .venv &amp;&amp; uv pip install -p .venv/bin/python -e &quot;.[d
 
     <section class="case-part">
       <h2 class="section-title">What didn’t work</h2>
-      <p>The late days stay hard: even the best method reaches only 0.21 and 0.15 three to four weeks out, against 0.42–0.45 on the earlier days, so something beyond firing rates changes. There are only 4 held-out days, the scores use the public calibration runs rather than FALCON’s hidden split, and the leaderboard image is written but not yet submitted.</p>
+      <p>The late days stay hard: rescaling alone reaches only 0.21 and 0.15 on the last two, against 0.42–0.45 on the first two. The network trained for new days gets 0.37 and 0.27, against 0.45 and 0.54, so something beyond firing rates changes. There are only 4 held-out days, the scores use the public calibration runs rather than FALCON’s hidden split, and the leaderboard image runs here but isn’t submitted yet.</p>
     </section>
 
     <section class="case-part">
       <h2 class="section-title">What’s next</h2>
-      <p>Submit the rescaling decoder to the FALCON leaderboard. Then test whether per-channel statistics alone explain the late-day gap, and try rescaling continuously during a session.</p>
+      <p>Submit the five averaged networks to the FALCON leaderboard. Then test whether per-channel statistics alone explain the late-day gap, and try rescaling continuously during a session.</p>
     </section>
 
     <section class="case-part" id="built-on">
