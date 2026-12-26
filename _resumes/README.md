@@ -40,6 +40,7 @@ Copy `general/` to `companies/<company>/`, tailor it to the posting, add a `cove
 | Fleet (via HR National) | [Member of Technical Staff, Applied Research Scientist](https://www.fleetai.com/careers/mts-applied-research), SF or NYC | [`companies/fleet/`](companies/fleet/) | 2026-11-30 | Not sent |
 | Delightful Labs (via HR National) | Founding technical team, RL environments and graders for science and medicine, SF | [`companies/science-rl-graders/`](companies/science-rl-graders/) | 2026-12-15 | Sent to Tom 2026-12-15; put forward to Delightful Labs |
 | idler | [Research Engineer](https://jobs.ashbyhq.com/idler/cce9ab39-0ab0-489d-bbf9-4df74c2baeee) | [`companies/idler/`](companies/idler/) | 2026-11-17 | Not sent |
+| Lila Sciences | [ML Research Scientist, Environments & Harnesses](https://job-boards.greenhouse.io/lilasciences/jobs/4462270009), San Francisco | [`companies/lila/`](companies/lila/) | 2026-12-26 | Not sent |
 | Lute | Forward Deployed Engineer, on-site San Mateo | [`companies/lute-fde/`](companies/lute-fde/) | 2026-11-25 | Not sent |
 | Lute | Robotics Engineer (Integrator), Warsaw | [`companies/lute-integrator/`](companies/lute-integrator/) | 2026-11-25 | Not sent |
 | Meta (contract via Spectraforce) | Software Engineer III, Simulation CV/ML, Sunnyvale | [`companies/meta-simulation/`](companies/meta-simulation/) | 2026-11-19 | Not sent |
