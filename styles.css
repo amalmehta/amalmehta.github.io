@@ -3603,3 +3603,32 @@ html.weather body > * { --bg: var(--page-bg); }
 .race-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; padding: 0.25rem 0; border-top: 1px solid var(--line); line-height: 1.4; }
 .race-list li:first-child { border-top: 0; padding-top: 0; }
 .race-list b { flex: none; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* Interests, Fiction meets my work: a story on the left, the project beside it on the right */
+.fiction-list { list-style: none; margin: 0; padding: 0; }
+.fiction-list li { display: grid; gap: 0.35rem 2rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.fiction-list li:first-child { border-top: 0; padding-top: 0.25rem; }
+.fiction-list p { margin: 0; color: var(--muted); font-size: var(--t-m); line-height: 1.5; }
+.fiction-list strong { display: block; color: var(--text); font: 600 var(--t-l)/1.4 var(--serif); }
+.fiction-list p:first-child strong { font-style: italic; }
+@media (min-width: 640px) { .fiction-list li { grid-template-columns: 1fr 1fr; } }
+.books + .fiction, .fiction + .path { margin-top: 3rem; }
+
+/* What I try to live by, My predictions: the long-range one */
+.belief-far { margin: 2rem 0 0.35rem; font: 600 var(--t-l)/1.4 var(--serif); }
+
+/* Profile, WaferSat (wafer.js): a chip leaves for Alpha Centauri when pressed */
+.wafer { margin: 0.7rem 0 0.4rem; max-width: 30rem; }
+.wafer svg { display: block; width: 100%; height: auto; overflow: visible; }
+.wafer .way { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 2 5; }
+.wafer .sun { fill: var(--warm); }
+.wafer .far-star { fill: var(--accent); }
+.wafer .beam { stroke: var(--warm); stroke-width: 1.5; opacity: 0; }
+.wafer .chip rect { fill: var(--surface); stroke: var(--text); stroke-width: 1.3; }
+.wafer .chip path { stroke: var(--muted); stroke-width: 0.8; fill: none; }
+.wafer text { fill: var(--faint); font: 500 11px/1 var(--sans); }
+.wafer-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; margin: 0.4rem 0 0; font-size: var(--t-s); color: var(--muted); font-variant-numeric: tabular-nums; }
+.wafer-foot button { min-height: 36px; padding: 0.3rem 0.85rem; font: 600 var(--t-s)/1.4 var(--sans); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.wafer-foot button:hover { color: var(--accent); border-color: var(--accent); }
+@media (pointer: coarse) { .wafer-foot button { min-height: 44px; } }
+@media print { .wafer { display: none; } }

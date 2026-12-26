@@ -914,6 +914,15 @@ class BooksTest(unittest.TestCase):
         self.assertIn('<time datetime="2026-09">Sep 2026</time>', s)
         self.assertEqual(re.findall(r'data-stars="([\d.]+)"', s), ["4.5", "3"], "only read books are rated")
 
+    def test_scifi_books_share_a_shelf(self):
+        make_books = self.make_books()
+        book = {"title": "T", "author": "A"}
+        s = self.section(make_books.build({"read": [book, dict(book, title="S", scifi=True)], "want": [dict(book, title="W", scifi=True)]}))
+        self.assertEqual(re.findall(r'<h3 class="book-group"[^>]*>([^<]+)</h3>', s), ["Read", "Sci-fi"])  # no empty Want to read
+        shelf = s[s.index('id="sci-fi"'):]
+        self.assertEqual(re.findall(r"<h4>([^<]+)</h4>", shelf), ["S", "W"])
+        self.assertEqual(re.findall(r'<p class="book-status">([^<]+)</p>', shelf), ["Read", "Want to read"])
+
     def test_rejects_bad_entries(self):
         make_books = self.make_books()
         book = {"title": "T", "author": "A"}

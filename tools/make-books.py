@@ -4,6 +4,9 @@
 Run from the repo root after editing books.json: python3 tools/make-books.py
 The tests fail if the page no longer matches the file.
 
+A book with "scifi": true moves out of its list and onto the Sci-fi shelf at the end, marked Read, Want to read or
+Reading now.
+
 books.json has three lists, newest first. Only title and author are required:
 
   "reading": [{"title": "…", "author": "…", "started": "2026-10", "note": "Optional line so far."}]
@@ -38,7 +41,7 @@ def month(value, field, title):
         raise SystemExit(f"{title}: {field} should be YYYY-MM, got {value!r}")
 
 
-def card(book, kind, date_field, text_field):
+def card(book, kind, date_field, text_field, shelf_label=None):
     if not isinstance(book, dict):
         raise SystemExit(f"each book should be an object with a title and an author, got {book!r}")
     title, author = book.get("title"), book.get("author")
@@ -47,7 +50,9 @@ def card(book, kind, date_field, text_field):
     for field in ("title", "author", date_field, text_field):
         if field in book and not isinstance(book[field], str):
             raise SystemExit(f"{title}: {field} should be text in quotes, got {book[field]!r}")
-    unknown = set(book) - {"title", "author", "cover", date_field, text_field, "stars" if kind == "read" else None}
+    if not isinstance(book.get("scifi", False), bool):
+        raise SystemExit(f"{title}: scifi should be true or false")
+    unknown = set(book) - {"title", "author", "cover", "scifi", date_field, text_field, "stars" if kind == "read" else None}
     if unknown:
         raise SystemExit(f"{title}: unexpected field(s) {sorted(unknown)} for a {kind!r} book")
     cover = book.get("cover", zlib.crc32(title.encode()) % COVERS)
@@ -64,6 +69,8 @@ def card(book, kind, date_field, text_field):
         when = month(book[date_field], date_field, title)
         label = "Reading since" if kind == "reading" else "Finished"
         lines.append(f'    <p class="book-status">{label} <time datetime="{when:%Y-%m}">{when:%b %Y}</time></p>')
+    elif shelf_label:
+        lines.append(f'    <p class="book-status">{shelf_label}</p>')
     lines += [f'    <h4>{e(title)}</h4>',
               f'    <p class="book-by">{e(author)}</p>']
     if "stars" in book:
@@ -91,12 +98,20 @@ def build(data=None):
     has_books = any(books for _, _, books, _, _ in groups)
     out = [START, f'<section class="books" id="books"{"" if has_books else " hidden"}>',
            '  <h2 class="section-title">Books</h2>']
+    shelf = [(book, key, date, text, heading) for key, heading, books, date, text in groups for book in books
+             if isinstance(book, dict) and book.get("scifi")]
     for key, heading, books, date, text in groups:
+        books = [book for book in books if not (isinstance(book, dict) and book.get("scifi"))]
         if not books:
             continue
         out += [f'  <h3 class="book-group">{heading}</h3>', '  <div class="book-grid">' if key != "reading" else '  <div class="book-grid reading-now">']
         for book in books:
             out += ["    " + line for line in card(book, key, date, text)]
+        out.append("  </div>")
+    if shelf:
+        out += ['  <h3 class="book-group" id="sci-fi">Sci-fi</h3>', '  <div class="book-grid">']
+        for item in shelf:
+            out += ["    " + line for line in card(*item)]
         out.append("  </div>")
     out += ["</section>", END]
     return "\n".join(I + line for line in out)
