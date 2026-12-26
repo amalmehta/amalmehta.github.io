@@ -663,3 +663,13 @@ After: “…on 26.2 miles Death Ride, five Sierra passes about 15,000 feet up O
 ```html
 <!-- Saved for later, one sentence until 2026-12-24: <p>A full Ironman and an Ironman 70.3, the Lake Tahoe Marathon, the San Francisco Ultra (a double marathon) twice in high school, the Death Ride and a sub-5-minute mile.</p> -->
 ```
+
+## Moved 2026-12-26
+
+### Near #hobbies (was line 110)
+
+After: “…wellness Yoga, sauna and cold plunges. Cooking and cuisines Cooking for the people I love.”
+
+```html
+<!-- Saved for later, cut 2026-12-26, the end of the cooking line: , and seeking out food wherever I am. -->
+```
