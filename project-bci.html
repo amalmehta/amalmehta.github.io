@@ -175,6 +175,11 @@
         <picture><source type="image/avif" srcset="images/case/bci.avif"><source type="image/webp" srcset="images/case/bci.webp"><img data-words="A line chart of R² on 19 later days, from day 20 to day 138. The two blue lines, my decoder re-centered and then aligned, stay highest, mostly between 0.6 and 0.78. The re-centered GRU, in dashed orange, runs a little below them, mostly 0.5 to 0.78. The re-centered Wiener filter, in dashed green, sits around 0.3 to 0.5. The decoders left as trained, the dotted lines, move around much lower, and the fixed Wiener filter often drops below 0. On days 28 and 131 nearly every line falls to 0 or below, then recovers." src="images/case/bci.webp" alt="R² on each held-out day with no new labels, for decoders left fixed, re-centered, and re-centered then aligned" loading="lazy" width="1200" height="591"></picture>
         <figcaption>R² on each held-out day with no new labels, for decoders left fixed, re-centered, and re-centered then aligned.</figcaption>
       </figure>
+      <h3 class="case-sub" id="second-monkey">A second monkey</h3>
+      <p>Everything above comes from one monkey, Indy. The same public dataset has a second, Loco, with 10 sessions over three weeks. I trained the same decoder with the same settings on the first five, tested it on the last five, and wrote down four predictions first.</p>
+      <p>Re-centering carried over. It helped on all five later days, and beat the re-centered linear decoder on all five.</p>
+      <p>The accuracy didn’t. I’d predicted at least 0.50 and got 0.19, against 0.64 for Indy. Even on held-back parts of its training days it scored 0.31, against 0.79. The fancier fix averaged worse, as I’d predicted, but only because of one bad day. On the other four it added about 0.05.</p>
+      <p>Afterwards I looked for a reason. Loco’s cursor was nearly still about two-thirds of the time, against 28% for Indy. Counting only the quick reaches, the score rose from 0.23 to 0.36 with the three trained networks averaged. So the pauses are part of it, but not all. <a href="https://github.com/amalmehta/BCIProjects/blob/main/projects/telepathy/telepathy/second_monkey.py">Code →</a></p>
       <details class="fold" id="every-number">
         <summary>Every number, by seed</summary>
         <div class="nums-scroll" tabindex="0" role="region" aria-label="R² on each held-out day, no new labels">
@@ -273,7 +278,7 @@ cd projects/telepathy &amp;&amp; scripts/run_cpu.sh</code></pre>
 
     <section class="case-part">
       <h2 class="section-title">What didn’t work</h2>
-      <p>Two held-out days (28 and 131), when the electrodes were re-mapped, break every re-centered decoder: R² 0 or below. Unsupervised alignment on top mostly didn’t help (0.706 against 0.718). Every bitrate is simulated, and it’s one animal, one arm, one array.</p>
+      <p>Two held-out days (28 and 131), when the electrodes were re-mapped, break every re-centered decoder: R² 0 or below. Unsupervised alignment on top mostly didn’t help (0.706 against 0.718). Every bitrate is simulated, and the results out to day 138 come from one animal; on a second, the decoder reached only 0.19.</p>
       <p>In the Neuro Falcon follow-up, even the best method reaches only 0.37 and 0.27 on the last two held-out days, against 0.45 and 0.54 on the earlier ones, and there are only 4 held-out days.</p>
     </section>
 

@@ -238,6 +238,10 @@
       <p>Two predictions were wrong. I expected the simulator, with nothing fitted, to come within 1.5 times the paper’s physics model. It was 6 times worse. I expected a learned correction to cut the error by a fifth. It didn’t help. The third was unclear: giving it the drone’s true angles cut the error by 30%, and I’d expected at least half.</p>
       <p>The trouble was turning. Working out the turn from the motor speeds sent my simulator off course. When I took that out and let the drone keep turning at the rate it started with, the error fell to 11.4 cm. I found this after seeing the results. The paper’s authors had the same problem, and left it out of their model too.</p>
       <p>So on real flights, for half a second, my lift and drag hold up and my turning doesn’t. This drone is much smaller than the one I simulate, and my controllers haven’t flown a real one.</p>
+      <h3 class="case-sub" id="in-mujoco">In a simulator I didn’t write</h3>
+      <p>I trained and tested everything in my own simulator, so the correction could have been learning its quirks. I flew the same controllers in MuJoCo, a physics engine many robotics labs use, on 128 new simulated drones. I retrained nothing. I did retune the classic controller for MuJoCo, which gives it a small advantage. I wrote down three predictions first.</p>
+      <p>All three held. The correction strayed 7.5 cm, against 13.5 cm for the classic controller. In my own simulator it was 7.2 against 13.3. Then I hung the extra weight off-center, which it had never trained on: 7.9 against 14.8.</p>
+      <p>MuJoCo still used my estimates of the drone’s weight, motors and drag, and this tests following a path, not finding one. It isn’t a real flight. <a href="https://github.com/amalmehta/DroneAutonomy/blob/main/drone_autonomy/mujoco_check.py">Code →</a></p>
       <details class="fold" id="every-number">
         <summary>Every number, by seed</summary>
         <div class="nums-scroll" tabindex="0" role="region" aria-label="A learned correction: tracking error, cm">
@@ -340,6 +344,7 @@ uv venv --python 3.11 .venv &amp;&amp; uv pip install --python .venv/bin/python 
         <li>Rakelly, K., et al. <a href="https://arxiv.org/abs/1903.08254">Efficient Off-Policy Meta-Reinforcement Learning via Probabilistic Context Variables</a>. ICML, 2019.</li>
         <li>Lee, T., Leok, M., McClamroch, N. H. <a href="https://arxiv.org/abs/1003.2005">Control of Complex Maneuvers for a Quadrotor UAV using Geometric Methods on SE(3)</a>. arXiv, 2010.</li>
         <li>O’Connell, M., et al. <a href="https://doi.org/10.1126/scirobotics.abm6597">Neural-Fly enables rapid learning for agile flight in strong winds</a>. <i>Science Robotics</i>, 2022.</li>
+        <li>Todorov, E., Erez, T., Tassa, Y. <a href="https://doi.org/10.1109/IROS.2012.6386109">MuJoCo: A physics engine for model-based control</a>. IROS, 2012.</li>
         <li>Busetto, R., et al. <a href="https://arxiv.org/abs/2512.14450">Nonlinear System Identification Nano-drone Benchmark</a>. arXiv, 2025.</li>
       </ol>
     </section>

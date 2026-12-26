@@ -196,7 +196,7 @@ if nll:
         <div class="stat"><strong>63% → 74%</strong><span>on the harder levels, SFT to GRPO</span></div>
         <div class="stat"><strong>7%</strong><span>true success for the reward hacker</span></div>
       </div>
-      <p>Means over 3 seeds on the 150 test levels: SFT 69.6%, GRPO 80.4%, DPO with an NLL term 81.3%. On the harder levels: 62.7%, 74.4% and 72.9%. Plain DPO collapsed (16.0%) until the NLL term was added. RL from scratch’s top choice ended at 0%.</p>
+      <p>Means over 3 seeds on the 150 test levels: SFT 69.6%, GRPO 80.4%, DPO with an NLL term 81.3%. On the harder levels: 62.7%, 74.4% and 72.9%. Plain DPO collapsed (16.0%) until the NLL term was added. RL from scratch’s top choice ended at 0%. On 1,000 fresh mazes and 8 seeds, GRPO solved 80% and DPO 79%, so I’d call them tied.</p>
       <figure class="case-figure wide">
         <picture><source type="image/avif" srcset="images/case/post-training-hacking.avif"><source type="image/webp" srcset="images/case/post-training-hacking.webp"><img src="images/case/post-training-hacking.webp" alt="Three line charts over training iterations. Left: the reward hacker’s proxy reward rises from about 0.26 to 0.58. Middle: its true test success falls to about 7% while SFT then GRPO stays near 80%. Right: its episodes lengthen from about 13 to 27 steps." loading="lazy" width="1100" height="312"></picture>
         <figcaption>From the repo: the reward hacker (pink) raises the proxy it’s trained on while its real test success falls to 7% and its tries stretch toward the 30-step limit. SFT then GRPO (blue) for comparison.</figcaption>
@@ -205,6 +205,10 @@ if nll:
         <picture><source type="image/avif" srcset="images/case/post-training.avif"><source type="image/webp" srcset="images/case/post-training.webp"><img data-words="Six small charts over 120 training iterations. Blue is supervised training then GRPO, and yellow is RL from scratch. On the test set, blue goes from about 72% to 80%, above a dashed line at 70% for supervised training alone, and yellow stays at 0%. On harder mazes, blue goes from about 64% to 74%, and yellow stays at 0%. Training reward: blue holds near 0.82, yellow near 0.05. Blue’s distance from where it started settles around 0.15. Its randomness falls from 0.3 to 0.1, while yellow’s stays near 1.3. The share of groups that teach nothing rises from about 20% to 62% for blue, and stays between 70% and 85% for yellow." src="images/case/post-training.webp" alt="Training curves across 3 seeds: GRPO climbs from the SFT starting point while RL from scratch stays at zero" loading="lazy" width="1200" height="635"></picture>
         <figcaption>Training curves across 3 seeds: GRPO climbs from the SFT starting point while RL from scratch stays at zero.</figcaption>
       </figure>
+      <h3 class="case-sub" id="new-shapes">Mazes with new shapes</h3>
+      <p>Every training maze has one straight wall with one door. I made three kinds it had never seen: a closed room in a corner, a wall with a step in it, and a wall with two doors. I trained five more seeds, for eight in all, ran each model on 1,000 mazes of each kind, and wrote down three predictions first.</p>
+      <p>All three held. On the new shapes GRPO solved 49%, against 38% for SFT, so its lead shrank from 18 points to 11 but didn’t disappear. It also beat DPO, by 2 points.</p>
+      <p>None of them is good at new shapes. On two doors, GRPO solved 28% and SFT 16%. The grid is still 7×7, because this model can’t read a bigger one without retraining. <a href="https://github.com/amalmehta/PostTrainingLab/blob/main/shift.py">Code →</a></p>
       <details class="fold" id="every-number">
         <summary>Every number, by seed</summary>
         <div class="nums-scroll" tabindex="0" role="region" aria-label="Test mazes solved, %">
@@ -286,7 +290,7 @@ for s in 0 1 2; do .venv/bin/python train.py --seed $s --threads 2 &gt; runs/tra
 
     <section class="case-part">
       <h2 class="section-title">What’s next</h2>
-      <p>Test whether GRPO’s lead over SFT holds on a real distribution shift, such as new layouts or a bigger grid, not just denser walls.</p>
+      <p>Test a bigger grid, which means training a new model.</p>
     </section>
 
     <section class="case-part" id="built-on">

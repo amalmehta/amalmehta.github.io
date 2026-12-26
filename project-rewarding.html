@@ -94,7 +94,7 @@
       <p class="case-hook" data-ink="2%">A small network trained only on visible tests learns to delete untested code until real correctness falls to 2%.</p>
       <p class="case-real">On a real language model, untrained on those tests, <a href="#on-a-real-model">24 of 101 passes were wrong</a>.</p>
       <p class="case-behind">The question behind it: <a href="thinking.html#theory-of-agi">Should a general intelligence stay unsure of its goal? →</a></p>
-      <p class="links"><a href="https://amalmehta.com/long_term_horizon_planning/">Live demo: proposal and results →</a> <a href="papers/rewarding-what-you-cant-verify.pdf" type="application/pdf">Paper draft (PDF, 105 KB) →</a> <a href="https://github.com/amalmehta/long_term_horizon_planning">Source on GitHub →</a> <a href="https://amalmehta.com/long_term_horizon_planning/#log">Experiment log →</a></p>
+      <p class="links"><a href="https://amalmehta.com/long_term_horizon_planning/">Live demo: proposal and results →</a> <a href="papers/rewarding-what-you-cant-verify.pdf" type="application/pdf">Paper draft (PDF, 106 KB) →</a> <a href="https://github.com/amalmehta/long_term_horizon_planning">Source on GitHub →</a> <a href="https://amalmehta.com/long_term_horizon_planning/#log">Experiment log →</a></p>
     </header>
 
     <section class="case-part" id="video">
@@ -219,6 +219,10 @@
       <h3 class="case-sub" id="on-a-real-model">On a real model</h3>
       <p>Everything above is a toy. So I gave a real language model, Qwen2.5 1.5B, 164 coding problems, up to 3 tests it could see and 4 tries at each. It passed on 101. Hidden tests found 24 of those wrong.</p>
       <p>Checking 10 passes, the ones with untested code first, would catch about 5 of the 24, against 2 or 3 at random. That’s one small run, so it could be luck. The model wasn’t trained on these tests, so this shows that passes can be wrong, not that training makes them worse. <a href="lab.html#passes-that-were-wrong">All three questions and answers →</a> <a href="https://github.com/amalmehta/long_term_horizon_planning/tree/main/real_model">Code and every answer →</a></p>
+      <h3 class="case-sub" id="on-real-patches">On real agents’ patches</h3>
+      <p>Next I tried the rule on fixes from 18 AI coding agents. They’re for SymPy, a Python math library, and 973 of them passed the original tests. Researchers had already <a href="https://arxiv.org/abs/2603.00520">rerun them with stronger tests</a>, which mark 140 as wrong: 14%.</p>
+      <p>I can check 97 of them. At random, that catches about 14 wrong ones. Checking the patches with the most untested code first catches about 23. Checking the longest patches first catches about 41.</p>
+      <p>I’d predicted my rule would beat patch length, and it lost. It did better than random, but the patches cover only 69 issues, so that could be luck: the range runs from 0.6 to 3.2 times random. The rule worked in my toy. I can’t say it works on real patches. <a href="https://github.com/amalmehta/long_term_horizon_planning/tree/main/real_patches">Code →</a></p>
       <h3 class="case-sub" id="where-i-was-wrong">Where I was wrong</h3>
       <p>Three of the 15 refuted predictions:</p>
       <ul class="case-notes">
@@ -411,6 +415,7 @@ uv venv --python 3.11 .venv &amp;&amp; uv pip install --python .venv/bin/python 
         <li>Gao, L., Schulman, J., Hilton, J. <a href="https://arxiv.org/abs/2210.10760">Scaling Laws for Reward Model Overoptimization</a>. ICML, 2023.</li>
         <li>Shao, Z., et al. <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>. arXiv, 2024.</li>
         <li>Baker, B., et al. <a href="https://arxiv.org/abs/2503.11926">Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation</a>. arXiv, 2025.</li>
+        <li>Yu, B., et al. <a href="https://arxiv.org/abs/2603.00520">SWE-ABS: Adversarial Benchmark Strengthening Exposes Inflated Success Rates on Test-based Benchmark</a>. arXiv, 2026.</li>
         <li>Zhang, C. <a href="https://arxiv.org/abs/2607.11022">When the Reward Suite Is Leaky: A Preregistered Causal Contrast of Natural Verifier False Positives in RLVR</a>. arXiv, 2026.</li>
         <li>Wang, S., et al. <a href="https://arxiv.org/abs/2609.39533">CATCH: A Controllable Analysis Testbed for Reward Hacking in Coding RL</a>. arXiv, 2026.</li>
         <li>Li, S., et al. <a href="https://arxiv.org/abs/2610.35716">Audit Where Hacks Pay: Budgeted Strong-Verifier Audits Against Reward Hacking in GRPO</a>. arXiv, 2026.</li>

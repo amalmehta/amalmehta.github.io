@@ -183,6 +183,11 @@ return gru.train(net, data, params=params, steps=ADAPT_STEPS, lr=1e-3, seed=seed
       <h3 class="case-sub" id="ready-for-a-new-day">Trained to expect a new day</h3>
       <p>Then I trained the network to expect the change. Each training day is rescaled on its own, a random 20% of channels go silent in each training window, and the GRU is twice as wide and trains longer. I averaged five of them. With the same 20 s of unlabeled spikes, R² on the later days is 0.41, up from 0.31. One network alone reaches 0.39.</p>
       <p>I picked these changes using only the training days. The biggest gains there were silencing channels, 0.35 to 0.39, and the wider network with longer training, 0.39 to 0.41. This is my own score on the public recordings, not a leaderboard score. <a href="https://github.com/amalmehta/NeuroFalcon/blob/main/neurofalcon/daynorm.py">Code →</a></p>
+      <h3 class="case-sub" id="late-days">Why the late days stay hard</h3>
+      <p>The last two days score 0.18 lower than the first two. I tested five possible reasons, and wrote down a prediction for each. I got two right.</p>
+      <p>I expected two of them to explain little, and they did: the monkey moving less (13% of the drop) and electrodes going quiet (20%). I expected the other two causes to matter, and they didn’t. The neurons’ tuning matched the training week about as well on the late days as on the early ones. A simple decoder trained inside each day did about as well on all four, though it scored only about 0.2, so that’s a weak test.</p>
+      <p>The fifth was labels. I didn’t think retraining the input layer on half a day of labeled data would win back half the drop. It won back 60%. That took 25 to 53 seconds of labels a day, more than the 20 I allowed above, and lifted the average from 0.41 to 0.49. But the early days improved too, so the gap only shrank from 0.18 to 0.12.</p>
+      <p>No single cause I tested explains the drop, and four days is a small sample. <a href="https://github.com/amalmehta/NeuroFalcon/blob/main/neurofalcon/late_days.py">Code →</a></p>
       <details class="fold" id="every-number">
         <summary>Every number, by seed</summary>
         <div class="nums-scroll" tabindex="0" role="region" aria-label="R² by how much of the new day it saw, mean ± spread over 5 seeds">
