@@ -343,6 +343,22 @@ class CalmArrivalTest(unittest.TestCase):
             self.assertEqual(years, sorted(years, reverse=True))
 
 
+class DeepDivesTest(unittest.TestCase):
+    def test_every_deep_dive_is_what_its_script_builds(self):
+        # A result added to a page but not to the script would be erased the next time the script runs.
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("make_case_studies", ROOT / "tools/make-case-studies.py")
+        script = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(script)
+        built = script.build()
+        self.assertEqual(sorted(built), sorted(p.name for p in ROOT.glob("project-*.html")))
+        for name, text in built.items():
+            page = (ROOT / name).read_text(encoding="utf-8")
+            line = next((n for n, (a, b) in enumerate(zip(text.split("\n"), page.split("\n")), 1) if a != b), "the end")
+            self.assertTrue(text == page, f"{name} differs from what tools/make-case-studies.py builds, from line {line}. If the page is "
+                                          "right, put the change in the script (or tools/deep-more/); if the script is right, run it")
+
+
 class PartsToTryTest(unittest.TestCase):
     def test_every_repair_in_the_audit_passes_its_tests_and_some_are_false(self):
         import json

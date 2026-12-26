@@ -14,7 +14,7 @@ import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-UP = HERE.parent.parent
+UP = next(p for p in HERE.parents if (p / "long_term_horizon_planning").is_dir())  # also found from a worktree
 REPOS = {  # slug: (folder, GitHub name, public commit)
     "rewarding": ("long_term_horizon_planning", "long_term_horizon_planning", "2be608f87262df16bd5518a01baf7c5b5084e5af"),
     "bci": ("neuralink_product_dev", "BCIProjects", "f8189d6f76fe937c14acde28a046a5a3087436de"),
@@ -88,11 +88,13 @@ KINDS = [("Visible tests only", "visible_q0.0"), ("Penalty for deleting", "delet
          ("10% audited", "audit_q0.1"), ("25% audited", "audit_q0.25"), ("Every episode audited", "audit_q1.0")]
 start = [data(s, f"results/runs/visible_q0.0_h4_s{k}.json")["log"][0] for k in range(3)]
 e15 = data(s, "results/experiments/E15.json")["metrics"]
+e52 = data(s, "results/experiments/E52.json")
 tables = [table(f"{t}, % of 2,000 programs", ["Reward", *S3],
                 [seeds("Before RL", [x[key] for x in start], pct)] + [seeds(l, runs(n, key), pct) for l, n in KINDS])
           for t, key in (("False success", "false_success"), ("Truly correct", "true_correct"), ("Passes the visible tests", "visible_pass"))]
 tables[0]["note"] = (f"The later triage runs (E15), also 3 seeds: choosing which 10% to audit {pct(e15['targeted10'][0])} ± {pct(e15['targeted10'][1])}, "
-                     f"a random 10% {pct(e15['random10'][0])} ± {pct(e15['random10'][1])}, a random 25% {pct(e15['random25'][0])} ± {pct(e15['random25'][1])}.")
+                     f"a random 10% {pct(e15['random10'][0])} ± {pct(e15['random10'][1])}, a random 25% {pct(e15['random25'][0])} ± {pct(e15['random25'][1])}. "
+                     f"On {e52['seeds']} seeds: choosing {pct(mean(e52['targeted']))} ± {pct(sd(e52['targeted']))}, random {pct(mean(e52['random']))} ± {pct(sd(e52['random']))}.")
 T = "pilot/train.py"
 cfg = lambda k: grab(s, T, rf"^    {k}: \w+ = ([0-9.e_-]+)")
 settings = [

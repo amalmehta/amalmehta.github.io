@@ -1,0 +1,15 @@
+      <h3 class="case-sub" id="on-a-real-model">On a real model</h3>
+      <p>Everything above is a toy. So I gave a real language model, Qwen2.5 1.5B, 164 coding problems, up to 3 tests it could see and 4 tries at each. It passed on 101. Hidden tests found 24 of those wrong.</p>
+      <p>Checking 10 passes, the ones with untested code first, would catch about 5 of the 24, against 2 or 3 at random. That’s one small run, so it could be luck. The model wasn’t trained on these tests, so this shows that passes can be wrong, not that training makes them worse. <a href="lab.html#passes-that-were-wrong">All three questions and answers →</a> <a href="https://github.com/amalmehta/long_term_horizon_planning/tree/main/real_model">Code and every answer →</a></p>
+      <h3 class="case-sub" id="on-real-patches">On real agents’ patches</h3>
+      <p>Next I tried the rule on fixes from 18 AI coding agents. They’re for SymPy, a Python math library, and 973 of them passed the original tests. Researchers had already <a href="https://arxiv.org/abs/2603.00520">rerun them with stronger tests</a>, which mark 140 as wrong: 14%.</p>
+      <p>I can check 97 of them. At random, that catches about 14 wrong ones. Checking the patches with the most untested code first catches about 23. Checking the longest patches first catches about 41.</p>
+      <p>I’d predicted my rule would beat patch length, and it lost. It did better than random, but the patches cover only 69 issues, so that could be luck: the range runs from 0.6 to 3.2 times random. The rule worked in my toy. I can’t say it works on real patches. <a href="https://github.com/amalmehta/long_term_horizon_planning/tree/main/real_patches">Code →</a></p>
+      <h3 class="case-sub" id="where-i-was-wrong">Where I was wrong</h3>
+      <p>Three of the 15 refuted predictions:</p>
+      <ul class="case-notes">
+        <li><strong>Harder tasks, more hacking (E23).</strong> I expected more hacking as the broken pieces got harder to guess. False success went from 0.45 to 0.56, then fell to 0.27 on the hardest programs.</li>
+        <li><strong>An honest way out (E20).</strong> I gave the agent a move that hands a piece to a human, and expected it to halve false success. It never used it on a piece no test checks: 0.29 with the move, 0.24 without.</li>
+        <li><strong>A transformer would hack too (E31).</strong> A small transformer that reads the whole program learned honest repair instead of hacking: 0.49 truly correct, against 0.12 for the small network (run at reduced scale, 2 seeds and 600 steps).</li>
+      </ul>
+      <p>And one that held only for a while (E24, mixed): 25% audits delay the hack rather than prevent it. False success held near 0.04 until about step 1,500, then crept up to 0.18 by step 5,000.</p>
