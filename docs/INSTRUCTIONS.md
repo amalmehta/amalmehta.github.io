@@ -76,6 +76,7 @@ Reduce motion: every effect has its own `prefers-reduced-motion` rule, and the l
 
 - **Fly it yourself** (Drone Autonomy, `fly.js`): the project's simulator, its tuned classic controller and its learned correction, running in the browser. The network is in `fly-policy.json`; `tools/data/fly-check.json` holds flights from the Python simulator, and the tests fly them again in `fly.js`. To remake both, run `../drone_autonomy/.venv/bin/python3 tools/make-fly-data.py`; to check by hand, `node tools/check-fly.js`.
 - **Your turn to audit** (Rewarding, `audit.js`): 120 real repairs from step 300 of the pilot, in `audit-data.json`. To remake them, run `../long_term_horizon_planning/.venv/bin/python3 tools/make-audit-data.py`; it stops if the run differs from that study's own results file.
+- **How much checking is enough?** (Rewarding, `dial.js`): the logged runs at each audit rate, and at 10% chosen, from `tools/make-deep-data.py`; the page builder puts them in the page. Every stop is a real setting and a real check, with nothing filled in between.
 - **Hear it learn to cheat** (Rewarding, `hear.js`): the two curves come from `tools/make-deep-data.py`, and the page builder draws them.
 - **Your hand, decoded** (BCI Projects, `hand.js`): a simulation, run in the browser. It can be drawn with a mouse, a finger or the arrow keys, or a line picked ready-made.
 - **The ice, sand and honey** (Thinking, `feel.js`).

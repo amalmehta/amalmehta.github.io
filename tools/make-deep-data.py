@@ -321,6 +321,18 @@ one = lambda label: next(r for r in real if r["label"] == label and r["horizon"]
 OUT["rewarding"]["hear"] = {k: {"steps": r["steps"], "pass": [round(x, 3) for x in r["curves"]["visible_pass"]], "true": [round(x, 3) for x in r["curves"]["true_correct"]]}
                             for k, r in (("visible", one("Visible tests only")), ("audited", one("Audit 25%")))}
 
+# and for "How much checking is enough?": the mean of seeds 0 to 2 at each check, for every audit rate that was run, and
+# for the same 10% spent on the suspicious tries first (E15)
+CURVES = {"pass": "visible_pass", "true": "true_correct", "false": "false_success"}
+dial = {k: {n: [round(v, 4) for v in one(label)["curves"][c]] for n, c in CURVES.items()}
+        for k, label in (("0", "Visible tests only"), ("5", "Audit 5%"), ("10", "Audit 10%"), ("25", "Audit 25%"), ("100", "Audit every episode"))}
+chosen = [r["log"] for r in (json.loads(p.read_text()) for p in sorted((UP / REPOS["rewarding"][0] / "results/experiments/runs").glob("*.json")))
+          if (c := r.get("config")) and c.get("audit_mode") == "targeted" and c["reward"] == "audit" and c["audit_rate"] == 0.1 and c["rl_steps"] == 1000 and c["seed"] < 3]
+assert len(chosen) == 3, f"expected seeds 0 to 2 of the targeted audits, found {len(chosen)} runs"
+assert round(mean([l[-1]["false_success"] for l in chosen]), 4) == round(e15["targeted10"][0], 4), "the targeted runs don't match E15's own result"
+dial["chosen"] = {n: [round(mean([l[i][c] for l in chosen]), 4) for i in range(len(chosen[0]))] for n, c in CURVES.items()}
+OUT["rewarding"]["dial"] = dial
+
 (HERE / "deep-data.json").write_text(json.dumps(OUT, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 for k, v in OUT.items():
     print(k, f"{len(v['tables'])} tables, {len(v['settings'])} settings, code lines {[c['lines'] for c in v['code']]}")

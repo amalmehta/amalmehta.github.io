@@ -213,6 +213,24 @@ def _hear():
             '        <figcaption class="hear-say">The average of 3 runs, checked every 50 steps. Notes are rounded to a five-note scale.</figcaption>\n      </figure>\n')
 
 
+def _dial():
+    """Rewarding: the chart and two sliders that dial.js moves over the study's own runs."""
+    runs, W, L, R, T, B = DATA["rewarding"]["dial"], 640, 46, 12, 14, 200
+    n = len(runs["0"]["pass"])
+    y = lambda v: B - v / 0.6 * (B - T)
+    svg = (f'        <svg viewBox="0 0 {W} 232" role="img" aria-label="Two lines over 1,000 training steps: the share of repairs that pass their tests, and the share that are truly correct. The gap between them is shaded." data-x0="{L}" data-dx="{(W - L - R) / (n - 1):.2f}" data-y0="{B}" data-dy="{(B - T) / 0.6:.1f}">\n'
+           + "".join(f'          <line class="hear-grid" x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}"/><text x="{L - 8}" y="{y(v) + 4:.1f}" text-anchor="end">{v:.0%}</text>\n' for v in (0, 0.2, 0.4, 0.6))
+           + f'          <text x="{L}" y="{B + 22}" text-anchor="middle">0</text><text x="{(L + W - R) / 2}" y="{B + 22}" text-anchor="middle">500</text><text x="{W - R}" y="{B + 22}" text-anchor="end">1,000 steps</text>\n'
+           + f'          <polygon class="dial-gap"/><line class="dial-now" y1="{T}" y2="{B}"/>\n'
+           + "".join(f'          <polyline class="dial-all hear-{k}"/><polyline class="dial-so-far hear-{k}"/><circle class="hear-{k}" r="5"/><text class="hear-{k}" x="{W - R}" text-anchor="end">{t}</text>\n' for k, t in (("pass", "passes its tests"), ("true", "truly correct")))
+           + "        </svg>\n")
+    return (f"      <div class=\"dial\" data-runs='{json.dumps(runs, separators=(',', ':'))}'>\n        <p class=\"dial-say\" aria-live=\"polite\"></p>\n{svg}"
+            '        <div class="fly-set">\n          <label><span>How much I check</span> <output></output><input type="range" name="rate" min="0" max="4" step="1" value="0"><span class="dial-ticks" aria-hidden="true"><i>None</i><i>5%</i><i>10%</i><i>25%</i><i>All</i></span></label>\n'
+            f'          <label><span>Training step</span> <output></output><input type="range" name="step" min="0" max="{n - 1}" step="1" value="{n - 1}"></label>\n        </div>\n'
+            '        <div class="try-buttons"><button type="button" class="dial-pick" aria-pressed="false">Check 10%, suspicious ones first</button></div>\n'
+            '        <p class="try-note">Every stop is the average of 3 real runs, scored every 50 steps. Checking 10% at random varies a lot from run to run: over 12 runs, 33% ended up looking fixed but wrong. Checking 25% didn’t hold in longer training. By step 5,000 it had crept up to 18%.</p>\n      </div>\n')
+
+
 def plays(slug):
     if slug == "rewarding":
         audit = ('      <div class="audit">\n        <div class="audit-grid" role="group" aria-label="Twelve repairs"></div>\n'
@@ -220,7 +238,8 @@ def plays(slug):
                  '<span><i class="cell fixed untested gone">×</i> deleted</span><span><i class="cell fixed untested gone">…</i> stubbed</span></p>\n'
                  '        <p class="audit-say" aria-live="polite"></p>\n        <div class="try-buttons"><button type="button" class="audit-go" disabled>Check them</button></div>\n'
                  '        <p class="try-note">These are real repairs, from step 300 of training on visible tests only. When I trained to the end and audited 10%, picking them this way left 4% passing but wrong. Picking at random left 24%.</p>\n      </div>\n')
-        return (_part("needs-js audit", "your-turn", "Your turn to audit", ["My agent repaired these twelve programs. They all pass their tests, but some are still wrong. You get to check three."], audit)
+        return (_part("needs-js dial", "how-much-checking", "How much checking is enough?", ["Checking everything is expensive, so I tried checking less. Drag the first slider to choose how much of its work I check. Drag the second, or the chart, to move through training."], _dial())
+                + _part("needs-js audit", "your-turn", "Your turn to audit", ["My agent repaired these twelve programs. They all pass their tests, but some are still wrong. You get to check three."], audit)
                 + _part("hear", "hear-it", "Hear it learn to cheat", ["This is training, played as two notes. The first is how often the repairs pass their tests. The second is how often they’re truly correct. When the number goes up, so does the note."], _hear()))
     if slug == "bci":
         days = "".join(f'<button type="button" data-day="{k}" aria-pressed="{"true" if k == "first" else "false"}">{t}</button>' for k, t in (("first", "First day"), ("later", "Weeks later"), ("fixed", "Re-centered")))
