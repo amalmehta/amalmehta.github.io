@@ -1,0 +1,5 @@
+      <h3 class="case-sub" id="second-monkey">A second monkey</h3>
+      <p>Everything above comes from one monkey, Indy. The same public dataset has a second, Loco, with 10 sessions over three weeks. I trained the same decoder with the same settings on the first five, tested it on the last five, and wrote down four predictions first.</p>
+      <p>Re-centering carried over. It helped on all five later days, and beat the re-centered linear decoder on all five.</p>
+      <p>The accuracy didn’t. I’d predicted at least 0.50 and got 0.19, against 0.64 for Indy. Even on held-back parts of its training days it scored 0.31, against 0.79. The fancier fix averaged worse, as I’d predicted, but only because of one bad day. On the other four it added about 0.05.</p>
+      <p>Afterwards I looked for a reason. Loco’s cursor was nearly still about two-thirds of the time, against 28% for Indy. Counting only the quick reaches, the score rose from 0.23 to 0.36 with the three trained networks averaged. So the pauses are part of it, but not all. <a href="https://github.com/amalmehta/BCIProjects/blob/main/projects/telepathy/telepathy/second_monkey.py">Code →</a></p>
