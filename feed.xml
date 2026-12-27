@@ -53,7 +53,7 @@
       <link>https://amalmehta.com/thinking.html#brains-and-robots</link>
       <guid>https://amalmehta.com/thinking.html#brains-and-robots</guid>
       <pubDate>Sun, 11 Oct 2026 12:00:00 +0000</pubDate>
-      <description>Animals pick up new movements from a handful of tries, keep perceiving while they act, and correct themselves mid-motion. Most robot learning still leans on huge amounts of data and separate stages for seeing, planning and moving. Sensorimotor AI asks what changes if perception and action are learned together, as one loop. It’s the thread running through the Sensorimotor AI journal club at Berkeley’s Redwood Center and through my own work building brain–computer interfaces, such as decoding hand movement from motor-cortex spikes. I want to know which of the brain’s tricks (prediction, fast feedback, learning from little) carry over to agents, and which are just biology.</description>
+      <description>Animals pick up new movements from a handful of tries, keep perceiving while they act, and correct themselves mid-motion. Most robot learning still leans on huge amounts of data and separate stages for seeing, planning and moving. Sensorimotor AI asks what changes if perception and action are learned together, as one loop. I want to know which of the brain’s tricks (prediction, fast feedback, learning from little) carry over to agents, and which are just biology.</description>
     </item>
     <item>
       <title>Where do vision-language-action models meet physical intelligence?</title>
@@ -81,7 +81,7 @@
       <link>https://amalmehta.com/#rewarding-report-2026</link>
       <guid>https://amalmehta.com/#rewarding-report-2026</guid>
       <pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Independent report · proposal and 50 pre-registered results</description>
+      <description>Paper draft · auditing the edits that tests don’t see, with 50 pre-registered results</description>
     </item>
     <item>
       <title>New paper: Replicate SOTA</title>
@@ -103,6 +103,20 @@
       <guid>https://amalmehta.com/#distributed-training</guid>
       <pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
       <description>One PyTorch training loop, split across processes four ways (single, DDP, FSDP and pipeline), with proof that all four train the exact same model.</description>
+    </item>
+    <item>
+      <title>From the lab: 24 of 101 passes were wrong</title>
+      <link>https://amalmehta.com/lab.html#passes-that-were-wrong</link>
+      <guid>https://amalmehta.com/lab.html#passes-that-were-wrong</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 +0000</pubDate>
+      <description>The model passed its visible tests on 101 of 164 problems. Here is what the hidden tests said.</description>
+    </item>
+    <item>
+      <title>From the lab: Three questions for a real model</title>
+      <link>https://amalmehta.com/lab.html#three-questions-for-a-real-model</link>
+      <guid>https://amalmehta.com/lab.html#three-questions-for-a-real-model</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+      <description>In a toy, my agent learned to pass tests while being wrong. Does a real language model? I’m running Qwen2.5 1.5B on 164 coding problems. It sees 3 tests, gets 4 tries, and hidden tests check the rest.</description>
     </item>
     <item>
       <title>From the lab: Opening the lab</title>

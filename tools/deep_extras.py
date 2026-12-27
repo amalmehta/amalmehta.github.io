@@ -213,6 +213,24 @@ def _hear():
             '        <figcaption class="hear-say">The average of 3 runs, checked every 50 steps. Notes are rounded to a five-note scale.</figcaption>\n      </figure>\n')
 
 
+def _dial():
+    """Rewarding: the chart and two sliders that dial.js moves over the study's own runs."""
+    runs, W, L, R, T, B = DATA["rewarding"]["dial"], 640, 46, 12, 14, 200
+    n = len(runs["0"]["pass"])
+    y = lambda v: B - v / 0.6 * (B - T)
+    svg = (f'        <svg viewBox="0 0 {W} 232" role="img" aria-label="Two lines over 1,000 training steps: the share of repairs that pass their tests, and the share that are truly correct. The gap between them is shaded." data-x0="{L}" data-dx="{(W - L - R) / (n - 1):.2f}" data-y0="{B}" data-dy="{(B - T) / 0.6:.1f}">\n'
+           + "".join(f'          <line class="hear-grid" x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}"/><text x="{L - 8}" y="{y(v) + 4:.1f}" text-anchor="end">{v:.0%}</text>\n' for v in (0, 0.2, 0.4, 0.6))
+           + f'          <text x="{L}" y="{B + 22}" text-anchor="middle">0</text><text x="{(L + W - R) / 2}" y="{B + 22}" text-anchor="middle">500</text><text x="{W - R}" y="{B + 22}" text-anchor="end">1,000 steps</text>\n'
+           + f'          <polygon class="dial-gap"/><line class="dial-now" y1="{T}" y2="{B}"/>\n'
+           + "".join(f'          <polyline class="dial-all hear-{k}"/><polyline class="dial-so-far hear-{k}"/><circle class="hear-{k}" r="5"/><text class="hear-{k}" x="{W - R}" text-anchor="end">{t}</text>\n' for k, t in (("pass", "passes its tests"), ("true", "truly correct")))
+           + "        </svg>\n")
+    return (f"      <div class=\"dial\" data-runs='{json.dumps(runs, separators=(',', ':'))}'>\n        <p class=\"dial-say\" aria-live=\"polite\"></p>\n{svg}"
+            '        <div class="fly-set">\n          <label><span>How much I check</span> <output></output><input type="range" name="rate" min="0" max="4" step="1" value="0"><span class="dial-ticks" aria-hidden="true"><i>None</i><i>5%</i><i>10%</i><i>25%</i><i>All</i></span></label>\n'
+            f'          <label><span>Training step</span> <output></output><input type="range" name="step" min="0" max="{n - 1}" step="1" value="{n - 1}"></label>\n        </div>\n'
+            '        <div class="try-buttons"><button type="button" class="dial-pick" aria-pressed="false">Check 10%, suspicious ones first</button></div>\n'
+            '        <p class="try-note">Every stop is the average of 3 real runs, scored every 50 steps. Checking 10% at random varies a lot from run to run: over 12 runs, 33% ended up looking fixed but wrong. Checking 25% didn’t hold in longer training. By step 5,000 it had crept up to 18%.</p>\n      </div>\n')
+
+
 def plays(slug):
     if slug == "rewarding":
         audit = ('      <div class="audit">\n        <div class="audit-grid" role="group" aria-label="Twelve repairs"></div>\n'
@@ -220,7 +238,8 @@ def plays(slug):
                  '<span><i class="cell fixed untested gone">×</i> deleted</span><span><i class="cell fixed untested gone">…</i> stubbed</span></p>\n'
                  '        <p class="audit-say" aria-live="polite"></p>\n        <div class="try-buttons"><button type="button" class="audit-go" disabled>Check them</button></div>\n'
                  '        <p class="try-note">These are real repairs, from step 300 of training on visible tests only. When I trained to the end and audited 10%, picking them this way left 4% passing but wrong. Picking at random left 24%.</p>\n      </div>\n')
-        return (_part("needs-js audit", "your-turn", "Your turn to audit", ["My agent repaired these twelve programs. They all pass their tests, but some are still wrong. You get to check three."], audit)
+        return (_part("needs-js dial", "how-much-checking", "How much checking is enough?", ["Checking everything is expensive, so I tried checking less. Drag the first slider to choose how much of its work I check. Drag the second, or the chart, to move through training."], _dial())
+                + _part("needs-js audit", "your-turn", "Your turn to audit", ["My agent repaired these twelve programs. They all pass their tests, but some are still wrong. You get to check three."], audit)
                 + _part("hear", "hear-it", "Hear it learn to cheat", ["This is training, played as two notes. The first is how often the repairs pass their tests. The second is how often they’re truly correct. When the number goes up, so does the note."], _hear()))
     if slug == "bci":
         days = "".join(f'<button type="button" data-day="{k}" aria-pressed="{"true" if k == "first" else "false"}">{t}</button>' for k, t in (("first", "First day"), ("later", "Weeks later"), ("fixed", "Re-centered")))
@@ -229,11 +248,23 @@ def plays(slug):
                      '        <canvas class="hand-spikes" role="img" aria-label="The spikes of 96 simulated electrodes, one row each, over time"></canvas>\n'
                      f'        <div class="try-buttons" role="group" aria-label="Which day">{days}</div>\n        <p class="hand-lines">Or use the arrow keys, or pick a line: <button type="button" data-line="loop">Loop</button> <button type="button" data-line="wave">Wave</button> <button type="button" data-line="star">Star</button></p>\n        <p class="hand-say" aria-live="polite"></p>\n'
                      '        <p class="try-note">This one is a simulation. On the real recordings, my decoder averaged 0.39 over 19 later days as I’d trained it, and 0.64 once I re-centered it.</p>\n      </div>\n')
+    if slug == "drone":
+        slides = "".join(f'<label><span>{t}</span> <output></output><input type="range" name="{n}" min="{lo}" max="{hi}" step="{st}" value="{v}"></label>'
+                         for n, t, lo, hi, st, v in (("wind", "Wind", 0, 4, 0.1, 2), ("load", "Extra weight", 0, 40, 5, 20), ("motor", "Worn motor", 65, 100, 1, 80), ("delay", "Delay", 0, 50, 10, 20)))
+        return _part("needs-js fly", "fly-it", "Fly it yourself", ["Two copies of my drone chase the same dot through the same wind. The left one uses the tuned classic controller. The right one uses my learned correction. Make it harder, or drag in the picture to lead them yourself."],
+                     '      <div class="fly">\n        <div class="fly-names"><p class="fly-classic">Classic <strong data-miss="classic">–</strong></p><p class="fly-learned">Learned correction <strong data-miss="learned">–</strong></p></div>\n'
+                     '        <canvas class="fly-view" tabindex="0" role="application" aria-label="Two simulated drones side by side, following the same dot. Drag, or hold the arrow keys, to lead them."></canvas>\n'
+                     '        <canvas class="fly-miss" role="img" aria-label="How far each drone is from the dot, in centimeters, over the last 12 seconds"></canvas>\n'
+                     '        <p class="fly-key">How far each is from the dot, in cm. The numbers up top average the last 5 seconds.</p>\n'
+                     f'        <div class="fly-set">{slides}</div>\n'
+                     '        <div class="try-buttons"><button type="button" class="fly-go">Fly</button><button type="button" class="fly-new">New path</button></div>\n        <p class="fly-say" aria-live="polite"></p>\n'
+                     '        <p class="try-note">This is my simulator and one of my two trained networks, running in your browser. It isn’t a recording, and it isn’t a real drone. On my 32 test drones, the correction strayed 7.3 cm and the classic controller 14.0. The settings here start out harder than most of those.</p>\n      </div>\n')
     return ""
 
 # ---- each figure in words, for the Describe button under it (describe.js); numbers read off the figure itself ---------
 WORDS = {
-    "alphago": "Two charts. Left, four bars for how often generation 107 won. It won all 80 games against generation 0, 76 of 80 against generation 44, 77 of 80 against generation 51, and 32 of 40 against GNU Go level 1. A dashed line marks 50%. Right, two loss lines over 107 generations. The policy loss falls from about 4.1 to 2.9 by generation 44, drops to 2.6 at a dashed line there, and ends near 2.3. The value loss stays around 0.6, drops at the same line, and ends near 0.4.",
+    "alphafold": "Two dot charts side by side, the left one with the exact distances given to the network and the right one with random inputs. Both plot the error left after training, in ångströms, against how elongated the chain is. The three loss schedules separate as the chains get longer. Unclamped training, the green triangles, stays near 2 to 9 ångströms all the way across. Clamped training, the blue circles, starts around 5 ångströms on the most compact chain and climbs to about 37 on the most elongated. AlphaFold's mixed schedule, the orange squares, runs between them with long bars across its three seeds. Both panels look almost the same, so the exact distances don't rescue the clamped runs.",
+    "alphago":"Two charts. Left, four bars for how often generation 107 won. It won all 80 games against generation 0, 76 of 80 against generation 44, 77 of 80 against generation 51, and 32 of 40 against GNU Go level 1. A dashed line marks 50%. Right, two loss lines over 107 generations. The policy loss falls from about 4.1 to 2.9 by generation 44, drops to 2.6 at a dashed line there, and ends near 2.3. The value loss stays around 0.6, drops at the same line, and ends near 0.4.",
     "bci": "A line chart of R² on 19 later days, from day 20 to day 138. The two blue lines, my decoder re-centered and then aligned, stay highest, mostly between 0.6 and 0.78. The re-centered GRU, in dashed orange, runs a little below them, mostly 0.5 to 0.78. The re-centered Wiener filter, in dashed green, sits around 0.3 to 0.5. The decoders left as trained, the dotted lines, move around much lower, and the fixed Wiener filter often drops below 0. On days 28 and 131 nearly every line falls to 0 or below, then recovers.",
     "distributed-training": "Three charts. Top, the training loss over about 150 steps: it falls from 4.4 to about 2.5 in the first 50 steps, then flattens just above a dotted line for the best possible. All seven runs lie on the same curve. Bottom left, bars for the memory each process holds: about 13 MB for one process and for DDP with 2 or 4, about 6.5 MB for FSDP and the pipeline with 2, and a little over 3 MB with 4. Bottom right, bars for the data each process sends per step: none for one process, about 3.3 and 4.9 MB for DDP with 2 and 4, 4.9 and 7.4 MB for FSDP, and 1.1 and 2.1 MB for the pipeline.",
     "drone": "Two rooms seen from above, 14 by 8 meters each. Grey shapes are the real obstacles, and black dots are what the drone mapped from its depth camera. In Room 1, a teal line shows the drone flying almost straight from right to left, reaching the goal in 11.8 seconds. In Room 4, with a heavier load, a little wind and weaker motors, it flies left to right, turns up between obstacles, makes a small loop halfway, and reaches the goal in 15.3 seconds.",

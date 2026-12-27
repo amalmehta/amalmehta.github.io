@@ -57,3 +57,11 @@ After: “…a Evolving site · Dec 2026 Profile Projects Interests Writings The
 ```html
 <!-- Saved for later, the line under the title: Things I’ve written. -->
 ```
+
+## Reworded 2026-12-24
+
+### Every piece and trip post's reply line (write/pieces.js, tools/make-trip-posts.py)
+
+```text
+Reply by email; I read every one →
+```

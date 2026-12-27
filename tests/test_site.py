@@ -343,6 +343,22 @@ class CalmArrivalTest(unittest.TestCase):
             self.assertEqual(years, sorted(years, reverse=True))
 
 
+class DeepDivesTest(unittest.TestCase):
+    def test_every_deep_dive_is_what_its_script_builds(self):
+        # A result added to a page but not to the script would be erased the next time the script runs.
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("make_case_studies", ROOT / "tools/make-case-studies.py")
+        script = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(script)
+        built = script.build()
+        self.assertEqual(sorted(built), sorted(p.name for p in ROOT.glob("project-*.html")))
+        for name, text in built.items():
+            page = (ROOT / name).read_text(encoding="utf-8")
+            line = next((n for n, (a, b) in enumerate(zip(text.split("\n"), page.split("\n")), 1) if a != b), "the end")
+            self.assertTrue(text == page, f"{name} differs from what tools/make-case-studies.py builds, from line {line}. If the page is "
+                                          "right, put the change in the script (or tools/deep-more/); if the script is right, run it")
+
+
 class PartsToTryTest(unittest.TestCase):
     def test_every_repair_in_the_audit_passes_its_tests_and_some_are_false(self):
         import json
@@ -356,6 +372,31 @@ class PartsToTryTest(unittest.TestCase):
         self.assertTrue(0 < false < len(repairs))
         for i in range(0, len(repairs), 12):
             self.assertTrue(any(r["did"] != r["want"] for r in repairs[i:i + 12]), f"the deal at {i} has nothing to catch")
+
+    def test_the_drones_fly_as_they_do_in_the_projects_own_simulator(self):
+        # fly.js copies the simulator, both controllers and the network. Without gusts each of 32 drones must land where
+        # the project's Python put it; with gusts, the average error must match.
+        import json, shutil, subprocess
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node isn't installed")
+        r = subprocess.run([node, str(ROOT / "tools/check-fly.js")], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        got = json.loads(r.stdout)
+        for name in ("learned", "classic"):
+            self.assertLess(got["worst"][name], 1e-5, f"{name}: a drone strayed from the Python flight, in meters")
+            self.assertAlmostEqual(got["rmse"][name] / got["python"][name], 1, delta=0.06)
+
+    def test_every_stop_on_the_checking_sliders_is_a_logged_run(self):
+        import json
+        page = (ROOT / "project-rewarding.html").read_text(encoding="utf-8")
+        dial = json.loads((ROOT / "tools/deep-data.json").read_text(encoding="utf-8"))["rewarding"]["dial"]
+        self.assertEqual(json.loads(re.search(r"class=\"dial\" data-runs='([^']+)'", page)[1]), dial)
+        self.assertEqual(set(dial), {"0", "5", "10", "25", "100", "chosen"})
+        for name, run in dial.items():
+            self.assertEqual({len(v) for v in run.values()}, {21}, name)  # one score every 50 steps, 0 to 1,000
+            for p, t, f in zip(run["pass"], run["true"], run["false"]):
+                self.assertAlmostEqual(p - t, f, delta=0.0002, msg=name)
 
     def test_the_two_notes_play_the_studys_own_curves(self):
         import json
@@ -900,6 +941,15 @@ class BooksTest(unittest.TestCase):
         self.assertIn('<time datetime="2026-09">Sep 2026</time>', s)
         self.assertEqual(re.findall(r'data-stars="([\d.]+)"', s), ["4.5", "3"], "only read books are rated")
 
+    def test_scifi_books_share_a_shelf(self):
+        make_books = self.make_books()
+        book = {"title": "T", "author": "A"}
+        s = self.section(make_books.build({"read": [book, dict(book, title="S", scifi=True)], "want": [dict(book, title="W", scifi=True)]}))
+        self.assertEqual(re.findall(r'<h3 class="book-group"[^>]*>([^<]+)</h3>', s), ["Read", "Sci-fi"])  # no empty Want to read
+        shelf = s[s.index('id="sci-fi"'):]
+        self.assertEqual(re.findall(r"<h4>([^<]+)</h4>", shelf), ["S", "W"])
+        self.assertEqual(re.findall(r'<p class="book-status">([^<]+)</p>', shelf), ["Read", "Want to read"])
+
     def test_rejects_bad_entries(self):
         make_books = self.make_books()
         book = {"title": "T", "author": "A"}
@@ -989,7 +1039,8 @@ class TravelMapTest(unittest.TestCase):
         cards = re.findall(r'<figure class="photo" id="(place-[a-z-]+)">', html)
         self.assertEqual(len(cards), html.count('src="images/places/'), "a place card without an id")
         linked = re.findall(r'<a href="#(place-[a-z-]+)"><g class="pin pin-(?:expedition|going|want|been)"(?: data-ll="-?[\d.]+,-?[\d.]+")?>', html)
-        self.assertEqual(sorted(linked), sorted(cards))
+        self.assertEqual(len(cards), len(set(cards)), "two place cards share an id")
+        self.assertEqual(sorted(set(linked)), sorted(cards))  # a trip card can have several pins, one per city
 
 
 class ArtSectionTest(unittest.TestCase):
@@ -1111,7 +1162,7 @@ class WritingPiecesTest(unittest.TestCase):
             with self.subTest(page=page.name):
                 html = page.read_text(encoding="utf-8")
                 title = re.search(r"<h1>(.*?)</h1>", html).group(1)
-                self.assertIn(f'data-subject="Re: {title}">Reply by email; I read every one →</a></p>', html)
+                self.assertIn(f'data-subject="Re: {title}">Reply by email →</a></p>', html)
                 self.assertIn('<p class="reply"><span class="thanks">Thanks for reading.</span><br><a class="email"', html)
                 missing = [v for _, _, v in parse(page).links if local_target(v) is not None and not local_target(v).is_file()]
                 self.assertEqual(missing, [])
@@ -1433,6 +1484,25 @@ class PolishTest(unittest.TestCase):
         make_search = importlib.util.module_from_spec(spec); spec.loader.exec_module(make_search)
         self.assertEqual((ROOT / "search.json").read_text(encoding="utf-8"), make_search.build(),
                          "search.json is out of date: run python3 tools/make-search.py")
+
+    def test_ask_the_site_quotes_the_pages_as_they_are(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("make_ask", ROOT / "tools/make-ask.py")
+        make_ask = importlib.util.module_from_spec(spec); spec.loader.exec_module(make_ask)
+        self.assertEqual((ROOT / "ask.json").read_text(encoding="utf-8"), make_ask.build(),
+                         "ask.json is out of date: run python3 tools/make-search.py")
+
+    def test_ask_the_site_finds_the_right_passages(self):
+        # tools/data/ask-check.txt: questions people might ask, and the page and words of a passage that answers each.
+        import json, shutil, subprocess
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node isn't installed")
+        r = subprocess.run([node, str(ROOT / "tools/check-ask.js")], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        got = json.loads(r.stdout)
+        self.assertGreaterEqual(got["top3"] / got["asked"], 0.85, f"Ask the site got worse; missed: {got['missed']}")
+        self.assertGreaterEqual(got["first"] / got["asked"], 0.7, f"Ask the site got worse; missed: {got['missed']}")
 
     def test_feed_matches_thinking_page(self):
         import importlib.util, xml.etree.ElementTree as ET

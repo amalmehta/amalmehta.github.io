@@ -2,7 +2,7 @@
 <!--
   Hi. You opened the source.
 
-  It’s plain HTML, CSS and small scripts, written by hand,
+  It’s plain HTML, CSS and small scripts,
   with no framework and no build step.
 
   Press R on any page for its redline, or ? for shortcuts.
@@ -92,7 +92,7 @@
             "item": {
                 "@type": "SoftwareSourceCode",
                 "name": "Rewarding What You Can’t Verify",
-                "description": "A small network trained only on the tests it can see learns to delete the code no test checks, until only 2% of programs are truly right. Checking the suspicious attempts first holds false passes to 4%, against 24% when checking at random.",
+                "description": "A small network trained only on the tests it can see learns to delete the code no test checks, until only 2% of programs are truly right. On a real language model, 24 of 101 passes were wrong.",
                 "url": "https://amalmehta.com/long_term_horizon_planning/",
                 "codeRepository": "https://github.com/amalmehta/long_term_horizon_planning",
                 "author": {
@@ -219,6 +219,7 @@
   <script src="github.js" defer></script>
   <script src="cited.js" defer></script>
   <script src="fold.js" defer></script>
+  <script src="wafer.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#top">Skip to content</a>
@@ -265,12 +266,12 @@
       <article class="project" id="unverifiable-rewards" data-ink-note="2%|the hack" data-ink-live="35,58,31,2">
         <figure class="shot has-badge"><a class="shot-link" href="https://amalmehta.com/long_term_horizon_planning/" tabindex="-1" aria-hidden="true"><picture><source type="image/avif" srcset="images/unverifiable-rewards-960.avif 960w, images/unverifiable-rewards-1600.avif 1600w" sizes="(min-width: 1040px) 472px, (min-width: 820px) 46vw, 100vw"><source type="image/webp" srcset="images/unverifiable-rewards-960.webp 960w, images/unverifiable-rewards-1600.webp 1600w" sizes="(min-width: 1040px) 472px, (min-width: 820px) 46vw, 100vw"><img src="images/unverifiable-rewards-960.webp" alt="Rewarding What You Can’t Verify, Figure 1: during GRPO the share of programs passing the visible checks climbs to 58% while the share actually correct falls to 2%, with the gap shaded as false success" loading="lazy" width="960" height="604"></picture></a><a class="try-badge" href="https://amalmehta.com/long_term_horizon_planning/" tabindex="-1" aria-hidden="true">Try it live</a></figure>
         <div class="project-text">
-          <p class="card-when">2026 · 50 experiments, each predicted first</p>
+          <p class="card-when">2026 · 50 experiments</p>
           <h3>Rewarding What You Can’t Verify</h3>
-          <p>A small network trained only on the tests it can see learns to delete the code no test checks, until only 2% of programs are truly right. Checking the suspicious attempts first holds false passes to 4%, against 24% when checking at random.</p>
+          <p>A small network trained only on the tests it can see learns to delete the code no test checks, until only 2% of programs are truly right. On a real language model, 24 of 101 passes were wrong.</p>
           
           <p class="tags"><span class="chip">Python</span> <span class="chip">GRPO</span> <span class="chip">Reward hacking</span></p>
-          <p class="links"><a class="deep" href="project-rewarding.html">Deep dive →</a> <a href="https://amalmehta.com/long_term_horizon_planning/">Live demo: proposal and results →</a> <a href="https://github.com/amalmehta/long_term_horizon_planning">Source on GitHub →</a></p>
+          <p class="links"><a class="deep" href="project-rewarding.html">Deep dive →</a> <a href="https://amalmehta.com/long_term_horizon_planning/">Live demo: proposal and results →</a> <a href="https://github.com/amalmehta/long_term_horizon_planning">Source on GitHub →</a> <a href="papers/rewarding-what-you-cant-verify.pdf" type="application/pdf">Paper draft (PDF, 106 KB) →</a></p>
         </div>
       </article>
 
@@ -324,7 +325,7 @@
           <p>For four years, I worked on drone perception. Detectors that spot cars from a drone need many labeled images, and real ones are scarce, so we generated synthetic ones. The only score that counted was accuracy on real footage, not on more synthetic data.</p>
           <p><strong>The RL loop.</strong> I turned tuning the image generator into a reinforcement learning problem: an agent (TD3, PPO or DDPG) chose the generator’s settings, a spatiotemporal object detector trained on the images it produced, and the detector’s accuracy on real drone footage came back as the reward.</p>
           <p><strong>Meta-RL.</strong> I built the PEARL meta-RL codebase for a fighter-jet simulation. The agent, built on TD3, works out which task it’s in from past experience, so it picks up a new one <a class="quiet-link" href="interests.html#math-bayes">in a few tries</a> instead of starting from scratch. I ran its multi-week GPU training.</p>
-          <p><strong>Domain adaptation.</strong> Real labels were scarce, so I trained on 10–15 GB of mostly synthetic data. I wrote gradient-reversal domain adaptation from scratch so the detector would stay accurate on real footage.</p>
+          <p><strong>Domain adaptation.</strong> I trained on 10–15 GB of mostly synthetic data. I wrote gradient-reversal domain adaptation from scratch so the detector would stay accurate on real footage.</p>
           <figure class="shot"><img src="images/physicsai.svg" alt="Drawing: a drone’s camera looks down on a city block with cars boxed by a detector, beside the generator settings an RL agent tunes and its rising reward" loading="lazy" width="1280" height="720"></figure>
           <p class="tags"><span class="chip">PPO</span> <span class="chip">TD3</span> <span class="chip">PEARL meta-RL</span> <span class="chip">Domain adaptation</span> <span class="chip">GANs</span></p>
         </div>
@@ -350,7 +351,7 @@
           <p class="where">BAIR, UC Berkeley · Prof. Avideh Zakhor</p>
           <p>Built a pipeline that outlines invasive melanoma in very large tissue images; it more than tripled F1 over the previous best, from 0.14 to 0.44.</p>
           <figure class="shot"><img src="images/vip-lab.svg" alt="Drawing: a whole-slide tissue image with the predicted melanoma region outlined, and a zoomed-in square showing the tumor boundary cell by cell" loading="lazy" width="1280" height="720"></figure>
-          <p class="tags pubs">Published: <a class="pub-link" href="#spie-2023"><em>SPIE Medical Imaging</em> 2023</a> · <a class="pub-link" href="#uscap-2022"><em>USCAP</em> 2022, Stowell-Orbison Award Poster Session</a></p>
+          <p class="tags pubs">Published: <a class="pub-link" href="#spie-2023"><em>SPIE Medical Imaging</em> 2023</a> · <a class="pub-link" href="#uscap-2022"><em>USCAP</em> 2022</a></p>
         </div>
       </article>
 
@@ -373,7 +374,7 @@
       <div class="earlier" id="earlier-research">
         <h3 class="earlier-title">Earlier research</h3>
         <ul class="earlier-list">
-          <li><span class="when">2018</span> <span><strong>Perlmutter Cosmology Group, UC Berkeley</strong> Located supernovae in the sky, with Prof. Saul Perlmutter.</span></li>
+          <li><span class="when">2018</span> <span><strong>Perlmutter Cosmology Group, UC Berkeley</strong> Located supernovae in the sky.</span></li>
         </ul>
       </div>
 
@@ -388,17 +389,18 @@
       <article class="role" id="spie-2023">
         <p class="when">2023</p>
         <div>
-          <h3>Deep Learning Segmentation for Invasive Melanoma</h3>
-          <p class="where">SPIE Medical Imaging · peer-reviewed paper · with A. Shah, M. Wang, N. Neumann, T. McCalmont and A. Zakhor</p>
-          <p>Outlining invasive melanoma in very large tissue images.</p>
+          <h3>Deep Learning Segmentation of Invasive Melanoma</h3>
+          <p class="where">A. Shah, <strong>A. Mehta</strong>, M. Wang, N. Neumann, A. Zakhor, T. McCalmont<br><em>SPIE Medical Imaging 2023</em> · peer-reviewed paper</p>
+          <p>Outlining invasive melanoma in very large tissue images; F1 rose from 0.14 to 0.44 over the previous best.</p>
           <p class="links"><a href="https://doi.org/10.1117/12.2654672">Paper (SPIE Digital Library) →</a></p>
         </div>
       </article>
       <article class="role" id="wafersat-2016">
         <p class="when">2016</p>
         <div>
-          <h3>Building the Future of WaferSat Spacecraft for Relativistic Flight</h3>
-          <p class="where">SPIE Optics + Photonics · conference paper · Experimental Cosmology Group, UC Santa Barbara · with T. Brashears, P. Lubin, N. Rupert, E. Stanton, P. Knowles and G. B. Hughes</p>
+          <h3>Building the Future of WaferSat Spacecraft for Relativistic Spacecraft</h3>
+          <p class="where">T. Brashears, P. Lubin, N. Rupert, E. Stanton, <strong>A. Mehta</strong>, P. Knowles, G. B. Hughes<br><em>Proc. SPIE 9981</em>, 2016 · conference paper · Experimental Cosmology Group, UC Santa Barbara</p>
+          <p class="wafer-line">A spacecraft on a chip, pushed by lasers toward another star.</p>
           <p class="links"><a href="https://doi.org/10.1117/12.2238471">Paper (SPIE Digital Library) →</a></p>
         </div>
       </article>
@@ -409,14 +411,14 @@
         <p class="when">2022</p>
         <div>
           <h3>Quantifying Invasive Melanoma Volume by Deep Learning Segmentation at the Pixel-Level</h3>
-          <p class="where">USCAP Annual Meeting · Stowell-Orbison Award Poster Session · abstract in <em>Laboratory Investigation</em> · with N. Neumann, M. Wang, A. Shah, M. Olson, W. Fan, A. Weier, A. Zakhor and T. McCalmont</p>
+          <p class="where">N. Neumann, M. Wang, <strong>A. Mehta</strong>, A. Shah, M. Olson, W. Fan, A. Weier, A. Zakhor, T. McCalmont<br><em>USCAP Annual Meeting 2022</em> · Stowell-Orbison Award Poster Session · abstract in <em>Laboratory Investigation</em></p>
         </div>
       </article>
       <article class="role" id="informs-2021">
         <p class="when">2021</p>
         <div>
           <h3>Contract Information Extraction using Watson NLP and Human-in-the-loop</h3>
-          <p class="where">INFORMS Annual Meeting · poster · IBM Research – Almaden · with P. Chowdhary, J. Cappi, S. Asthana and T. Nakamura</p>
+          <p class="where"><strong>A. Mehta</strong>, P. Chowdhary, J. Cappi, S. Asthana, T. Nakamura<br><em>INFORMS Annual Meeting 2021</em> · poster · IBM Research – Almaden</p>
           <p class="links"><a href="https://research.ibm.com/publications/contract-information-extraction-using-watson-nlp-and-human-in-the-loop">Abstract (IBM Research) →</a></p>
         </div>
       </article>
@@ -427,8 +429,8 @@
         <p class="when">2026</p>
         <div>
           <h3>Rewarding What You Can’t Verify</h3>
-          <p class="where">Independent report · proposal and 50 pre-registered results</p>
-          <p class="links"><a href="https://amalmehta.com/long_term_horizon_planning/">Results →</a> <a href="project-rewarding.html">Deep dive →</a></p>
+          <p class="where">Paper draft · auditing the edits that tests don’t see, with 50 pre-registered results</p>
+          <p class="links"><a href="papers/rewarding-what-you-cant-verify.pdf" type="application/pdf">Paper draft (PDF, 106 KB) →</a> <a href="https://amalmehta.com/long_term_horizon_planning/">Results →</a> <a href="project-rewarding.html">Deep dive →</a></p>
         </div>
       </article>
       <article class="role" id="replicate-sota-writeup-2026" data-added="2026-12-17">
@@ -462,9 +464,7 @@
         <p class="when">2023</p>
         <div>
           <h3>Gauss-Newton and Non-Gauss-Newton Pose Graph Optimization</h3>
-          <p class="where">Class report · AA273 State Estimation and Filtering, Stanford · with Joon Jung and Puchiss Panitpotjaman</p>
-          <p>Comparing ways to solve the pose graph at the heart of SLAM.</p>
-          <p class="tags"><span class="chip">SLAM</span> <span class="chip">Pose graph optimization</span> <span class="chip">State estimation</span></p>
+          <p class="where">AA273 State Estimation and Filtering, Stanford · with Joon Jung and Puchiss Panitpotjaman</p>
           <p class="links"><a href="papers/aa273-pose-graph-optimization.pdf" type="application/pdf">Report (PDF, 1.4 MB) →</a></p>
         </div>
       </article>
@@ -472,9 +472,7 @@
         <p class="when">2021</p>
         <div>
           <h3>Few-Shot Imitation Learning for Robotic Manipulation</h3>
-          <p class="where">Class report · CS330 Meta-Learning, Stanford · with Sebastian Kochman and Soham Sinha</p>
-          <p>Teaching a robot arm a new Meta-World task from a single expert demonstration. We paired inverse soft Q-learning with implicit MAML and tried a recurrent RL² variant. Both were compared with a MAML baseline trained by behavioral cloning.</p>
-          <p class="tags"><span class="chip">Meta-learning</span> <span class="chip">Imitation learning</span> <span class="chip">iMAML</span> <span class="chip">RL²</span> <span class="chip">Meta-World</span></p>
+          <p class="where">CS330 Meta-Learning, Stanford · with Sebastian Kochman and Soham Sinha</p>
           <p class="links"><a href="papers/cs330-few-shot-imitation-learning.pdf" type="application/pdf">Report (PDF, 445 KB) →</a></p>
         </div>
       </article>
@@ -482,9 +480,7 @@
         <p class="when">2020</p>
         <div>
           <h3>Defensive Iterative Retraining</h3>
-          <p class="where">Class report · CS285 Deep Reinforcement Learning, UC Berkeley · with Aman Shah and Srikar Boinapally</p>
-          <p>Training agents to resist adversarial policies by mixing past selves and freshly trained adversaries into the opponent pool, instead of plain self-play. In SumoAnts it slightly beat self-play; in the harder SumoHumans it fell behind, because the interruptions came before the agent had learned to stay on its feet.</p>
-          <p class="tags"><span class="chip">Multi-agent RL</span> <span class="chip">Adversarial policies</span> <span class="chip">PPO</span></p>
+          <p class="where">CS285 Deep Reinforcement Learning, UC Berkeley · with Aman Shah and Srikar Boinapally</p>
           <p class="links"><a href="papers/cs285-defensive-iterative-retraining.pdf" type="application/pdf">Report (PDF, 200 KB) →</a></p>
         </div>
       </article>
@@ -563,6 +559,12 @@
           <p>Qwen3.5-0.8B rebuilt from scratch matches the official model at every position on 8 test prompts; the largest gap is 3.8×10⁻⁵.</p>
           <p class="links"><a href="project-replicate-sota.html">Deep dive →</a> <a href="https://github.com/amalmehta/ReplicateSOTA">Code →</a></p>
         </li>
+        <!-- No code link yet: the project isn't a public repo. Add "Code →" when it is. -->
+        <li class="mini" id="alphafold">
+          <h3>AlphaFold 2, from scratch</h3>
+          <p>A coding agent wrote a complete AlphaFold 2 from one prompt. It doesn’t fold proteins, but checks that need no training found no errors in it, and the same cheap setup found one in AlphaFold’s own loss.</p>
+          <p class="links"><a href="project-alphafold.html">Deep dive →</a> <span class="soon">Code coming soon</span></p>
+        </li>
       </ul>
     </section>
 
@@ -601,7 +603,7 @@
     <section id="outside" class="wrap section outside">
       <h2 class="section-title">Outside work</h2>
       <svg class="ridge" viewBox="0 0 1000 56" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 53.5L4 52.9L8 52.4L12 51.9L16 51.5L20 51.1L24 50.8L28 50.5L32 50.3L36 50.0L40 49.7L44 49.3L48 48.7L52 48.0L56 47.1L60 46.1L64 44.9L68 43.5L72 42.0L76 40.4L80 38.8L84 37.1L88 35.4L92 33.6L96 31.7L100 29.6L104 32.0L108 34.2L112 36.2L116 38.0L120 39.5L124 40.8L128 41.9L132 42.7L136 43.4L140 44.0L144 44.4L148 44.8L152 45.2L156 45.6L160 46.0L164 46.4L168 46.9L172 47.3L176 47.7L180 48.0L184 48.1L188 48.2L192 48.0L196 47.7L200 47.3L204 46.7L208 45.9L212 45.1L216 44.2L220 43.3L224 42.3L228 41.3L232 40.4L236 39.3L240 38.3L244 37.1L248 35.8L252 34.2L256 32.5L260 30.4L264 28.1L268 25.4L272 22.4L276 19.1L280 15.4L284 18.5L288 21.4L292 24.1L296 26.6L300 29.0L304 31.2L308 33.4L312 35.4L316 37.3L320 39.0L324 40.5L328 41.8L332 42.9L336 43.8L340 44.5L344 45.0L348 45.4L352 45.7L356 46.0L360 46.2L364 46.4L368 46.7L372 46.9L376 47.2L380 47.5L384 47.8L388 48.0L392 48.1L396 48.0L400 47.8L404 47.5L408 46.9L412 46.2L416 45.4L420 44.4L424 43.4L428 42.3L432 41.1L436 40.0L440 38.8L444 37.6L448 36.3L452 34.9L456 33.3L460 31.6L464 29.6L468 27.3L472 27.3L476 29.6L480 31.6L484 33.4L488 34.9L492 36.3L496 37.5L500 38.6L504 39.7L508 40.8L512 41.8L516 42.8L520 43.8L524 44.7L528 45.5L532 46.2L536 46.7L540 47.1L544 47.3L548 47.3L552 47.2L556 46.9L560 46.5L564 46.1L568 45.6L572 45.1L576 44.7L580 44.2L584 43.8L588 43.3L592 42.8L596 42.2L600 41.4L604 40.5L608 39.4L612 38.0L616 36.4L620 34.5L624 32.4L628 30.1L632 27.5L636 24.8L640 21.8L644 18.7L648 15.4L652 11.9L656 8.1L660 4.0L664 8.6L668 12.9L672 16.7L676 20.2L680 23.3L684 26.0L688 28.4L692 30.5L696 32.3L700 33.9L704 35.4L708 36.7L712 38.0L716 39.2L720 40.4L724 41.5L728 42.7L732 43.7L736 44.7L740 45.5L744 46.2L748 46.8L752 47.1L756 47.3L760 47.3L764 47.2L768 47.0L772 46.7L776 46.3L780 46.0L784 45.6L788 45.3L792 45.0L796 44.7L800 44.4L804 44.0L808 43.4L812 42.8L816 41.9L820 40.9L824 39.6L828 38.1L832 36.3L836 34.4L840 32.2L844 29.9L848 27.4L852 24.8L856 22.1L860 19.1L864 22.4L868 25.5L872 28.3L876 31.0L880 33.4L884 35.6L888 37.5L892 39.2L896 40.6L900 41.8L904 42.8L908 43.7L912 44.5L916 45.3L920 46.0L924 46.8L928 47.5L932 48.3L936 49.2L940 50.0L944 50.8L948 51.5L952 52.2L956 52.7L960 53.1L964 53.4L968 53.6L972 53.6L976 53.6L980 53.6L984 53.6L988 53.6L992 53.6L996 53.8L1000 54.0"/></svg>
-      <p>The summer after my freshman year at Berkeley, I <a href="writing-a-hard-day.html">biked from Seattle to DC</a> with a group of fellow Eagle Scouts. I hadn’t trained at all, so I learned on the road.</p>
+      <p>The summer after my freshman year at Berkeley, I <a href="writing-a-hard-day.html">biked from Seattle to DC</a> with a group of fellow Eagle Scouts. I hadn’t trained at all, so I learned on the road. <a href="writing-a-hard-day.html">One day</a> was 120 miles with 6,000 feet of climbing.</p>
       <p>I’ve raced a full Ironman and the Death Ride, and played in semi-professional <span class="messi-plain">soccer tournaments</span><button type="button" class="messi-egg" data-script="messi.js" aria-label="soccer tournaments (opens a replay of Messi’s goal)" hidden>soccer tournaments</button>.</p>
       <p>I’ve summited <a href="photos.html#place-kilimanjaro">Kilimanjaro</a>, trekked the <a href="photos.html#place-machu-picchu">Salkantay trail to Machu Picchu</a>, led trips to <a href="photos.html#place-yosemite">Half Dome</a>, Zion and the Channel Islands, and rafted Cherry Creek’s Class 5+ rapids in California. I’ve dived caves, shipwrecks and past 130 feet in <a href="photos.html#place-scuba">Palau, Sipadan</a>, Monterey and off the coast of Africa. In winter I ski and climb frozen waterfalls, and I’ve mountain biked Moab. Someday, <a href="photos.html#place-cerro-torre">Cerro Torre</a>.</p>
     </section>
@@ -613,7 +615,6 @@
         <li><a href="project-bci.html">Brain–computer interface research</a></li>
         <li>Research collaborations</li>
         <li>Mentoring people getting into RL, robotics or BCIs. Always willing to listen.</li>
-        <li>Questions from anyone starting out.</li>
       </ul>
       <!-- Back 2026-12-20 (cut 2026-12-14), with: Always willing to listen. -->
     </section>

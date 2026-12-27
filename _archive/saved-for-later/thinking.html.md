@@ -264,3 +264,13 @@ After: “…when imaging, genomics and the clinic are read together, and where 
 ```html
 <!-- Saved for later, the end of the melanoma line: , where reading even one kind of data well was hard. -->
 ```
+
+## Moved 2026-12-26
+
+### Near #brains-and-robots (was line 200)
+
+After: “…sorimotor AI asks what changes if perception and action are learned together, as one loop.”
+
+```html
+<!-- Saved for later: It’s the thread running through the Sensorimotor AI journal club at Berkeley’s Redwood Center and through my own work <a href="index.html#bci-projects">building brain–computer interfaces</a>, such as decoding hand movement from motor-cortex spikes. -->
+```

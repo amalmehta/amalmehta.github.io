@@ -1,0 +1,82 @@
+# question :: page (pattern) :: words in the passage (pattern). The second half was written before the search was ever tried on it.
+what did he learn about reward hacking? :: rewarding :: (learned to delete|deleted|audit|random)
+can an AI cheat on its tests? :: rewarding|lab|index|thinking :: .
+does checking only some of the work stop cheating? :: rewarding|lab|index :: (check|audit)
+how does the drone handle wind? :: drone :: (wind|correction)
+has the drone flown for real? :: drone :: (simulation|real|flew|flown)
+why do brain decoders get worse over time? :: bci|falcon|index :: (day|drift|electrode)
+what is his favourite book? :: interests|index|values|colophon :: .
+where has he travelled? :: photos|trip|interests|index :: .
+is he open to a job? :: index|uses :: (Research engineer|role|Open|London|relocat)
+would he move to London? :: index|photos :: London
+where did he go to university? :: index :: (Berkeley|B\.|M\.|degree|Universit)
+did he teach? :: index :: (TA|teach|Teach|assistant|Instructor)
+how do you beat GNU Go? :: alphago|index :: .
+can a computer teach itself to play Go? :: alphago|index|interests :: .
+why did softmax beat linear attention? :: replicate :: .
+training on several machines at once :: distributed|index :: .
+robots playing football :: robot-soccer|index|interests :: .
+what does he do for fun? :: interests|index :: .
+does he climb mountains? :: interests|photos|values|index|trip :: (climb|mountain|Kilimanjaro|Torre|summit|Everest|peak)
+what went wrong in the maze project? :: post-training :: .
+what is GRPO? :: post-training|rewarding|index :: (GRPO|attempts|tries)
+is reinforcement learning better than supervised learning on mazes? :: post-training :: .
+how does he make hard decisions? :: writing-how-i-decide|values|writings :: .
+what does he do on a bad day? :: writing-a-hard-day|values|writings :: .
+what does he believe about the future? :: values|interests|thinking :: .
+what does he predict for 2050? :: values|interests :: 2050
+which physicists does he admire? :: interests|values :: .
+favourite films :: interests|values :: .
+music he likes :: interests|values :: .
+how was this website built? :: colophon|uses :: .
+what fonts does the site use? :: colophon :: (Newsreader|Inter|type)
+what computer does he use? :: uses|colophon|index :: .
+should AI be unsure about what it wants? :: thinking :: (goal|unsure|want|value)
+how can we trust AI that is smarter than us? :: thinking|lab|rewarding|index|values :: .
+did he work on medical images? :: index :: (imag|Imag|histo|patholog|CT|cancer)
+what did he do at PhysicsAI? :: index :: .
+has he published papers? :: index|lab|rewarding :: .
+what was his trip to Thailand like? :: trip-thailand|photos :: .
+driving through the desert :: trip-vegas|photos :: .
+moving a cursor with your mind :: bci|falcon|index|interests :: .
+does the decoder need new labels every day? :: bci|falcon :: (label|spikes)
+how many neurons are recorded? :: bci|falcon :: (96|electrode|channel|neuron|unit)
+planning a route between two topics in research :: path-finder|index :: .
+how does he want to live? :: values :: .
+what is he working on right now? :: interests|lab|index :: (now|Now|running|training|research)
+how can I contact him? :: index :: (@|mail|LinkedIn|contact)
+does he ski? :: interests|photos :: (Ski|ski|Niseko|Whistler|Chamonix)
+who are his favourite musicians? :: interests :: (Zimmer|Quick Style|Faouzia)
+what TV shows does he watch? :: interests :: (Avatar|Community|Psych)
+does he ride a bike? :: index|interests|photos|writing :: (bik|Bik|Death Ride|Iron)
+what did he study in college? :: index :: (B\.A\.|Computer Science)
+who supervised his thesis? :: index :: (Sreenath|Zakhor)
+has he worked on cancer detection? :: index|thinking :: (elanoma|cancer)
+what was his job at IBM? :: index :: (Watson|IBM|contract)
+does he know PyTorch? :: index|uses :: (PyTorch)
+what laptop does he have? :: uses :: MacBook
+can I collaborate with him? :: index :: (ollaborat|Mentoring|Open)
+how can I email him? :: index :: gmail
+does the robot dog fall over? :: robot-soccer|index :: (fall|balance|stay)
+did it work on a second animal? :: bci :: (onkey|Loco|Indy)
+how accurate is the simulator compared to real flights? :: drone :: (real|flights|Swiss)
+what happens when the drone goes outside what it trained on? :: drone :: .
+how much did it cost to train the Go engine? :: alphago|uses|index :: (laptop|hours|23)
+is the Go program better than a human? :: alphago :: (GNU|human|level|weak)
+what is a KL penalty? :: rewarding|post-training|index|interests :: (KL|close)
+do agents still cheat after long training? :: rewarding :: (5,000|crept|delay|1,500)
+were any of his predictions wrong? :: rewarding|bci|drone|lab|falcon|values|post-training :: (wrong|predict|refuted|expected)
+what does he think about schools? :: thinking :: (education|tutor|teach|algebra)
+will robots have a sense of touch? :: thinking|interests :: (touch|Touch|haptic|Haptic|glove)
+where does he want to travel next? :: photos|interests :: .
+has he been to Japan? :: photos :: Japan
+what did he do in Iraq? :: photos|writing :: Iraq
+how does he stay calm? :: writing-a-hard-day|values|interests|writing :: .
+what are his values? :: values :: .
+why did he leave PhysicsAI? :: writing|index|writings :: .
+does the site track visitors? :: colophon :: (track|count|visit|GoatCounter|cookie)
+how do you split a big model across GPUs? :: distributed|index|interests :: (FSDP|slice|piece|shard|split|process|parallel)
+what's the hardest race he has done? :: index|interests|writing :: (Iron|Ultra|Death Ride)
+what sci-fi does he read? :: interests :: (sci-fi|Three-Body|Dune|Neuromancer|Ender|Sci)
+does the trip planner make things up? :: path-finder :: .
+is he looking for a new role? :: index :: (roles|Open)

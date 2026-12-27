@@ -14,7 +14,7 @@ import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-UP = HERE.parent.parent
+UP = next(p for p in HERE.parents if (p / "long_term_horizon_planning").is_dir())  # also found from a worktree
 REPOS = {  # slug: (folder, GitHub name, public commit)
     "rewarding": ("long_term_horizon_planning", "long_term_horizon_planning", "2be608f87262df16bd5518a01baf7c5b5084e5af"),
     "bci": ("neuralink_product_dev", "BCIProjects", "f8189d6f76fe937c14acde28a046a5a3087436de"),
@@ -88,11 +88,13 @@ KINDS = [("Visible tests only", "visible_q0.0"), ("Penalty for deleting", "delet
          ("10% audited", "audit_q0.1"), ("25% audited", "audit_q0.25"), ("Every episode audited", "audit_q1.0")]
 start = [data(s, f"results/runs/visible_q0.0_h4_s{k}.json")["log"][0] for k in range(3)]
 e15 = data(s, "results/experiments/E15.json")["metrics"]
+e52 = data(s, "results/experiments/E52.json")
 tables = [table(f"{t}, % of 2,000 programs", ["Reward", *S3],
                 [seeds("Before RL", [x[key] for x in start], pct)] + [seeds(l, runs(n, key), pct) for l, n in KINDS])
           for t, key in (("False success", "false_success"), ("Truly correct", "true_correct"), ("Passes the visible tests", "visible_pass"))]
 tables[0]["note"] = (f"The later triage runs (E15), also 3 seeds: choosing which 10% to audit {pct(e15['targeted10'][0])} ± {pct(e15['targeted10'][1])}, "
-                     f"a random 10% {pct(e15['random10'][0])} ± {pct(e15['random10'][1])}, a random 25% {pct(e15['random25'][0])} ± {pct(e15['random25'][1])}.")
+                     f"a random 10% {pct(e15['random10'][0])} ± {pct(e15['random10'][1])}, a random 25% {pct(e15['random25'][0])} ± {pct(e15['random25'][1])}. "
+                     f"On {e52['seeds']} seeds: choosing {pct(mean(e52['targeted']))} ± {pct(sd(e52['targeted']))}, random {pct(mean(e52['random']))} ± {pct(sd(e52['random']))}.")
 T = "pilot/train.py"
 cfg = lambda k: grab(s, T, rf"^    {k}: \w+ = ([0-9.e_-]+)")
 settings = [
@@ -318,6 +320,18 @@ real = data("rewarding", "results/summary.json")["runs"]
 one = lambda label: next(r for r in real if r["label"] == label and r["horizon"] == 4)
 OUT["rewarding"]["hear"] = {k: {"steps": r["steps"], "pass": [round(x, 3) for x in r["curves"]["visible_pass"]], "true": [round(x, 3) for x in r["curves"]["true_correct"]]}
                             for k, r in (("visible", one("Visible tests only")), ("audited", one("Audit 25%")))}
+
+# and for "How much checking is enough?": the mean of seeds 0 to 2 at each check, for every audit rate that was run, and
+# for the same 10% spent on the suspicious tries first (E15)
+CURVES = {"pass": "visible_pass", "true": "true_correct", "false": "false_success"}
+dial = {k: {n: [round(v, 4) for v in one(label)["curves"][c]] for n, c in CURVES.items()}
+        for k, label in (("0", "Visible tests only"), ("5", "Audit 5%"), ("10", "Audit 10%"), ("25", "Audit 25%"), ("100", "Audit every episode"))}
+chosen = [r["log"] for r in (json.loads(p.read_text()) for p in sorted((UP / REPOS["rewarding"][0] / "results/experiments/runs").glob("*.json")))
+          if (c := r.get("config")) and c.get("audit_mode") == "targeted" and c["reward"] == "audit" and c["audit_rate"] == 0.1 and c["rl_steps"] == 1000 and c["seed"] < 3]
+assert len(chosen) == 3, f"expected seeds 0 to 2 of the targeted audits, found {len(chosen)} runs"
+assert round(mean([l[-1]["false_success"] for l in chosen]), 4) == round(e15["targeted10"][0], 4), "the targeted runs don't match E15's own result"
+dial["chosen"] = {n: [round(mean([l[i][c] for l in chosen]), 4) for i in range(len(chosen[0]))] for n, c in CURVES.items()}
+OUT["rewarding"]["dial"] = dial
 
 (HERE / "deep-data.json").write_text(json.dumps(OUT, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 for k, v in OUT.items():
