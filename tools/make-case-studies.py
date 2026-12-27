@@ -692,6 +692,63 @@ PAGES = [
             ("Code on GitHub", "https://github.com/amalmehta/path-finder"),
         ],
     },
+    {
+        "slug": "alphafold", "card": "alphafold",
+        "ink": "doesn’t fold proteins",  # circled in ink in the opening line (case.js)
+        "title": "AlphaFold 2, from scratch",
+        "desc": "A coding agent wrote a complete AlphaFold 2 from one prompt. It doesn’t fold proteins, but checks that need no training found no errors in it, and the same cheap setup found one in AlphaFold’s own loss: clamped FAPE stalls on long, thin chains.",
+        "when": "2026 · laptop CPU · never trained to convergence",
+        "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
+        "hook": "A coding agent wrote a complete AlphaFold 2 from one prompt. It doesn’t fold proteins, but the checks that need no training found no errors in it, and the same cheap setup found one in AlphaFold’s own loss.",
+        "question": [
+            "Reproducing AlphaFold 2 has taken teams and large training budgets: OpenFold and Uni-Fold retrained it at scale, and the original run took 11 days. A coding agent can now write that much code in one session.",
+            "So if an agent hands you a structure-prediction model, how do you tell whether it’s right when you can’t afford to train it? I started one from a single prompt, “replicate alphafold from scratch”, and then asked what you can check for free.",
+        ],
+        "setup": [
+            "The code follows the algorithms in AlphaFold 2’s supplement: the Evoformer, the extra-MSA and template stacks, invariant point attention, all-atom reconstruction, recycling, and all eight training losses. It comes in three sizes: full (48 Evoformer blocks, 93.2M parameters), medium (12 blocks, 6.6M) and tiny (0.75M, for a CPU). It is 1,540 lines of PyTorch.",
+            "Training chains come from the PDB: X-ray structures at 2.0 Å or better, 40–200 residues, one per 30% sequence-identity cluster. 1,059 chains for training and 55 for validation.",
+            "Two things I’m not claiming. The agent’s training data almost certainly includes the public AlphaFold and OpenFold code, so this shows an agent can reproduce AlphaFold 2 and that the result can be checked cheaply; it doesn’t show anything was derived from the paper alone. And it doesn’t fold proteins: every run was on a shared laptop CPU, and nothing was trained to convergence.",
+        ],
+        "walk": [  # How it works, step by step, in plain words; every number is from the project's own data files and run logs
+            ("One prompt", "I gave a coding agent one instruction: replicate alphafold from scratch. It wrote the modules and 9 unit tests, downloaded the data, and debugged with small runs. I approved what it did, and didn’t write the code myself."),
+            ("The problem with that", "Nobody can tell whether code like this is right without training it, and training it is the expensive part. So the question became which mistakes you can catch for free."),
+            ("Geometry, measured instead of copied", "AlphaFold places side-chain atoms using a hand-curated table of ideal positions taken from the chemistry literature. Rather than copy that table, the agent wrote a script that measures it: for every residue in 1,114 chains, each atom is put in the frame of its rigid group with the group’s own twist undone, and the middle value is kept."),
+            ("Why that catches things", "An error in a frame convention, in which group an atom belongs to, or in the sign of a twist would all show up as a disagreement with DeepMind’s table. So one comparison checks a lot at once."),
+            ("The round trip", "I fed every chain’s true frames and true torsion angles through the code that places atoms, and checked whether the atoms came back where they started. Then I flipped the sign of every torsion on purpose, to see what a silent bug would look like."),
+            ("Moving the protein", "Invariant point attention and FAPE are meant not to care where the protein sits in space. I moved the whole thing 50 times at random and watched what changed."),
+            ("The loss probe", "While sanity-checking the code I overfit one long, thin chain. Its distogram loss fell to 0.07 nats, so the network had the distances almost exactly, while its backbone FAPE sat at the clamp and wouldn’t move. FAPE is clamped at 10 Å: past that, an atom contributes a constant and no gradient."),
+            ("Sixteen chains", "So I trained the structure module alone to reproduce one chain at a time, on 16 chains from compact to long and thin, with three loss schedules, two kinds of input and 3 seeds: 288 runs of 300 steps. One input regime is random noise; the other hands it the exact distance map, which is the most a trunk could ever provide."),
+        ],
+        "flow": ["One prompt to the agent", "9 unit tests and small runs", "Measure ideal geometry from 1,114 chains",
+                 "Check frames, torsions and invariance", "Probe the clamped loss on 16 chains", "Report what it can’t do"],
+        "stats": [("0.003 Å", "mean gap to DeepMind’s geometry table, measured from the PDB"),
+                  ("0.19 Å", "side-chain round trip, against 2.21 Å with the torsion signs flipped"),
+                  ("36.9 Å", "left by clamped training on the longest, thinnest chain, against 6.3 Å unclamped"),
+                  ("ρ = 0.96", "how closely that gap tracks how elongated a chain is")],
+        "results": [
+            "The free checks pass. Across the 147 atom positions in DeepMind’s table, the measured geometry differs by 0.003 Å on average, 97.3% are within 0.01 Å, and no atom is assigned to a different rigid group. The one clear outlier is proline’s CD atom at 0.099 Å, where the next largest is 0.017 Å; my guess is ring puckering, and I haven’t tested it. The torsion round trip rebuilds backbone atoms to 0.020 Å and side chains to 0.19 Å, where flipping every torsion sign takes that to 2.21 Å. Under 50 random rigid motions, invariant point attention changes by 6×10⁻¹⁵ and FAPE by 5×10⁻¹⁶.",
+            "Then the clamp. Given the exact distance map, clamped training ends at 5.0 Å on the most compact chain and 36.9 Å on the most elongated, where unclamped training ends at 2.4 Å and 6.3 Å on those same two. The gap tracks elongation (Spearman ρ = 0.96) and not chain length (ρ = 0.03). On the most elongated chain, clamped training barely moves at all: 39.3 Å to 36.9 Å over 300 steps. Random inputs give the same picture, so the stall is in the loss, not in what the network was told: handing it the exact distances doesn’t help.",
+            "Averaged over the 16 chains: clamped 22.1 Å, AlphaFold’s own schedule of 10% unclamped examples 11.7 Å, fully unclamped 5.5 Å. That schedule closes 63% of the gap, but on elongated chains it’s erratic, with up to 13.9 Å of spread across seeds against at most 5.0 Å for the other two.",
+            "And the usual score hides it. lDDT-Cα only looks at pairs within 15 Å: 0.67 clamped, 0.63 mixed, 0.73 unclamped, so by that measure the mixed schedule even looks worst. Clamped training gets the local structure right and the overall shape of a long chain wrong, and a local score doesn’t see that.",
+        ],
+        "missed": [
+            "It doesn’t fold proteins. Memorising a single chain for 600 steps reached lDDT-Cα 0.087 and 21.7 Å RMSD; a tiny model on single sequences reached 0.067 and 14.4 Å. Everything above was run on a laptop CPU. The checks are necessary for a correct AlphaFold, not sufficient: a bug that leaves the geometry intact, in the MSA features or the loss weighting, would only show up in a full training run.",
+            "The clamp study is a probe, not a training result. It fits one structure at a time from fixed inputs, for 300 steps, on 16 chains of 50–110 residues. Whether the stall matters inside full training, where the trunk and the loss learn together and crops come from longer chains, is untested.",
+            "And the provenance. The agent has almost certainly read the AlphaFold and OpenFold code, so none of this is a derivation from the paper alone. DeepMind’s geometry table was downloaded afterwards, only to compare against.",
+        ],
+        "next": ["Try a clamp curriculum on the same 16 chains, which is cheap, before paying for a training run to see whether any of it survives at scale."],
+        "built_on": [
+            "Jumper, J., et al. <a href=\"https://doi.org/10.1038/s41586-021-03819-2\">Highly accurate protein structure prediction with AlphaFold</a>. Nature, 2021.",
+            "Ahdritz, G., et al. <a href=\"https://doi.org/10.1038/s41592-024-02272-z\">OpenFold: retraining AlphaFold2 yields new insights into its learning mechanisms and capacity for generalization</a>. Nature Methods, 2024.",
+            "Cheng, S., et al. <a href=\"https://arxiv.org/abs/2203.00854\">FastFold: Reducing AlphaFold Training Time from 11 Days to 67 Hours</a>. arXiv, 2022.",
+            "Mariani, V., et al. <a href=\"https://doi.org/10.1093/bioinformatics/btt473\">lDDT: a local superposition-free score for comparing protein structures</a>. Bioinformatics, 2013.",
+            "Engh, R. A., Huber, R. <a href=\"https://doi.org/10.1107/S0108767391001071\">Accurate bond and angle parameters for X-ray protein structure refinement</a>. Acta Crystallographica Section A, 1991.",
+            "Berman, H. M., et al. <a href=\"https://doi.org/10.1093/nar/28.1.235\">The Protein Data Bank</a>. Nucleic Acids Research, 2000.",
+        ],
+        "figure": ("alphafold", 1200, 433, "The error left after training against how elongated the chain is, for the three loss schedules, with the exact distances on the left and random inputs on the right"),
+        # No links yet: the code isn't published (the project isn't even a git repo), and the paper draft still has open TODOs.
+        "links": [],
+    },
 ]
 
 
@@ -779,6 +836,8 @@ def page(p, i):
                  f'      <pre><code>{e(chr(10).join(cmds))}</code></pre>\n' + "".join(f'      <p class="rerun-note">{n}</p>\n' for n in notes_) + '    </section>\n')
     pdf = lambda u: ' type="application/pdf"' if u.endswith(".pdf") and not u.startswith("http") else ""  # a PDF on this site
     links = " ".join(f'<a href="{u}"{pdf(u)}>{e(t)} →</a>' for t, u in p["links"])
+    # A project with nothing public yet (no repo, no demo, no PDF) shows no links line at all.
+    links_p = f'\n      <p class="links">{links}</p>' if links else ""
     spine = ""
     board = ""
     if p.get("storyboard"):
@@ -887,8 +946,7 @@ def page(p, i):
       <p class="card-when">{e(p["when"])}</p>
       <p class="case-updated">Updated <time datetime="{p["updated"]}">{month(p["updated"])}</time></p>
       <h1>{e(p["title"])}</h1>
-      <p class="case-hook"{ink_attr}>{e(p["hook"])}</p>{real}{behind}
-      <p class="links">{links}</p>
+      <p class="case-hook"{ink_attr}>{e(p["hook"])}</p>{real}{behind}{links_p}
     </header>
 {video}{spine}
     <section class="case-part">
