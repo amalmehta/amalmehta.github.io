@@ -1485,6 +1485,25 @@ class PolishTest(unittest.TestCase):
         self.assertEqual((ROOT / "search.json").read_text(encoding="utf-8"), make_search.build(),
                          "search.json is out of date: run python3 tools/make-search.py")
 
+    def test_ask_the_site_quotes_the_pages_as_they_are(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("make_ask", ROOT / "tools/make-ask.py")
+        make_ask = importlib.util.module_from_spec(spec); spec.loader.exec_module(make_ask)
+        self.assertEqual((ROOT / "ask.json").read_text(encoding="utf-8"), make_ask.build(),
+                         "ask.json is out of date: run python3 tools/make-search.py")
+
+    def test_ask_the_site_finds_the_right_passages(self):
+        # tools/data/ask-check.txt: questions people might ask, and the page and words of a passage that answers each.
+        import json, shutil, subprocess
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node isn't installed")
+        r = subprocess.run([node, str(ROOT / "tools/check-ask.js")], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        got = json.loads(r.stdout)
+        self.assertGreaterEqual(got["top3"] / got["asked"], 0.85, f"Ask the site got worse; missed: {got['missed']}")
+        self.assertGreaterEqual(got["first"] / got["asked"], 0.7, f"Ask the site got worse; missed: {got['missed']}")
+
     def test_feed_matches_thinking_page(self):
         import importlib.util, xml.etree.ElementTree as ET
         spec = importlib.util.spec_from_file_location("make_feed", ROOT / "tools/make-feed.py")

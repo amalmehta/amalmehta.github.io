@@ -72,6 +72,10 @@ Every deep dive shows "Updated <month year>" under its year line, from its `"upd
 
 Reduce motion: every effect has its own `prefers-reduced-motion` rule, and the last rule in `styles.css` is a backstop that makes anything still moving jump to its end. The canvas worlds and Pong start only on a click and have Pause.
 
+## Ask the site
+
+A question in the search box (⌘K) gets an **Ask the site** row, which shows the passages most likely to answer it, word for word. The passages are in `ask.json`, built by `tools/make-ask.py` (`tools/make-search.py` runs it too). `ask-engine.js` does the matching, with a small model in `ask-model.bin`; nothing a visitor types is sent anywhere. If people call a section by a word the page doesn't use ("music" for Favorite artists), add it to `ALSO` in `tools/make-ask.py`. The tests ask the questions in `tools/data/ask-check.txt` and fail if it gets worse; add to them freely. To change the model, see `tools/make-ask-model.py`. Its license is in `ask-model-license.txt`.
+
 ## Parts to try
 
 - **Fly it yourself** (Drone Autonomy, `fly.js`): the project's simulator, its tuned classic controller and its learned correction, running in the browser. The network is in `fly-policy.json`; `tools/data/fly-check.json` holds flights from the Python simulator, and the tests fly them again in `fly.js`. To remake both, run `../drone_autonomy/.venv/bin/python3 tools/make-fly-data.py`; to check by hand, `node tools/check-fly.js`.

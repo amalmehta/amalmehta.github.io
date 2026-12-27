@@ -8,6 +8,10 @@
 // When nothing matches, a small ink lens sweeps once across "Nothing yet. Try fewer words." (not with reduced motion).
 // Spelling is forgiven: when nothing matches, a word the site never uses is swapped for the nearest one it does
 // ("reinforcment" for "reinforcement"), and the results say "Showing results for reinforcement".
+// Ask the site: a question ("has the drone flown for real?") gets a first row, Ask the site. Choosing it finds the passages
+// on the site most likely to answer (ask-engine.js, over ask.json) and shows them word for word, each linked to its place.
+// A small language model (ask-model.bin, 3.7 MB) is fetched the first time someone asks, and runs here in the browser:
+// the question is never sent anywhere, and no words are written for the answer. If the model can't load, words alone do it.
 (() => {
   const base = new URL(".", document.currentScript.src);  // the site root, even from the 404 page at any depth
   const links = document.querySelector(".nav-links");
@@ -24,11 +28,14 @@
   const box = document.createElement("dialog");
   box.className = "search";
   box.setAttribute("aria-label", "Search the site");
-  box.innerHTML = '<input type="search" placeholder="Search projects, papers, math, books…" aria-label="Search the site" autocomplete="off" spellcheck="false"><p class="search-fixed" role="status" hidden>Showing results for <strong></strong></p><ul role="listbox" aria-label="Results"></ul><p class="search-empty" hidden><span>Nothing yet. Try fewer words.</span><svg class="search-lens" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l4 4"/></svg></p>';
+  box.innerHTML = '<input type="search" placeholder="Search, or ask a question…" aria-label="Search the site" autocomplete="off" spellcheck="false"><p class="search-fixed" role="status" hidden>Showing results for <strong></strong></p><ul role="listbox" aria-label="Results"></ul><p class="search-empty" hidden><span>Nothing yet. Try fewer words.</span><svg class="search-lens" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l4 4"/></svg></p>';
   document.body.append(box);
   const input = box.querySelector("input"), list = box.querySelector("ul"), empty = box.querySelector(".search-empty");
   const fixedNote = box.querySelector(".search-fixed");
-  let data = null, hits = [], at = 0;
+  let data = null, hits = [], at = 0, asking = 0;
+  const note = document.createElement("p");
+  note.className = "search-fixed ask-note"; note.setAttribute("role", "status"); note.hidden = true;
+  list.before(note);
 
   const load = () => data || (data = fetch(new URL("search.json", base)).then(r => r.json()).catch(() => []));
   let starts = null;
@@ -88,12 +95,50 @@
       return best;
     });
   };
-  const go = e => { box.close(); location.href = new URL(e.u, base).href; };
+  const ASKS = /^(who|whom|whose|what|whats|when|where|which|why|how|is|are|was|were|do|does|did|can|could|should|would|will|has|have|tell)\b/i;
+  const asks = q => { const n = q.trim().split(/\s+/).length; return /\?\s*$/.test(q) ? n > 1 : n > 2 && ASKS.test(q.trim()); };
+  const askRow = q => ({ t: "Ask the site", x: q.trim(), p: "", ask: q.trim() });
+  let brain = null;
+  const think = () => brain || (brain = (async () => {
+    const get = (f, as) => fetch(new URL(f, base)).then(r => { if (!r.ok) throw new Error(f); return r[as](); });
+    const engine = new Promise((yes, no) => { const s = document.createElement("script"); s.src = new URL("ask-engine.js", base); s.onload = yes; s.onerror = no; document.head.append(s); });
+    const [pages, model] = await Promise.all([get("ask.json", "json"), get("ask-model.bin", "arrayBuffer").catch(() => null), engine]);
+    return askEngine.engine(pages, model && askEngine.readModel(model));
+  })().catch(err => { brain = null; throw err; }));
+  // Where a passage is: its section, and in browsers that can, the passage itself, picked out
+  const place = e => {
+    const said = e.text.includes(" · ") ? "" : e.text.replace(/^[^.:]{1,60}: (?=[A-Z])/, ""), w = said.split(" ");
+    const enc = s => encodeURIComponent(s).replace(/-/g, "%2D");
+    const pick = !said ? "" : w.length > 10 ? `${enc(w.slice(0, 5).join(" "))},${enc(w.slice(-4).join(" "))}` : enc(said);
+    return `${e.page}${e.id || pick ? "#" : ""}${e.id}${pick ? `:~:text=${pick}` : ""}`;
+  };
+  const ask = async q => {
+    const mine = ++asking;
+    input.value = q; fixedNote.hidden = empty.hidden = true; hits = []; show(); empty.hidden = true;
+    note.hidden = false; note.textContent = "Reading the site. Your question stays on this device.";
+    let found = [];
+    try { const find = await think(); await new Promise(r => setTimeout(r)); found = find(q, 4); }
+    catch { if (mine === asking) note.textContent = "That didn’t load. Try again in a moment."; return; }
+    if (mine !== asking) return;  // typed on while it loaded
+    const near = Math.max(0, ...found.slice(0, 3).map(e => e.cover)), sure = near >= 0.4;
+    if (near < 0.15) found = [];
+    note.textContent = !found.length ? "Nothing on the site about that. Try other words." : sure ? "From the site, word for word:" : "The site may not answer that. The closest it comes:";
+    hits = found.map(e => ({ t: e.title, p: [e.section, e.heading].filter((h, i, all) => h && h !== e.title && all.indexOf(h) === i).join(" · "), u: place(e), quote: e.text, words: e.hits }));
+    at = 0; list.classList.remove("search-starts"); show(); empty.hidden = true; list.scrollTop = 0;
+  };
+  const marked = e => {  // the passage, with the words that matched picked out
+    const p = document.createElement("span");
+    p.className = "ask-quote";
+    for (const bit of e.quote.split(/([\p{L}\p{N}’']+)/u)) p.append(askEngine.words(bit).some(w => e.words.has(w)) ? Object.assign(document.createElement("mark"), { textContent: bit }) : bit);
+    return p;
+  };
+  const go = e => { if (e.ask) { ask(e.ask); return; } box.close(); location.href = new URL(e.u, base).href; };
   const show = () => {
     list.replaceChildren(...hits.map((e, k) => {
       const li = document.createElement("li"), a = document.createElement("a");
       li.setAttribute("role", "option"); li.setAttribute("aria-selected", k === at);
-      a.href = new URL(e.u, base).href;
+      if (e.ask) { a.href = "#"; li.className = "ask-row"; } else a.href = new URL(e.u, base).href;
+      if (e.quote) { li.className = "ask-found"; a.append(marked(e)); }
       a.append(Object.assign(document.createElement("strong"), { textContent: e.t }));
       if (e.p) a.append(Object.assign(document.createElement("span"), { className: "search-where", textContent: e.p }));
       if (e.x) a.append(Object.assign(document.createElement("span"), { className: "search-text", textContent: e.x }));
@@ -113,23 +158,26 @@
   };
   const mark = () => [...list.children].forEach((li, k) => { li.setAttribute("aria-selected", k === at); if (k === at) li.scrollIntoView({ block: "nearest" }); });
   const run = async () => {
+    asking++; note.hidden = true;
     const q = input.value, words = norm(q).split(/\s+/).filter(Boolean), all = await load();
     if (q !== input.value) return;  // typed on while it loaded
     const rank = ws => all.map(e => [score(e, ws), e]).filter(([s]) => s).sort((a, b) => b[0] - a[0]).slice(0, 8).map(([, e]) => e);
-    hits = words.length ? rank(words) : await startHere();
+    hits = words.length ? rank(words) : [...await startHere(), askRow("Has the drone flown for real?")];
     if (q !== input.value) return;
     let fixed = "";
     if (words.length && !hits.length) {
       const again = respell(words, all);
       if (again.join(" ") !== words.join(" ")) { hits = rank(again); if (hits.length) fixed = again.join(" "); }
     }
+    if (asks(q)) hits.unshift(askRow(q));
+    else if (!hits.length && words.length > 1) hits = [askRow(q)];
     fixedNote.hidden = !fixed;
     fixedNote.querySelector("strong").textContent = fixed;
     list.classList.toggle("search-starts", !words.length);
     at = 0; show();
   };
   // One thing to try, typed into the empty box's placeholder
-  const TRY = ["robot soccer", "Ramanujan", "reward hacking", "Kilimanjaro", "Feynman", "BCI", "Dune"];
+  const TRY = ["robot soccer", "Ramanujan", "reward hacking", "Kilimanjaro", "Feynman", "BCI", "Dune", "does he ski?", "how do you stop an AI from cheating?"];
   const PLAIN = input.placeholder;
   let tryAt = Math.floor(Math.random() * TRY.length), typing = 0;
   const suggest = () => {

@@ -25,7 +25,7 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        if tag == "title":
+        if tag == "title" and not any(n["tag"] == "svg" for n in self.stack):  # the page's own, not a drawing's
             self.in_title = True
         if tag in VOID:
             return
@@ -97,3 +97,5 @@ if __name__ == "__main__":
     text = build()
     (ROOT / "search.json").write_text(text, encoding="utf-8")
     print(f"wrote {len(json.loads(text))} entries to search.json")
+    import subprocess, sys
+    subprocess.run([sys.executable, str(ROOT / "tools/make-ask.py")], check=True)  # and what Ask the site answers from

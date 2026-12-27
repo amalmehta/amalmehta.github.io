@@ -2365,6 +2365,12 @@ polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
 .search li strong { font-weight: 600; }
 .search-where { margin-left: 0.5rem; font-size: var(--t-xs); color: var(--faint); }
 .search-text { display: block; margin-top: 0.15rem; font-size: var(--t-s); line-height: 1.4; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ask-found + .ask-found { border-top: 1px solid var(--line); }
+.ask-quote { display: -webkit-box; margin-bottom: 0.3rem; font: 400 var(--t-l)/1.5 var(--serif); -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
+.ask-quote mark { background: color-mix(in srgb, var(--warm) 22%, transparent); color: inherit; border-radius: 3px; }
+.search .ask-found strong { font-size: var(--t-s); color: var(--muted); }
+.ask-row .search-text::before { content: "“"; }
+.ask-row .search-text::after { content: "”"; }
 .search-empty { position: relative; margin: 0; padding: 0.9rem 1.2rem; font-size: var(--t-m); color: var(--muted); }
 .search-lens { position: absolute; left: 1.1rem; top: 50%; width: 1.05rem; height: 1.05rem; margin-top: -0.55rem; fill: none; stroke: var(--warm); stroke-width: 1.6; stroke-linecap: round; opacity: 0; pointer-events: none; }
 .search-empty.sweep .search-lens { animation: lens-sweep 1.3s ease-in-out 0.1s; }
