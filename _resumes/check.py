@@ -118,6 +118,11 @@ def check_resume(folder):
                     continue
                 problems.append(f"skill not on the site's Skills (or facts.json extra_skills): {item}")
 
+    # The melanoma paper is cited as published (doi.org/10.1117/12.2654672)
+    for line in lines:
+        if line.startswith(r"\item Shah, A.") and ("Zakhor, A., McCalmont, T." not in line or "Segmentation of Invasive" not in line):
+            problems.append("melanoma paper: the title is “Segmentation of”, and Zakhor comes before McCalmont")
+
     # No target company names inside the resume (one resume may go to several companies)
     for name in FACTS["target_companies"]:
         for line in lines:

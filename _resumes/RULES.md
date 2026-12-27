@@ -50,6 +50,7 @@ The living rulebook for every resume and cover note in `_resumes/` and `resume/`
 
 Newest first. Each run that teaches something adds a line here.
 
+- 2026-12-26 · Site and general resumes: the melanoma paper's title and author order didn't match the published record. Copy citations from the DOI's record (Crossref), not from an older resume. [checked]
 - 2026-12-15 · Site resume (`resume/`): the MPC Lab role (summer 2020) as a full role with a bullet pushed it to two pages; one bold line (role, lab, what was done, dates) fit without cutting anything. For a short, older role, try the one-liner before trimming elsewhere.
 - 2026-12-15 · Science and medicine founding team (Tom, unnamed company): built from `fleet-halluminate/`. A "Science data" skills row pushed the last publication to page two; cutting the least relevant row (Apps & agents) fixed it in one pass, without touching type size. Moving the Berkeley medical-imaging role above IBM (it ended later) put the science work higher at no cost. Amal picked the recommended option on all three drafts.
 - 2026-11-30 · The loop's first run: the Downloads copies for Lute and Fleet had drifted to long, company-named files; renamed to `Amal_Mehta_Resume`, and `check.py --downloads` now catches it. `--all` showed older resumes still listing stable-baselines3 and invented skill phrases, older cover notes without the "Hi … Thanks, Amal" form, and four three-sentence headlines.
