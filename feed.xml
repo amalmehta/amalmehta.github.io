@@ -84,6 +84,13 @@
       <description>Paper draft · auditing the edits that tests don’t see, with 50 pre-registered results</description>
     </item>
     <item>
+      <title>New paper: Rebuilding AlphaFold 2 with an LLM Coding Agent</title>
+      <link>https://amalmehta.com/#alphafold-paper-2026</link>
+      <guid>https://amalmehta.com/#alphafold-paper-2026</guid>
+      <pubDate>Sun, 27 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Paper draft · verification without training, and a shape-dependent stall in clamped FAPE</description>
+    </item>
+    <item>
       <title>New paper: Replicate SOTA</title>
       <link>https://amalmehta.com/#replicate-sota-writeup-2026</link>
       <guid>https://amalmehta.com/#replicate-sota-writeup-2026</guid>
