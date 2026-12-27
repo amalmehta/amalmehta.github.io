@@ -50,6 +50,7 @@ The living rulebook for every resume and cover note in `_resumes/` and `resume/`
 
 Newest first. Each run that teaches something adds a line here.
 
+- 2026-12-26 · Site and general resumes: the melanoma paper's title and author order didn't match the published record. Copy citations from the DOI's record (Crossref), not from an older resume. [checked]
 - 2026-12-26 · OpenAI: added the real language model result (24 of 101 passes wrong) next to the toy ones. Say "hidden tests marked", and never that training caused it: the model wasn't trained on those tests. The audit rule (4% vs. 24%) holds in the toy only; on real patches it lost to patch length. Check the lab for newer results before tailoring.
 - 2026-12-24 · OpenAI, three roles from one careers page: kept one base and changed only the headline, the independent bullets and the skills rows. For a frontier lab, state the scale inside the bullet ("toy", "small network", "59k-parameter transformer") so "code agents" and "post-training" don't read as LLM work. Look at the rendered page for bullets that spill a word or two onto a second line; `check.py` doesn't catch them.
 - 2026-12-15 · Site resume (`resume/`): the MPC Lab role (summer 2020) as a full role with a bullet pushed it to two pages; one bold line (role, lab, what was done, dates) fit without cutting anything. For a short, older role, try the one-liner before trimming elsewhere.

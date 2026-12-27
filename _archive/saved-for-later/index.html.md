@@ -1697,3 +1697,32 @@ After: “…rlier research 2018 Perlmutter Cosmology Group, UC Berkeley Located
 ```html
 <!-- Saved for later, cut 2026-12-26, the end of the 2018 line: , with Prof. Saul Perlmutter -->
 ```
+
+## Moved 2026-12-26
+
+### Near #pose-graph-2023 (was line 468)
+
+After: “… AA273 State Estimation and Filtering, Stanford · with Joon Jung and Puchiss Panitpotjaman”
+
+```html
+<!-- Saved for later, the class report's description and tags: <p>Comparing ways to solve the pose graph at the heart of SLAM.</p>
+          <p class="tags"><span class="chip">SLAM</span> <span class="chip">Pose graph optimization</span> <span class="chip">State estimation</span></p> -->
+```
+
+### Near #few-shot-imitation (was line 478)
+
+After: “…obotic Manipulation CS330 Meta-Learning, Stanford · with Sebastian Kochman and Soham Sinha”
+
+```html
+<!-- Saved for later, the class report's description and tags: <p>Teaching a robot arm a new Meta-World task from a single expert demonstration. We paired inverse soft Q-learning with implicit MAML and tried a recurrent RL² variant. Both were compared with a MAML baseline trained by behavioral cloning.</p>
+          <p class="tags"><span class="chip">Meta-learning</span> <span class="chip">Imitation learning</span> <span class="chip">iMAML</span> <span class="chip">RL²</span> <span class="chip">Meta-World</span></p> -->
+```
+
+### Near #defensive-retraining (was line 488)
+
+After: “…ning CS285 Deep Reinforcement Learning, UC Berkeley · with Aman Shah and Srikar Boinapally”
+
+```html
+<!-- Saved for later, the class report's description and tags: <p>Training agents to resist adversarial policies by mixing past selves and freshly trained adversaries into the opponent pool, instead of plain self-play. In SumoAnts it slightly beat self-play; in the harder SumoHumans it fell behind, because the interruptions came before the agent had learned to stay on its feet.</p>
+          <p class="tags"><span class="chip">Multi-agent RL</span> <span class="chip">Adversarial policies</span> <span class="chip">PPO</span></p> -->
+```
