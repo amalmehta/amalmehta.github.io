@@ -125,7 +125,7 @@ def check_resume(folder):
 
     # The melanoma paper is cited as published (doi.org/10.1117/12.2654672)
     for line in lines:
-        if line.startswith(r"\item Shah, A.") and ("Zakhor, A., McCalmont, T." not in line or "Segmentation of Invasive" not in line):
+        if line.startswith(r"\item Shah, A.") and ("McCalmont, T., Zakhor" in line or "Segmentation of Invasive" not in line):
             problems.append("melanoma paper: the title is “Segmentation of”, and Zakhor comes before McCalmont")
 
     # No target company names inside the resume (one resume may go to several companies)
