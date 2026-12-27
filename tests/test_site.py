@@ -387,6 +387,17 @@ class PartsToTryTest(unittest.TestCase):
             self.assertLess(got["worst"][name], 1e-5, f"{name}: a drone strayed from the Python flight, in meters")
             self.assertAlmostEqual(got["rmse"][name] / got["python"][name], 1, delta=0.06)
 
+    def test_every_stop_on_the_checking_sliders_is_a_logged_run(self):
+        import json
+        page = (ROOT / "project-rewarding.html").read_text(encoding="utf-8")
+        dial = json.loads((ROOT / "tools/deep-data.json").read_text(encoding="utf-8"))["rewarding"]["dial"]
+        self.assertEqual(json.loads(re.search(r"class=\"dial\" data-runs='([^']+)'", page)[1]), dial)
+        self.assertEqual(set(dial), {"0", "5", "10", "25", "100", "chosen"})
+        for name, run in dial.items():
+            self.assertEqual({len(v) for v in run.values()}, {21}, name)  # one score every 50 steps, 0 to 1,000
+            for p, t, f in zip(run["pass"], run["true"], run["false"]):
+                self.assertAlmostEqual(p - t, f, delta=0.0002, msg=name)
+
     def test_the_two_notes_play_the_studys_own_curves(self):
         import json
         page = (ROOT / "project-rewarding.html").read_text(encoding="utf-8")

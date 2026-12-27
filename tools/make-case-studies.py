@@ -56,7 +56,7 @@ BEHIND = {
 PAGES = [
     {
         "slug": "rewarding", "card": "unverifiable-rewards",
-        "scripts": ["preds.js", "audit.js", "hear.js"],  # the filter over the 50 predictions
+        "scripts": ["preds.js", "dial.js", "audit.js", "hear.js"],  # the filter over the 50 predictions
         "ink": "2%",  # circled in ink in the opening line (case.js)
         "title": "Rewarding What You Can’t Verify",
         "when": "2026 · 50 toy experiments and one real model, on a laptop",

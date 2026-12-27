@@ -3497,24 +3497,34 @@ html.weather body > * { --bg: var(--page-bg); }
 .case-part :is(.audit-say, .hand-say) { margin: 0.9rem 0 0; min-height: 3.4em; }
 .audit-say + .try-buttons { margin-top: 0.3rem; }
 .hear { margin: 0.4rem 0 0; }
-.hear svg { display: block; width: 100%; height: auto; overflow: visible; }
-.hear text { font: 500 12px var(--sans); fill: var(--muted); }
-.hear polyline { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
-.hear polyline.hear-pass { stroke: var(--accent); }
-.hear polyline.hear-true { stroke: var(--warm); }
-.hear text.hear-pass { fill: var(--accent); font-weight: 600; }
-.hear text.hear-true { fill: var(--warm); font-weight: 600; }
-.hear .hear-grid { stroke: var(--line); }
+:is(.hear, .dial) svg { display: block; width: 100%; height: auto; overflow: visible; }
+:is(.hear, .dial) text { font: 500 12px var(--sans); fill: var(--muted); }
+:is(.hear, .dial) polyline { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+:is(.hear, .dial) polyline.hear-pass { stroke: var(--accent); }
+:is(.hear, .dial) polyline.hear-true { stroke: var(--warm); }
+:is(.hear, .dial) text.hear-pass { fill: var(--accent); font-weight: 600; }
+:is(.hear, .dial) text.hear-true { fill: var(--warm); font-weight: 600; }
+:is(.hear, .dial) .hear-grid { stroke: var(--line); }
 .hear .hear-head line { stroke: var(--line); stroke-width: 1.5; }
-.hear circle { stroke: var(--bg); stroke-width: 2; }
-.hear circle.hear-pass { fill: var(--accent); }
-.hear circle.hear-true { fill: var(--warm); }
+:is(.hear, .dial) circle { stroke: var(--bg); stroke-width: 2; }
+:is(.hear, .dial) circle.hear-pass { fill: var(--accent); }
+:is(.hear, .dial) circle.hear-true { fill: var(--warm); }
 .hear g[hidden] { display: none; }
 .hear-say { margin: 0.8rem 0 0; font-size: var(--t-m); color: var(--muted); font-variant-numeric: tabular-nums; }
 .hand canvas { display: block; width: 100%; }
 .hand-pad { height: 280px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px 10px 0 0; cursor: crosshair; touch-action: none; }
 .hand-spikes { height: 120px; background: var(--surface); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px; }
 .case-part .hand-say { min-height: 1.7em; }
+.dial svg { cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.dial .dial-gap { fill: var(--warm); opacity: 0.13; }
+.dial .dial-now { stroke: var(--line); stroke-width: 1.5; }
+.dial .dial-all { opacity: 0.28; }
+.dial text { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.case-part .dial-say { min-height: 3.4em; margin: 0.4rem 0 0.8rem; font-variant-numeric: tabular-nums; }
+.dial .fly-set label { align-content: flex-start; }
+.dial-ticks { display: flex; flex: 1 0 100%; justify-content: space-between; color: var(--muted); font-size: var(--t-xs); }
+.dial-ticks i { font-style: normal; }
+.dial-pick[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .fly canvas { display: block; width: 100%; background: var(--surface); border: 1px solid var(--line); }
 .fly-view { height: 330px; cursor: grab; touch-action: none; }
 .fly-view:active { cursor: grabbing; }
@@ -3539,10 +3549,12 @@ html.weather body > * { --bg: var(--page-bg); }
   .audit-grid { grid-template-columns: 1fr; }
   .audit { min-height: 87rem; }
   .try-buttons button, .side-bet button { min-height: 44px; }
-  .hear text { font-size: 19px; }
+  :is(.hear, .dial) text { font-size: 19px; }
   .hand-pad { height: 240px; }
   .fly-view { height: 250px; }
   .fly-set input { min-height: 44px; }
+  .dial .fly-set { grid-template-columns: 1fr; }
+  .case-part .dial-say { min-height: 7.2em; }
 }
 @media print { .needs-js, .side-bet, .side-foot, .try-buttons { display: none; } }
 :where(a, button, summary, li, figure, article, .project, .role, .app, .tile, .card, [tabindex]):is(:hover, :focus-visible) { --pace: 1; }
