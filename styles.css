@@ -2125,6 +2125,7 @@ img.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 .photos-page .photos:not(.reel) > .photo figcaption { padding: 0 0.2rem; }
 
 /* Deep dives: the Thinking question each one feeds, under the hook */
+.case .page-head .case-real { margin: -0.35rem 0 0.9rem; max-width: 62ch; color: var(--text); }
 .case .page-head .case-behind { margin: -0.35rem 0 0.9rem; font-size: var(--t-m); color: var(--muted); }
 
 /* Travel: the Been list's names light up their pins (map.js) */
@@ -2364,6 +2365,12 @@ polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
 .search li strong { font-weight: 600; }
 .search-where { margin-left: 0.5rem; font-size: var(--t-xs); color: var(--faint); }
 .search-text { display: block; margin-top: 0.15rem; font-size: var(--t-s); line-height: 1.4; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ask-found + .ask-found { border-top: 1px solid var(--line); }
+.ask-quote { display: -webkit-box; margin-bottom: 0.3rem; font: 400 var(--t-l)/1.5 var(--serif); -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
+.ask-quote mark { background: color-mix(in srgb, var(--warm) 22%, transparent); color: inherit; border-radius: 3px; }
+.search .ask-found strong { font-size: var(--t-s); color: var(--muted); }
+.ask-row .search-text::before { content: "“"; }
+.ask-row .search-text::after { content: "”"; }
 .search-empty { position: relative; margin: 0; padding: 0.9rem 1.2rem; font-size: var(--t-m); color: var(--muted); }
 .search-lens { position: absolute; left: 1.1rem; top: 50%; width: 1.05rem; height: 1.05rem; margin-top: -0.55rem; fill: none; stroke: var(--warm); stroke-width: 1.6; stroke-linecap: round; opacity: 0; pointer-events: none; }
 .search-empty.sweep .search-lens { animation: lens-sweep 1.3s ease-in-out 0.1s; }
@@ -3496,24 +3503,49 @@ html.weather body > * { --bg: var(--page-bg); }
 .case-part :is(.audit-say, .hand-say) { margin: 0.9rem 0 0; min-height: 3.4em; }
 .audit-say + .try-buttons { margin-top: 0.3rem; }
 .hear { margin: 0.4rem 0 0; }
-.hear svg { display: block; width: 100%; height: auto; overflow: visible; }
-.hear text { font: 500 12px var(--sans); fill: var(--muted); }
-.hear polyline { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
-.hear polyline.hear-pass { stroke: var(--accent); }
-.hear polyline.hear-true { stroke: var(--warm); }
-.hear text.hear-pass { fill: var(--accent); font-weight: 600; }
-.hear text.hear-true { fill: var(--warm); font-weight: 600; }
-.hear .hear-grid { stroke: var(--line); }
+:is(.hear, .dial) svg { display: block; width: 100%; height: auto; overflow: visible; }
+:is(.hear, .dial) text { font: 500 12px var(--sans); fill: var(--muted); }
+:is(.hear, .dial) polyline { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+:is(.hear, .dial) polyline.hear-pass { stroke: var(--accent); }
+:is(.hear, .dial) polyline.hear-true { stroke: var(--warm); }
+:is(.hear, .dial) text.hear-pass { fill: var(--accent); font-weight: 600; }
+:is(.hear, .dial) text.hear-true { fill: var(--warm); font-weight: 600; }
+:is(.hear, .dial) .hear-grid { stroke: var(--line); }
 .hear .hear-head line { stroke: var(--line); stroke-width: 1.5; }
-.hear circle { stroke: var(--bg); stroke-width: 2; }
-.hear circle.hear-pass { fill: var(--accent); }
-.hear circle.hear-true { fill: var(--warm); }
+:is(.hear, .dial) circle { stroke: var(--bg); stroke-width: 2; }
+:is(.hear, .dial) circle.hear-pass { fill: var(--accent); }
+:is(.hear, .dial) circle.hear-true { fill: var(--warm); }
 .hear g[hidden] { display: none; }
 .hear-say { margin: 0.8rem 0 0; font-size: var(--t-m); color: var(--muted); font-variant-numeric: tabular-nums; }
 .hand canvas { display: block; width: 100%; }
 .hand-pad { height: 280px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px 10px 0 0; cursor: crosshair; touch-action: none; }
 .hand-spikes { height: 120px; background: var(--surface); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px; }
 .case-part .hand-say { min-height: 1.7em; }
+.dial svg { cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.dial .dial-gap { fill: var(--warm); opacity: 0.13; }
+.dial .dial-now { stroke: var(--line); stroke-width: 1.5; }
+.dial .dial-all { opacity: 0.28; }
+.dial text { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.case-part .dial-say { min-height: 3.4em; margin: 0.4rem 0 0.8rem; font-variant-numeric: tabular-nums; }
+.dial .fly-set label { align-content: flex-start; }
+.dial-ticks { display: flex; flex: 1 0 100%; justify-content: space-between; color: var(--muted); font-size: var(--t-xs); }
+.dial-ticks i { font-style: normal; }
+.dial-pick[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.fly canvas { display: block; width: 100%; background: var(--surface); border: 1px solid var(--line); }
+.fly-view { height: 330px; cursor: grab; touch-action: none; }
+.fly-view:active { cursor: grabbing; }
+.fly .fly-miss { height: 110px; border-top: 0; border-radius: 0 0 10px 10px; }
+.fly-names { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; }
+.case-part .fly-names p { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 0.8rem; margin: 0; padding: 0.55rem 0.9rem; font: 600 var(--t-s)/1.5 var(--sans); color: var(--warm); }
+.case-part .fly-names .fly-learned { color: var(--accent); border-left: 1px solid var(--line); }
+.fly-names strong { font-size: var(--t-xl); font-variant-numeric: tabular-nums; }
+.case-part .fly-key { margin: 0.5rem 0 0; font-size: var(--t-s); color: var(--muted); }
+.fly-set { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem 1.6rem; margin: 1rem 0 0; }
+.fly-set label { display: flex; flex-wrap: wrap; justify-content: space-between; font: 500 var(--t-s)/1.6 var(--sans); }
+.fly-set output { color: var(--muted); font-variant-numeric: tabular-nums; }
+.fly-set .past output { color: var(--warm); font-weight: 600; }
+.fly-set input { flex: 1 0 100%; width: 100%; min-height: 28px; margin: 0; accent-color: var(--accent); }
+.case-part .fly-say { min-height: 1.7em; margin: 0.8rem 0 0; }
 .feel { margin: 1.2rem 0 1rem; }
 .feel canvas { display: block; width: 100%; height: 128px; border: 1px solid var(--line); border-radius: 12px; cursor: none; touch-action: pan-y; }
 .feel-say { margin: 0.5rem 0 0; font-size: var(--t-m); color: var(--muted); }
@@ -3523,8 +3555,12 @@ html.weather body > * { --bg: var(--page-bg); }
   .audit-grid { grid-template-columns: 1fr; }
   .audit { min-height: 87rem; }
   .try-buttons button, .side-bet button { min-height: 44px; }
-  .hear text { font-size: 19px; }
+  :is(.hear, .dial) text { font-size: 19px; }
   .hand-pad { height: 240px; }
+  .fly-view { height: 250px; }
+  .fly-set input { min-height: 44px; }
+  .dial .fly-set { grid-template-columns: 1fr; }
+  .case-part .dial-say { min-height: 7.2em; }
 }
 @media print { .needs-js, .side-bet, .side-foot, .try-buttons { display: none; } }
 :where(a, button, summary, li, figure, article, .project, .role, .app, .tile, .card, [tabindex]):is(:hover, :focus-visible) { --pace: 1; }
@@ -3585,3 +3621,32 @@ html.weather body > * { --bg: var(--page-bg); }
 .race-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; padding: 0.25rem 0; border-top: 1px solid var(--line); line-height: 1.4; }
 .race-list li:first-child { border-top: 0; padding-top: 0; }
 .race-list b { flex: none; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* Interests, Fiction meets my work: a story on the left, the project beside it on the right */
+.fiction-list { list-style: none; margin: 0; padding: 0; }
+.fiction-list li { display: grid; gap: 0.35rem 2rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.fiction-list li:first-child { border-top: 0; padding-top: 0.25rem; }
+.fiction-list p { margin: 0; color: var(--muted); font-size: var(--t-m); line-height: 1.5; }
+.fiction-list strong { display: block; color: var(--text); font: 600 var(--t-l)/1.4 var(--serif); }
+.fiction-list p:first-child strong { font-style: italic; }
+@media (min-width: 640px) { .fiction-list li { grid-template-columns: 1fr 1fr; } }
+.books + .fiction, .fiction + .path { margin-top: 3rem; }
+
+/* What I try to live by, My predictions: the long-range one */
+.belief-far { margin: 2rem 0 0.35rem; font: 600 var(--t-l)/1.4 var(--serif); }
+
+/* Profile, WaferSat (wafer.js): a chip leaves for Alpha Centauri when pressed */
+.wafer { margin: 0.7rem 0 0.4rem; max-width: 30rem; }
+.wafer svg { display: block; width: 100%; height: auto; overflow: visible; }
+.wafer .way { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 2 5; }
+.wafer .sun { fill: var(--warm); }
+.wafer .far-star { fill: var(--accent); }
+.wafer .beam { stroke: var(--warm); stroke-width: 1.5; opacity: 0; }
+.wafer .chip rect { fill: var(--surface); stroke: var(--text); stroke-width: 1.3; }
+.wafer .chip path { stroke: var(--muted); stroke-width: 0.8; fill: none; }
+.wafer text { fill: var(--faint); font: 500 11px/1 var(--sans); }
+.wafer-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; margin: 0.4rem 0 0; font-size: var(--t-s); color: var(--muted); font-variant-numeric: tabular-nums; }
+.wafer-foot button { min-height: 36px; padding: 0.3rem 0.85rem; font: 600 var(--t-s)/1.4 var(--sans); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.wafer-foot button:hover { color: var(--accent); border-color: var(--accent); }
+@media (pointer: coarse) { .wafer-foot button { min-height: 44px; } }
+@media print { .wafer { display: none; } }

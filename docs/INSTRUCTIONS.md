@@ -64,15 +64,23 @@ Each public page has its own 1200×630 preview image: `images/og.png` (profile),
 
 Each Featured project has its own page, `project-<slug>.html` (rewarding, bci, post-training, drone), linked as "Deep dive →" first on its card. They're built by `tools/make-case-studies.py` from the content in that file: the question, setup, a numbered "How it works" flow, four headline numbers, the key figure (`images/case/<slug>.avif`/`.webp`, made from the project repo's own figure), what didn't work and what's next. Every number comes from the project's repo (results files, paper, write-up); change it there first, then in the script, and run `python3 tools/make-case-studies.py`. Each page has its own link preview, `images/og-project-<slug>.png`, captured like the others.
 
+Longer results, such as an extra experiment with its own heading, go in `tools/deep-more/<slug>.htm` as plain HTML; the script puts them after the key figure (before it for Rewarding). Don't edit a `project-*.html` page directly: the tests fail when a page isn't exactly what the script builds.
+
 The technical parts of a deep dive (In math, The code that matters, and the folds under Results: every number by seed, the settings, Rewarding’s 50 predictions) come from `tools/deep_extras.py`. The math is written there; the numbers, code lines and settings are in `tools/deep-data.json`, which `python3 tools/make-deep-data.py` reads out of the project repos in the folder above this one. After new runs, or new code pushed to a repo, update that repo’s commit in `REPOS`, run it, then run `tools/make-case-studies.py`.
 
 Every deep dive shows "Updated <month year>" under its year line, from its `"updated": "YYYY-MM"` in `tools/make-case-studies.py`: set it when you change a page in substance. A deep dive without a Related work section can list the papers it rests on under `"built_on"`; it shows as Built on, after What's next. Distributed Training (`project-distributed-training.html`) and Path Finder (`project-path-finder.html`, written from the public repo only) have one too, each linked from its More projects entry. Each deep dive's head carries structured data for search engines (`ld()` in the generator: a TechArticle with the author, the `updated` month and the GitHub repo it is about); each Writings piece carries a BlogPosting with its posted and updated dates, built by `piecePage` in `write/pieces.js`.
 
 Reduce motion: every effect has its own `prefers-reduced-motion` rule, and the last rule in `styles.css` is a backstop that makes anything still moving jump to its end. The canvas worlds and Pong start only on a click and have Pause.
 
+## Ask the site
+
+A question in the search box (⌘K) gets an **Ask the site** row, which shows the passages most likely to answer it, word for word. The passages are in `ask.json`, built by `tools/make-ask.py` (`tools/make-search.py` runs it too). `ask-engine.js` does the matching, with a small model in `ask-model.bin`; nothing a visitor types is sent anywhere. If people call a section by a word the page doesn't use ("music" for Favorite artists), add it to `ALSO` in `tools/make-ask.py`. The tests ask the questions in `tools/data/ask-check.txt` and fail if it gets worse; add to them freely. To change the model, see `tools/make-ask-model.py`. Its license is in `ask-model-license.txt`.
+
 ## Parts to try
 
+- **Fly it yourself** (Drone Autonomy, `fly.js`): the project's simulator, its tuned classic controller and its learned correction, running in the browser. The network is in `fly-policy.json`; `tools/data/fly-check.json` holds flights from the Python simulator, and the tests fly them again in `fly.js`. To remake both, run `../drone_autonomy/.venv/bin/python3 tools/make-fly-data.py`; to check by hand, `node tools/check-fly.js`.
 - **Your turn to audit** (Rewarding, `audit.js`): 120 real repairs from step 300 of the pilot, in `audit-data.json`. To remake them, run `../long_term_horizon_planning/.venv/bin/python3 tools/make-audit-data.py`; it stops if the run differs from that study's own results file.
+- **How much checking is enough?** (Rewarding, `dial.js`): the logged runs at each audit rate, and at 10% chosen, from `tools/make-deep-data.py`; the page builder puts them in the page. Every stop is a real setting and a real check, with nothing filled in between.
 - **Hear it learn to cheat** (Rewarding, `hear.js`): the two curves come from `tools/make-deep-data.py`, and the page builder draws them.
 - **Your hand, decoded** (BCI Projects, `hand.js`): a simulation, run in the browser. It can be drawn with a mouse, a finger or the arrow keys, or a line picked ready-made.
 - **The ice, sand and honey** (Thinking, `feel.js`).

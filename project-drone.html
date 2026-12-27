@@ -54,6 +54,7 @@
   <script src="email.js" defer></script>
   <script src="nav.js" defer></script>
   <script src="simicon.js" defer></script>
+  <script src="fly.js" defer></script>
   <script src="case.js" defer></script>
   <script src="spine.js" defer></script>
   <script src="countup.js" defer></script>
@@ -218,6 +219,30 @@
         </table>
       </div>
       <p class="fold-note">Crashes are past the range; inside it there were none. These are 5 of the 11 methods, and all 11 landed between 63.1 and 78.7 cm.</p>
+      <h3 class="case-sub" id="on-real-flights">On real flights</h3>
+      <p>Then I checked my simulator’s physics against a drone that really flew. Researchers in Switzerland <a href="https://arxiv.org/abs/2512.14450">published 15 flights</a> of a 45 g Crazyflie, with the speed of every motor. I gave the simulator the drone’s starting state and its motor speeds, let it run for half a second, and measured how far off it ended up. I wrote down three predictions first.</p>
+      <div class="nums-scroll" tabindex="0" role="region" aria-label="Distance from the real drone after half a second">
+        <table class="nums">
+          <caption>Distance from the real drone after half a second, cm</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Error</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Assuming it never moves</th><td class="mean">67.6</td></tr>
+            <tr><th scope="row">My simulator, nothing fitted</th><td class="mean">75.4</td></tr>
+            <tr><th scope="row">The same, without turning forces</th><td class="mean">11.4</td></tr>
+            <tr><th scope="row">My simulator, four numbers fitted</th><td class="mean">10.7</td></tr>
+            <tr><th scope="row">Fitted, plus a learned correction</th><td class="mean">10.9</td></tr>
+            <tr><th scope="row">The paper’s physics model</th><td class="mean">12.7</td></tr>
+            <tr><th scope="row">The paper’s best model</th><td class="mean">11.2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Two predictions were wrong. I expected the simulator, with nothing fitted, to come within 1.5 times the paper’s physics model. It was 6 times worse. I expected a learned correction to cut the error by a fifth. It didn’t help. The third was unclear: giving it the drone’s true angles cut the error by 30%, and I’d expected at least half.</p>
+      <p>The trouble was turning. Working out the turn from the motor speeds sent my simulator off course. When I took that out and let the drone keep turning at the rate it started with, the error fell to 11.4 cm. I found this after seeing the results. The paper’s authors had the same problem, and left it out of their model too.</p>
+      <p>So on real flights, for half a second, my lift and drag hold up and my turning doesn’t. This drone is much smaller than the one I simulate, and my controllers haven’t flown a real one.</p>
+      <h3 class="case-sub" id="in-mujoco">In a simulator I didn’t write</h3>
+      <p>I trained and tested everything in my own simulator, so the correction could have been learning its quirks. I flew the same controllers in MuJoCo, a physics engine many robotics labs use, on 128 new simulated drones. I retrained nothing. I did retune the classic controller for MuJoCo, which gives it a small advantage. I wrote down three predictions first.</p>
+      <p>All three held. The correction strayed 7.5 cm, against 13.5 cm for the classic controller. In my own simulator it was 7.2 against 13.3. Then I hung the extra weight off-center, which it had never trained on: 7.9 against 14.8.</p>
+      <p>MuJoCo still used my estimates of the drone’s weight, motors and drag, and this tests following a path, not finding one. It isn’t a real flight. <a href="https://github.com/amalmehta/DroneAutonomy/blob/main/drone_autonomy/mujoco_check.py">Code →</a></p>
       <details class="fold" id="every-number">
         <summary>Every number, by seed</summary>
         <div class="nums-scroll" tabindex="0" role="region" aria-label="A learned correction: tracking error, cm">
@@ -291,6 +316,21 @@
       </details>
     </section>
 
+    <section class="case-part needs-js fly-part" id="fly-it">
+      <h2 class="section-title">Fly it yourself</h2>
+      <p>Two copies of my drone chase the same dot through the same wind. The left one uses the tuned classic controller. The right one uses my learned correction. Make it harder, or drag in the picture to lead them yourself.</p>
+      <div class="fly">
+        <div class="fly-names"><p class="fly-classic">Classic <strong data-miss="classic">–</strong></p><p class="fly-learned">Learned correction <strong data-miss="learned">–</strong></p></div>
+        <canvas class="fly-view" tabindex="0" role="application" aria-label="Two simulated drones side by side, following the same dot. Drag, or hold the arrow keys, to lead them."></canvas>
+        <canvas class="fly-miss" role="img" aria-label="How far each drone is from the dot, in centimeters, over the last 12 seconds"></canvas>
+        <p class="fly-key">How far each is from the dot, in cm. The numbers up top average the last 5 seconds.</p>
+        <div class="fly-set"><label><span>Wind</span> <output></output><input type="range" name="wind" min="0" max="4" step="0.1" value="2"></label><label><span>Extra weight</span> <output></output><input type="range" name="load" min="0" max="40" step="5" value="20"></label><label><span>Worn motor</span> <output></output><input type="range" name="motor" min="65" max="100" step="1" value="80"></label><label><span>Delay</span> <output></output><input type="range" name="delay" min="0" max="50" step="10" value="20"></label></div>
+        <div class="try-buttons"><button type="button" class="fly-go">Fly</button><button type="button" class="fly-new">New path</button></div>
+        <p class="fly-say" aria-live="polite"></p>
+        <p class="try-note">This is my simulator and one of my two trained networks, running in your browser. It isn’t a recording, and it isn’t a real drone. On my 32 test drones, the correction strayed 7.3 cm and the classic controller 14.0. The settings here start out harder than most of those.</p>
+      </div>
+    </section>
+
     <section class="case-part rerun">
       <h2 class="section-title">Rerun it</h2>
       <pre><code>git clone https://github.com/amalmehta/DroneAutonomy &amp;&amp; cd DroneAutonomy
@@ -304,7 +344,7 @@ uv venv --python 3.11 .venv &amp;&amp; uv pip install --python .venv/bin/python 
     <section class="case-part">
       <h2 class="section-title">What didn’t work</h2>
       <p>Out of distribution, every method fails: tracking error of at least 63.1 cm and navigation success of at most 17%, and the learned corrections crash more often (36–49% of episodes) than the plain controller (34%). L1 adaptive control crashes most, at 52%. Gradient adaptation at the meta-trained step size makes learned planners worse.</p>
-      <p>Everything is in simulation, with no real flights yet. Thrust-to-weight, motor lag and drag are estimates, state estimation is perfect, and the number of seeds was limited.</p>
+      <p>My controllers have only flown in simulation. Thrust-to-weight, motor lag and drag are estimates, state estimation is perfect, and the number of seeds was limited.</p>
     </section>
 
     <section class="case-part">
@@ -320,6 +360,8 @@ uv venv --python 3.11 .venv &amp;&amp; uv pip install --python .venv/bin/python 
         <li>Rakelly, K., et al. <a href="https://arxiv.org/abs/1903.08254">Efficient Off-Policy Meta-Reinforcement Learning via Probabilistic Context Variables</a>. ICML, 2019.</li>
         <li>Lee, T., Leok, M., McClamroch, N. H. <a href="https://arxiv.org/abs/1003.2005">Control of Complex Maneuvers for a Quadrotor UAV using Geometric Methods on SE(3)</a>. arXiv, 2010.</li>
         <li>O’Connell, M., et al. <a href="https://doi.org/10.1126/scirobotics.abm6597">Neural-Fly enables rapid learning for agile flight in strong winds</a>. <i>Science Robotics</i>, 2022.</li>
+        <li>Todorov, E., Erez, T., Tassa, Y. <a href="https://doi.org/10.1109/IROS.2012.6386109">MuJoCo: A physics engine for model-based control</a>. IROS, 2012.</li>
+        <li>Busetto, R., et al. <a href="https://arxiv.org/abs/2512.14450">Nonlinear System Identification Nano-drone Benchmark</a>. arXiv, 2025.</li>
       </ol>
     </section>
 

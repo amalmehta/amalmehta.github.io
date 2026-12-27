@@ -92,7 +92,7 @@
             "item": {
                 "@type": "SoftwareSourceCode",
                 "name": "Rewarding What You Can’t Verify",
-                "description": "A small network trained only on the tests it can see learns to delete the code no test checks, until only 2% of programs are truly right. Checking the suspicious attempts first holds false passes to 4%, against 24% when checking at random.",
+                "description": "A small network trained only on the tests it can see learns to delete the code no test checks, until only 2% of programs are truly right. On a real language model, 24 of 101 passes were wrong.",
                 "url": "https://amalmehta.com/long_term_horizon_planning/",
                 "codeRepository": "https://github.com/amalmehta/long_term_horizon_planning",
                 "author": {
@@ -219,6 +219,7 @@
   <script src="github.js" defer></script>
   <script src="cited.js" defer></script>
   <script src="fold.js" defer></script>
+  <script src="wafer.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#top">Skip to content</a>
@@ -267,10 +268,10 @@
         <div class="project-text">
           <p class="card-when">2026 · 50 experiments</p>
           <h3>Rewarding What You Can’t Verify</h3>
-          <p>A small network trained only on the tests it can see learns to delete the code no test checks, until only 2% of programs are truly right. Checking the suspicious attempts first holds false passes to 4%, against 24% when checking at random.</p>
+          <p>A small network trained only on the tests it can see learns to delete the code no test checks, until only 2% of programs are truly right. On a real language model, 24 of 101 passes were wrong.</p>
           
           <p class="tags"><span class="chip">Python</span> <span class="chip">GRPO</span> <span class="chip">Reward hacking</span></p>
-          <p class="links"><a class="deep" href="project-rewarding.html">Deep dive →</a> <a href="https://amalmehta.com/long_term_horizon_planning/">Live demo: proposal and results →</a> <a href="https://github.com/amalmehta/long_term_horizon_planning">Source on GitHub →</a></p>
+          <p class="links"><a class="deep" href="project-rewarding.html">Deep dive →</a> <a href="https://amalmehta.com/long_term_horizon_planning/">Live demo: proposal and results →</a> <a href="https://github.com/amalmehta/long_term_horizon_planning">Source on GitHub →</a> <a href="papers/rewarding-what-you-cant-verify.pdf" type="application/pdf">Paper draft (PDF, 106 KB) →</a></p>
         </div>
       </article>
 
@@ -324,7 +325,7 @@
           <p>For four years, I worked on drone perception. Detectors that spot cars from a drone need many labeled images, and real ones are scarce, so we generated synthetic ones. The only score that counted was accuracy on real footage, not on more synthetic data.</p>
           <p><strong>The RL loop.</strong> I turned tuning the image generator into a reinforcement learning problem: an agent (TD3, PPO or DDPG) chose the generator’s settings, a spatiotemporal object detector trained on the images it produced, and the detector’s accuracy on real drone footage came back as the reward.</p>
           <p><strong>Meta-RL.</strong> I built the PEARL meta-RL codebase for a fighter-jet simulation. The agent, built on TD3, works out which task it’s in from past experience, so it picks up a new one <a class="quiet-link" href="interests.html#math-bayes">in a few tries</a> instead of starting from scratch. I ran its multi-week GPU training.</p>
-          <p><strong>Domain adaptation.</strong> Real labels were scarce, so I trained on 10–15 GB of mostly synthetic data. I wrote gradient-reversal domain adaptation from scratch so the detector would stay accurate on real footage.</p>
+          <p><strong>Domain adaptation.</strong> I trained on 10–15 GB of mostly synthetic data. I wrote gradient-reversal domain adaptation from scratch so the detector would stay accurate on real footage.</p>
           <figure class="shot"><img src="images/physicsai.svg" alt="Drawing: a drone’s camera looks down on a city block with cars boxed by a detector, beside the generator settings an RL agent tunes and its rising reward" loading="lazy" width="1280" height="720"></figure>
           <p class="tags"><span class="chip">PPO</span> <span class="chip">TD3</span> <span class="chip">PEARL meta-RL</span> <span class="chip">Domain adaptation</span> <span class="chip">GANs</span></p>
         </div>
@@ -350,7 +351,7 @@
           <p class="where">BAIR, UC Berkeley · Prof. Avideh Zakhor</p>
           <p>Built a pipeline that outlines invasive melanoma in very large tissue images; it more than tripled F1 over the previous best, from 0.14 to 0.44.</p>
           <figure class="shot"><img src="images/vip-lab.svg" alt="Drawing: a whole-slide tissue image with the predicted melanoma region outlined, and a zoomed-in square showing the tumor boundary cell by cell" loading="lazy" width="1280" height="720"></figure>
-          <p class="tags pubs">Published: <a class="pub-link" href="#spie-2023"><em>SPIE Medical Imaging</em> 2023</a> · <a class="pub-link" href="#uscap-2022"><em>USCAP</em> 2022, Stowell-Orbison Award Poster Session</a></p>
+          <p class="tags pubs">Published: <a class="pub-link" href="#spie-2023"><em>SPIE Medical Imaging</em> 2023</a> · <a class="pub-link" href="#uscap-2022"><em>USCAP</em> 2022</a></p>
         </div>
       </article>
 
@@ -373,7 +374,7 @@
       <div class="earlier" id="earlier-research">
         <h3 class="earlier-title">Earlier research</h3>
         <ul class="earlier-list">
-          <li><span class="when">2018</span> <span><strong>Perlmutter Cosmology Group, UC Berkeley</strong> Located supernovae in the sky, with Prof. Saul Perlmutter.</span></li>
+          <li><span class="when">2018</span> <span><strong>Perlmutter Cosmology Group, UC Berkeley</strong> Located supernovae in the sky.</span></li>
         </ul>
       </div>
 
@@ -388,17 +389,18 @@
       <article class="role" id="spie-2023">
         <p class="when">2023</p>
         <div>
-          <h3>Deep Learning Segmentation for Invasive Melanoma</h3>
-          <p class="where">SPIE Medical Imaging · peer-reviewed paper · with A. Shah, M. Wang, N. Neumann, T. McCalmont and A. Zakhor</p>
-          <p>Outlining invasive melanoma in very large tissue images.</p>
+          <h3>Deep Learning Segmentation of Invasive Melanoma</h3>
+          <p class="where">A. Shah, <strong>A. Mehta</strong>, M. Wang, N. Neumann, A. Zakhor, T. McCalmont<br><em>SPIE Medical Imaging 2023</em> · peer-reviewed paper</p>
+          <p>Outlining invasive melanoma in very large tissue images; F1 rose from 0.14 to 0.44 over the previous best.</p>
           <p class="links"><a href="https://doi.org/10.1117/12.2654672">Paper (SPIE Digital Library) →</a></p>
         </div>
       </article>
       <article class="role" id="wafersat-2016">
         <p class="when">2016</p>
         <div>
-          <h3>Building the Future of WaferSat Spacecraft for Relativistic Flight</h3>
-          <p class="where">SPIE Optics + Photonics · conference paper · Experimental Cosmology Group, UC Santa Barbara · with T. Brashears, P. Lubin, N. Rupert, E. Stanton, P. Knowles and G. B. Hughes</p>
+          <h3>Building the Future of WaferSat Spacecraft for Relativistic Spacecraft</h3>
+          <p class="where">T. Brashears, P. Lubin, N. Rupert, E. Stanton, <strong>A. Mehta</strong>, P. Knowles, G. B. Hughes<br><em>Proc. SPIE 9981</em>, 2016 · conference paper · Experimental Cosmology Group, UC Santa Barbara</p>
+          <p class="wafer-line">A spacecraft on a chip, pushed by lasers toward another star.</p>
           <p class="links"><a href="https://doi.org/10.1117/12.2238471">Paper (SPIE Digital Library) →</a></p>
         </div>
       </article>
@@ -409,14 +411,14 @@
         <p class="when">2022</p>
         <div>
           <h3>Quantifying Invasive Melanoma Volume by Deep Learning Segmentation at the Pixel-Level</h3>
-          <p class="where">USCAP Annual Meeting · Stowell-Orbison Award Poster Session · abstract in <em>Laboratory Investigation</em> · with N. Neumann, M. Wang, A. Shah, M. Olson, W. Fan, A. Weier, A. Zakhor and T. McCalmont</p>
+          <p class="where">N. Neumann, M. Wang, <strong>A. Mehta</strong>, A. Shah, M. Olson, W. Fan, A. Weier, A. Zakhor, T. McCalmont<br><em>USCAP Annual Meeting 2022</em> · Stowell-Orbison Award Poster Session · abstract in <em>Laboratory Investigation</em></p>
         </div>
       </article>
       <article class="role" id="informs-2021">
         <p class="when">2021</p>
         <div>
           <h3>Contract Information Extraction using Watson NLP and Human-in-the-loop</h3>
-          <p class="where">INFORMS Annual Meeting · poster · IBM Research – Almaden · with P. Chowdhary, J. Cappi, S. Asthana and T. Nakamura</p>
+          <p class="where"><strong>A. Mehta</strong>, P. Chowdhary, J. Cappi, S. Asthana, T. Nakamura<br><em>INFORMS Annual Meeting 2021</em> · poster · IBM Research – Almaden</p>
           <p class="links"><a href="https://research.ibm.com/publications/contract-information-extraction-using-watson-nlp-and-human-in-the-loop">Abstract (IBM Research) →</a></p>
         </div>
       </article>
@@ -427,8 +429,8 @@
         <p class="when">2026</p>
         <div>
           <h3>Rewarding What You Can’t Verify</h3>
-          <p class="where">Independent report · proposal and 50 pre-registered results</p>
-          <p class="links"><a href="https://amalmehta.com/long_term_horizon_planning/">Results →</a> <a href="project-rewarding.html">Deep dive →</a></p>
+          <p class="where">Paper draft · auditing the edits that tests don’t see, with 50 pre-registered results</p>
+          <p class="links"><a href="papers/rewarding-what-you-cant-verify.pdf" type="application/pdf">Paper draft (PDF, 106 KB) →</a> <a href="https://amalmehta.com/long_term_horizon_planning/">Results →</a> <a href="project-rewarding.html">Deep dive →</a></p>
         </div>
       </article>
       <article class="role" id="replicate-sota-writeup-2026" data-added="2026-12-17">
@@ -462,9 +464,7 @@
         <p class="when">2023</p>
         <div>
           <h3>Gauss-Newton and Non-Gauss-Newton Pose Graph Optimization</h3>
-          <p class="where">Class report · AA273 State Estimation and Filtering, Stanford · with Joon Jung and Puchiss Panitpotjaman</p>
-          <p>Comparing ways to solve the pose graph at the heart of SLAM.</p>
-          <p class="tags"><span class="chip">SLAM</span> <span class="chip">Pose graph optimization</span> <span class="chip">State estimation</span></p>
+          <p class="where">AA273 State Estimation and Filtering, Stanford · with Joon Jung and Puchiss Panitpotjaman</p>
           <p class="links"><a href="papers/aa273-pose-graph-optimization.pdf" type="application/pdf">Report (PDF, 1.4 MB) →</a></p>
         </div>
       </article>
@@ -472,9 +472,7 @@
         <p class="when">2021</p>
         <div>
           <h3>Few-Shot Imitation Learning for Robotic Manipulation</h3>
-          <p class="where">Class report · CS330 Meta-Learning, Stanford · with Sebastian Kochman and Soham Sinha</p>
-          <p>Teaching a robot arm a new Meta-World task from a single expert demonstration. We paired inverse soft Q-learning with implicit MAML and tried a recurrent RL² variant. Both were compared with a MAML baseline trained by behavioral cloning.</p>
-          <p class="tags"><span class="chip">Meta-learning</span> <span class="chip">Imitation learning</span> <span class="chip">iMAML</span> <span class="chip">RL²</span> <span class="chip">Meta-World</span></p>
+          <p class="where">CS330 Meta-Learning, Stanford · with Sebastian Kochman and Soham Sinha</p>
           <p class="links"><a href="papers/cs330-few-shot-imitation-learning.pdf" type="application/pdf">Report (PDF, 445 KB) →</a></p>
         </div>
       </article>
@@ -482,9 +480,7 @@
         <p class="when">2020</p>
         <div>
           <h3>Defensive Iterative Retraining</h3>
-          <p class="where">Class report · CS285 Deep Reinforcement Learning, UC Berkeley · with Aman Shah and Srikar Boinapally</p>
-          <p>Training agents to resist adversarial policies by mixing past selves and freshly trained adversaries into the opponent pool, instead of plain self-play. In SumoAnts it slightly beat self-play; in the harder SumoHumans it fell behind, because the interruptions came before the agent had learned to stay on its feet.</p>
-          <p class="tags"><span class="chip">Multi-agent RL</span> <span class="chip">Adversarial policies</span> <span class="chip">PPO</span></p>
+          <p class="where">CS285 Deep Reinforcement Learning, UC Berkeley · with Aman Shah and Srikar Boinapally</p>
           <p class="links"><a href="papers/cs285-defensive-iterative-retraining.pdf" type="application/pdf">Report (PDF, 200 KB) →</a></p>
         </div>
       </article>
@@ -563,6 +559,12 @@
           <p>Qwen3.5-0.8B rebuilt from scratch matches the official model at every position on 8 test prompts; the largest gap is 3.8×10⁻⁵.</p>
           <p class="links"><a href="project-replicate-sota.html">Deep dive →</a> <a href="https://github.com/amalmehta/ReplicateSOTA">Code →</a></p>
         </li>
+        <!-- No code link yet: the project isn't a public repo. Add "Code →" when it is. -->
+        <li class="mini" id="alphafold">
+          <h3>AlphaFold 2, from scratch</h3>
+          <p>A coding agent wrote a complete AlphaFold 2 from one prompt. It doesn’t fold proteins, but checks that need no training found no errors in it, and the same cheap setup found one in AlphaFold’s own loss.</p>
+          <p class="links"><a href="project-alphafold.html">Deep dive →</a> <span class="soon">Code coming soon</span></p>
+        </li>
       </ul>
     </section>
 
@@ -613,7 +615,6 @@
         <li><a href="project-bci.html">Brain–computer interface research</a></li>
         <li>Research collaborations</li>
         <li>Mentoring people getting into RL, robotics or BCIs. Always willing to listen.</li>
-        <li>Questions from anyone starting out.</li>
       </ul>
       <!-- Back 2026-12-20 (cut 2026-12-14), with: Always willing to listen. -->
     </section>

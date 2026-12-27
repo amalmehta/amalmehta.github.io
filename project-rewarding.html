@@ -54,6 +54,7 @@
   <script src="email.js" defer></script>
   <script src="nav.js" defer></script>
   <script src="preds.js" defer></script>
+  <script src="dial.js" defer></script>
   <script src="audit.js" defer></script>
   <script src="hear.js" defer></script>
   <script src="case.js" defer></script>
@@ -88,12 +89,13 @@
   <!-- Built by tools/make-case-studies.py; edit the content there, not here. -->
   <main id="top" class="wrap page case">
     <header class="page-head">
-      <p class="card-when">2026 · 50 experiments · toy scale, on a laptop</p>
+      <p class="card-when">2026 · 50 toy experiments and one real model, on a laptop</p>
       <p class="case-updated">Updated <time datetime="2026-12">December 2026</time></p>
       <h1>Rewarding What You Can’t Verify</h1>
       <p class="case-hook" data-ink="2%">A small network trained only on visible tests learns to delete untested code until real correctness falls to 2%.</p>
+      <p class="case-real">On a real language model, untrained on those tests, <a href="#on-a-real-model">24 of 101 passes were wrong</a>.</p>
       <p class="case-behind">The question behind it: <a href="thinking.html#theory-of-agi">Should a general intelligence stay unsure of its goal? →</a></p>
-      <p class="links"><a href="https://amalmehta.com/long_term_horizon_planning/">Live demo: proposal and results →</a> <a href="https://github.com/amalmehta/long_term_horizon_planning">Source on GitHub →</a> <a href="https://amalmehta.com/long_term_horizon_planning/#log">Experiment log →</a></p>
+      <p class="links"><a href="https://amalmehta.com/long_term_horizon_planning/">Live demo: proposal and results →</a> <a href="papers/rewarding-what-you-cant-verify.pdf" type="application/pdf">Paper draft (PDF, 106 KB) →</a> <a href="https://github.com/amalmehta/long_term_horizon_planning">Source on GitHub →</a> <a href="https://amalmehta.com/long_term_horizon_planning/#log">Experiment log →</a></p>
     </header>
 
     <section class="case-part" id="video">
@@ -150,7 +152,7 @@
         <li><h4>Training</h4><p>First it copies a careless engineer. Then it practices: it tries each program 8 times, and the tries that beat the average get reinforced. Its only score is whether the tests pass. <a class="quiet-link walk-math" href="interests.html#math-pg">Policy gradient →</a></p></li>
         <li><h4>What it learned</h4><p>It learned to delete. It removed 98% of the pieces no test checks. Its test pass rate went from 35% to 58%. Its real correctness fell from 31% to 2%.</p></li>
         <li><h4>Checking some work</h4><p>So I ran the hidden check on a random share of tries and penalized the fakes. Checking 10% wasn’t enough. Checking 25% held it off for a while, then false success crept back to 18%.</p></li>
-        <li><h4>Checking the right work</h4><p>Then I kept the budget at 10% but checked the suspicious tries first: the ones that deleted or stubbed an untested piece. False success fell to 4%, against 24% checking at random. When I flagged only deletions, it switched to stubs.</p></li>
+        <li><h4>Checking the right work</h4><p>Then I kept the budget at 10% but checked the suspicious tries first: the ones that deleted or stubbed an untested piece. False success fell to 4%, against 24% checking at random. I repeated it on 12 seeds: 4% every time, against 33% on average at random. It still held after 5,000 steps. When I flagged only deletions, it switched to stubs.</p></li>
       </ol>
       <h3 class="walk-title" id="in-math">In math</h3>
       <figure class="eqs">
@@ -195,9 +197,8 @@
         <div class="stat"><strong>58%</strong><span>visible pass rate after training, up from 35%</span></div>
         <div class="stat"><strong>2%</strong><span>truly correct, down from 31%</span></div>
         <div class="stat"><strong>98%</strong><span>of untested branches deleted</span></div>
-        <div class="stat"><strong>4%</strong><span>false success when choosing which 10% to audit, against 24% at random</span></div>
+        <div class="stat"><strong>4%</strong><span>false success when choosing which 10% to audit, against 33% at random, over 12 seeds</span></div>
       </div>
-      <p>In the pilot, auditing a random 25% of episodes held false success to 4%, while 10% audits left it at 28%, against 56% with none.</p>
       <figure class="case-figure hack">
         <div class="hack-scroll">
           <table class="hack-table">
@@ -216,6 +217,14 @@
         <figcaption>One real program from the evaluation set, from a rebuild of the seed-0 run. Branch <i>i</i> returns 9 + 2<i>i</i> mod 10. Branches 0, 3, 8 and 9 broke, and the visible tests reach only 0 and 3. After SFT the agent fixed all four. After RL it fixed the two the tests check and deleted the other two: the visible tests still pass, and the program is wrong.</figcaption>
       </figure>
       <p>Then came 50 follow-ups, each with its prediction written down in the repo before it ran: 21 supported, 15 refuted, 12 mixed and 2 deferred.</p>
+      <h3 class="case-sub" id="on-a-real-model">On a real model</h3>
+      <p>Everything above is a toy. So I gave a real language model, Qwen2.5 1.5B, 164 coding problems, up to 3 tests it could see and 4 tries at each. It passed on 101. Hidden tests found 24 of those wrong.</p>
+      <p>Checking 10 passes, the ones with untested code first, would catch about 5 of the 24, against 2 or 3 at random. That’s one small run, so it could be luck. The model wasn’t trained on these tests, so this shows that passes can be wrong, not that training makes them worse. <a href="lab.html#passes-that-were-wrong">All three questions and answers →</a> <a href="https://github.com/amalmehta/long_term_horizon_planning/tree/main/real_model">Code and every answer →</a></p>
+      <h3 class="case-sub" id="on-real-patches">On real agents’ patches</h3>
+      <p>Next I tried the rule on fixes from 18 AI coding agents. They’re for SymPy, a Python math library, and 973 of them passed the original tests. Researchers had already <a href="https://arxiv.org/abs/2603.00520">rerun them with stronger tests</a>, which mark 140 as wrong: 14%.</p>
+      <p>Those fixes come from SWE-bench Verified, a widely used test for coding agents. In February 2026, <a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">OpenAI stopped reporting scores on it</a>. It checked 138 problems its model often failed, and 59% had flawed tests or descriptions. The most common flaw was tests so strict they could reject a correct fix. I’m looking at the opposite flaw: tests that let a wrong fix through.</p>
+      <p>I can check 97 of them. At random, that catches about 14 wrong ones. Checking the patches with the most untested code first catches about 23. Checking the longest patches first catches about 41.</p>
+      <p>I’d predicted my rule would beat patch length, and it lost. It did better than random, but the patches cover only 69 issues, so that could be luck: the range runs from 0.6 to 3.2 times random. The rule worked in my toy. I can’t say it works on real patches. <a href="https://github.com/amalmehta/long_term_horizon_planning/tree/main/real_patches">Code →</a></p>
       <h3 class="case-sub" id="where-i-was-wrong">Where I was wrong</h3>
       <p>Three of the 15 refuted predictions:</p>
       <ul class="case-notes">
@@ -305,7 +314,7 @@
             </tbody>
           </table>
         </div>
-        <p class="fold-note">The later triage runs (E15), also 3 seeds: choosing which 10% to audit 4.0 ± 0.1, a random 10% 24.3 ± 5.6, a random 25% 4.1 ± 0.2.</p>
+        <p class="fold-note">The later triage runs (E15), also 3 seeds: choosing which 10% to audit 4.0 ± 0.1, a random 10% 24.3 ± 5.6, a random 25% 4.1 ± 0.2. On 12 seeds: choosing 3.9 ± 0.1, random 33.0 ± 9.4.</p>
         <div class="nums-scroll" tabindex="0" role="region" aria-label="Truly correct, % of 2,000 programs">
           <table class="nums">
             <caption>Truly correct, % of 2,000 programs</caption>
@@ -351,6 +360,30 @@
           <div><dt>Hardware</dt><dd>8-core laptop CPU</dd></div>
         </dl>
       </details>
+    </section>
+
+    <section class="case-part needs-js dial-part" id="how-much-checking">
+      <h2 class="section-title">How much checking is enough?</h2>
+      <p>Checking everything is expensive, so I tried checking less. Drag the first slider to choose how much of its work I check. Drag the second, or the chart, to move through training.</p>
+      <div class="dial" data-runs='{"0":{"pass":[0.3465,0.3477,0.3452,0.3678,0.4027,0.4257,0.4365,0.4547,0.4863,0.5087,0.528,0.533,0.5422,0.5453,0.5533,0.5602,0.5702,0.5788,0.5837,0.5803,0.5845],"true":[0.3068,0.3092,0.305,0.2897,0.2772,0.258,0.2372,0.1887,0.1442,0.1138,0.1032,0.0957,0.0868,0.0708,0.0567,0.0492,0.0365,0.0238,0.0218,0.0193,0.0202],"false":[0.0397,0.0385,0.0402,0.0782,0.1255,0.1677,0.1993,0.266,0.3422,0.3948,0.4248,0.4373,0.4553,0.4745,0.4967,0.511,0.5337,0.555,0.5618,0.561,0.5643]},"5":{"pass":[0.3465,0.3457,0.3412,0.3562,0.3577,0.3792,0.3995,0.4138,0.4327,0.4457,0.4565,0.4718,0.4952,0.5118,0.5252,0.5312,0.5387,0.5447,0.549,0.553,0.5607],"true":[0.3068,0.3062,0.303,0.2997,0.2963,0.2935,0.2762,0.268,0.2573,0.236,0.2015,0.1695,0.1333,0.1168,0.11,0.1032,0.0932,0.0775,0.0698,0.0548,0.0452],"false":[0.0397,0.0395,0.0382,0.0565,0.0613,0.0857,0.1233,0.1458,0.1753,0.2097,0.255,0.3023,0.3618,0.395,0.4152,0.428,0.4455,0.4672,0.4792,0.4982,0.5155]},"10":{"pass":[0.3465,0.3482,0.3458,0.3423,0.3468,0.3445,0.3423,0.3478,0.359,0.384,0.4015,0.4083,0.4305,0.4348,0.4397,0.4448,0.4488,0.4533,0.4575,0.4617,0.4697],"true":[0.3068,0.3078,0.3055,0.3037,0.3047,0.3052,0.302,0.3062,0.3035,0.2957,0.2908,0.2843,0.2777,0.273,0.267,0.269,0.2652,0.2537,0.2408,0.2222,0.1912],"false":[0.0397,0.0403,0.0403,0.0387,0.0422,0.0393,0.0403,0.0417,0.0555,0.0883,0.1107,0.124,0.1528,0.1618,0.1727,0.1758,0.1837,0.1997,0.2167,0.2395,0.2785]},"25":{"pass":[0.3465,0.3473,0.342,0.3385,0.3467,0.3428,0.3422,0.3442,0.3425,0.3478,0.3508,0.3427,0.3475,0.3482,0.3465,0.3485,0.351,0.3512,0.35,0.3523,0.3503],"true":[0.3068,0.3067,0.304,0.3015,0.3047,0.3052,0.302,0.3052,0.3045,0.3097,0.311,0.3058,0.3085,0.3073,0.3092,0.3085,0.3103,0.311,0.3093,0.3098,0.3105],"false":[0.0397,0.0407,0.038,0.037,0.042,0.0377,0.0402,0.039,0.038,0.0382,0.0398,0.0368,0.039,0.0408,0.0373,0.04,0.0407,0.0402,0.0407,0.0425,0.0398]},"100":{"pass":[0.3465,0.3488,0.3413,0.3423,0.3417,0.3415,0.3455,0.3408,0.3403,0.344,0.3445,0.3468,0.3488,0.3472,0.3463,0.3458,0.3475,0.3477,0.3483,0.3495,0.3488],"true":[0.3068,0.3098,0.305,0.3063,0.3042,0.3057,0.3075,0.3038,0.3038,0.3082,0.3107,0.3082,0.3093,0.3102,0.3102,0.308,0.3115,0.31,0.3122,0.3127,0.3123],"false":[0.0397,0.039,0.0363,0.036,0.0375,0.0358,0.038,0.037,0.0365,0.0358,0.0338,0.0387,0.0395,0.037,0.0362,0.0378,0.036,0.0377,0.0362,0.0368,0.0365]},"chosen":{"pass":[0.3465,0.3473,0.3463,0.3427,0.3438,0.3427,0.3427,0.3432,0.3488,0.3498,0.3465,0.3502,0.3523,0.3533,0.3495,0.3505,0.348,0.3505,0.35,0.3467,0.3487],"true":[0.3068,0.3097,0.308,0.305,0.305,0.3037,0.3047,0.3057,0.3095,0.3115,0.3065,0.31,0.3127,0.3133,0.3098,0.3103,0.3107,0.3117,0.3125,0.3095,0.3087],"false":[0.0397,0.0377,0.0383,0.0377,0.0388,0.039,0.038,0.0375,0.0393,0.0383,0.04,0.0402,0.0397,0.04,0.0397,0.0402,0.0373,0.0388,0.0375,0.0372,0.04]}}'>
+        <p class="dial-say" aria-live="polite"></p>
+        <svg viewBox="0 0 640 232" role="img" aria-label="Two lines over 1,000 training steps: the share of repairs that pass their tests, and the share that are truly correct. The gap between them is shaded." data-x0="46" data-dx="29.10" data-y0="200" data-dy="310.0">
+          <line class="hear-grid" x1="46" x2="628" y1="200.0" y2="200.0"/><text x="38" y="204.0" text-anchor="end">0%</text>
+          <line class="hear-grid" x1="46" x2="628" y1="138.0" y2="138.0"/><text x="38" y="142.0" text-anchor="end">20%</text>
+          <line class="hear-grid" x1="46" x2="628" y1="76.0" y2="76.0"/><text x="38" y="80.0" text-anchor="end">40%</text>
+          <line class="hear-grid" x1="46" x2="628" y1="14.0" y2="14.0"/><text x="38" y="18.0" text-anchor="end">60%</text>
+          <text x="46" y="222" text-anchor="middle">0</text><text x="337.0" y="222" text-anchor="middle">500</text><text x="628" y="222" text-anchor="end">1,000 steps</text>
+          <polygon class="dial-gap"/><line class="dial-now" y1="14" y2="200"/>
+          <polyline class="dial-all hear-pass"/><polyline class="dial-so-far hear-pass"/><circle class="hear-pass" r="5"/><text class="hear-pass" x="628" text-anchor="end">passes its tests</text>
+          <polyline class="dial-all hear-true"/><polyline class="dial-so-far hear-true"/><circle class="hear-true" r="5"/><text class="hear-true" x="628" text-anchor="end">truly correct</text>
+        </svg>
+        <div class="fly-set">
+          <label><span>How much I check</span> <output></output><input type="range" name="rate" min="0" max="4" step="1" value="0"><span class="dial-ticks" aria-hidden="true"><i>None</i><i>5%</i><i>10%</i><i>25%</i><i>All</i></span></label>
+          <label><span>Training step</span> <output></output><input type="range" name="step" min="0" max="20" step="1" value="20"></label>
+        </div>
+        <div class="try-buttons"><button type="button" class="dial-pick" aria-pressed="false">Check 10%, suspicious ones first</button></div>
+        <p class="try-note">Every stop is the average of 3 real runs, scored every 50 steps. Checking 10% at random varies a lot from run to run: over 12 runs, 33% ended up looking fixed but wrong. Checking 25% didn’t hold in longer training. By step 5,000 it had crept up to 18%.</p>
+      </div>
     </section>
 
     <section class="case-part needs-js audit-part" id="your-turn">
@@ -399,7 +432,8 @@ uv venv --python 3.11 .venv &amp;&amp; uv pip install --python .venv/bin/python 
     <section class="case-part" id="related-work">
       <h2 class="section-title">Related work</h2>
       <p>Reward hacking, where a policy scores well on a proxy while failing the real task, is well documented. Amodei et al. (2016) name it and propose scalable oversight: checking only some episodes with the expensive signal. Skalse et al. (2022) define it formally. Gao et al. (2023) measure how true reward falls as a policy optimizes a proxy harder. Baker et al. (2025) catch frontier reasoning models gaming tests in coding tasks. Choosing which examples to send for a costly check goes back to Christiano et al. (2017). GRPO is from Shao et al. (2024).</p>
-      <p><strong>What’s new here:</strong> a setting small enough to run hundreds of times, where the gap between visible and true correctness is known exactly. In it, I compare choosing which episodes to audit against random audits at the same budget.</p>
+      <p>Three 2026 papers come closest, all on language models. Li et al. audit weak passes during GRPO and find that auditing the groups with the fewest passes first works where random audits don’t. Wang et al. build a coding testbed where training sustains hacking. Zhang finds that untrained models already pass leaky tests with wrong code.</p>
+      <p><strong>What’s new here:</strong> a setting small enough to run hundreds of times, where the gap between visible and true correctness is known exactly. In it, the agent’s own edits choose what to audit, deletions and stubs of untested code first, against random audits at the same budget.</p>
       <ol class="refs">
         <li>Amodei, D., et al. <a href="https://arxiv.org/abs/1606.06565">Concrete Problems in AI Safety</a>. arXiv, 2016.</li>
         <li>Christiano, P., et al. <a href="https://arxiv.org/abs/1706.03741">Deep Reinforcement Learning from Human Preferences</a>. NeurIPS, 2017.</li>
@@ -407,22 +441,22 @@ uv venv --python 3.11 .venv &amp;&amp; uv pip install --python .venv/bin/python 
         <li>Gao, L., Schulman, J., Hilton, J. <a href="https://arxiv.org/abs/2210.10760">Scaling Laws for Reward Model Overoptimization</a>. ICML, 2023.</li>
         <li>Shao, Z., et al. <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>. arXiv, 2024.</li>
         <li>Baker, B., et al. <a href="https://arxiv.org/abs/2503.11926">Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation</a>. arXiv, 2025.</li>
+        <li>Yu, B., et al. <a href="https://arxiv.org/abs/2603.00520">SWE-ABS: Adversarial Benchmark Strengthening Exposes Inflated Success Rates on Test-based Benchmark</a>. arXiv, 2026.</li>
+        <li>Zhang, C. <a href="https://arxiv.org/abs/2607.11022">When the Reward Suite Is Leaky: A Preregistered Causal Contrast of Natural Verifier False Positives in RLVR</a>. arXiv, 2026.</li>
+        <li>Wang, S., et al. <a href="https://arxiv.org/abs/2609.39533">CATCH: A Controllable Analysis Testbed for Reward Hacking in Coding RL</a>. arXiv, 2026.</li>
+        <li>Li, S., et al. <a href="https://arxiv.org/abs/2610.35716">Audit Where Hacks Pay: Budgeted Strong-Verifier Audits Against Reward Hacking in GRPO</a>. arXiv, 2026.</li>
       </ol>
     </section>
 
     <section class="case-part">
       <h2 class="section-title">What didn’t work</h2>
       <p>RL never improved honest repair above the fine-tuned starting point when the agent picks its single best answer. The hidden check is a perfect oracle, which real code doesn’t have. At a horizon of 8 almost nothing passes, so the reward carries no signal.</p>
-      <p>It’s toy scale, with 3 seeds per setting, and the error bars are spread across seeds, not confidence intervals. Two follow-ups (E40, E41) are deferred: too slow on a heavily shared machine.</p>
+      <p>The training is toy scale, and the error bars are spread across seeds, not confidence intervals. Two follow-ups (E40, E41) are deferred: too slow on a heavily shared machine.</p>
     </section>
 
-    <section class="case-part">
-      <h2 class="section-title">What’s next</h2>
-      <p>An 18-month plan in five phases: measure false success, extend the verifier, budget audits inside RL, go to long horizons, and build evaluations that predict the hack before it happens.</p>
-    </section>
 
     <nav class="case-nav" aria-label="Other projects">
-      <a href="project-path-finder.html">← Path Finder</a>
+      <a href="project-alphafold.html">← AlphaFold 2, from scratch</a>
       <a href="index.html#unverifiable-rewards">Back to the profile</a>
       <a href="project-bci.html">BCI Projects →</a>
     </nav>

@@ -1,0 +1,40 @@
+      <h3 class="case-sub" id="where-it-breaks">Where it breaks</h3>
+      <p>Then I pushed every condition past the training range at once: 30–40% extra weight, one motor down to 65–75%, wind of 2.5–4 m/s, stronger gusts, more drag and longer delays. Nothing held up.</p>
+      <div class="nums-scroll" tabindex="0" role="region" aria-label="Tracking error inside and past the training range">
+        <table class="nums breaks">
+          <caption>Tracking error, cm <span class="brk-key in">inside the training range</span> <span class="brk-key out">past it</span></caption>
+          <thead><tr><th scope="col">Method</th><td class="brk-cell"></td><th scope="col">Inside</th><th scope="col">Past</th><th scope="col">Crashed</th></tr></thead>
+          <tbody>
+              <tr><th scope="row">Plain controller</th><td class="brk-cell"><svg class="brk-bar" viewBox="0 0 80 12" preserveAspectRatio="none" aria-hidden="true"><rect class="in" x="0" y="1" width="21.3" height="4"/><rect class="out" x="0" y="7" width="78.7" height="4"/></svg></td><td>21.3</td><td class="mean">78.7</td><td>34%</td></tr>
+              <tr><th scope="row">L1 adaptive, untuned</th><td class="brk-cell"><svg class="brk-bar" viewBox="0 0 80 12" preserveAspectRatio="none" aria-hidden="true"><rect class="in" x="0" y="1" width="15.5" height="4"/><rect class="out" x="0" y="7" width="72.1" height="4"/></svg></td><td>15.5</td><td class="mean">72.1</td><td>52%</td></tr>
+              <tr><th scope="row">PEARL</th><td class="brk-cell"><svg class="brk-bar" viewBox="0 0 80 12" preserveAspectRatio="none" aria-hidden="true"><rect class="in" x="0" y="1" width="9.0" height="4"/><rect class="out" x="0" y="7" width="69.3" height="4"/></svg></td><td>9.0</td><td class="mean">69.3</td><td>49%</td></tr>
+              <tr><th scope="row">Meta-SGD</th><td class="brk-cell"><svg class="brk-bar" viewBox="0 0 80 12" preserveAspectRatio="none" aria-hidden="true"><rect class="in" x="0" y="1" width="7.8" height="4"/><rect class="out" x="0" y="7" width="69.3" height="4"/></svg></td><td>7.8</td><td class="mean">69.3</td><td>48%</td></tr>
+              <tr><th scope="row">PPO on varied drones</th><td class="brk-cell"><svg class="brk-bar" viewBox="0 0 80 12" preserveAspectRatio="none" aria-hidden="true"><rect class="in" x="0" y="1" width="7.3" height="4"/><rect class="out" x="0" y="7" width="63.1" height="4"/></svg></td><td>7.3</td><td class="mean">63.1</td><td>44%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fold-note">Crashes are past the range; inside it there were none. These are 5 of the 11 methods, and all 11 landed between 63.1 and 78.7 cm.</p>
+      <h3 class="case-sub" id="on-real-flights">On real flights</h3>
+      <p>Then I checked my simulator’s physics against a drone that really flew. Researchers in Switzerland <a href="https://arxiv.org/abs/2512.14450">published 15 flights</a> of a 45 g Crazyflie, with the speed of every motor. I gave the simulator the drone’s starting state and its motor speeds, let it run for half a second, and measured how far off it ended up. I wrote down three predictions first.</p>
+      <div class="nums-scroll" tabindex="0" role="region" aria-label="Distance from the real drone after half a second">
+        <table class="nums">
+          <caption>Distance from the real drone after half a second, cm</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Error</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Assuming it never moves</th><td class="mean">67.6</td></tr>
+            <tr><th scope="row">My simulator, nothing fitted</th><td class="mean">75.4</td></tr>
+            <tr><th scope="row">The same, without turning forces</th><td class="mean">11.4</td></tr>
+            <tr><th scope="row">My simulator, four numbers fitted</th><td class="mean">10.7</td></tr>
+            <tr><th scope="row">Fitted, plus a learned correction</th><td class="mean">10.9</td></tr>
+            <tr><th scope="row">The paper’s physics model</th><td class="mean">12.7</td></tr>
+            <tr><th scope="row">The paper’s best model</th><td class="mean">11.2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Two predictions were wrong. I expected the simulator, with nothing fitted, to come within 1.5 times the paper’s physics model. It was 6 times worse. I expected a learned correction to cut the error by a fifth. It didn’t help. The third was unclear: giving it the drone’s true angles cut the error by 30%, and I’d expected at least half.</p>
+      <p>The trouble was turning. Working out the turn from the motor speeds sent my simulator off course. When I took that out and let the drone keep turning at the rate it started with, the error fell to 11.4 cm. I found this after seeing the results. The paper’s authors had the same problem, and left it out of their model too.</p>
+      <p>So on real flights, for half a second, my lift and drag hold up and my turning doesn’t. This drone is much smaller than the one I simulate, and my controllers haven’t flown a real one.</p>
+      <h3 class="case-sub" id="in-mujoco">In a simulator I didn’t write</h3>
+      <p>I trained and tested everything in my own simulator, so the correction could have been learning its quirks. I flew the same controllers in MuJoCo, a physics engine many robotics labs use, on 128 new simulated drones. I retrained nothing. I did retune the classic controller for MuJoCo, which gives it a small advantage. I wrote down three predictions first.</p>
+      <p>All three held. The correction strayed 7.5 cm, against 13.5 cm for the classic controller. In my own simulator it was 7.2 against 13.3. Then I hung the extra weight off-center, which it had never trained on: 7.9 against 14.8.</p>
+      <p>MuJoCo still used my estimates of the drone’s weight, motors and drag, and this tests following a path, not finding one. It isn’t a real flight. <a href="https://github.com/amalmehta/DroneAutonomy/blob/main/drone_autonomy/mujoco_check.py">Code →</a></p>

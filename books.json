@@ -11,7 +11,8 @@
       "title": "Ender’s Game",
       "author": "Orson Scott Card",
       "review": "A child genius is trained through war games that turn out to be real.",
-      "cover": 7
+      "cover": 7,
+      "scifi": true
     },
     {
       "title": "Meditations",
@@ -28,12 +29,20 @@
     {
       "title": "The Three-Body Problem",
       "author": "Liu Cixin",
-      "why": "Hard sci-fi about first contact, told across decades."
+      "why": "Hard sci-fi about first contact, told across decades.",
+      "scifi": true
     },
     {
       "title": "Dune",
       "author": "Frank Herbert",
-      "why": "A desert epic about power, ecology and prophecy."
+      "why": "A desert epic about power, ecology and prophecy.",
+      "scifi": true
+    },
+    {
+      "title": "Neuromancer",
+      "author": "William Gibson",
+      "why": "A hacker plugs his mind straight into the network.",
+      "scifi": true
     },
     {
       "title": "The Alchemist",

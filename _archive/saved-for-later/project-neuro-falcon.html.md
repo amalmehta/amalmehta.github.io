@@ -47,3 +47,16 @@ After: “…g about · Travel · Interests · Writings · The lab · What I try
 ```html
 <!-- Saved for later, cut 2026-12-22: <dl class="credits" aria-label="Credits"><div><dt>Written and directed by</dt><dd>Amal Mehta</dd></div></dl> -->
 ```
+
+## Moved 2026-12-25
+
+### Near #the-code (was line 183)
+
+After: “…(orange) leads at 2.5 s and 5 s; adding a retrained readout only ties it at 10 s and 20 s.”
+
+```html
+<!-- Saved for later: <figure class="case-figure">
+        <picture><source type="image/avif" srcset="images/case/neuro-falcon.avif"><source type="image/webp" srcset="images/case/neuro-falcon.webp"><img src="images/case/neuro-falcon.webp" alt="Recalibration curve: R² on each day’s held-back half against seconds of new-day data, for rescaling (re-normalizing), fine-tuning parts of the decoder, and training from scratch" loading="lazy" width="1125" height="630"></picture>
+        <figcaption>Recalibration curve: R² on each day’s held-back half against seconds of new-day data, for rescaling (re-normalizing), fine-tuning parts of the decoder, and training from scratch.</figcaption>
+      </figure> -->
+```

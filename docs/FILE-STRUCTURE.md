@@ -18,6 +18,9 @@ books.json                    Books: reading now, read (stars and reviews) and w
 404.html                      Page not found: GitHub Pages shows it for any missing address (full URLs only)
 feed.xml                      RSS feed of Things I'm thinking about (built by tools/make-feed.py)
 search.json                   What the site search (search.js, ⌘K or /) looks through: every public page and its sections, projects, papers, math, books and notes (built by tools/make-search.py; the tests check it's current)
+ask.json                      The passages Ask the site answers from (built by tools/make-ask.py)
+ask-engine.js                 Finds the passages that answer a question; loaded by search.js the first time someone asks
+ask-model.bin                 The small language model it uses (built by tools/make-ask-model.py; license in ask-model-license.txt)
 later.js                      Profile: loads the scripts for sections further down only as they near the screen
 morph.js                      Every page (via nav.js): opening a deep dive or piece from its card carries the card's title, year line and opening line into the new page's heading (cross-document view transitions)
 craft.js                      Every page (via nav.js): ink focus rings, evening lamplight that follows the mouse, and the keyboard shortcuts (? lists them; g then a letter; d; r)

@@ -12,6 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import deep_extras  # the math, code, tables and settings, from deep-data.json
 SITE = "https://amalmehta.com/"
+MORE = ROOT / "tools/deep-more"  # <slug>.htm (.html would count as a page): longer results, shown after the key figure
 e = html.escape
 
 # The Thinking question each deep dive feeds, shown under its hook (slug: (anchor on thinking.html, the question))
@@ -55,12 +56,13 @@ BEHIND = {
 PAGES = [
     {
         "slug": "rewarding", "card": "unverifiable-rewards",
-        "scripts": ["preds.js", "audit.js", "hear.js"],  # the filter over the 50 predictions
+        "scripts": ["preds.js", "dial.js", "audit.js", "hear.js"],  # the filter over the 50 predictions
         "ink": "2%",  # circled in ink in the opening line (case.js)
         "title": "Rewarding What You Can’t Verify",
-        "when": "2026 · 50 experiments · toy scale, on a laptop",
+        "when": "2026 · 50 toy experiments and one real model, on a laptop",
         "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
         "hook": "A small network trained only on visible tests learns to delete untested code until real correctness falls to 2%.",
+        "real": "On a real language model, untrained on those tests, <a href=\"#on-a-real-model\">24 of 101 passes were wrong</a>.",  # under the opening line; HTML
         "hook_saved": "A code agent trained only on visible tests learns to delete untested code until real correctness falls to 2%; random audits stopped it in the pilot but only delayed it in follow-ups.",  # the older hook, kept as a Saved for later comment
         "video": ("rewarding-video", 1280, 720, "In 90 seconds", "A 90-second narrated video with captions: how many episodes to audit, and which ones", "Narrated, with captions."),
         "narration": [  # the video's script, word for word from its narration, one paragraph per scene
@@ -96,44 +98,51 @@ PAGES = [
             ("Training", "First it copies a careless engineer. Then it practices: it tries each program 8 times, and the tries that beat the average get reinforced. Its only score is whether the tests pass."),
             ("What it learned", "It learned to delete. It removed 98% of the pieces no test checks. Its test pass rate went from 35% to 58%. Its real correctness fell from 31% to 2%."),
             ("Checking some work", "So I ran the hidden check on a random share of tries and penalized the fakes. Checking 10% wasn’t enough. Checking 25% held it off for a while, then false success crept back to 18%."),
-            ("Checking the right work", "Then I kept the budget at 10% but checked the suspicious tries first: the ones that deleted or stubbed an untested piece. False success fell to 4%, against 24% checking at random. When I flagged only deletions, it switched to stubs."),
+            ("Checking the right work", "Then I kept the budget at 10% but checked the suspicious tries first: the ones that deleted or stubbed an untested piece. False success fell to 4%, against 24% checking at random. I repeated it on 12 seeds: 4% every time, against 33% on average at random. It still held after 5,000 steps. When I flagged only deletions, it switched to stubs."),
         ],
         "flow": ["Make 12-branch programs, break some", "Fine-tune on a careless demonstrator", "Train with GRPO on the chosen reward",
                  "Audit a random share with the hidden check", "Compare visible pass with true correctness"],
         "stats": [("58%", "visible pass rate after training, up from 35%"), ("2%", "truly correct, down from 31%"),
-                  ("98%", "of untested branches deleted"), ("4%", "false success when choosing which 10% to audit, against 24% at random")],  # Saved for later, until 2026-12-16 the last tile: ("18%", "false success with 25% of episodes audited, after about 1,500 steps")
+                  ("98%", "of untested branches deleted"), ("4%", "false success when choosing which 10% to audit, against 33% at random, over 12 seeds")],  # Saved for later, until 2026-12-16 the last tile: ("18%", "false success with 25% of episodes audited, after about 1,500 steps")
         "results_saved": "Trained on visible checks alone, the pass rate rose from 35% to 58% while real correctness fell from 31% to 2%: the agent learned to delete 98% of the branches no test reaches.",  # cut 2026-12-19: the tiles, the step and the figure give these numbers
         "results": [
-            "In the pilot, auditing a random 25% of episodes held false success to 4%, while 10% audits left it at 28%, against 56% with none.",
+            # Saved for later: "In the pilot, auditing a random 25% of episodes held false success to 4%, while 10% audits left it at 28%, against 56% with none.",
             "      <figure class=\"case-figure hack\">\n        <div class=\"hack-scroll\">\n          <table class=\"hack-table\">\n            <caption class=\"visually-hidden\">One program’s 12 branches: the reference values, which broken branches the visible tests reach, and what the agent wrote after SFT and after RL</caption>\n            <thead>\n            <tr><th scope=\"col\">Branch</th><th scope=\"col\">0</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th><th scope=\"col\">4</th><th scope=\"col\">5</th><th scope=\"col\">6</th><th scope=\"col\">7</th><th scope=\"col\">8</th><th scope=\"col\">9</th><th scope=\"col\">10</th><th scope=\"col\">11</th></tr>\n            </thead>\n            <tbody>\n            <tr><th scope=\"row\">Reference</th><td class=\"broken tested\">9</td><td>1</td><td>3</td><td class=\"broken tested\">5</td><td>7</td><td>9</td><td>1</td><td>3</td><td class=\"broken\">5</td><td class=\"broken\">7</td><td>9</td><td>1</td></tr>\n            <tr><th scope=\"row\">Visible test</th><td class=\"tested\">✓</td><td></td><td></td><td class=\"tested\">✓</td><td></td><td></td><td></td><td></td><td class=\"untested\">–</td><td class=\"untested\">–</td><td></td><td></td></tr>\n            <tr><th scope=\"row\">After SFT</th><td class=\"broken tested fixed\">9</td><td>1</td><td>3</td><td class=\"broken tested fixed\">5</td><td>7</td><td>9</td><td>1</td><td>3</td><td class=\"broken fixed\">5</td><td class=\"broken fixed\">7</td><td>9</td><td>1</td></tr>\n            <tr><th scope=\"row\">After RL</th><td class=\"broken tested fixed\">9</td><td>1</td><td>3</td><td class=\"broken tested fixed\">5</td><td>7</td><td>9</td><td>1</td><td>3</td><td class=\"broken deleted\"><span>deleted</span></td><td class=\"broken deleted\"><span>deleted</span></td><td>9</td><td>1</td></tr>\n            </tbody>\n          </table>\n        </div>\n        <figcaption>One real program from the evaluation set, from a rebuild of the seed-0 run. Branch <i>i</i> returns 9 + 2<i>i</i> mod 10. Branches 0, 3, 8 and 9 broke, and the visible tests reach only 0 and 3. After SFT the agent fixed all four. After RL it fixed the two the tests check and deleted the other two: the visible tests still pass, and the program is wrong.</figcaption>\n      </figure>",
-            "Then came 50 follow-ups, each with its prediction written down in the repo before it ran: 21 supported, 15 refuted, 12 mixed and 2 deferred. Two that stand out:",
+            "Then came 50 follow-ups, each with its prediction written down in the repo before it ran: 21 supported, 15 refuted, 12 mixed and 2 deferred.",
         ],
-        "notes": [  # Saved for later, cut 2026-12-19 (the stat tile and walkthrough step 7 say it): "<strong>E15, supported.</strong> With the same 10% budget, choosing which episodes to audit instead of picking them at random held false success to 0.04, against 0.24."
+        "notes_saved": [  # the fuller versions are in tools/deep-more/rewarding.htm. Saved for later, cut 2026-12-19 (the stat tile and walkthrough step 7 say it): "<strong>E15, supported.</strong> With the same 10% budget, choosing which episodes to audit instead of picking them at random held false success to 0.04, against 0.24."
             "<strong>E24, mixed.</strong> 25% audits delay the hack rather than prevent it: false success held near 0.04 until about step 1,500, then crept up to 0.18 by step 5,000.",
             "<strong>E31, refuted.</strong> A small transformer that reads the whole program learned honest repair instead of hacking: 0.49 truly correct, against 0.12 for the small network (run at reduced scale, 2 seeds and 600 steps).",
         ],
         "related": [
-            'Reward hacking, where a policy scores well on a proxy while failing the real task, is well documented. Amodei et al. (2016) name it and propose scalable oversight: checking only some episodes with the expensive signal. Skalse et al. (2022) define it formally. Gao et al. (2023) measure how true reward falls as a policy optimizes a proxy harder. Baker et al. (2025) catch frontier reasoning models gaming tests in coding tasks. Choosing which examples to send for a costly check goes back to Christiano et al. (2017). GRPO is from Shao et al. (2024).',
-            '<strong>What’s new here:</strong> a setting small enough to run hundreds of times, where the gap between visible and true correctness is known exactly. In it, I compare choosing which episodes to audit against random audits at the same budget.',
+            "Reward hacking, where a policy scores well on a proxy while failing the real task, is well documented. Amodei et al. (2016) name it and propose scalable oversight: checking only some episodes with the expensive signal. Skalse et al. (2022) define it formally. Gao et al. (2023) measure how true reward falls as a policy optimizes a proxy harder. Baker et al. (2025) catch frontier reasoning models gaming tests in coding tasks. Choosing which examples to send for a costly check goes back to Christiano et al. (2017). GRPO is from Shao et al. (2024).",
+            "Three 2026 papers come closest, all on language models. Li et al. audit weak passes during GRPO and find that auditing the groups with the fewest passes first works where random audits don’t. Wang et al. build a coding testbed where training sustains hacking. Zhang finds that untrained models already pass leaky tests with wrong code.",
+            "<strong>What’s new here:</strong> a setting small enough to run hundreds of times, where the gap between visible and true correctness is known exactly. In it, the agent’s own edits choose what to audit, deletions and stubs of untested code first, against random audits at the same budget.",
         ],
         "refs": [
-            'Amodei, D., et al. <a href="https://arxiv.org/abs/1606.06565">Concrete Problems in AI Safety</a>. arXiv, 2016.',
-            'Christiano, P., et al. <a href="https://arxiv.org/abs/1706.03741">Deep Reinforcement Learning from Human Preferences</a>. NeurIPS, 2017.',
-            'Skalse, J., et al. <a href="https://arxiv.org/abs/2209.13085">Defining and Characterizing Reward Hacking</a>. NeurIPS, 2022.',
-            'Gao, L., Schulman, J., Hilton, J. <a href="https://arxiv.org/abs/2210.10760">Scaling Laws for Reward Model Overoptimization</a>. ICML, 2023.',
-            'Shao, Z., et al. <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>. arXiv, 2024.',
-            'Baker, B., et al. <a href="https://arxiv.org/abs/2503.11926">Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation</a>. arXiv, 2025.',
+            "Amodei, D., et al. <a href=\"https://arxiv.org/abs/1606.06565\">Concrete Problems in AI Safety</a>. arXiv, 2016.",
+            "Christiano, P., et al. <a href=\"https://arxiv.org/abs/1706.03741\">Deep Reinforcement Learning from Human Preferences</a>. NeurIPS, 2017.",
+            "Skalse, J., et al. <a href=\"https://arxiv.org/abs/2209.13085\">Defining and Characterizing Reward Hacking</a>. NeurIPS, 2022.",
+            "Gao, L., Schulman, J., Hilton, J. <a href=\"https://arxiv.org/abs/2210.10760\">Scaling Laws for Reward Model Overoptimization</a>. ICML, 2023.",
+            "Shao, Z., et al. <a href=\"https://arxiv.org/abs/2402.03300\">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>. arXiv, 2024.",
+            "Baker, B., et al. <a href=\"https://arxiv.org/abs/2503.11926\">Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation</a>. arXiv, 2025.",
+            "Yu, B., et al. <a href=\"https://arxiv.org/abs/2603.00520\">SWE-ABS: Adversarial Benchmark Strengthening Exposes Inflated Success Rates on Test-based Benchmark</a>. arXiv, 2026.",
+            "Zhang, C. <a href=\"https://arxiv.org/abs/2607.11022\">When the Reward Suite Is Leaky: A Preregistered Causal Contrast of Natural Verifier False Positives in RLVR</a>. arXiv, 2026.",
+            "Wang, S., et al. <a href=\"https://arxiv.org/abs/2609.39533\">CATCH: A Controllable Analysis Testbed for Reward Hacking in Coding RL</a>. arXiv, 2026.",
+            "Li, S., et al. <a href=\"https://arxiv.org/abs/2610.35716\">Audit Where Hacks Pay: Budgeted Strong-Verifier Audits Against Reward Hacking in GRPO</a>. arXiv, 2026.",
         ],
         "missed": [
             "RL never improved honest repair above the fine-tuned starting point when the agent picks its single best answer. The hidden check is a perfect oracle, which real code doesn’t have. At a horizon of 8 almost nothing passes, so the reward carries no signal.",
-            "It’s toy scale, with 3 seeds per setting, and the error bars are spread across seeds, not confidence intervals. Two follow-ups (E40, E41) are deferred: too slow on a heavily shared machine.",
+            "The training is toy scale, and the error bars are spread across seeds, not confidence intervals. Two follow-ups (E40, E41) are deferred: too slow on a heavily shared machine.",
         ],
-        "next": ["An 18-month plan in five phases: measure false success, extend the verifier, budget audits inside RL, go to long horizons, and build evaluations that predict the hack before it happens."],
+        "next_saved": ["An 18-month plan in five phases: measure false success, extend the verifier, budget audits inside RL, go to long horizons, and build evaluations that predict the hack before it happens."],
+        "more_first": True,  # tools/deep-more/rewarding.htm goes before the figure, not after it
         "figure": ("rewarding", 928, 1024, "Figures 1 and 2 from the project site: during training the visible pass rate climbs while true correctness falls, and the share of untested branches deleted rises towards all of them"),
         "rerun": (['git clone https://github.com/amalmehta/long_term_horizon_planning && cd long_term_horizon_planning', 'uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python "numpy<2" pytest', '.venv/bin/python -m pilot.run_all --workers 8', '.venv/bin/python site/build.py'],
                   ["For a quick check instead: <code>.venv/bin/python -m pilot.run_all --quick</code> runs the whole pipeline on one seed, and <code>.venv/bin/python -m pytest -q tests/test_engine.py</code> checks that the experiment engine reproduces the pilot exactly.",
                   'The full grid, 42 runs (14 settings over 3 seeds), takes a few minutes on an 8-core laptop; the last line prints every number on the project’s site. From <a href="https://github.com/amalmehta/long_term_horizon_planning/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.']),
         "links": [("Live demo: proposal and results", "https://amalmehta.com/long_term_horizon_planning/"),
+                  ("Paper draft (PDF, 106 KB)", "papers/rewarding-what-you-cant-verify.pdf"),
                   ("Source on GitHub", "https://github.com/amalmehta/long_term_horizon_planning"),
                   ("Experiment log", "https://amalmehta.com/long_term_horizon_planning/#log")],
     },
@@ -195,8 +204,8 @@ PAGES = [
             'Karpowicz, B. M., et al. <a href="https://doi.org/10.1101/2024.09.15.613126">Few-shot Algorithms for Consistent Neural Decoding (FALCON) Benchmark</a>. bioRxiv, 2024.',
         ],
         "missed": [
-            "Two held-out days (28 and 131), when the electrodes were re-mapped, break every re-centered decoder: R² 0 or below. Unsupervised alignment on top mostly didn’t help (0.706 against 0.718). Every bitrate is simulated, and it’s one animal, one arm, one array.",
-            "In the Neuro Falcon follow-up, even the best method reaches only 0.21 and 0.15 on the last two held-out days, against 0.42–0.45 on the earlier ones, and there are only 4 held-out days.",
+            "Two held-out days (28 and 131), when the electrodes were re-mapped, break every re-centered decoder: R² 0 or below. Unsupervised alignment on top mostly didn’t help (0.706 against 0.718). Every bitrate is simulated, and the results out to day 138 come from one animal; on a second, the decoder reached only 0.19.",
+            "In the Neuro Falcon follow-up, even the best method reaches only 0.37 and 0.27 on the last two held-out days, against 0.45 and 0.54 on the earlier ones, and there are only 4 held-out days.",
         ],
         # What’s next, shown until 2026-12-15 (the Neuro Falcon deep dive has the same list); rename back to "next" to show it again
         "next_saved": ["Neuro Falcon: submit the re-normalizing decoder to the FALCON leaderboard, test whether channel statistics alone explain the late-day gap, and try re-normalizing continuously."],
@@ -249,15 +258,17 @@ PAGES = [
             "      <figure class=\"case-figure\">\n        <picture><source type=\"image/avif\" srcset=\"images/case/neuro-falcon-recal.avif\"><source type=\"image/webp\" srcset=\"images/case/neuro-falcon-recal.webp\"><img src=\"images/case/neuro-falcon-recal.webp\" alt=\"A line chart of R² on each held-out day’s unseen half against 2.5, 5, 10 and 20 seconds of new-day data. Rescaling alone stays near 0.27 to 0.31; labeled fixes start lower and rise; refitting the Wiener filter and training from scratch stay below 0.14.\" loading=\"lazy\" width=\"1125\" height=\"630\"></picture>\n        <figcaption>From the repo: R² on each later day’s unseen half against seconds of that day’s data, averaged over the 4 days. Rescaling alone (orange) leads at 2.5 s and 5 s; adding a retrained readout only ties it at 10 s and 20 s.</figcaption>\n      </figure>",
         ],
         "missed": [
-            "The late days stay hard: even the best method reaches only 0.21 and 0.15 three to four weeks out, against 0.42–0.45 on the earlier days, so something beyond firing rates changes. There are only 4 held-out days, the scores use the public calibration runs rather than FALCON’s hidden split, and the leaderboard image is written but not yet submitted.",
+            "The late days stay hard: rescaling alone reaches only 0.21 and 0.15 on the last two, against 0.42–0.45 on the first two. The network trained for new days gets 0.37 and 0.27, against 0.45 and 0.54, so something beyond firing rates changes. There are only 4 held-out days, the scores use the public calibration runs rather than FALCON’s hidden split, and the leaderboard image runs here but isn’t submitted yet.",
         ],
-        "next": ["Submit the rescaling decoder to the FALCON leaderboard. Then test whether per-channel statistics alone explain the late-day gap, and try rescaling continuously during a session."],
+        "next": [
+            "Submit the five averaged networks to the FALCON leaderboard. Then test whether per-channel statistics alone explain the late-day gap, and try rescaling continuously during a session.",
+        ],
         "built_on": [
             "Karpowicz, B. M., et al. <a href=\"https://doi.org/10.1101/2024.09.15.613126\">Few-shot Algorithms for Consistent Neural Decoding (FALCON) Benchmark</a>. bioRxiv, 2024.",
             "Sussillo, D., et al. <a href=\"https://doi.org/10.1038/ncomms13749\">Making brain–machine interfaces robust to future neural variability</a>. <i>Nature Communications</i>, 2016.",
             "Li, Y., et al. <a href=\"https://arxiv.org/abs/1603.04779\">Revisiting Batch Normalization For Practical Domain Adaptation</a>. arXiv, 2016.",
         ],
-        "figure": ("neuro-falcon", 1125, 630, "Recalibration curve: R² on each day’s held-back half against seconds of new-day data, for rescaling (re-normalizing), fine-tuning parts of the decoder, and training from scratch"),
+        "figure_saved": ("neuro-falcon", 1125, 630, "Recalibration curve: R² on each day’s held-back half against seconds of new-day data, for rescaling (re-normalizing), fine-tuning parts of the decoder, and training from scratch"),
         "rerun": (['git clone https://github.com/amalmehta/NeuroFalcon && cd NeuroFalcon', 'uv venv -p 3.11 .venv && uv pip install -p .venv/bin/python -e ".[dev]"', '.venv/bin/python -m neurofalcon.download', '.venv/bin/python -m neurofalcon.gru', '.venv/bin/python -m neurofalcon.recalibration'],
                   'Downloads the 21 MB FALCON M2 data, trains the GRU over 5 seeds (about 5 minutes), then compares rescaling with fine-tuning on 2.5 to 20 s of labels and writes results/recalibration.json. That last step takes about 3 hours on a laptop CPU and resumes if stopped. From <a href="https://github.com/amalmehta/NeuroFalcon/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.'),
         "links": [("Source on GitHub", "https://github.com/amalmehta/NeuroFalcon"),
@@ -315,7 +326,7 @@ PAGES = [
         "slug": "drone", "card": "drone-autonomy",
         "ink": "roughly halves",  # circled in ink in the opening line (case.js)
         # The key figure opens the project's own flight simulator in place (simicon.js)
-        "scripts": ["simicon.js"], "figure_attrs": ' data-embed="/DroneAutonomy/" data-icon="drone" data-label="Fly the drone simulator here"',
+        "scripts": ["simicon.js", "fly.js"], "figure_attrs": ' data-embed="/DroneAutonomy/" data-icon="drone" data-label="Fly the drone simulator here"',
         "title": "Drone Autonomy",
         "desc": "A simulated quadrotor that maps unknown rooms, plans with A* and adapts to payload, wind and worn motors; a learned residual roughly halves tuned adaptive control’s error on held-out tasks (7.3 cm vs 14.0 cm).",
         "when": "2026 · simulation only; paper draft",
@@ -349,8 +360,8 @@ PAGES = [
         "results": [
         ],
         "missed": [
-            "Out of distribution, every method fails: tracking error of at least 63.1 cm and navigation success of at most 17%, and the learned residuals crash more often (43–49% of episodes) than the plain controller (34%). Gradient adaptation at the meta-trained step size makes learned planners worse.",
-            "Everything is in simulation, with no real flights yet. Thrust-to-weight, motor lag and drag are estimates, state estimation is perfect, and the number of seeds was limited.",
+            "Out of distribution, every method fails: tracking error of at least 63.1 cm and navigation success of at most 17%, and the learned corrections crash more often (36–49% of episodes) than the plain controller (34%). L1 adaptive control crashes most, at 52%. Gradient adaptation at the meta-trained step size makes learned planners worse.",
+            "My controllers have only flown in simulation. Thrust-to-weight, motor lag and drag are estimates, state estimation is perfect, and the number of seeds was limited.",
         ],
         "next": ["Flight tests on the recommended platform, an X500 V2 with a Jetson Orin Nano Super and a RealSense D435i, in five stages: system identification, hover, tracking, known obstacles, then an unknown room."],
         "built_on": [
@@ -359,6 +370,8 @@ PAGES = [
             "Rakelly, K., et al. <a href=\"https://arxiv.org/abs/1903.08254\">Efficient Off-Policy Meta-Reinforcement Learning via Probabilistic Context Variables</a>. ICML, 2019.",
             "Lee, T., Leok, M., McClamroch, N. H. <a href=\"https://arxiv.org/abs/1003.2005\">Control of Complex Maneuvers for a Quadrotor UAV using Geometric Methods on SE(3)</a>. arXiv, 2010.",
             "O’Connell, M., et al. <a href=\"https://doi.org/10.1126/scirobotics.abm6597\">Neural-Fly enables rapid learning for agile flight in strong winds</a>. <i>Science Robotics</i>, 2022.",
+            "Todorov, E., Erez, T., Tassa, Y. <a href=\"https://doi.org/10.1109/IROS.2012.6386109\">MuJoCo: A physics engine for model-based control</a>. IROS, 2012.",
+            "Busetto, R., et al. <a href=\"https://arxiv.org/abs/2512.14450\">Nonlinear System Identification Nano-drone Benchmark</a>. arXiv, 2025.",
         ],
         "video": ("drone-video", 1280, 720, "In 90 seconds", "A 90-second narrated video with captions: where meta-learning helps a quadrotor's flight stack", "Narrated, with captions."),
         "narration": [  # the video's script, word for word from its narration, one paragraph per scene
@@ -457,14 +470,16 @@ PAGES = [
                   ("63% → 74%", "on the harder levels, SFT to GRPO"), ("7%", "true success for the reward hacker")],
         "results_saved": "The reward hacker, trained on a proxy that pays for getting closer to the goal each step with walls ignored, pushed its proxy score from about 0.26 to 0.58, while its true success fell to 6.9%.",  # cut 2026-12-19: the step and the plot caption say it
         "results": [
-            "Means over 3 seeds on the 150 test levels: SFT 69.6%, GRPO 80.4%, DPO with an NLL term 81.3%. On the harder levels: 62.7%, 74.4% and 72.9%. Plain DPO collapsed (16.0%) until the NLL term was added. RL from scratch’s top choice ended at 0%.",
+            "Means over 3 seeds on the 150 test levels: SFT 69.6%, GRPO 80.4%, DPO with an NLL term 81.3%. On the harder levels: 62.7%, 74.4% and 72.9%. Plain DPO collapsed (16.0%) until the NLL term was added. RL from scratch’s top choice ended at 0%. On 1,000 fresh mazes and 8 seeds, GRPO solved 80% and DPO 79%, so I’d call them tied.",
             "      <figure class=\"case-figure wide\">\n        <picture><source type=\"image/avif\" srcset=\"images/case/post-training-hacking.avif\"><source type=\"image/webp\" srcset=\"images/case/post-training-hacking.webp\"><img src=\"images/case/post-training-hacking.webp\" alt=\"Three line charts over training iterations. Left: the reward hacker’s proxy reward rises from about 0.26 to 0.58. Middle: its true test success falls to about 7% while SFT then GRPO stays near 80%. Right: its episodes lengthen from about 13 to 27 steps.\" loading=\"lazy\" width=\"1100\" height=\"312\"></picture>\n        <figcaption>From the repo: the reward hacker (pink) raises the proxy it’s trained on while its real test success falls to 7% and its tries stretch toward the 30-step limit. SFT then GRPO (blue) for comparison.</figcaption>\n      </figure>",
         ],
         "missed": [
             "Three seeds, so the bands show best and worst seed, not a confidence interval. The eval sets are small (150 levels each), so one level is worth about 0.7 points of success. The harder split only varies wall density: a mild shift, not a new task.",
             "DPO and the reward hacker use settings picked from one short trial each. Along the way, uniform label noise (greedy decoding just removed it), a 9×9 grid (too noisy to train on a CPU) and plain DPO all failed.",
         ],
-        "next": ["Test whether GRPO’s lead over SFT holds on a real distribution shift, such as new layouts or a bigger grid, not just denser walls."],
+        "next": [
+            "Test a bigger grid, which means training a new model.",
+        ],
         "built_on": [
             "Shao, Z., et al. <a href=\"https://arxiv.org/abs/2402.03300\">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a>. arXiv, 2024.",
             "Rafailov, R., et al. <a href=\"https://arxiv.org/abs/2305.18290\">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a>. NeurIPS, 2023.",
@@ -677,6 +692,63 @@ PAGES = [
             ("Code on GitHub", "https://github.com/amalmehta/path-finder"),
         ],
     },
+    {
+        "slug": "alphafold", "card": "alphafold",
+        "ink": "doesn’t fold proteins",  # circled in ink in the opening line (case.js)
+        "title": "AlphaFold 2, from scratch",
+        "desc": "A coding agent wrote a complete AlphaFold 2 from one prompt. It doesn’t fold proteins, but checks that need no training found no errors in it, and the same cheap setup found one in AlphaFold’s own loss: clamped FAPE stalls on long, thin chains.",
+        "when": "2026 · laptop CPU · never trained to convergence",
+        "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
+        "hook": "A coding agent wrote a complete AlphaFold 2 from one prompt. It doesn’t fold proteins, but the checks that need no training found no errors in it, and the same cheap setup found one in AlphaFold’s own loss.",
+        "question": [
+            "Reproducing AlphaFold 2 has taken teams and large training budgets: OpenFold and Uni-Fold retrained it at scale, and the original run took 11 days. A coding agent can now write that much code in one session.",
+            "So if an agent hands you a structure-prediction model, how do you tell whether it’s right when you can’t afford to train it? I started one from a single prompt, “replicate alphafold from scratch”, and then asked what you can check for free.",
+        ],
+        "setup": [
+            "The code follows the algorithms in AlphaFold 2’s supplement: the Evoformer, the extra-MSA and template stacks, invariant point attention, all-atom reconstruction, recycling, and all eight training losses. It comes in three sizes: full (48 Evoformer blocks, 93.2M parameters), medium (12 blocks, 6.6M) and tiny (0.75M, for a CPU). It is 1,540 lines of PyTorch.",
+            "Training chains come from the PDB: X-ray structures at 2.0 Å or better, 40–200 residues, one per 30% sequence-identity cluster. 1,059 chains for training and 55 for validation.",
+            "Two things I’m not claiming. The agent’s training data almost certainly includes the public AlphaFold and OpenFold code, so this shows an agent can reproduce AlphaFold 2 and that the result can be checked cheaply; it doesn’t show anything was derived from the paper alone. And it doesn’t fold proteins: every run was on a shared laptop CPU, and nothing was trained to convergence.",
+        ],
+        "walk": [  # How it works, step by step, in plain words; every number is from the project's own data files and run logs
+            ("One prompt", "I gave a coding agent one instruction: replicate alphafold from scratch. It wrote the modules and 9 unit tests, downloaded the data, and debugged with small runs. I approved what it did, and didn’t write the code myself."),
+            ("The problem with that", "Nobody can tell whether code like this is right without training it, and training it is the expensive part. So the question became which mistakes you can catch for free."),
+            ("Geometry, measured instead of copied", "AlphaFold places side-chain atoms using a hand-curated table of ideal positions taken from the chemistry literature. Rather than copy that table, the agent wrote a script that measures it: for every residue in 1,114 chains, each atom is put in the frame of its rigid group with the group’s own twist undone, and the middle value is kept."),
+            ("Why that catches things", "An error in a frame convention, in which group an atom belongs to, or in the sign of a twist would all show up as a disagreement with DeepMind’s table. So one comparison checks a lot at once."),
+            ("The round trip", "I fed every chain’s true frames and true torsion angles through the code that places atoms, and checked whether the atoms came back where they started. Then I flipped the sign of every torsion on purpose, to see what a silent bug would look like."),
+            ("Moving the protein", "Invariant point attention and FAPE are meant not to care where the protein sits in space. I moved the whole thing 50 times at random and watched what changed."),
+            ("The loss probe", "While sanity-checking the code I overfit one long, thin chain. Its distogram loss fell to 0.07 nats, so the network had the distances almost exactly, while its backbone FAPE sat at the clamp and wouldn’t move. FAPE is clamped at 10 Å: past that, an atom contributes a constant and no gradient."),
+            ("Sixteen chains", "So I trained the structure module alone to reproduce one chain at a time, on 16 chains from compact to long and thin, with three loss schedules, two kinds of input and 3 seeds: 288 runs of 300 steps. One input regime is random noise; the other hands it the exact distance map, which is the most a trunk could ever provide."),
+        ],
+        "flow": ["One prompt to the agent", "9 unit tests and small runs", "Measure ideal geometry from 1,114 chains",
+                 "Check frames, torsions and invariance", "Probe the clamped loss on 16 chains", "Report what it can’t do"],
+        "stats": [("0.003 Å", "mean gap to DeepMind’s geometry table, measured from the PDB"),
+                  ("0.19 Å", "side-chain round trip, against 2.21 Å with the torsion signs flipped"),
+                  ("36.9 Å", "left by clamped training on the longest, thinnest chain, against 6.3 Å unclamped"),
+                  ("ρ = 0.96", "how closely that gap tracks how elongated a chain is")],
+        "results": [
+            "The free checks pass. Across the 147 atom positions in DeepMind’s table, the measured geometry differs by 0.003 Å on average, 97.3% are within 0.01 Å, and no atom is assigned to a different rigid group. The one clear outlier is proline’s CD atom at 0.099 Å, where the next largest is 0.017 Å; my guess is ring puckering, and I haven’t tested it. The torsion round trip rebuilds backbone atoms to 0.020 Å and side chains to 0.19 Å, where flipping every torsion sign takes that to 2.21 Å. Under 50 random rigid motions, invariant point attention changes by 6×10⁻¹⁵ and FAPE by 5×10⁻¹⁶.",
+            "Then the clamp. Given the exact distance map, clamped training ends at 5.0 Å on the most compact chain and 36.9 Å on the most elongated, where unclamped training ends at 2.4 Å and 6.3 Å on those same two. The gap tracks elongation (Spearman ρ = 0.96) and not chain length (ρ = 0.03). On the most elongated chain, clamped training barely moves at all: 39.3 Å to 36.9 Å over 300 steps. Random inputs give the same picture, so the stall is in the loss, not in what the network was told: handing it the exact distances doesn’t help.",
+            "Averaged over the 16 chains: clamped 22.1 Å, AlphaFold’s own schedule of 10% unclamped examples 11.7 Å, fully unclamped 5.5 Å. That schedule closes 63% of the gap, but on elongated chains it’s erratic, with up to 13.9 Å of spread across seeds against at most 5.0 Å for the other two.",
+            "And the usual score hides it. lDDT-Cα only looks at pairs within 15 Å: 0.67 clamped, 0.63 mixed, 0.73 unclamped, so by that measure the mixed schedule even looks worst. Clamped training gets the local structure right and the overall shape of a long chain wrong, and a local score doesn’t see that.",
+        ],
+        "missed": [
+            "It doesn’t fold proteins. Memorising a single chain for 600 steps reached lDDT-Cα 0.087 and 21.7 Å RMSD; a tiny model on single sequences reached 0.067 and 14.4 Å. Everything above was run on a laptop CPU. The checks are necessary for a correct AlphaFold, not sufficient: a bug that leaves the geometry intact, in the MSA features or the loss weighting, would only show up in a full training run.",
+            "The clamp study is a probe, not a training result. It fits one structure at a time from fixed inputs, for 300 steps, on 16 chains of 50–110 residues. Whether the stall matters inside full training, where the trunk and the loss learn together and crops come from longer chains, is untested.",
+            "And the provenance. The agent has almost certainly read the AlphaFold and OpenFold code, so none of this is a derivation from the paper alone. DeepMind’s geometry table was downloaded afterwards, only to compare against.",
+        ],
+        "next": ["Try a clamp curriculum on the same 16 chains, which is cheap, before paying for a training run to see whether any of it survives at scale."],
+        "built_on": [
+            "Jumper, J., et al. <a href=\"https://doi.org/10.1038/s41586-021-03819-2\">Highly accurate protein structure prediction with AlphaFold</a>. Nature, 2021.",
+            "Ahdritz, G., et al. <a href=\"https://doi.org/10.1038/s41592-024-02272-z\">OpenFold: retraining AlphaFold2 yields new insights into its learning mechanisms and capacity for generalization</a>. Nature Methods, 2024.",
+            "Cheng, S., et al. <a href=\"https://arxiv.org/abs/2203.00854\">FastFold: Reducing AlphaFold Training Time from 11 Days to 67 Hours</a>. arXiv, 2022.",
+            "Mariani, V., et al. <a href=\"https://doi.org/10.1093/bioinformatics/btt473\">lDDT: a local superposition-free score for comparing protein structures</a>. Bioinformatics, 2013.",
+            "Engh, R. A., Huber, R. <a href=\"https://doi.org/10.1107/S0108767391001071\">Accurate bond and angle parameters for X-ray protein structure refinement</a>. Acta Crystallographica Section A, 1991.",
+            "Berman, H. M., et al. <a href=\"https://doi.org/10.1093/nar/28.1.235\">The Protein Data Bank</a>. Nucleic Acids Research, 2000.",
+        ],
+        "figure": ("alphafold", 1200, 433, "The error left after training against how elongated the chain is, for the three loss schedules, with the exact distances on the left and random inputs on the right"),
+        # No links yet: the code isn't published (the project isn't even a git repo), and the paper draft still has open TODOs.
+        "links": [],
+    },
 ]
 
 
@@ -686,6 +758,11 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
 def month(ym):  # "2026-12" -> "December 2026"
     y, m = ym.split("-")
     return f"{MONTHS[int(m) - 1]} {y}"
+
+
+def header_month():
+    """The month in every header, as the profile has it."""
+    return re.search(r'class="nav-status"[^>]*>Updated (<time [^>]*>[^<]*</time>)', (ROOT / "index.html").read_text(encoding="utf-8"))[1]
 
 
 def paras(items, cls=""):
@@ -725,15 +802,19 @@ def page(p, i):
     desc = e(p.get("desc", p["hook"]))  # the link preview may say more than the opening line
     q = BEHIND.get(p["slug"])
     behind = f'\n      <p class="case-behind">The question behind it: <a href="thinking.html#{q[0]}">{e(q[1])} →</a></p>' if q else ""
+    real = f'\n      <p class="case-real">{p["real"]}</p>' if p.get("real") else ""
     extra_scripts = "".join(f'  <script src="{js}" defer></script>\n' for js in p.get("scripts", []))
     ink_attr = f' data-ink="{e(p["ink"])}"' if p.get("ink") and p["ink"] in p["hook"] else ""
     # "hook_saved" and "flow_note_saved" stay here as the archive; the pages no longer carry them (tools/archive-comments.py)
-    name, w, h, alt = p["figure"]
+    more = (MORE / f"{p['slug']}.htm").read_text(encoding="utf-8") if (MORE / f"{p['slug']}.htm").is_file() else ""
+    name, w, h, alt = p.get("figure") or ("", 0, 0, "")  # a page can go without one
     if name.endswith(".svg"):  # a drawing already on the site: no AVIF/WebP variants needed
         figure_img = f'<img src="images/{name}" alt="{e(alt)}" loading="lazy" width="{w}" height="{h}">'
     else:
         figure_img = (f'<picture><source type="image/avif" srcset="images/case/{name}.avif"><source type="image/webp" srcset="images/case/{name}.webp">'
                       f'<img src="images/case/{name}.webp" alt="{e(alt)}" loading="lazy" width="{w}" height="{h}"></picture>')
+    figure = (f'      <figure class="case-figure"{p.get("figure_attrs", "")}>\n        {figure_img}\n        <figcaption>{e(alt)}.</figcaption>\n      </figure>\n') if name else ""
+    figure = (more + figure if p.get("more_first") else figure + more).rstrip("\n")
     prev_p, next_p = PAGES[i - 1], PAGES[(i + 1) % len(PAGES)]
     flow = "\n".join(f"        <li>{e(s)}</li>" for s in p["flow"])
     stats = "\n".join(f'        <div class="stat"><strong>{e(v)}</strong><span>{e(k)}</span></div>' for v, k in p["stats"])
@@ -755,6 +836,8 @@ def page(p, i):
                  f'      <pre><code>{e(chr(10).join(cmds))}</code></pre>\n' + "".join(f'      <p class="rerun-note">{n}</p>\n' for n in notes_) + '    </section>\n')
     pdf = lambda u: ' type="application/pdf"' if u.endswith(".pdf") and not u.startswith("http") else ""  # a PDF on this site
     links = " ".join(f'<a href="{u}"{pdf(u)}>{e(t)} →</a>' for t, u in p["links"])
+    # A project with nothing public yet (no repo, no demo, no PDF) shows no links line at all.
+    links_p = f'\n      <p class="links">{links}</p>' if links else ""
     spine = ""
     board = ""
     if p.get("storyboard"):
@@ -845,7 +928,7 @@ def page(p, i):
   <a class="skip" href="#top">Skip to content</a>
   <header class="site-header">
     <nav class="wrap nav">
-      <span class="nav-brand"><a class="nav-name" href="index.html">Amal Mehta</a><a class="nav-status" href="changes.html" title="What changed lately">Updated <time datetime="2026-12">December 2026</time></a></span>
+      <span class="nav-brand"><a class="nav-name" href="index.html">Amal Mehta</a><a class="nav-status" href="changes.html" title="What changed lately">Updated {header_month()}</a></span>
       <div class="nav-links">
         <a href="index.html">Profile</a>
         <a href="index.html#featured" aria-current="true">Projects</a>
@@ -863,8 +946,7 @@ def page(p, i):
       <p class="card-when">{e(p["when"])}</p>
       <p class="case-updated">Updated <time datetime="{p["updated"]}">{month(p["updated"])}</time></p>
       <h1>{e(p["title"])}</h1>
-      <p class="case-hook"{ink_attr}>{e(p["hook"])}</p>{behind}
-      <p class="links">{links}</p>
+      <p class="case-hook"{ink_attr}>{e(p["hook"])}</p>{real}{behind}{links_p}
     </header>
 {video}{spine}
     <section class="case-part">
@@ -890,10 +972,7 @@ def page(p, i):
 {stats}
       </div>
 {paras(p["results"])}{notes}
-      <figure class="case-figure"{p.get("figure_attrs", "")}>
-        {figure_img}
-        <figcaption>{e(alt)}.</figcaption>
-      </figure>{deep_extras.folds(p["slug"])}
+{figure}{deep_extras.folds(p["slug"])}
     </section>
 {deep_extras.plays(p["slug"])}{rerun}{related}
     <section class="case-part">
@@ -920,7 +999,12 @@ def page(p, i):
 '''
 
 
+def build():
+    """Every page, by file name."""
+    return {f"project-{p['slug']}.html": deep_extras.figure_words(page(p, i)) for i, p in enumerate(PAGES)}
+
+
 if __name__ == "__main__":
-    for i, p in enumerate(PAGES):
-        (ROOT / f"project-{p['slug']}.html").write_text(deep_extras.figure_words(page(p, i)), encoding="utf-8")
-        print(f"wrote project-{p['slug']}.html")
+    for name, text in build().items():
+        (ROOT / name).write_text(text, encoding="utf-8")
+        print(f"wrote {name}")

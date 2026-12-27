@@ -2081,13 +2081,91 @@ def washington_dc():
     return svg("washington-dc", "".join(b), ("#a9cdea", "#f6eee8"), defs=grad("washington-dc-water", "#9fc3dc", "#5d8fb0"))
 
 
+# ---------------------------------------------------------------- Budapest: Parliament on the Danube (the Europe extravaganza card)
+def budapest():
+    rng = random.Random(43)
+    b = []
+    b.append(glow(600, 470, 700, 260, "#ffd9a0", 0.75))
+    b.append(clouds(rng, 3, 70, 170, colour="#ffe9dc", opacity=0.45))
+    # Pest's rooftops, low behind
+    x = -20
+    while x < W + 20:
+        w = rng.uniform(50, 100); h = rng.uniform(50, 95)
+        b.append(f'<rect x="{x:.0f}" y="{560 - h:.0f}" width="{w:.0f}" height="{h:.0f}" fill="{rng.choice(("#b08f8a", "#a5857f", "#ba9a90"))}"/>')
+        x += w - 2
+    stone, shade, roof = "#f3e4c8", "#dcc6a2", "#8a4a3c"
+
+    def spire(x, y, w, h):
+        """A slim Gothic turret with its pointed cap; y is the foot of the cap."""
+        b.append(f'<rect x="{x - w / 2:.1f}" y="{y}" width="{w}" height="{562 - y}" fill="{stone}"/>')
+        b.append(poly([(x - w / 2 - 2, y), (x, y - h), (x + w / 2 + 2, y)], roof))
+
+    def windows(x0, x1, y, h, step, w=8):
+        n = int((x1 - x0) // step)
+        for k in range(n + 1):
+            wx = x0 + k * (x1 - x0) / n
+            b.append(f'<rect x="{wx - w / 2:.1f}" y="{y}" width="{w}" height="{h}" rx="{w / 2}" fill="#ffcf73"/><rect x="{wx + w / 2 + 3:.1f}" y="{y - 6}" width="3" height="{h + 12}" fill="{shade}"/>')
+
+    # The two long wings, their steep roofs, and a row of pinnacles
+    for x0, x1 in ((150, 510), (690, 1050)):
+        b.append(poly([(x0, 446), (x0 + 16, 398), (x1 - 16, 398), (x1, 446)], roof))
+        b.append(f'<rect x="{x0}" y="444" width="{x1 - x0}" height="118" fill="{stone}"/>')
+        b.append(f'<rect x="{x0}" y="444" width="{x1 - x0}" height="5" fill="{shade}"/><rect x="{x0}" y="502" width="{x1 - x0}" height="4" fill="{shade}"/>')
+        windows(x0 + 16, x1 - 16, 462, 30, 22)
+        windows(x0 + 16, x1 - 16, 518, 36, 22, 10)
+        for k in range(13):
+            sx = x0 + k * (x1 - x0) / 12
+            b.append(poly([(sx - 4, 446), (sx, 416), (sx + 4, 446)], stone))
+    # Corner pavilions, each with a pair of towers
+    for c in (170, 1030, 400, 800):
+        b.append(f'<rect x="{c - 40}" y="410" width="80" height="152" fill="{stone}"/>')
+        b.append(poly([(c - 42, 412), (c - 24, 350), (c + 24, 350), (c + 42, 412)], roof))
+        windows(c - 22, c + 22, 430, 40, 22)
+        windows(c - 22, c + 22, 500, 48, 22, 10)
+        spire(c - 40, 380, 14, 62); spire(c + 40, 380, 14, 62)
+    # The middle: tall towers either side of the great dome
+    b.append(f'<rect x="490" y="396" width="220" height="166" fill="{stone}"/>')
+    windows(512, 688, 500, 50, 25, 12)
+    windows(512, 688, 424, 50, 25, 12)
+    b.append(f'<rect x="522" y="318" width="156" height="90" fill="{stone}"/><rect x="516" y="402" width="168" height="6" fill="{shade}"/>')
+    windows(536, 664, 336, 52, 21, 10)
+    b.append(f'<path d="M524,320 C524,246 560,204 600,188 C640,204 676,246 676,320 Z" fill="{roof}"/>')
+    for d in ("M600,188 L600,320", "M600,188 C574,214 560,262 560,320", "M600,188 C626,214 640,262 640,320"):
+        b.append(f'<path d="{d}" fill="none" stroke="{stone}" stroke-width="4"/>')
+    b.append(f'<rect x="518" y="315" width="164" height="7" fill="{stone}"/>')
+    for k in range(9):
+        sx = 520 + k * 20
+        b.append(poly([(sx - 4, 318), (sx, 292), (sx + 4, 318)], stone))
+    b.append(f'<rect x="591" y="164" width="18" height="28" fill="{stone}"/>' + poly([(588, 166), (600, 100), (612, 166)], roof)
+             + '<path d="M600,102 L600,84" stroke="#d1a645" stroke-width="4"/><circle cx="600" cy="82" r="5" fill="#d1a645"/>')
+    for sx in (492, 708):
+        spire(sx, 330, 24, 104)
+        b.append(f'<rect x="{sx - 4}" y="350" width="8" height="40" rx="4" fill="#ffcf73"/>')
+    # The embankment, then the Danube holding the lights
+    b.append('<rect x="0" y="558" width="1200" height="26" fill="#8d7a72"/><rect x="0" y="558" width="1200" height="4" fill="#b9a596"/>')
+    b.append('<rect x="0" y="584" width="1200" height="216" fill="url(#budapest-water)"/>')
+    for x0, x1, h in ((150, 1050, 60), (490, 710, 120), (560, 640, 180)):
+        b.append(f'<path d="M{x0},584 L{x1},584 L{x1 - 14},{584 + h} L{x0 + 14},{584 + h} Z" fill="#ffd690" opacity="0.12"/>')
+    for _ in range(120):
+        y = rng.uniform(592, 780); w = rng.uniform(20, 80)
+        b.append(f'<rect x="{rng.uniform(130, 1000):.0f}" y="{y:.0f}" width="{w:.0f}" height="3" rx="1.5" fill="{rng.choice(("#ffdf9e", "#ffd07a", "#f7e8d6"))}" opacity="{rng.uniform(0.25, 0.65):.2f}"/>')
+    for _ in range(50):
+        b.append(f'<rect x="{rng.uniform(-20, W):.0f}" y="{rng.uniform(600, 795):.0f}" width="{rng.uniform(40, 130):.0f}" height="3" rx="1.5" fill="#33476b" opacity="0.3"/>')
+    # A river boat gliding past
+    b.append('<g class="glide"><path d="M250,704 L470,704 L452,732 L272,732 Z" fill="#f6f1e8"/><rect x="284" y="680" width="146" height="25" fill="#fffaf0"/>'
+             '<rect x="276" y="674" width="162" height="7" rx="3" fill="#8a4a3c"/>'
+             + "".join(f'<rect x="{294 + k * 22}" y="686" width="14" height="12" fill="#ffcf73"/>' for k in range(6))
+             + '<rect x="258" y="712" width="204" height="4" fill="#8a4a3c"/><rect x="262" y="734" width="196" height="4" rx="2" fill="#f7e8d6" opacity="0.5"/></g>')
+    return svg("budapest", "".join(b), ("#6f86b8", "#f8d3b0"), defs=grad("budapest-water", "#8d8aa6", "#3b4f78"))
+
+
 PLACES = (("cerro-torre", cerro_torre),("hokkaido", hokkaido), ("lofoten", lofoten), ("patagonia", patagonia),
           ("bhutan", bhutan), ("samarkand", samarkand), ("pamir-highway", pamir_highway), ("faroe-islands", faroe),
           ("chamonix", chamonix), ("garibaldi", garibaldi), ("glacier-national-park", glacier), ("moorea", moorea),
           ("mexico-city", mexico_city), ("azores", azores), ("tonga", tonga),
           ("machu-picchu", machu_picchu), ("seattle-to-dc", seattle_to_dc), ("hunza", hunza),
           ("yosemite", yosemite), ("japan", japan), ("florence", florence),
-          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc))
+          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest))
 os.makedirs(OUT, exist_ok=True)
 for name, fn in PLACES:
     with open(os.path.join(OUT, f"{name}.svg"), "w") as f:
