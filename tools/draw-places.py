@@ -2159,13 +2159,85 @@ def budapest():
     return svg("budapest", "".join(b), ("#6f86b8", "#f8d3b0"), defs=grad("budapest-water", "#8d8aa6", "#3b4f78"))
 
 
+# ---------------------------------------------------------------- Philippines: a whale shark above, a thresher shark below, a diver between
+def philippines():
+    rng = random.Random(58)
+    b = []
+    b.append(glow(420, 0, 820, 300, "#e8fbff", 0.6))
+    b.append('<g class="shafts">')
+    for _ in range(10):
+        x, w = rng.uniform(-150, W - 100), rng.uniform(30, 90)
+        b.append(poly([(x, 0), (x + w, 0), (x + w * 2.4 + 200, H), (x + 160, H)], "#ffffff", opacity="0.06"))
+    b.append("</g>")
+    b.append('<path d="M0,24 C160,12 320,36 480,22 S800,10 960,26 S1120,34 1200,20 L1200,0 L0,0 Z" fill="#c9f0fb" opacity="0.6"/>')
+    # A seamount falling away at the bottom left
+    b.append('<path d="M0,640 C90,628 150,664 230,672 S360,722 450,734 S600,782 660,800 L0,800 Z" fill="#12364e"/>')
+    b.append('<path d="M0,700 C100,690 170,724 260,734 S400,780 450,800 L0,800 Z" fill="#0d2a40"/>')
+    for x, y, r, col in ((40, 640, 20, "#e86a92"), (96, 644, 14, "#f6b26b"), (150, 660, 22, "#b28be0"), (214, 672, 13, "#f28b6b"), (292, 694, 18, "#f2d36b"), (372, 722, 13, "#e86a92")):
+        b.append(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r * 0.6:.0f}" fill="{col}" opacity="0.7"/>')
+    # The whale shark, nose to the left: a wide blunt head, ridged back, pale belly, rows of spots
+    back = "M100,268 C104,226 150,204 230,196 C340,182 470,184 580,212 C660,232 730,250 800,262"
+    b.append('<g class="glide">')
+    b.append('<path d="M786,258 C820,232 850,180 884,140 C882,196 868,240 852,268 C864,300 872,330 868,362 C836,336 812,302 786,284 Z" fill="#3f6780"/>')  # tail
+    b.append('<path d="M510,196 C536,160 566,138 596,134 C590,164 596,196 612,222 Z" fill="#3f6780"/>')  # dorsal fin
+    b.append('<path d="M672,238 C686,220 700,212 716,210 C712,224 714,240 722,250 Z" fill="#3f6780"/>')
+    b.append(f'<path d="{back} L800,282 C720,300 640,322 540,336 C410,354 250,352 160,326 C118,314 98,294 100,268 Z" fill="#4d7a94"/>')
+    b.append('<path d="M104,286 C190,312 330,318 470,306 C600,296 710,284 800,276 L800,282 C720,300 640,322 540,336 C410,354 250,352 160,326 C124,316 108,302 104,286 Z" fill="#dcebf0"/>')
+    for d in ("M210,218 C350,202 480,206 600,232 S740,258 796,266", "M220,244 C360,230 490,232 610,250 S740,268 796,271"):
+        b.append(f'<path d="{d}" fill="none" stroke="#3a6078" stroke-width="3" opacity="0.7"/>')
+    for k in range(27):  # pale spots, in columns that follow the body and shrink toward the tail
+        x = 128 + k * 24.5
+        t = (x - 100) / 700
+        top = 206 + 50 * t ** 2 + (34 * (1 - (x - 100) / 90) if x < 190 else 0)
+        bottom = 284 - 10 * t
+        n = 5 if t < 0.55 else 4 if t < 0.8 else 2
+        for j in range(n):
+            y = top + 6 + (bottom - top - 12) * (j + (0.5 if k % 2 else 0.15)) / n
+            b.append(f'<circle cx="{x + rng.uniform(-3, 3):.1f}" cy="{y:.1f}" r="{(4.6 - 2 * t) * rng.uniform(0.8, 1.1):.1f}" fill="#eaf6f9" opacity="0.85"/>')
+    for k in range(5):  # gills
+        b.append(f'<path d="M{268 + k * 13},252 q7,22 0,42" fill="none" stroke="#2f5268" stroke-width="3" stroke-linecap="round"/>')
+    b.append('<path d="M330,304 C352,350 392,396 446,420 C446,380 430,336 408,304 Z" fill="#3f6780"/>')  # pectoral fin
+    for x, y in ((352, 324), (374, 344), (396, 366), (386, 322), (408, 342), (420, 384)):
+        b.append(f'<circle cx="{x}" cy="{y}" r="3" fill="#eaf6f9" opacity="0.8"/>')
+    b.append('<path d="M101,274 C124,284 150,288 178,287" fill="none" stroke="#2f5268" stroke-width="5" stroke-linecap="round"/>')  # mouth
+    b.append('<circle cx="176" cy="266" r="5" fill="#14222c"/><circle cx="174.5" cy="264.5" r="1.5" fill="#ffffff"/>')
+    for x, y in ((250, 372), (300, 384), (346, 432)):  # remoras keeping pace below
+        b.append(f'<path d="M{x},{y} q18,-7 42,0 l9,-5 l0,10 l-9,-5 q-24,7 -42,0 Z" fill="#a9c4d0" opacity="0.9"/>')
+    b.append("</g>")
+    # The thresher, nose to the right: big eye, long pectorals, and a tail as long as its body
+    b.append('<g transform="translate(770,610) rotate(-7)">'
+             '<path d="M-150,-4 C-210,-22 -290,-84 -392,-190 C-346,-86 -262,-4 -160,16 Z" fill="#6f84a6"/>'
+             '<path d="M-168,2 C-182,18 -190,34 -190,52 C-172,42 -158,28 -148,12 Z" fill="#6f84a6"/>'
+             '<path d="M4,-46 C-4,-78 -18,-98 -38,-110 C-40,-84 -46,-60 -58,-40 Z" fill="#6f84a6"/>'
+             '<path d="M-160,-6 C-100,-34 -30,-52 50,-46 C100,-42 142,-22 166,2 C140,22 100,38 40,40 C-30,42 -100,26 -160,14 Z" fill="#8297b8"/>'
+             '<path d="M160,6 C138,24 100,38 40,40 C-30,42 -100,26 -160,14 C-90,16 -10,18 60,14 C100,12 134,10 160,6 Z" fill="#e6eef4"/>'
+             '<path d="M62,18 C44,62 8,104 -44,126 C-36,86 -16,46 14,18 Z" fill="#6f84a6"/>'
+             '<path d="M-92,22 C-102,38 -116,48 -132,52 C-130,38 -124,26 -116,16 Z" fill="#6f84a6"/>'
+             '<path d="M70,-14 q-7,14 0,28 M82,-14 q-7,14 0,28 M94,-13 q-7,13 0,26" fill="none" stroke="#54688a" stroke-width="3" stroke-linecap="round"/>'
+             '<circle cx="128" cy="-9" r="9" fill="#101a26"/><circle cx="131" cy="-12" r="2.5" fill="#ffffff"/>'
+             '<path d="M152,13 q-12,4 -22,3" fill="none" stroke="#54688a" stroke-width="3" stroke-linecap="round"/></g>')
+    # A diver between them, small, with bubbles rising
+    b.append('<g transform="translate(1040,420) rotate(6) scale(-0.8,0.8)">'
+             '<rect x="-14" y="-12" width="44" height="16" rx="8" fill="#e7c34a"/>'
+             '<path d="M-50,0 C-20,-6 20,-6 46,0 C20,10 -20,10 -50,0 Z" fill="#1d2633"/>'
+             '<circle cx="54" cy="-2" r="11" fill="#1d2633"/><rect x="56" y="-8" width="12" height="9" rx="3" fill="#7fd0f0"/>'
+             '<path d="M-50,-2 L-88,-16 L-84,4 Z M-50,4 L-86,18 L-76,26 Z" fill="#2c7fb8"/></g>')
+    b.append('<g class="rise">')
+    for k in range(9):
+        b.append(f'<circle cx="{988 + rng.uniform(-10, 10):.0f}" cy="{394 - k * 32:.0f}" r="{2.5 + k * 0.7:.1f}" fill="none" stroke="#e6f8fd" stroke-width="2" opacity="0.7"/>')
+    b.append("</g>")
+    for _ in range(80):  # drifting motes
+        b.append(f'<circle cx="{rng.uniform(0, W):.0f}" cy="{rng.uniform(40, H):.0f}" r="{rng.uniform(1, 2.6):.1f}" fill="#e6f6fb" opacity="{rng.uniform(0.15, 0.45):.2f}"/>')
+    return svg("philippines", "".join(b), ("#46b4da", "#062341"))
+
+
 PLACES = (("cerro-torre", cerro_torre),("hokkaido", hokkaido), ("lofoten", lofoten), ("patagonia", patagonia),
           ("bhutan", bhutan), ("samarkand", samarkand), ("pamir-highway", pamir_highway), ("faroe-islands", faroe),
           ("chamonix", chamonix), ("garibaldi", garibaldi), ("glacier-national-park", glacier), ("moorea", moorea),
           ("mexico-city", mexico_city), ("azores", azores), ("tonga", tonga),
           ("machu-picchu", machu_picchu), ("seattle-to-dc", seattle_to_dc), ("hunza", hunza),
           ("yosemite", yosemite), ("japan", japan), ("florence", florence),
-          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest))
+          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("philippines", philippines))
 os.makedirs(OUT, exist_ok=True)
 for name, fn in PLACES:
     with open(os.path.join(OUT, f"{name}.svg"), "w") as f:
