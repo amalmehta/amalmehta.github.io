@@ -11,13 +11,13 @@
   <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <meta name="description" content="One PyTorch training loop, split four ways (single, DDP, FSDP and pipeline); every distributed run matches the single process’s loss within 4.8×10⁻⁷ at every step.">
+  <meta name="description" content="One PyTorch training loop, split six ways, with AdamW or Muon; every full-precision distributed run matches the single process’s loss within 7.2×10⁻⁷ at every step.">
   <link rel="canonical" href="https://amalmehta.com/project-distributed-training.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Amal Mehta">
   <meta property="og:url" content="https://amalmehta.com/project-distributed-training.html">
   <meta property="og:title" content="Distributed Training · Amal Mehta">
-  <meta property="og:description" content="One PyTorch training loop, split four ways (single, DDP, FSDP and pipeline); every distributed run matches the single process’s loss within 4.8×10⁻⁷ at every step.">
+  <meta property="og:description" content="One PyTorch training loop, split six ways, with AdamW or Muon; every full-precision distributed run matches the single process’s loss within 7.2×10⁻⁷ at every step.">
   <meta property="og:image" content="https://amalmehta.com/images/og-project-distributed-training.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -29,7 +29,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Distributed Training: a deep dive",
-  "description": "One PyTorch training loop, split four ways (single, DDP, FSDP and pipeline); every distributed run matches the single process’s loss within 4.8×10⁻⁷ at every step.",
+  "description": "One PyTorch training loop, split six ways, with AdamW or Muon; every full-precision distributed run matches the single process’s loss within 7.2×10⁻⁷ at every step.",
   "url": "https://amalmehta.com/project-distributed-training.html",
   "image": "https://amalmehta.com/images/og-project-distributed-training.png",
   "inLanguage": "en",
@@ -88,30 +88,30 @@
       <p class="card-when">2026 · 0.82M-parameter transformer, one laptop CPU</p>
       <p class="case-updated">Updated <time datetime="2026-12">December 2026</time></p>
       <h1>Distributed Training</h1>
-      <p class="case-hook" data-ink="4.8×10⁻⁷">One PyTorch training loop, split four ways (single, DDP, FSDP and pipeline); every distributed run matches the single process’s loss within 4.8×10⁻⁷ at every step.</p>
+      <p class="case-hook" data-ink="7.2×10⁻⁷">One PyTorch training loop, split six ways, with AdamW or Muon; every full-precision distributed run matches the single process’s loss within 7.2×10⁻⁷ at every step.</p>
       <p class="links"><a href="https://amalmehta.com/DistributedTraining/">Live demo: watch each strategy split the work →</a> <a href="https://github.com/amalmehta/DistributedTraining">Code on GitHub →</a></p>
     </header>
 
     <section class="case-part">
       <h2 class="section-title">The question</h2>
-      <p>Large models are trained by splitting the work across processes: full copies of the model on slices of the batch (DDP), shards of every layer (FSDP), or consecutive stages of layers (pipeline). Each split changes what every process stores and sends, and each is a place for bugs that quietly change the model being trained.</p>
-      <p>I wanted one training loop that switches between all four with a single flag and still trains exactly the same model.</p>
+      <p>Large models are trained by splitting the work across processes: full copies of the model on slices of the batch (DDP), shards of every layer (FSDP), consecutive stages of layers (pipeline), pieces of every matrix (tensor parallel), or cut-up copies (tensor and data parallel together). Each split changes what every process stores and sends, and each is a place for bugs that quietly change the model being trained.</p>
+      <p>I wanted one training loop that switches between all six with a single flag and still trains the same model.</p>
     </section>
 
     <section class="case-part">
       <h2 class="section-title">Setup</h2>
-      <p>A small transformer, 817,984 parameters (4 blocks, width 128, 4 heads), trained for 150 AdamW steps on sequences of 64 tokens, 32 per step, with the same seed and data in every run. The strategy is one flag, <code>--strategy</code> single, ddp, fsdp or pipeline, launched with torchrun on 1, 2 or 4 processes.</p>
-      <p>Every run is compared step by step with the single process. Checkpoints hold the whole model and Adam state under plain layer names, so a run saved under one strategy can resume under another. Mixed precision (bf16) runs inside autocast, with fp32 weights, gradients and Adam state.</p>
+      <p>A small transformer, 817,984 parameters (4 blocks, width 128, 4 heads), trained for 150 steps on sequences of 64 tokens, 32 per step, with the same seed and data in every run. The strategy is one flag, <code>--strategy</code> single, ddp, fsdp, pipeline, tensor or tensor_ddp, launched with torchrun on 1, 2 or 4 processes. A second flag, <code>--optimizer</code>, picks AdamW or Muon.</p>
+      <p>Every run is compared step by step with the single process. Checkpoints hold the whole model and optimizer state under plain layer names, so a run saved under one strategy can resume under another. Mixed precision (bf16) runs inside autocast, with fp32 weights, gradients and Adam state.</p>
     </section>
 
     <section class="case-part">
       <h2 class="section-title">How it works</h2>
       <ol class="flow">
         <li>Same batch and seed on every process</li>
-        <li>Split it: single, DDP, FSDP or pipeline</li>
+        <li>Split it one of six ways</li>
         <li>Forward and backward on each process</li>
         <li>All-reduce, all-gather or pass activations</li>
-        <li>Step AdamW, log loss and memory</li>
+        <li>Step AdamW or Muon, log loss and memory</li>
         <li>Compare every step with the single run</li>
       </ol>
       <h3 class="walk-title">Step by step</h3>
@@ -121,8 +121,11 @@
         <li><h4>Full copies</h4><p>In the first split, each process holds a full copy of the model and trains on its share of the sequences. Before updating, they average what each one learned, so every copy makes the same change. <a class="quiet-link walk-math" href="interests.html#math-allreduce">Ring all-reduce →</a></p></li>
         <li><h4>Slices</h4><p>In the second, each process keeps only a slice of every layer. It borrows the rest from the others just before it needs a layer, then lets it go. With 4 processes, each holds 3.3 MB against 13.1 MB for a full copy.</p></li>
         <li><h4>An assembly line</h4><p>In the third, the layers are cut into stages in order, one per process. The sequences go through in 8 small batches, down the line and back. On paper, with 4 stages, 27% of each step is spent waiting while the line fills and empties. <a class="quiet-link walk-math" href="interests.html#math-pipeline">Pipeline bubble →</a></p></li>
-        <li><h4>Checking</h4><p>I ran each split on 2 and 4 processes and compared its error with the single process at all 150 steps. The largest gap was 4.8×10⁻⁷. A run started as 4 copies and finished as slices on 2 stayed within it.</p></li>
-        <li><h4>The cost</h4><p>What changes is the cost. Slices send 1.5 times as much data per step as full copies. On one laptop every process shares the same cores, so full copies ran up to 1.72 times as fast, and the other two ran slower than one process.</p></li>
+        <li><h4>Cut matrices</h4><p>In the fourth, every process sees all the sequences but holds only a piece of each layer’s matrices. No piece can finish a layer alone, so the processes add up their partial results twice in every layer, and twice more on the way back.</p></li>
+        <li><h4>Cut copies</h4><p>The fifth joins the first and the fourth: two copies of the model, each cut across two processes.</p></li>
+        <li><h4>Another optimizer</h4><p>AdamW updates each number on its own, so a process can update just its piece. Muon works on a whole matrix at once. So each split needed its own way to bring the matrices together, update them and hand the pieces back.</p></li>
+        <li><h4>Checking</h4><p>I compared all 14 distributed runs with the single process using the same optimizer, at all 150 steps. The largest gap was 7.2×10⁻⁷. A run started as 4 copies and finished as slices on 2 stayed within 4.8×10⁻⁷.</p></li>
+        <li><h4>The cost</h4><p>What changes is the cost. Slices send 1.5 times as much data per step as full copies. On one laptop every process shares the same cores, so full copies ran up to 1.72 times as fast, and slices and the assembly line ran slower than one process. Cut matrices send the most: 25.2 MB per step across 4 processes, 5.1 times as much as full copies.</p></li>
       </ol>
       <h3 class="walk-title" id="in-math">In math</h3>
       <figure class="eqs">
@@ -130,13 +133,16 @@
           <math display="block"><mrow><mo>∇</mo><mi>ℒ</mi><mo>=</mo><mfrac><mn>1</mn><mi>W</mi></mfrac><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><mi>W</mi></munderover><mo>∇</mo><msub><mi>ℒ</mi><mi>r</mi></msub></mrow></math>
           <math display="block"><mrow><msub><mi>sent</mi><mtext>DDP</mtext></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mrow><mi>W</mi></mfrac><mspace width="0.17em"></mspace><mi>P</mi></mrow></math>
           <math display="block"><mrow><msub><mi>sent</mi><mtext>FSDP</mtext></msub><mo>=</mo><mfrac><mrow><mn>3</mn><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mrow><mi>W</mi></mfrac><mspace width="0.17em"></mspace><mi>P</mi></mrow></math>
+          <math display="block"><mrow><msub><mi>sent</mi><mtext>tensor</mtext></msub><mo>=</mo><mfrac><mrow><mn>8</mn><mi>L</mi><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mrow><mi>W</mi></mfrac><mspace width="0.17em"></mspace><mi>A</mi></mrow></math>
           <math display="block"><mrow><msub><mi>idle</mi><mtext>pipeline</mtext></msub><mo>=</mo><mfrac><mrow><mi>W</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>M</mi><mo>+</mo><mi>W</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math>
         </div>
         <dl class="symbols">
           <div><dt><math><mi>W</mi></math></dt><dd>the number of processes</dd></div>
           <div><dt><math><msub><mi>ℒ</mi><mi>r</mi></msub></math></dt><dd>the loss on process r’s share of the batch; averaged, the gradients equal the single run’s</dd></div>
           <div><dt><math><mi>P</mi></math></dt><dd>the size of the model, in bytes</dd></div>
-          <div><dt><math><mrow><msub><mi>sent</mi><mtext>DDP</mtext></msub><mo>,</mo><msub><mi>sent</mi><mtext>FSDP</mtext></msub></mrow></math></dt><dd>bytes each process sends a step</dd></div>
+          <div><dt><math><mi>sent</mi></math></dt><dd>bytes each process sends a step, under each split</dd></div>
+          <div><dt><math><mi>L</mi></math></dt><dd>the number of layers, 4 here</dd></div>
+          <div><dt><math><mi>A</mi></math></dt><dd>the size of one layer’s output for the whole batch, in bytes</dd></div>
           <div><dt><math><msub><mi>idle</mi><mtext>pipeline</mtext></msub></math></dt><dd>the share of a step a stage spends waiting</dd></div>
           <div><dt><math><mi>M</mi></math></dt><dd>how many pieces the batch is cut into, 8 here</dd></div>
         </dl>
@@ -146,10 +152,11 @@
         <figcaption>DDP: a slice of the batch each, gradients averaged</figcaption>
         <pre tabindex="0"><code>tokens, targets = self.local_rows(tokens, targets)
 self.optimizer.zero_grad(set_to_none=True)
-loss = lm_loss(self.model(tokens), targets)
-loss.backward()                 <span class="c"># gradient all-reduce overlaps with this</span>
-self.optimizer.step()</code></pre>
-        <a class="code-from" href="https://github.com/amalmehta/DistributedTraining/blob/2d56045df177d9bbec26fa5cc779d119120dd273/disttrain/strategies/ddp.py#L24-L28">ddp.py, lines 24–28 →</a>
+with self.autocast():
+    loss = lm_loss(self.model(tokens), targets)
+self.backward(loss)             <span class="c"># gradient all-reduce overlaps with this</span>
+self.optimizer_step()</code></pre>
+        <a class="code-from" href="https://github.com/amalmehta/DistributedTraining/blob/79b33fbefd956ec4a6807be68b47f030f892d64f/disttrain/strategies/ddp.py#L28-L33">ddp.py, lines 28–33 →</a>
       </figure>
       <figure class="code">
         <figcaption>FSDP: a slice of the model each</figcaption>
@@ -161,23 +168,38 @@ self.optimizer.step()</code></pre>
 )
 <span class="c"># Built after wrapping, so the optimizer only ever sees (and stores state for) shards.</span>
 self.optimizer = self.make_optimizer(self.model.parameters())</code></pre>
-        <a class="code-from" href="https://github.com/amalmehta/DistributedTraining/blob/2d56045df177d9bbec26fa5cc779d119120dd273/disttrain/strategies/fsdp.py#L23-L30">fsdp.py, lines 23–30 →</a>
+        <a class="code-from" href="https://github.com/amalmehta/DistributedTraining/blob/79b33fbefd956ec4a6807be68b47f030f892d64f/disttrain/strategies/fsdp.py#L25-L32">fsdp.py, lines 25–32 →</a>
+      </figure>
+      <figure class="code">
+        <figcaption>Muon on cut matrices: join the pieces, update the whole, cut it again</figcaption>
+        <pre tabindex="0"><code>def joined(cut, join, group, rank, ranks):
+    <span class="c">"""Tensor parallel: gather a matrix's pieces, join them, orthogonalize the whole, keep this rank's piece."""</span>
+    def whole(jobs):
+        out = []
+        for name, u in jobs:
+            pieces = [torch.empty_like(u) for _ in range(ranks)]
+            dist.all_gather(pieces, u.contiguous(), group=group)
+            out.append(cut(name, orthogonalize(name, join(name, pieces)), rank, ranks))
+        return out
+    return whole</code></pre>
+        <a class="code-from" href="https://github.com/amalmehta/DistributedTraining/blob/79b33fbefd956ec4a6807be68b47f030f892d64f/disttrain/muon.py#L157-L166">muon.py, lines 157–166 →</a>
       </figure>
     </section>
 
     <section class="case-part">
       <h2 class="section-title">Results</h2>
       <div class="stats">
-        <div class="stat"><strong>4.8×10⁻⁷</strong><span>largest loss gap from the single run, at any step</span></div>
+        <div class="stat"><strong>7.2×10⁻⁷</strong><span>largest loss gap from the single run with the same optimizer, at any step</span></div>
         <div class="stat"><strong>25%</strong><span>memory per process with FSDP across 4</span></div>
         <div class="stat"><strong>1.72×</strong><span>DDP ×4 throughput on one laptop CPU</span></div>
         <div class="stat"><strong>1.5×</strong><span>data sent per step by FSDP across 4, against DDP</span></div>
       </div>
-      <p>All six distributed runs, DDP, FSDP and pipeline on 2 and 4 processes, reproduce the single process’s loss at every one of 150 steps within 4.8×10⁻⁷, and all end at 2.45 nats (2.36 is the best possible, 4.16 random guessing). A run trained under DDP on 4 processes for 75 steps, saved, then finished under FSDP on 2 stays within the same gap.</p>
-      <p>What changes is the cost. With 4 processes, FSDP holds 3.3 MB per process against 13.1 MB for a full copy, 25%, but sends about 1.5 times as much per step as DDP (7.4 MB against 4.9 MB). Pipeline holds 3.4 MB per process. In bf16, the four strategies stay within 4.3×10⁻⁴ of the bf16 single run over 40 steps.</p>
+      <p>All 14 distributed runs, nine with AdamW and five with Muon, reproduce the loss of the single process with the same optimizer at every one of 150 steps within 7.2×10⁻⁷. The AdamW runs all end at 2.45 nats (2.36 is the best possible, 4.16 random guessing). A run trained under DDP on 4 processes for 75 steps, saved, then finished under FSDP on 2 stays within 4.8×10⁻⁷.</p>
+      <p>What changes is the cost. With 4 processes, FSDP holds 3.3 MB per process against 13.1 MB for a full copy, 25%, but sends about 1.5 times as much per step as DDP (7.4 MB against 4.9 MB). Pipeline holds 3.4 MB per process. In bf16, DDP, FSDP and pipeline stay within 4.3×10⁻⁴ of the bf16 single run over 40 steps.</p>
+      <p>Tensor parallel on 4 processes holds 3.6 MB per process, close to FSDP’s 3.3 MB. Muon ended at 2.433 nats against AdamW’s 2.448. In a single process it keeps 3.4 MB of optimizer state against 6.5 MB.</p>
       <figure class="case-figure">
-        <picture><source type="image/avif" srcset="images/case/distributed-training.avif"><source type="image/webp" srcset="images/case/distributed-training.webp"><img data-words="Three charts. Top, the training loss over about 150 steps: it falls from 4.4 to about 2.5 in the first 50 steps, then flattens just above a dotted line for the best possible. All seven runs lie on the same curve. Bottom left, bars for the memory each process holds: about 13 MB for one process and for DDP with 2 or 4, about 6.5 MB for FSDP and the pipeline with 2, and a little over 3 MB with 4. Bottom right, bars for the data each process sends per step: none for one process, about 3.3 and 4.9 MB for DDP with 2 and 4, 4.9 and 7.4 MB for FSDP, and 1.1 and 2.1 MB for the pipeline." src="images/case/distributed-training.webp" alt="From the project site: the training loss of all seven runs on one curve, the memory each process holds, and the data each sends per step" loading="lazy" width="1040" height="875"></picture>
-        <figcaption>From the project site: the training loss of all seven runs on one curve, the memory each process holds, and the data each sends per step.</figcaption>
+        <picture><source type="image/avif" srcset="images/case/distributed-training.avif"><source type="image/webp" srcset="images/case/distributed-training.webp"><img data-words="Three charts. Top, the training loss over about 150 steps: it falls from 4.4 to about 2.5 in the first 50 steps, then flattens just above a dotted line for the best possible. All ten AdamW runs lie on the same curve. Bottom left, bars for the memory each process holds: about 13 MB for one process and for DDP with 2 or 4, between 6.5 and 6.8 MB for FSDP, the pipeline and tensor with 2 and for tensor with DDP on 4, and between 3.3 and 3.6 MB for FSDP, the pipeline and tensor with 4. Bottom right, bars for the data each process sends per step: none for one process, about 3.3 and 4.9 MB for DDP with 2 and 4, 4.9 and 7.4 MB for FSDP, 1.0 and 2.1 MB for the pipeline, 16.8 and 25.2 MB for tensor, and 10.1 MB for tensor with DDP." src="images/case/distributed-training.webp" alt="From the project site: the training loss of all ten AdamW runs on one curve, the memory each process holds, and the data each sends per step" loading="lazy" width="1040" height="995"></picture>
+        <figcaption>From the project site: the training loss of all ten AdamW runs on one curve, the memory each process holds, and the data each sends per step.</figcaption>
       </figure>
       <details class="fold" id="every-number">
         <summary>Every run</summary>
@@ -193,10 +215,19 @@ self.optimizer = self.make_optimizer(self.model.parameters())</code></pre>
               <tr><th scope="row">FSDP</th><td>4</td><td>4.8×10⁻⁷</td><td>2.4484</td><td>3.3</td><td>7.4</td><td>7,921</td></tr>
               <tr><th scope="row">Pipeline</th><td>2</td><td>4.8×10⁻⁷</td><td>2.4484</td><td>6.6</td><td>1.0</td><td>9,171</td></tr>
               <tr><th scope="row">Pipeline</th><td>4</td><td>4.8×10⁻⁷</td><td>2.4484</td><td>3.4</td><td>2.1</td><td>6,049</td></tr>
+              <tr><th scope="row">Tensor</th><td>2</td><td>4.8×10⁻⁷</td><td>2.4484</td><td>6.8</td><td>16.8</td><td>not timed</td></tr>
+              <tr><th scope="row">Tensor</th><td>4</td><td>4.8×10⁻⁷</td><td>2.4484</td><td>3.6</td><td>25.2</td><td>not timed</td></tr>
+              <tr><th scope="row">Tensor + DDP</th><td>4</td><td>4.8×10⁻⁷</td><td>2.4484</td><td>6.8</td><td>10.1</td><td>not timed</td></tr>
+              <tr><th scope="row">Muon, one process</th><td>1</td><td>0</td><td>2.4329</td><td>9.9</td><td>0.0</td><td>not timed</td></tr>
+              <tr><th scope="row">Muon, DDP</th><td>4</td><td>4.8×10⁻⁷</td><td>2.4329</td><td>9.9</td><td>7.3</td><td>not timed</td></tr>
+              <tr><th scope="row">Muon, FSDP</th><td>4</td><td>4.8×10⁻⁷</td><td>2.4329</td><td>3.3</td><td>9.7</td><td>not timed</td></tr>
+              <tr><th scope="row">Muon, Pipeline</th><td>4</td><td>4.8×10⁻⁷</td><td>2.4329</td><td>2.6</td><td>2.1</td><td>not timed</td></tr>
+              <tr><th scope="row">Muon, Tensor</th><td>4</td><td>7.2×10⁻⁷</td><td>2.4329</td><td>2.8</td><td>27.5</td><td>not timed</td></tr>
+              <tr><th scope="row">Muon, Tensor + DDP</th><td>4</td><td>4.8×10⁻⁷</td><td>2.4329</td><td>5.2</td><td>11.7</td><td>not timed</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="fold-note">The gap is the largest at any of 150 steps. Memory is weights, gradients and optimizer state, on the fullest process. All of them share one laptop’s cores.</p>
+        <p class="fold-note">The gap is the largest at any of 150 steps, from one process with the same optimizer. AdamW unless it says Muon. Memory is weights, gradients and optimizer state, on the fullest process. All of them share one laptop’s cores.</p>
       </details>
       <details class="fold" id="settings">
         <summary>The settings</summary>
@@ -204,7 +235,7 @@ self.optimizer = self.make_optimizer(self.model.parameters())</code></pre>
           <div><dt>Network</dt><dd>a transformer, 4 layers of 128 with 4 heads: 817,984 parameters</dd></div>
           <div><dt>Data</dt><dd>sequences of 64 from a Markov chain over 64 tokens</dd></div>
           <div><dt>Training</dt><dd>150 steps of 32 sequences, shared across the processes</dd></div>
-          <div><dt>Optimizer</dt><dd>AdamW, learning rate 0.003, weight decay 0.01</dd></div>
+          <div><dt>Optimizer</dt><dd>AdamW or Muon, learning rate 0.003, weight decay 0.01</dd></div>
           <div><dt>Pipeline</dt><dd>each batch cut into 8</dd></div>
           <div><dt>Seeds</dt><dd>one, the same for every run: 0 for the model, 1234 for the data</dd></div>
           <div><dt>Hardware</dt><dd>Intel laptop, CPU only, PyTorch 2.2.2</dd></div>
@@ -218,13 +249,14 @@ self.optimizer = self.make_optimizer(self.model.parameters())</code></pre>
 uv venv -p 3.11 .venv &amp;&amp; uv pip install -p .venv/bin/python torch &quot;numpy&lt;2&quot; pytest
 .venv/bin/torchrun --nproc-per-node 4 -m disttrain.train --strategy fsdp
 .venv/bin/python -m pytest</code></pre>
-      <p class="rerun-note">Trains the transformer under FSDP on 4 processes, then the tests launch real torchrun jobs and check that DDP, FSDP and pipeline reproduce the single-process loss at every step, about five minutes on a laptop. <code>scripts/benchmark.py</code> reruns every run on this page in about 10 minutes. From <a href="https://github.com/amalmehta/DistributedTraining/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.</p>
+      <p class="rerun-note">Trains the transformer under FSDP on 4 processes, then the tests launch real torchrun jobs and check that every split reproduces the single-process loss at every step. <code>scripts/benchmark.py</code> reruns every run on this page. From <a href="https://github.com/amalmehta/DistributedTraining/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.</p>
     </section>
 
     <section class="case-part">
       <h2 class="section-title">What didn’t work</h2>
       <p>Only CPU has been run, with the Gloo backend; the GPU (NCCL), multi-node and fp16 paths follow the standard PyTorch pattern but are untested. On one laptop every process shares the same cores, so throughput shows overhead, not scaling: DDP on 4 processes was fastest, at 1.72× the single run, while FSDP and pipeline were slower than one process.</p>
-      <p>bf16 isn’t bit-exact across strategies, since its rounding depends on how the work is split, and this CPU emulates it, so it runs slower than fp32. The pipeline uses the GPipe schedule only, with stages balanced by block count; there’s no tensor parallelism and no combined strategies.</p>
+      <p>bf16 isn’t bit-exact across strategies, since its rounding depends on how the work is split, and this CPU emulates it, so it runs slower than fp32. The pipeline uses the GPipe schedule only, with stages balanced by block count.</p>
+      <p>Muon saves no memory under FSDP: each process still stores the unused half, as zeros. I ran each optimizer with one seed on a made-up task, so this doesn’t show which is better. The only combined split is tensor with data parallel.</p>
     </section>
 
     <section class="case-part">
@@ -240,6 +272,9 @@ uv venv -p 3.11 .venv &amp;&amp; uv pip install -p .venv/bin/python torch &quot;
         <li>Zhao, Y., et al. <a href="https://arxiv.org/abs/2304.11277">PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel</a>. VLDB, 2023.</li>
         <li>Huang, Y., et al. <a href="https://arxiv.org/abs/1811.06965">GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism</a>. NeurIPS, 2019.</li>
         <li>Micikevicius, P., et al. <a href="https://arxiv.org/abs/1710.03740">Mixed Precision Training</a>. ICLR, 2018.</li>
+        <li>Shoeybi, M., et al. <a href="https://arxiv.org/abs/1909.08053">Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism</a>. 2019.</li>
+        <li>Jordan, K., et al. <a href="https://kellerjordan.github.io/posts/muon/">Muon: An optimizer for hidden layers in neural networks</a>. 2024.</li>
+        <li>Liu, J., et al. <a href="https://arxiv.org/abs/2502.16982">Muon is Scalable for LLM Training</a>. 2025.</li>
       </ol>
     </section>
 

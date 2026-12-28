@@ -2626,9 +2626,90 @@
       "3.4",
       "2.1",
       "6,049"
+     ],
+     [
+      "Tensor",
+      "2",
+      "4.8×10⁻⁷",
+      "2.4484",
+      "6.8",
+      "16.8",
+      "not timed"
+     ],
+     [
+      "Tensor",
+      "4",
+      "4.8×10⁻⁷",
+      "2.4484",
+      "3.6",
+      "25.2",
+      "not timed"
+     ],
+     [
+      "Tensor + DDP",
+      "4",
+      "4.8×10⁻⁷",
+      "2.4484",
+      "6.8",
+      "10.1",
+      "not timed"
+     ],
+     [
+      "Muon, one process",
+      "1",
+      "0",
+      "2.4329",
+      "9.9",
+      "0.0",
+      "not timed"
+     ],
+     [
+      "Muon, DDP",
+      "4",
+      "4.8×10⁻⁷",
+      "2.4329",
+      "9.9",
+      "7.3",
+      "not timed"
+     ],
+     [
+      "Muon, FSDP",
+      "4",
+      "4.8×10⁻⁷",
+      "2.4329",
+      "3.3",
+      "9.7",
+      "not timed"
+     ],
+     [
+      "Muon, Pipeline",
+      "4",
+      "4.8×10⁻⁷",
+      "2.4329",
+      "2.6",
+      "2.1",
+      "not timed"
+     ],
+     [
+      "Muon, Tensor",
+      "4",
+      "7.2×10⁻⁷",
+      "2.4329",
+      "2.8",
+      "27.5",
+      "not timed"
+     ],
+     [
+      "Muon, Tensor + DDP",
+      "4",
+      "4.8×10⁻⁷",
+      "2.4329",
+      "5.2",
+      "11.7",
+      "not timed"
      ]
     ],
-    "note": "The gap is the largest at any of 150 steps. Memory is weights, gradients and optimizer state, on the fullest process. All of them share one laptop’s cores."
+    "note": "The gap is the largest at any of 150 steps, from one process with the same optimizer. AdamW unless it says Muon. Memory is weights, gradients and optimizer state, on the fullest process. All of them share one laptop’s cores."
    }
   ],
   "settings": [
@@ -2646,7 +2727,7 @@
    ],
    [
     "Optimizer",
-    "AdamW, learning rate 0.003, weight decay 0.01"
+    "AdamW or Muon, learning rate 0.003, weight decay 0.01"
    ],
    [
     "Pipeline",
@@ -2666,21 +2747,31 @@
     "what": "DDP: a slice of the batch each, gradients averaged",
     "path": "disttrain/strategies/ddp.py",
     "lines": [
-     24,
-     28
+     28,
+     33
     ],
-    "text": "tokens, targets = self.local_rows(tokens, targets)\nself.optimizer.zero_grad(set_to_none=True)\nloss = lm_loss(self.model(tokens), targets)\nloss.backward()                 # gradient all-reduce overlaps with this\nself.optimizer.step()",
-    "url": "https://github.com/amalmehta/DistributedTraining/blob/2d56045df177d9bbec26fa5cc779d119120dd273/disttrain/strategies/ddp.py#L24-L28"
+    "text": "tokens, targets = self.local_rows(tokens, targets)\nself.optimizer.zero_grad(set_to_none=True)\nwith self.autocast():\n    loss = lm_loss(self.model(tokens), targets)\nself.backward(loss)             # gradient all-reduce overlaps with this\nself.optimizer_step()",
+    "url": "https://github.com/amalmehta/DistributedTraining/blob/79b33fbefd956ec4a6807be68b47f030f892d64f/disttrain/strategies/ddp.py#L28-L33"
    },
    {
     "what": "FSDP: a slice of the model each",
     "path": "disttrain/strategies/fsdp.py",
     "lines": [
-     23,
-     30
+     25,
+     32
     ],
     "text": "self.model = FSDP(\n    model,\n    auto_wrap_policy=ModuleWrapPolicy({Block}),   # one shard group per Block (+ the rest)\n    device_id=self.ctx.device,\n    use_orig_params=False,                         # parameters() then yields the local shards\n)\n# Built after wrapping, so the optimizer only ever sees (and stores state for) shards.\nself.optimizer = self.make_optimizer(self.model.parameters())",
-    "url": "https://github.com/amalmehta/DistributedTraining/blob/2d56045df177d9bbec26fa5cc779d119120dd273/disttrain/strategies/fsdp.py#L23-L30"
+    "url": "https://github.com/amalmehta/DistributedTraining/blob/79b33fbefd956ec4a6807be68b47f030f892d64f/disttrain/strategies/fsdp.py#L25-L32"
+   },
+   {
+    "what": "Muon on cut matrices: join the pieces, update the whole, cut it again",
+    "path": "disttrain/muon.py",
+    "lines": [
+     157,
+     166
+    ],
+    "text": "def joined(cut, join, group, rank, ranks):\n    \"\"\"Tensor parallel: gather a matrix's pieces, join them, orthogonalize the whole, keep this rank's piece.\"\"\"\n    def whole(jobs):\n        out = []\n        for name, u in jobs:\n            pieces = [torch.empty_like(u) for _ in range(ranks)]\n            dist.all_gather(pieces, u.contiguous(), group=group)\n            out.append(cut(name, orthogonalize(name, join(name, pieces)), rank, ranks))\n        return out\n    return whole",
+    "url": "https://github.com/amalmehta/DistributedTraining/blob/79b33fbefd956ec4a6807be68b47f030f892d64f/disttrain/muon.py#L157-L166"
    }
   ]
  }
