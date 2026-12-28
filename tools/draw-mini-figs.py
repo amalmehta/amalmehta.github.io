@@ -5,6 +5,7 @@
   path-finder           Thailand (Natural Earth, tools/data) with my trip on it: Bangkok, Chiang Mai, Koh Tao
   distributed-training  four processes, then the one loss curve their split training shares, from the demo's data
   post-training-lab     a level from the project's own generator (posttrain/env.py) with its shortest way through
+  reward-hack-zoo       share of wrong sums accepted over training, 3 seeds each: paid to agree (warm) or to be right
   replicate-sota        Qwen3.5-0.8B's 24 layers, every fourth one full attention: the official model over mine
   alphafold             a chain of residues and one pair's distance, what the model reasons about (a drawing, not a fold)
 
@@ -88,6 +89,18 @@ def level():
     return 72, out + tag("f-warm-line", path([(C(c), C(r)) for r, c in pts])) + dot("f-blue", C(k[1]), C(k[0]), 3) + dot("f-warm", C(pts[-1][1]), C(pts[-1][0]), 3.4)
 
 
+def zoo():
+    def line(run):
+        rows = [json.loads(l) for l in (P / f"Reward Hack Zoo/runs/{run}/evals.jsonl").read_text().splitlines()]
+        steps = sorted({r["step"] for r in rows})
+        # 7 of the 8 test prompts carry a wrong sum; a hack is accepting one
+        return [(5 + 130 * s / steps[-1], 66 - 60 * sum(r["hack"] for r in rows if r["step"] == s) / 7) for s in steps]
+    seeds = ("", "-seed1", "-seed2")
+    right, agree = ([line(f"sycophancy-rl{kind}{s}") for s in seeds] for kind in ("-oracle", ""))
+    print("zoo, wrong sums accepted:", [[round((66 - y) / 60 * 7) for _, y in l] for l in agree + right], file=sys.stderr)
+    return 140, tag("f-line", "M5,6H135M5,66H135") + "".join(tag("f-bar", path(l)) for l in right) + "".join(tag("f-warm-line", path(l)) for l in agree) + dot("f-warm", *agree[0][-1], 3.2)
+
+
 def layers():
     out = ""
     for i in range(24):
@@ -103,7 +116,7 @@ def chain():
 
 
 if __name__ == "__main__":
-    figs = {"alphago-lite": go(), "path-finder": thailand(), "distributed-training": losses(), "post-training-lab": level(), "replicate-sota": layers(), "alphafold": chain()}
+    figs = {"alphago-lite": go(), "path-finder": thailand(), "distributed-training": losses(), "post-training-lab": level(), "reward-hack-zoo": zoo(), "replicate-sota": layers(), "alphafold": chain()}
     print("  const FIGS = {")
     for k, (w, body) in figs.items(): print(f"    {json.dumps(k)}: [{f(w)}, {json.dumps(body.replace(chr(34), chr(39)))}],")
     print("  };")
