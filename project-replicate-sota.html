@@ -169,6 +169,11 @@ return out, S</code></pre>
         <picture><source type="image/avif" srcset="images/case/replicate-sota.avif"><source type="image/webp" srcset="images/case/replicate-sota.webp"><img data-words="A dot chart of recall accuracy, one dot for each of 3 seeds. At length 64, all three models score between about 96% and 100%. At length 128 the dots spread out. Gated DeltaNet lands at about 96%, 57% and 6%. Linear attention lands at about 92%, 77% and 58%. Softmax attention lands at 100% once and about 7% twice. That side is shaded and marked inconclusive." src="images/case/replicate-sota.webp" alt="Recall accuracy at lengths 64 and 128, one dot per seed: a tie at 64, and at 128 seeds that either learned the task or didn’t" loading="lazy" width="1200" height="713"></picture>
         <figcaption>Recall accuracy at lengths 64 and 128, one dot per seed: a tie at 64, and at 128 seeds that either learned the task or didn’t.</figcaption>
       </figure>
+      <h3 class="case-sub" id="longer-recall">A longer recall test</h3>
+      <p>Length 128 was inconclusive because ordinary attention learned the task in only 1 of 3 runs. Maybe the models just needed longer. So I gave each one 4,000 steps instead of 1,500, and 5 seeds. I fixed the rule first: a length counts only if ordinary attention gets 90% right on every seed.</p>
+      <p>I predicted it would. It got about 8% every time, a little better than guessing among the 16 values in the list. At length 256 it got 5%. So neither length counts, and I still can’t say whether the correcting memory helps.</p>
+      <p>The other two did learn at 128. The plain memory got 99.9% on four seeds and 71% on the fifth. Gated DeltaNet got 96% to 99.7% on four and 0.4% on the fifth. Nothing there suggests that correcting helps.</p>
+      <p>My yardstick may be the problem. Both memory layers get a short convolution that shows them the last few tokens, and neither could learn without it. I never gave it to ordinary attention. <a href="https://github.com/amalmehta/ReplicateSOTA/blob/main/experiments/recall/longer.py">Code →</a></p>
       <details class="fold" id="every-number">
         <summary>Every number, by seed</summary>
         <div class="nums-scroll" tabindex="0" role="region" aria-label="Recall at length 64, % of answers right">
@@ -239,7 +244,7 @@ python reference/make_reference.py</code></pre>
 
     <section class="case-part">
       <h2 class="section-title">What’s next</h2>
-      <p>Rerun length 128 with about 4,000 steps, then length 256.</p>
+      <p>Give ordinary attention the same short convolution, and see if it learns length 128 every time.</p>
     </section>
 
     <section class="case-part" id="built-on">

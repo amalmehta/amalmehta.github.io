@@ -1,0 +1,5 @@
+      <h3 class="case-sub" id="longer-recall">A longer recall test</h3>
+      <p>Length 128 was inconclusive because ordinary attention learned the task in only 1 of 3 runs. Maybe the models just needed longer. So I gave each one 4,000 steps instead of 1,500, and 5 seeds. I fixed the rule first: a length counts only if ordinary attention gets 90% right on every seed.</p>
+      <p>I predicted it would. It got about 8% every time, a little better than guessing among the 16 values in the list. At length 256 it got 5%. So neither length counts, and I still can’t say whether the correcting memory helps.</p>
+      <p>The other two did learn at 128. The plain memory got 99.9% on four seeds and 71% on the fifth. Gated DeltaNet got 96% to 99.7% on four and 0.4% on the fifth. Nothing there suggests that correcting helps.</p>
+      <p>My yardstick may be the problem. Both memory layers get a short convolution that shows them the last few tokens, and neither could learn without it. I never gave it to ordinary attention. <a href="https://github.com/amalmehta/ReplicateSOTA/blob/main/experiments/recall/longer.py">Code →</a></p>

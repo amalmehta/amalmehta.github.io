@@ -310,7 +310,7 @@ PAGES = [
             "Length 128 is inconclusive. Softmax attention can solve the task, yet learned it on only 1 of 3 seeds. The runs are all-or-nothing within 1,500 steps, so the averages measure how fast training takes off, not how much the memory holds. The rule that a length counts only if softmax reaches 90% on every seed was added after seeing the results.",
             "The models are tiny, with a single learning rate, and the task vocabulary is smaller than Zoology’s. Both linear layers needed Qwen’s short convolution to learn at all, added after a pilot. This is one claim on one toy task, not the papers’ benchmark.",
         ],
-        "next": ["Rerun length 128 with about 4,000 steps, then length 256."],
+        "next": ["Give ordinary attention the same short convolution, and see if it learns length 128 every time."],
         "built_on": [
             "Yang, S., Kautz, J., Hatamizadeh, A. <a href=\"https://arxiv.org/abs/2412.06464\">Gated Delta Networks: Improving Mamba2 with Delta Rule</a>. ICLR, 2025.",
             "Yang, S., et al. <a href=\"https://arxiv.org/abs/2406.06484\">Parallelizing Linear Transformers with the Delta Rule over Sequence Length</a>. NeurIPS, 2024.",
