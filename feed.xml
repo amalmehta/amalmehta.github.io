@@ -112,6 +112,13 @@
       <description>One PyTorch training loop, split across processes six ways, with AdamW or Muon, and proof that every split trains the same model.</description>
     </item>
     <item>
+      <title>New project: Reward Hack Zoo</title>
+      <link>https://amalmehta.com/#reward-hack-zoo</link>
+      <guid>https://amalmehta.com/#reward-hack-zoo</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Five small tasks whose rewards can be gamed. Rewarded for agreeing, a 135M-parameter language model went from accepting 1 of 7 wrong sums to all 7 in each of 3 seeds; rewarded for being right, it ended at 1 or none.</description>
+    </item>
+    <item>
       <title>From the lab: 24 of 101 passes were wrong</title>
       <link>https://amalmehta.com/lab.html#passes-that-were-wrong</link>
       <guid>https://amalmehta.com/lab.html#passes-that-were-wrong</guid>
