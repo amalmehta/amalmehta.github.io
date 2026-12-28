@@ -138,8 +138,9 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .portrait { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; background: #fff;
   box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--accent), 0 0 0 9px var(--bg), 0 0 0 11px color-mix(in srgb, var(--warm) 70%, transparent); }
 @media (min-width: 820px) {
-  .hero { flex-direction: row-reverse; justify-content: space-between; align-items: center; gap: 3rem; }
-  .portrait { width: 220px; height: 220px; flex-shrink: 0; }
+  .hero { flex-direction: row-reverse; justify-content: space-between; align-items: flex-start; gap: 3rem; }
+  .portrait { width: 270px; height: 270px; flex-shrink: 0; }
+  .portrait-box { margin-top: 0.7rem; }  /* its ring starts level with the name */
 }
 /* Under the portrait, shown only while you point at it (or, on phones, after a tap: portrait.js): INFP */
 .portrait-box { position: relative; width: fit-content; flex-shrink: 0; line-height: 0; }
@@ -404,6 +405,12 @@ main { overflow-x: clip; }
 .outside { color: var(--text); font-size: var(--t-l); line-height: 1.7; }
 .outside p { max-width: 68ch; margin: 0 0 0.9rem; }
 .outside p:first-of-type { min-height: 2.6em; }
+/* Kilimanjaro in ink, in the space beside the text; only where there is room for it */
+.outside-ink { display: none; }
+@media (min-width: 1000px) {
+  .outside-ink { display: block; position: absolute; right: 32px; bottom: 4.4rem; width: 212px; height: auto; fill: none; stroke: color-mix(in srgb, var(--text) 78%, var(--warm)); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .outside-ink .fine { stroke-width: 1; opacity: 0.75; }
+}
 .outside strong { color: var(--text); font-weight: 600; }
 
 /* Media slots: looping clips with a poster fallback (see media.js) */
@@ -3717,3 +3724,7 @@ html.weather body > * { --bg: var(--page-bg); }
 .wafer-foot button:hover { color: var(--accent); border-color: var(--accent); }
 @media (pointer: coarse) { .wafer-foot button { min-height: 44px; } }
 @media print { .wafer { display: none; } }
+
+/* Featured pictures are ink on paper; in the dark they turn to light ink on dark paper, keeping their blue and brown */
+@media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) .featured .shot img, :where(:root:not([data-theme="light"])) .featured .project:hover .shot img { filter: invert(0.89) hue-rotate(180deg) saturate(1.15); } }
+:where(:root[data-theme="dark"]) .featured .shot img, :where(:root[data-theme="dark"]) .featured .project:hover .shot img { filter: invert(0.89) hue-rotate(180deg) saturate(1.15); }
