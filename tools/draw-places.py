@@ -2337,13 +2337,123 @@ def philippines():
     return svg("philippines", "".join(b), ("#46b4da", "#062341"))
 
 
+# ---------------------------------------------------------------- Mount Shasta: Shastina and the summit above Lake Siskiyou, June
+def shasta():
+    rng = random.Random(61)
+    b = []
+    b.append(glow(720, 420, 760, 240, "#ffd9b8", 0.7))
+    # The lenticular cloud the mountain is known for, stacked over the summit
+    for cx, cy, rx, ry, c in ((730, 104, 210, 22, "#ffffff"), (716, 82, 160, 17, "#fbeee6"), (736, 63, 104, 12, "#ffffff")):
+        b.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{c}" opacity="0.85"/>')
+    b.append(poly(ridge(0, W, 520, rng, [(0.08, 0.12, 0.5), (0.95, 0.14, 0.6)], 130, jag=5), "#a9b4cc"))
+    # The volcano in bare rock: Shastina's lower cone on the left, the summit on the right
+    left = [(-40, 540), (120, 470), (250, 390), (330, 320), (376, 282), (410, 276), (440, 290), (500, 330)]
+    right = [(560, 290), (620, 224), (668, 176), (700, 158), (722, 150), (744, 162), (790, 206), (860, 280), (950, 364), (1070, 446), (1240, 530)]
+    b.append(poly(left + right + [(1240, 604), (-40, 604)], "#7a6a72"))
+    # June snow, thinning into gullies lower down
+    b.append(poly([(330, 320), (376, 282), (410, 276), (440, 290), (500, 330), (478, 372), (462, 344), (440, 402), (420, 342), (398, 416), (380, 340), (352, 384), (346, 336), (318, 360)], "#f4f7fa"))
+    snow = [(500, 330), (560, 290), (620, 224), (668, 176), (700, 158), (722, 150), (744, 162), (790, 206), (860, 280), (950, 364),
+            (904, 356), (916, 408), (862, 350), (850, 446), (808, 356), (790, 420), (764, 366), (742, 486), (690, 492), (668, 392), (640, 452), (620, 366), (584, 440), (572, 348), (536, 404), (532, 338)]
+    b.append(poly(snow, "#f7f9fb"))
+    # Shade on the side away from the sun, and the rock that shows through: the Red Banks, Casaval Ridge
+    b.append(poly([(722, 150), (744, 162), (790, 206), (860, 280), (950, 364), (904, 356), (916, 408), (862, 350), (850, 446), (808, 356), (772, 268), (740, 204)], "#24364d", opacity="0.16"))
+    b.append(poly([(410, 276), (440, 290), (500, 330), (478, 372), (462, 344), (440, 402), (424, 330)], "#24364d", opacity="0.14"))
+    for band in ([(690, 214), (700, 206), (704, 218), (698, 236), (690, 230)], [(708, 232), (716, 226), (722, 240), (714, 250)],
+                 [(742, 226), (750, 222), (762, 246), (758, 262), (748, 246)], [(676, 246), (684, 240), (682, 262), (674, 266)]):
+        b.append(poly(band, "#8d6260"))
+    b.append(poly([(620, 262), (634, 256), (622, 308), (606, 346), (592, 392), (584, 384), (600, 326)], "#7a6a72"))
+    b.append(poly([(778, 292), (788, 290), (800, 330), (812, 372), (802, 376), (788, 336)], "#6b5d66"))
+    # A rope team of three on the snow of Avalanche Gulch, with their boot track below
+    b.append('<path d="M716,480 C706,440 724,410 712,376 C704,350 716,330 712,306" fill="none" stroke="#9fb0c6" stroke-width="3" stroke-dasharray="5 6"/>')
+    b.append('<path d="M712,304 L715,328 L708,352" fill="none" stroke="#c8402f" stroke-width="1.4"/>')
+    for x, y, c in ((712, 304, "#c8402f"), (715, 328, "#24364d"), (708, 352, "#e0a030")):
+        b.append(f'<path d="M{x},{y} v-6" stroke="{c}" stroke-width="3.6" stroke-linecap="round"/><circle cx="{x}" cy="{y - 10.5:.1f}" r="2.1" fill="{INK}"/>')
+    # Forested foothills, the lake and the mountain's reflection in it
+    b.append(poly(ridge(-20, W + 20, 610, rng, [(0.1, 0.2, 0.9), (0.5, 0.3, 0.6), (0.9, 0.2, 1.0)], 96, jag=3), "#4c6a5c"))
+    firs(b, rng, 170, -10, W + 10, 588, lambda x: 0, 26, 54, ("#2f4a3c", "#294235", "#3a5a48"))
+    b.append(f'<rect x="0" y="600" width="{W}" height="200" fill="#7fa0bd"/>')
+    b.append(poly([(-40, 604), (200, 624), (410, 688), (520, 660), (722, 752), (860, 676), (1240, 604)], "#e9edf3", opacity="0.5"))
+    b.append(f'<rect x="0" y="600" width="{W}" height="14" fill="#2f4a3c" opacity="0.55"/>')
+    for _ in range(46):
+        x, y = rng.uniform(0, W), rng.uniform(622, 780)
+        b.append(f'<path d="M{x:.0f},{y:.0f} h{rng.uniform(40, 150):.0f}" stroke="#ffffff" stroke-width="2" opacity="{rng.uniform(0.15, 0.4):.2f}"/>')
+    # Tall firs framing the near shore, with lupine at their feet
+    b.append('<path d="M0,740 C160,716 300,752 420,800 L0,800 Z M1200,724 C1060,716 920,756 820,800 L1200,800 Z" fill="#3f5a3c"/>')
+    firs(b, rng, 9, -10, 210, 768, lambda x: 0, 170, 290, ("#1f3328", "#233a2d"))
+    firs(b, rng, 9, 1010, W + 10, 768, lambda x: 0, 170, 290, ("#1f3328", "#233a2d"))
+    for _ in range(60):
+        x = rng.choice((rng.uniform(0, 330), rng.uniform(900, W)))
+        y = rng.uniform(768, 796)
+        b.append(f'<path d="M{x:.0f},{y:.0f} v-{rng.uniform(10, 20):.0f}" stroke="{rng.choice(("#7a62b8", "#9680cf", "#6a54a6"))}" stroke-width="5" stroke-linecap="round"/>')
+    return svg("shasta", "".join(b), ("#6f9fd0", "#f8dcc4"))
+
+
+# ---------------------------------------------------------------- Mount Rainier: a rope team on the glacier at first light, May
+def rainier():
+    rng = random.Random(67)
+    b = []
+    for _ in range(40):  # the last stars
+        b.append(f'<circle cx="{rng.uniform(0, W):.0f}" cy="{rng.uniform(0, 170):.0f}" r="{rng.uniform(0.8, 1.9):.1f}" fill="#ffffff" opacity="{rng.uniform(0.25, 0.7):.2f}"/>')
+    b.append(glow(1040, 470, 620, 260, "#ffb98a", 0.85))
+    b.append(poly(ridge(0, W, 560, rng, [(0.06, 0.1, 0.6), (0.93, 0.1, 0.5)], 120, jag=9), "#7f86ac"))
+    # Little Tahoma, the sharp rock tooth on the right shoulder
+    b.append(poly([(850, 540), (910, 400), (946, 330), (962, 316), (980, 344), (1016, 420), (1080, 540)], "#5a5570"))
+    b.append(poly([(962, 316), (980, 344), (1016, 420), (1080, 540), (1010, 540), (976, 420)], "#f0a987", opacity="0.6"))
+    # The mountain: a broad, glaciated dome
+    dome = [(60, 580), (170, 470), (270, 366), (340, 286), (400, 226), (452, 190), (500, 172), (556, 160), (612, 160), (660, 176), (706, 206), (764, 266), (830, 350), (900, 440), (990, 580)]
+    b.append(poly(dome, "#dfe6f2"))
+    b.append(poly([(556, 160), (612, 160), (660, 176), (706, 206), (764, 266), (830, 350), (900, 440), (990, 580), (770, 580), (720, 440), (668, 320), (620, 230)], "#ffd3b8", opacity="0.85"))
+    b.append(poly([(60, 580), (170, 470), (270, 366), (340, 286), (400, 226), (440, 250), (400, 330), (340, 430), (290, 580)], "#4e6088", opacity="0.28"))
+    # Icefalls: broken blue lines across the glaciers
+    for x0, x1, y0, y1 in ((478, 566, 260, 540), (640, 720, 330, 550), (330, 390, 400, 560)):
+        for _ in range(17):
+            x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
+            w = rng.uniform(16, 38)
+            b.append(f'<path d="M{x:.0f},{y:.0f} q{w / 2:.0f},{rng.uniform(4, 10):.0f} {w:.0f},0" fill="none" stroke="#7f9cc6" stroke-width="{rng.uniform(2, 4):.1f}" stroke-linecap="round" opacity="0.8"/>')
+    # Rock ribs between the glaciers
+    for rib in ([(452, 236), (474, 226), (470, 290), (446, 352), (420, 430), (380, 520), (352, 560), (366, 490), (400, 404), (432, 316)],
+                [(566, 300), (582, 292), (600, 356), (612, 430), (640, 520), (650, 580), (606, 580), (592, 500), (580, 420), (570, 356)],
+                [(716, 316), (732, 320), (770, 398), (812, 476), (850, 580), (806, 580), (776, 490), (740, 404)],
+                [(300, 372), (314, 366), (286, 440), (240, 520), (206, 570), (232, 500), (270, 430)]):
+        rough = []  # break each straight edge into rock
+        for (x0, y0), (x1, y1) in zip(rib, rib[1:] + rib[:1]):
+            rough += [(x0, y0)] + [(x0 + (x1 - x0) * t + rng.uniform(-9, 9), y0 + (y1 - y0) * t) for t in (0.25, 0.5, 0.75) if abs(y1 - y0) > 30]
+        b.append(poly(rough, "#57526c"))
+    # A sea of cloud below, filling the valleys
+    b.append(f'<rect x="0" y="580" width="{W}" height="220" fill="#f3dcd4"/>')
+    for _ in range(34):
+        x, y = rng.uniform(-60, W + 60), rng.uniform(548, 610)
+        b.append(f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{rng.uniform(80, 170):.0f}" ry="{rng.uniform(18, 34):.0f}" fill="{rng.choice(("#f7e3da", "#efd8d8", "#fbeee6"))}" opacity="0.92"/>')
+    # The near glacier, climbing to the right, and two crevasses across it
+    slope = lambda x: 742 - 0.135 * x - 14 * math.sin(x / 190)
+    edge = [(x, slope(x)) for x in range(0, W + 1, 20)]
+    b.append(poly(edge + [(W, H), (0, H)], "#eef2f8"))
+    b.append(poly([(x, y + 46 + 16 * math.sin(x / 120)) for x, y in edge] + [(W, H), (0, H)], "#c9d5e8", opacity="0.75"))
+    b.append('<path d="M90,776 Q230,742 400,752 Q250,764 90,776 Z M700,722 Q860,682 1050,690 Q880,708 700,722 Z" fill="#5f80b4"/>')
+    # The rope team: four climbers with packs, axes and headlamps, roped and leaning into the slope
+    team = ((330, "#24364d"), (490, "#e0a030"), (650, "#3d7a6a"), (810, "#c8402f"))
+    line = "M" + " Q".join(f"{x + 4},{slope(x) - 26:.0f}" if i == 0 else f"{x - 76},{slope(x - 80) - 4:.0f} {x + 4},{slope(x) - 26:.0f}" for i, (x, _) in enumerate(team))
+    b.append(f'<path d="{line}" fill="none" stroke="#c8402f" stroke-width="2.2"/>')
+    for x, c in team:
+        y = slope(x) + 2
+        b.append(f'<g transform="translate({x},{y:.0f})" stroke-linecap="round" stroke-linejoin="round" fill="none">'
+                 f'<path d="M-10,0 L0,-22 L12,-3" stroke="{INK}" stroke-width="7"/>'
+                 f'<path d="M0,-24 L8,-48" stroke="{c}" stroke-width="14"/>'
+                 f'<path d="M-9,-31 L-2,-49" stroke="#4a4458" stroke-width="12"/>'
+                 f'<path d="M8,-44 L22,-32" stroke="{c}" stroke-width="6"/>'
+                 f'<path d="M23,-38 L27,-2 M17,-38 L30,-37" stroke="#6b6a66" stroke-width="2.6"/>'
+                 f'<circle cx="13" cy="-62" r="8" fill="{c}"/><circle cx="21" cy="-63" r="2.8" fill="#fff3c4"/></g>')
+        b.append(glow(x + 30, y - 60, 24, 14, "#fff3c4", 0.7))
+    return svg("rainier", "".join(b), ("#33477f", "#f7b795"))
+
+
 PLACES = (("cerro-torre", cerro_torre),("hokkaido", hokkaido), ("lofoten", lofoten), ("patagonia", patagonia),
           ("bhutan", bhutan), ("samarkand", samarkand), ("pamir-highway", pamir_highway), ("faroe-islands", faroe),
           ("chamonix", chamonix), ("garibaldi", garibaldi), ("glacier-national-park", glacier), ("moorea", moorea),
           ("mexico-city", mexico_city), ("azores", azores), ("tonga", tonga),
           ("machu-picchu", machu_picchu), ("seattle-to-dc", seattle_to_dc), ("hunza", hunza),
           ("yosemite", yosemite), ("japan", japan), ("florence", florence),
-          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines))
+          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines), ("shasta", shasta), ("rainier", rainier))
 os.makedirs(OUT, exist_ok=True)
 for name, fn in PLACES:
     with open(os.path.join(OUT, f"{name}.svg"), "w") as f:

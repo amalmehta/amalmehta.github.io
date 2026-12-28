@@ -1,12 +1,14 @@
-// Home, Outside work: pointing at (or focusing) Kilimanjaro, the Salkantay trail or Half Dome shows a small glimpse
+// Home, Outside work: pointing at (or focusing) a mountain or the Salkantay trail shows a small glimpse
 // above it, like the game glimpses: an ink ridge line draws itself up to the high point, then its height appears.
-// All three are drawn to one scale, so Half Dome sits lower than Kilimanjaro. It plays once each time it's shown and
+// All are drawn to one scale, so Half Dome sits lower than Kilimanjaro. It plays once each time it's shown and
 // rests; nothing moves on its own. Decoration only (hidden from screen readers); the links work as before.
 // "Biked from Seattle to DC" gets one too: an ink line draws itself across from Seattle to DC with a small bike
 // riding along it, once.
 (() => {
   const PEAKS = {
     "place-kilimanjaro": ["Uhuru Peak", 5895, [[0, 0], [.14, .1], [.28, .4], [.4, .86], [.46, .99], [.52, 1], [.58, .97], [.64, .84], [.76, .42], [.88, .14], [1, 0]]],
+    "place-rainier": ["Mount Rainier", 4392, [[0, 0], [.12, .14], [.24, .42], [.34, .74], [.42, .94], [.5, 1], [.57, .97], [.66, .76], [.74, .5], [.79, .56], [.86, .24], [1, 0]]],
+    "place-shasta": ["Mount Shasta", 4322, [[0, 0], [.12, .16], [.24, .5], [.31, .72], [.36, .74], [.42, .62], [.5, .84], [.56, 1], [.62, .88], [.74, .48], [.86, .18], [1, 0]]],
     "place-machu-picchu": ["Salkantay Pass", 4600, [[0, .42], [.12, .52], [.24, .46], [.36, .72], [.46, .93], [.52, 1], [.58, .9], [.7, .62], [.82, .68], [.92, .48], [1, .4]]],
     "place-yosemite": ["Half Dome", 2694, [[0, 0], [.16, .08], [.32, .38], [.46, .8], [.56, .97], [.62, 1], [.68, .97], [.71, .9], [.725, .22], [.84, .1], [1, 0]]],
   };
