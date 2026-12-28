@@ -65,7 +65,7 @@
       if (!html) return;
       const doc = new DOMParser().parseFromString(html, "text/html");
       const words = [...doc.querySelectorAll("article.piece > p:not(.when):not(.reply), article.piece > ul > li, article.piece > ol > li")].map(p => p.textContent.trim().split(/\s+/).filter(Boolean).length).reduce((s, n) => s + n, 0);
-      if (!words) return;
+      if (!words || line.querySelector(".read-time")) return;  // kindly.js may have got there first
       const span = document.createElement("span");
       span.className = "read-time";
       span.textContent = ` · ${Math.max(1, Math.round(words / 230))} min read`;
