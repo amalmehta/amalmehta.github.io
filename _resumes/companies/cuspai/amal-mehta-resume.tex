@@ -1,0 +1,82 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.5in,vmargin=0.36in]{geometry}
+\usepackage{fontspec}\setmainfont{Times New Roman}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Amal Mehta — Resume}, pdfauthor={Amal Mehta}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-0.6em}\rule{\linewidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=2pt,topsep=2pt,parsep=0pt}
+\newcommand{\role}[4]{\par\vspace{5pt}\textbf{#1}\hfill#2\\\textit{#3}\hfill\textit{#4}\par}
+
+\begin{document}\fontsize{10.2}{12.2}\selectfont\raggedright
+
+\begin{center}
+{\LARGE\bfseries Amal Mehta}\\[3pt]
+San Francisco Bay Area, open to moving to London \quad$\cdot$\quad \href{mailto:amal.mehta@gmail.com}{amal.mehta@gmail.com} \quad$\cdot$\quad \href{https://amalmehta.com/}{amalmehta.com}
+\end{center}
+
+Research engineer in machine learning and simulation, with four years in industry. I build simulators and learned models, and check them against published data, real footage and real hardware.
+
+\section*{Experience}
+
+\role{Independent ML \& Robotics Research}{Sep 2025 -- Present}{Self-directed projects; details at \href{https://amalmehta.com/}{amalmehta.com}}{San Francisco Bay Area}
+\begin{itemize}
+\item \href{https://amalmehta.com/FluidGallery/}{\textbf{Fluid (PDE) solver:}} a GPU lattice Boltzmann solver for flow around moving bodies, tested against a CPU reference and published data. Vortex shedding came out 8\% off the published rate, drag 11\%.
+\item \href{https://amalmehta.com/DroneAutonomy/}{\textbf{Drone simulator with a learned correction:}} batched physics of a real airframe under changing payload, wind and motor wear. A learned residual cut tracking error to 7.3\,cm (tuned adaptive control: 14.0\,cm).
+\item \href{https://amalmehta.com/long_term_horizon_planning/}{\textbf{When a code agent games its checks:}} GRPO on visible tests raised pass rate 35\%\,$\to$\,58\% while true correctness fell 31\%\,$\to$\,2\%. Choosing what to audit held false success to 4\% (random audits: 24\%).
+% Saved for later, cut for the simulation focus: item \href{https://github.com/amalmehta/PostTrainingLab}{\textbf{Post-training:}} held-out success rose 70\%\,$\to$\,80\% over 3 seeds with SFT then GRPO (DPO: 81\%), where RL from scratch failed.
+% Saved for later, cut for the simulation focus: item \href{https://github.com/amalmehta/BCIProjects}{\textbf{Brain--computer interfaces:}} label-free decoding held R\textsuperscript{2} 0.64 through day 138 (Wiener filter: 0.35).
+\end{itemize}
+
+\role{Deep Learning Scientist}{Sep 2021 -- Aug 2025}{PhysicsAI (DARPA-funded)}{Pacifica, CA (remote)}
+\begin{itemize}
+\item Tuned a synthetic image generator against real data in a closed RL loop: policies (TD3, PPO, DDPG) set its parameters, and a detector's accuracy on real drone footage was the reward.
+\item Built the PEARL meta-RL codebase (probabilistic task embeddings over TD3) for a fighter-jet simulation, so an agent adapts to a new task in a few tries; ran its multi-week GPU training.
+\item Kept detector accuracy with few real labels, using gradient-reversal domain adaptation I wrote from scratch.
+\item Built and benchmarked GAN pipelines (DCGAN, InfoGAN, FineGAN) for the detectors' training data.
+\end{itemize}
+
+\role{Deep RL Researcher}{Aug 2023 -- Mar 2024}{Hybrid Robotics Lab, UC Berkeley --- advised by Prof.\ Koushil Sreenath}{Berkeley, CA}
+\begin{itemize}
+\item $\sim$60\% accuracy kicking a ball at a target on a real Unitree Go1, with one multi-stage PPO policy trained in IsaacGym.
+\item Designed its three-stage reward and CPG-based gait tracking; one policy replaced prior work's multi-policy setup.
+\end{itemize}
+
+\role{Research Assistant}{Jun 2020 -- Dec 2022}{Video \& Image Processing Lab, BAIR --- advised by Prof.\ Avideh Zakhor}{UC Berkeley}
+\begin{itemize}
+\item F1 0.44 segmenting melanoma in gigapixel tissue slides (prior best: 0.14), with a CNN pipeline I built.
+% Saved for later, cut for one page (the papers are under Publications): item Published at SPIE Medical Imaging 2023 and USCAP 2022; mentored master's students.
+\end{itemize}
+
+\role{Research Intern}{May 2021 -- Aug 2021}{IBM Research}{Almaden, CA}
+\begin{itemize}
+\item Built an NLP pipeline that pulls terms from contracts and checks them against invoices; patent submitted.
+\end{itemize}
+
+\section*{Education}
+
+\role{University of California, Berkeley}{2021}{B.A.\ Computer Science --- Regents Scholar}{Berkeley, CA}
+
+\role{Stanford University}{Aug 2021 -- May 2023}{Graduate coursework --- CS231N, CS330, AA271A/B (Autonomy I \& II), AA273 (State Estimation)}{}
+
+\section*{Technical Skills}
+\begin{tabular}{@{}p{0.9in}l}
+\textbf{Simulation} & Batched physics simulation, IsaacGym, Gazebo, synthetic data generation, sim-to-real \\
+\textbf{ML} & Python, PyTorch, TensorFlow, Hugging Face Transformers, scikit-learn, domain adaptation, GANs \\
+\textbf{RL/control} & PPO, SAC, TD3, GRPO, DPO, PEARL meta-RL, Kalman filtering \\
+\textbf{Engineering} & Claude Code, Claude API, C++, Docker, GitHub Actions CI, CUDA/multi-GPU \\
+\end{tabular}
+
+\section*{Publications}
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt,topsep=1pt]
+\item Shah, A., \textbf{Mehta, A.}, et al. ``Deep Learning Segmentation of Invasive Melanoma.'' \textit{SPIE Medical Imaging}, 2023.
+\item Neumann, N., Wang, M., \textbf{Mehta, A.}, et al. ``Quantifying Invasive Melanoma Volume by Deep Learning Segmentation at the Pixel-Level.'' \textit{USCAP Annual Meeting}, 2022.
+\item Brashears, T., Lubin, P., \ldots\ \textbf{Mehta, A.}, et al. ``Building the Future of WaferSat Spacecraft for Relativistic Flight.'' \textit{SPIE}, 2016.
+% Saved for later, cut for the physics paper: item \textbf{Mehta, A.}, et al. ``Contract Information Extraction Using Watson NLP and Human-in-the-Loop.'' \textit{INFORMS Annual Meeting}, 2021.
+\end{enumerate}
+
+\end{document}

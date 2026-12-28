@@ -78,6 +78,11 @@ def check_resume(folder):
             if counts[pa] < max(others, default=0) or any(c > 3 for c in others):
                 problems.append(f"PhysicsAI isn't the fullest: {counts[pa]} bullets vs others {others} (others should be 3 or fewer)")
 
+            # Fullest on the page too, not just by count: long bullets elsewhere can outgrow it (about 125 characters a line)
+            tall = [sum(-(-len(re.sub(r"\\href\{[^}]*\}|\\[a-zA-Z]+|[{}$\\]", "", b)) // 125) for b in re.findall(r"^\\item\b(.*)", r, re.M)) for r in roles]
+            if tall[pa] < max(t for i, t in enumerate(tall) if i != pa):
+                problems.append(f"PhysicsAI takes fewer lines ({tall[pa]}) than another role ({max(t for i, t in enumerate(tall) if i != pa)})")
+
     # A calm headline of one or two sentences
     head = re.search(r"\\end\{center\}\s*(.*?)\s*\\section\*\{Experience\}", body, re.S)
     if head:
@@ -120,7 +125,7 @@ def check_resume(folder):
 
     # The melanoma paper is cited as published (doi.org/10.1117/12.2654672)
     for line in lines:
-        if line.startswith(r"\item Shah, A.") and ("Zakhor, A., McCalmont, T." not in line or "Segmentation of Invasive" not in line):
+        if line.startswith(r"\item Shah, A.") and ("McCalmont, T., Zakhor" in line or "Segmentation of Invasive" not in line):
             problems.append("melanoma paper: the title is “Segmentation of”, and Zakhor comes before McCalmont")
 
     # No target company names inside the resume (one resume may go to several companies)
