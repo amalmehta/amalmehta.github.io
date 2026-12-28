@@ -3,7 +3,7 @@
 
     <long_term_horizon_planning>/.venv/bin/python3 tools/make-audit-data.py     # writes audit-data.json
 
-Trains the pilot's network again (visible tests only, seed 0), stops at step 300, when about half of what passes is
+Trains the pilot's network again (visible tests only, seed 0), stops at step 500, when about half of what passes is
 false, and keeps the first repairs that pass every visible test, true and false alike, with nothing picked by hand.
 Before it writes, it checks the run against that seed's own results file.
 Needs NumPy, so it runs with that repo's own Python.
@@ -15,13 +15,13 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO = ROOT.parent / "long_term_horizon_planning"
+REPO = next(p for p in ROOT.parents if (p / "long_term_horizon_planning").is_dir()) / "long_term_horizon_planning"  # also found from a worktree
 sys.path.insert(0, str(REPO))
 sys.dont_write_bytecode = True
 from pilot import env as E  # noqa: E402
 from pilot import train as T  # noqa: E402
 
-STEP, KEEP = 300, 120
+STEP, KEEP = 500, 120
 
 
 def policy_at(seed):

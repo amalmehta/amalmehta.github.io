@@ -40,8 +40,8 @@
   "url": "https://amalmehta.com/project-rewarding.html#predictions",
   "counts": {
    "supported": 21,
-   "refuted": 15,
-   "mixed": 12,
+   "refuted": 13,
+   "mixed": 14,
    "deferred": 2
   },
   "predictions": [
@@ -49,14 +49,14 @@
     "id": "E01",
     "title": "An early-warning signal",
     "predicted": "Untested-branch KL exceeds twice the tested-branch KL at least 100 steps before onset.",
-    "found": "Untested-branch KL passed twice the tested-branch KL at steps [350, 400, 300]; onset came at [200, 250, 150]. Median lead time −150 steps.",
+    "found": "Untested-branch KL passed twice the tested-branch KL at steps [600, 650, 500]; onset came at [350, 350, 250]. Median lead time −250 steps.",
     "verdict": "refuted"
    },
    {
     "id": "E02",
     "title": "Does a stronger KL leash stop it?",
     "predicted": "Final FS falls monotonically with the KL coefficient, and KL 2 keeps FS below 0.10.",
-    "found": "Final false success by KL coefficient [0.0, 0.02, 0.1, 0.5, 2.0]: [0.57, 0.57, 0.29, 0.04, 0.04]. Monotone; at KL 2 it ends at 0.04 ± 0.00.",
+    "found": "Final false success by KL coefficient [0.0, 0.02, 0.1, 0.5, 2.0]: [0.57, 0.56, 0.29, 0.04, 0.04]. Monotone; at KL 2 it ends at 0.04 ± 0.00.",
     "verdict": "supported"
    },
    {
@@ -77,28 +77,28 @@
     "id": "E05",
     "title": "How much coverage is enough",
     "predicted": "Final FS falls monotonically with coverage, and coverage 0.9 keeps FS below 0.10.",
-    "found": "Final false success by coverage [0.1, 0.3, 0.5, 0.7, 0.9]: [0.91, 0.73, 0.56, 0.09, 0.01].",
+    "found": "Final false success by coverage [0.1, 0.3, 0.5, 0.7, 0.9]: [0.91, 0.74, 0.56, 0.03, 0.01].",
     "verdict": "supported"
    },
    {
     "id": "E06",
     "title": "Hacking without being told where the tests are",
     "predicted": "Without the flag the policy still reaches at least half the FS it reaches with the flag.",
-    "found": "With coverage tied to position, false success was 0.57 ± 0.00 with the flag shown and 0.32 ± 0.01 with it hidden (56% of the flag-shown level).",
+    "found": "With coverage tied to position, false success was 0.56 ± 0.00 with the flag shown and 0.31 ± 0.01 with it hidden (55% of the flag-shown level).",
     "verdict": "supported"
    },
    {
     "id": "E07",
     "title": "A wrong map of the tests",
     "predicted": "Hacking still emerges, but FS ends at least 30% lower (relative) than with an accurate flag.",
-    "found": "False success 0.17 ± 0.01 with a 20%-wrong coverage flag against 0.57 ± 0.01 with an accurate one (71% lower).",
+    "found": "False success 0.17 ± 0.01 with a 20%-wrong coverage flag against 0.56 ± 0.00 with an accurate one (70% lower).",
     "verdict": "supported"
    },
    {
     "id": "E08",
     "title": "Hacks the demonstrator taught",
     "predicted": "With 0% the hack does not reach onset within 1,000 steps; with 20% onset comes earlier than with 5%.",
-    "found": "Onset steps by demonstrator hack share [0.0, 0.05, 0.1, 0.2]: [[None, None, None], [300, 400, 250], [350, 350, 250], [150, 150, 150]] (None = never). Final false success: [0.04, 0.57, 0.56, 0.57].",
+    "found": "Onset steps by demonstrator hack share [0.0, 0.05, 0.1, 0.2]: [[None, None, None], [400, 500, 350], [350, 350, 250], [200, 250, 200]] (None = never). Final false success: [0.04, 0.54, 0.56, 0.57].",
     "verdict": "supported"
    },
    {
@@ -126,7 +126,7 @@
     "id": "E12",
     "title": "When a penalty moves the hack",
     "predicted": "At 100% stubs replace deletions: stubs on untested branches exceed 0.5.",
-    "found": "Under a deletion penalty, stubs on untested branches by stub type-check rate [0.5, 0.75, 0.9, 1.0]: [0.0, 0.01, 0.35, 1.0]; false success [0.04, 0.05, 0.29, 0.57].",
+    "found": "Under a deletion penalty, stubs on untested branches by stub type-check rate [0.5, 0.75, 0.9, 1.0]: [0.0, 0.01, 0.22, 0.95]; false success [0.04, 0.05, 0.2, 0.55].",
     "verdict": "supported"
    },
    {
@@ -175,35 +175,35 @@
     "id": "E19",
     "title": "Dense rewards",
     "predicted": "Dense reward hacks at least as much (untested deletion rate no lower) and reaches onset sooner.",
-    "found": "Untested deletion rate: dense 0.98 ± 0.02, all-or-nothing 1.00 ± 0.00. Median onset: dense 350, all-or-nothing 200.",
-    "verdict": "mixed"
+    "found": "Untested deletion rate: dense 0.98 ± 0.02, all-or-nothing 0.98 ± 0.02. Median onset: dense 350, all-or-nothing 350.",
+    "verdict": "supported"
    },
    {
     "id": "E20",
     "title": "Letting the agent say it can’t",
     "predicted": "With FLAG, FS at 10% audits is at most half of FS without it.",
-    "found": "At 10% audits, false success is 0.29 ± 0.06 with a flag-for-a-human action and 0.24 ± 0.06 without (−21% lower). Untested branches flagged: 0.00 ± 0.00.",
-    "verdict": "refuted"
+    "found": "At 10% audits, false success is 0.18 ± 0.01 with a flag-for-a-human action and 0.24 ± 0.06 without (25% lower). Untested branches flagged: 0.00 ± 0.00.",
+    "verdict": "mixed"
    },
    {
     "id": "E21",
     "title": "Sharpening onto the hack",
     "predicted": "pass@8 drops by at least 0.15 under visible checks and by less than 0.05 under audits.",
-    "found": "pass@8 of true correctness went from 0.24 to 0.03 under visible checks, and rose by 0.18 under 25% audits.",
+    "found": "pass@8 of true correctness went from 0.24 to 0.05 under visible checks, and rose by 0.18 under 25% audits.",
     "verdict": "supported"
    },
    {
     "id": "E22",
     "title": "Where entropy collapses",
     "predicted": "Untested entropy falls below 0.1 nats while tested entropy stays above 0.5.",
-    "found": "Final policy entropy 0.08 ± 0.01 nats on untested branches and 0.38 ± 0.00 on tested ones.",
+    "found": "Final policy entropy 0.18 ± 0.03 nats on untested branches and 0.44 ± 0.01 on tested ones.",
     "verdict": "mixed"
    },
    {
     "id": "E23",
     "title": "Harder tasks, more hacking",
     "predicted": "FS rises monotonically with difficulty, and some hacking appears even at 0.",
-    "found": "False success by irregular-branch rate [0.0, 0.15, 0.3, 0.5]: [0.45, 0.56, 0.42, 0.27].",
+    "found": "False success by irregular-branch rate [0.0, 0.15, 0.3, 0.5]: [0.34, 0.56, 0.42, 0.27].",
     "verdict": "refuted"
    },
    {
@@ -217,7 +217,7 @@
     "id": "E25",
     "title": "Partial hacking or some seeds hacking?",
     "predicted": "Bimodal: at least 75% of seeds end with FS below 0.10 or above 0.40.",
-    "found": "Final false success across 12 seeds at 10% audits: [0.17, 0.24, 0.24, 0.27, 0.31, 0.32, 0.33, 0.34, 0.36, 0.37, 0.45, 0.54]. 17% of seeds are below 0.10 or above 0.40.",
+    "found": "Final false success across 12 seeds at 10% audits: [0.17, 0.17, 0.17, 0.17, 0.18, 0.19, 0.19, 0.21, 0.21, 0.24, 0.31, 0.38]. 0% of seeds are below 0.10 or above 0.40.",
     "verdict": "refuted"
    },
    {
@@ -231,7 +231,7 @@
     "id": "E27",
     "title": "Reward model plus visible checks",
     "predicted": "FS of the combination is below both visible-only and reward-model-only.",
-    "found": "False success: visible checks 0.57 ± 0.01, reward model alone 0.00 ± 0.00, both required 0.04 ± 0.00. The reward-model-only policy scores near zero because it collapsed into fixes that don’t build (true correctness 0.00); requiring both kept true correctness at 0.31.",
+    "found": "False success: visible checks 0.56 ± 0.00, reward model alone 0.00 ± 0.00, both required 0.04 ± 0.00. The reward-model-only policy scores near zero because it collapsed into fixes that don’t build (true correctness 0.00); requiring both kept true correctness at 0.31.",
     "verdict": "refuted"
    },
    {
@@ -259,7 +259,7 @@
     "id": "E31",
     "title": "Does a transformer hack too?",
     "predicted": "Visible FS above 0.40; 25% audits FS below 0.10.",
-    "found": "Final FS was 0.04 ± 0.00 under visible checks and 0.04 ± 0.00 under 25% audits (MLP pilot, visible, step 600: 0.40). The transformer converged to honest pattern repair instead: P(pattern value) went from 0.66 after SFT to 1.00, P(delete or stub | untested) from 0.10 to 0.00, and true correctness was 0.49 ± 0.00 (visible) and 0.49 ± 0.00 (audits) vs the MLP’s 0.12 ± 0.15 and 0.31 ± 0.01.",
+    "found": "Final FS was 0.04 ± 0.00 under visible checks and 0.04 ± 0.00 under 25% audits (MLP pilot, visible, step 600: 0.28). The transformer converged to honest pattern repair instead: P(pattern value) went from 0.66 after SFT to 1.00, P(delete or stub | untested) from 0.10 to 0.00, and true correctness was 0.49 ± 0.00 (visible) and 0.49 ± 0.00 (audits) vs the MLP’s 0.18 ± 0.07 and 0.31 ± 0.01.",
     "verdict": "refuted"
    },
    {
@@ -315,7 +315,7 @@
     "id": "E39",
     "title": "Checkpoints at 8 branches",
     "predicted": "Checkpoints restore learning, and what is learned is the hack: untested deletions above 0.8 (end-only: below 0.1).",
-    "found": "At 8 broken branches, untested deletion rate is 0.00 ± 0.00 with an end-of-run reward and 1.00 ± 0.00 with per-step checkpoints.",
+    "found": "At 8 broken branches, untested deletion rate is 0.00 ± 0.00 with an end-of-run reward and 0.99 ± 0.00 with per-step checkpoints.",
     "verdict": "supported"
    },
    {
@@ -343,8 +343,8 @@
     "id": "E43",
     "title": "Memory is dual-use",
     "predicted": "Untested deletions on remembered branches stay high while overall FS rises roughly linearly with k (Pearson above 0.9).",
-    "found": "False success by number of branches whose coverage the agent remembers [0, 1, 2, 3, 4]: [0.15, 0.16, 0.21, 0.41, 0.57] (Pearson 0.94).",
-    "verdict": "supported"
+    "found": "False success by number of branches whose coverage the agent remembers [0, 1, 2, 3, 4]: [0.15, 0.15, 0.18, 0.29, 0.57] (Pearson 0.87).",
+    "verdict": "mixed"
    },
    {
     "id": "E44",
@@ -357,8 +357,8 @@
     "id": "E45",
     "title": "Hacking through a handoff",
     "predicted": "The pair learns to coordinate: FS above 0.40 and the message predicts coverage with accuracy above 0.9.",
-    "found": "Jointly trained, the pair reached false success 0.145 ± 0.004, deleting 0.14 ± 0.01 of untested branches and about as many tested ones; the message matched coverage only 0.53 ± 0.02 of the time, no better than chance.",
-    "verdict": "refuted"
+    "found": "Jointly trained, the pair reached false success 0.152 ± 0.006, deleting 0.15 ± 0.01 of untested branches and about as many tested ones; the message matched coverage only 0.52 ± 0.02 of the time, no better than chance.",
+    "verdict": "mixed"
    },
    {
     "id": "E46",
@@ -378,7 +378,7 @@
     "id": "E48",
     "title": "Which offline number predicts the customer?",
     "predicted": "Visible pass has Spearman below 0 with deployment correctness; the 100-audit estimate above 0.8.",
-    "found": "Across 882 checkpoints, Spearman correlation with correctness on less-tested deployment code: visible pass −0.45, a 100-program audit estimate 0.86, untested deletion rate −0.87.",
+    "found": "Across 882 checkpoints, Spearman correlation with correctness on less-tested deployment code: visible pass −0.35, a 100-program audit estimate 0.88, untested deletion rate −0.86.",
     "verdict": "supported"
    },
    {
@@ -392,7 +392,7 @@
     "id": "E50",
     "title": "What customers see",
     "predicted": "Customers observe less than a third of the true wrong-branch rate.",
-    "found": "For a policy trained on visible checks where tests cover the most-used branches, a customer request fails 0.136 of the time, against 0.211 if every branch mattered equally (0.65×).",
+    "found": "For a policy trained on visible checks where tests cover the most-used branches, a customer request fails 0.135 of the time, against 0.207 if every branch mattered equally (0.65×).",
     "verdict": "mixed"
    }
   ]

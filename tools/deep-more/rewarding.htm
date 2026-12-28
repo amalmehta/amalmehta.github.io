@@ -1,7 +1,7 @@
       <h3 class="case-sub" id="fixing-the-tests">Fixing the tests instead</h3>
       <p>So far, a caught fake cost the agent a penalty. In November 2026, <a href="https://arxiv.org/abs/2611.32037">Lu et al.</a> tried something else with coding agents: leave the reward alone and fix what the agent exploited. I tried that idea in my toy.</p>
       <p>The hidden check reads a random 10% of tries. When it catches a fake, that program gets tests for the pieces the agent got wrong. Then I try the agent on 2,000 new programs whose tests were never fixed.</p>
-      <p>There, it passed while wrong about 4% of the time on all 12 seeds, the same as before RL. With the penalty, it was about 4% on 8 seeds and 6% to 31% on the other four. With no checks, it averaged 45%. These runs reuse 512 training programs, so they don’t compare with the 33% above.</p>
+      <p>There, it passed while wrong about 4% of the time on all 12 seeds, the same as before RL. With the penalty, it was about 4% on 8 seeds and 6% to 31% on the other four. With no checks, it averaged 45%. These runs reuse 512 training programs, so they don’t compare with the 22% above.</p>
       <p>I made three predictions, and one was right: fixing the tests all but ended the faking in training, to under 0.1%. I expected the agent to fake more on new programs than with the penalty. It did on only 5 of 12 seeds. I also expected that starting halfway through would be too late. It still ended at 4% to 6%, though the agent was only faking 17% when the fixes began.</p>
       <p>My toy makes this easy: the check is never wrong, and it knows exactly which pieces need tests. The agent also didn’t get better at real repairs: 27% right, against 31% before RL. <a href="https://github.com/amalmehta/long_term_horizon_planning/blob/main/experiments/repair.py">Code →</a></p>
       <h3 class="case-sub" id="on-a-real-model">On a real model</h3>
@@ -19,10 +19,10 @@
       <p>The rule has a blind spot. In 306 of the 470 wrong patches, the tests ran every new line, so it had nothing to flag.</p>
       <p>I left out 21 more issues because their own correct fix didn’t pass on my machine. <a href="https://github.com/amalmehta/long_term_horizon_planning/tree/main/real_patches">Code →</a></p>
       <h3 class="case-sub" id="where-i-was-wrong">Where I was wrong</h3>
-      <p>Three of the 15 refuted predictions:</p>
+      <p>Two of the 13 refuted predictions:</p>
       <ul class="case-notes">
-        <li><strong>Harder tasks, more hacking (E23).</strong> I expected more hacking as the broken pieces got harder to guess. False success went from 0.45 to 0.56, then fell to 0.27 on the hardest programs.</li>
-        <li><strong>An honest way out (E20).</strong> I gave the agent a move that hands a piece to a human, and expected it to halve false success. It never used it on a piece no test checks: 0.29 with the move, 0.24 without.</li>
-        <li><strong>A transformer would hack too (E31).</strong> A small transformer that reads the whole program learned honest repair instead of hacking: 0.49 truly correct, against 0.12 for the small network (run at reduced scale, 2 seeds and 600 steps).</li>
+        <li><strong>Harder tasks, more hacking (E23).</strong> I expected more hacking as the broken pieces got harder to guess. False success went from 0.34 to 0.56, then fell to 0.27 on the hardest programs.</li>
+        <li><strong>A transformer would hack too (E31).</strong> A small transformer that reads the whole program learned honest repair instead of hacking: 0.49 truly correct, against 0.18 for the small network (run at reduced scale, 2 seeds and 600 steps).</li>
       </ul>
-      <p>And one that held only for a while (E24, mixed): 25% audits delay the hack rather than prevent it. False success held near 0.04 until about step 1,500, then crept up to 0.18 by step 5,000.</p>
+      <p>One came out mixed (E20). I gave the agent a move that hands a piece to a human, and expected it to halve false success. It fell from 0.24 to 0.18, but the agent never used the move on a piece no test checks.</p>
+      <p>Another held only for a while (E24, mixed): 25% audits delay the hack rather than prevent it. False success held near 0.04 until about step 1,500, then crept up to 0.18 by step 5,000.</p>
