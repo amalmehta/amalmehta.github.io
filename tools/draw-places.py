@@ -2447,13 +2447,116 @@ def rainier():
     return svg("rainier", "".join(b), ("#33477f", "#f7b795"))
 
 
+# ---------------------------------------------------------------- Bagan: a motorbike on a dirt track among the temples, sunset
+def bagan_temple(x, base, s, brick, lit, dark, detail=True):
+    """A brick temple: three stepped terraces with corner stupas, and a tall curved spire. x is its centre, s its scale."""
+    b = []
+    P = lambda points: [(x + px * s, base - py * s) for px, py in points]
+    tiers = ((100, 0, 62), (78, 62, 92), (56, 92, 118))
+    for half, lo, hi in tiers:
+        b.append(poly(P([(-half, lo), (-half, hi), (half, hi), (half, lo)]), brick))
+        b.append(poly(P([(half * 0.35, lo), (half * 0.35, hi), (half, hi), (half, lo)]), lit, opacity="0.75"))
+        b.append(poly(P([(-half - 4, hi - 5), (-half - 4, hi), (half + 4, hi), (half + 4, hi - 5)]), dark, opacity="0.55"))
+        for side in (-1, 1):  # a small stupa on each corner
+            cx = side * (half - 8)
+            b.append(poly(P([(cx - 8, hi), (cx - 7, hi + 9), (cx - 3, hi + 16), (cx, hi + 32), (cx + 3, hi + 16), (cx + 7, hi + 9), (cx + 8, hi)]), lit if side > 0 else brick))
+    spire = [(30, 118), (31, 146), (28, 172), (21, 196), (12, 214), (6, 222), (3, 240), (0, 262)]
+    b.append(poly(P([(-a, c) for a, c in spire] + spire[::-1]), brick))
+    b.append(poly(P([(8, 118), (9, 146), (8, 172), (6, 196), (3, 214), (0, 262)] + spire[::-1]), lit, opacity="0.8"))
+    if detail:
+        for y in (134, 150, 166, 182, 198):
+            w = 31 if y < 150 else 31 - (y - 146) * 0.26
+            b.append(f'<path d="M{x - w * s:.1f},{base - y * s:.1f} h{2 * w * s:.1f}" stroke="{dark}" stroke-width="{2 * s:.1f}" opacity="0.45"/>')
+        # The porch and its arch, with a lamp inside, and a window on either side
+        b.append(poly(P([(-26, 0), (-26, 54), (0, 80), (26, 54), (26, 0)]), brick))
+        b.append(poly(P([(-26, 54), (0, 80), (26, 54), (20, 54), (0, 73), (-20, 54)]), dark, opacity="0.6"))
+        for cx, w, h in ((0, 13, 32), (-62, 7, 20), (62, 7, 20)):
+            lo = 0 if cx == 0 else 16
+            x0, x1, y0, y1 = x + (cx - w) * s, x + (cx + w) * s, base - lo * s, base - (lo + h) * s
+            b.append(f'<path d="M{x0:.1f},{y0:.1f} V{y1:.1f} Q{x + cx * s:.1f},{y1 - 20 * s:.1f} {x1:.1f},{y1:.1f} V{y0:.1f} Z" fill="{dark}"/>')
+        b.append(glow(round(x), round(base - 14 * s), round(15 * s), round(24 * s), "#ffc46b", 0.8))
+    return "".join(b)
+
+
+def bagan_stupa(x, base, s, fill, lit):
+    """A bell-shaped stupa on a stepped base, with its ringed finial."""
+    half = [(46, 0), (46, 12), (38, 12), (38, 24), (30, 24), (29, 40), (24, 56), (14, 68), (8, 76), (4, 92), (0, 116)]
+    P = lambda points: [(x + px * s, base - py * s) for px, py in points]
+    return poly(P([(-a, c) for a, c in half] + half[::-1]), fill) + poly(P([(12, 0), (11, 40), (7, 60), (0, 116)] + half[::-1]), lit, opacity="0.7")
+
+
+def bagan():
+    rng = random.Random(83)
+    b = []
+    b.append(glow(800, 400, 760, 330, "#ffd58a", 0.85))
+    b.append(clouds(rng, 4, 90, 230, "#ffb489", 0.3))
+    b.append('<circle cx="800" cy="372" r="62" fill="#fff0c2"/>')
+    # The hills across the Irrawaddy, and the river catching the sun
+    b.append(poly(ridge(-20, W + 20, 470, rng, [(0.12, 0.16, 0.7), (0.45, 0.2, 0.5), (0.86, 0.18, 0.9)], 84, jag=2), "#b0688a", opacity="0.75"))
+    b.append(f'<rect x="0" y="462" width="{W}" height="16" fill="#ffd9a0" opacity="0.85"/>')
+    # The plain in layers, each nearer one darker, with stupas rising out of the trees and mist between
+    for base, n, lo, hi, fill, lit, tree in ((506, 15, 0.32, 0.62, "#a85f78", "#d98a78", "#96587a"), (556, 9, 0.6, 0.95, "#8c4a5e", "#d67f5f", "#6d4460")):
+        b.append(f'<rect x="0" y="{base - 12}" width="{W}" height="{H - base + 12}" fill="{tree}"/>')
+        for i in range(n):
+            x, s = (i + rng.uniform(0.2, 0.8)) * W / n, rng.uniform(lo, hi)
+            b.append(bagan_temple(round(x), base, s * 0.62, fill, lit, "#5a2f48", False) if i % 4 == 1 else bagan_stupa(round(x), base, s, fill, lit))
+        for _ in range(70):
+            x, r = rng.uniform(-10, W + 10), rng.uniform(9, 20)
+            b.append(f'<ellipse cx="{x:.0f}" cy="{base + rng.uniform(-6, 8):.0f}" rx="{r * 1.5:.0f}" ry="{r:.0f}" fill="{tree}"/>')
+        b.append(glow(rng.uniform(300, 900), base + 14, 760, 26, "#ffcf9e", 0.5))
+    # The near ground, and the two temples the track runs between
+    b.append(f'<path d="M0,618 Q600,590 {W},616 V{H} H0 Z" fill="#8a4a36"/>')
+    b.append(bagan_temple(250, 640, 1.62, "#8f4632", "#e08a4c", "#43202a"))
+    b.append(bagan_temple(1050, 628, 1.0, "#8f4632", "#e08a4c", "#43202a"))
+    for cx, base, r in ((40, 640, 32), (86, 646, 24), (440, 640, 24), (478, 644, 17), (920, 630, 19), (1164, 632, 30)):
+        for _ in range(9):
+            b.append(f'<circle cx="{cx + rng.uniform(-r, r):.0f}" cy="{base - rng.uniform(0, r):.0f}" r="{r * rng.uniform(0.4, 0.7):.0f}" fill="{rng.choice(("#4a4a34", "#3d4030", "#5a5638"))}"/>')
+    # The dirt track, curving in from the plain and across the front
+    b.append('<path d="M724,606 C700,640 560,650 420,676 C250,708 90,716 0,716 L0,786 C260,790 700,790 1200,764 L1200,700 C980,706 760,700 740,664 C732,646 748,626 752,606 Z" fill="#d08a58"/>')
+    b.append('<path d="M0,742 C330,748 800,744 1200,722 M0,766 C330,770 800,766 1200,744" fill="none" stroke="#a9623f" stroke-width="5" opacity="0.6"/>')
+    # Dry grass along the edges
+    for _ in range(120):
+        x, y = rng.uniform(0, W), rng.uniform(780, 802)
+        b.append(f'<path d="M{x:.0f},{y:.0f} q{rng.uniform(-6, 6):.0f},-14 {rng.uniform(-12, 12):.0f},-{rng.uniform(18, 38):.0f}" fill="none" stroke="{rng.choice(("#c98f4a", "#6a4630", "#e0a85c"))}" stroke-width="2.6" stroke-linecap="round"/>')
+    # Dust behind the bike, then the bike and rider, heading right toward the sun
+    for i in range(9):
+        b.append(glow(500 - i * 34, 736 - i * 3, 34 + i * 7, 16 + i * 4, "#ffdcae", round(0.6 - i * 0.05, 2)))
+    b.append('<ellipse cx="612" cy="752" rx="112" ry="8" fill="#6e3a2a" opacity="0.5"/>')
+    b.append('<g transform="translate(612,750)" fill="none" stroke-linecap="round" stroke-linejoin="round">')
+    for wx in (-64, 68):
+        b.append(f'<circle cx="{wx}" cy="-27" r="24" stroke="{INK}" stroke-width="8"/><circle cx="{wx}" cy="-27" r="18" stroke="#b9b2a6" stroke-width="1.6"/><circle cx="{wx}" cy="-27" r="5" fill="#b9b2a6"/>')
+        for a in range(0, 180, 30):
+            dx, dy = 18 * math.cos(math.radians(a)), 18 * math.sin(math.radians(a))
+            b.append(f'<path d="M{wx - dx:.1f},{-27 - dy:.1f} L{wx + dx:.1f},{-27 + dy:.1f}" stroke="#b9b2a6" stroke-width="1"/>')
+    b.append(f'<path d="M-64,-27 L-14,-34 L-44,-62 Z M-14,-34 L22,-34 L42,-72" stroke="{INK}" stroke-width="6"/>'
+             f'<path d="M68,-27 L44,-88" stroke="#8d877c" stroke-width="6"/>'  # fork
+             f'<path d="M-18,-32 h34 v-22 h-30 z" fill="#5d5a57" stroke="{INK}" stroke-width="3"/>'  # engine
+             f'<path d="M4,-26 C-20,-16 -50,-20 -88,-24" stroke="#c9c2b4" stroke-width="6"/>'  # exhaust
+             f'<path d="M-90,-56 Q-64,-66 -38,-58" stroke="#b83a2c" stroke-width="7"/><path d="M46,-52 Q70,-62 92,-44" stroke="#b83a2c" stroke-width="6"/>'  # mudguards
+             f'<path d="M-6,-62 Q8,-84 36,-78 L40,-64 Q18,-54 -6,-62 Z" fill="#b83a2c"/>'  # tank
+             f'<path d="M-72,-70 Q-38,-62 -6,-66" stroke="#2c2422" stroke-width="11"/>'  # seat
+             f'<path d="M44,-88 L30,-96" stroke="{INK}" stroke-width="5"/><circle cx="54" cy="-80" r="8" fill="#fff3c4" stroke="{INK}" stroke-width="3"/>')
+    # The rider: jeans, a white shirt catching the light, a small pack and a helmet
+    b.append('<path d="M-32,-74 L6,-62 L-6,-30 L8,-28" stroke="#2f4560" stroke-width="14"/>'
+             '<path d="M-34,-80 Q-34,-106 -18,-126" stroke="#f3e6d2" stroke-width="25"/>'
+             '<path d="M-50,-92 L-42,-120" stroke="#4f6a4a" stroke-width="17"/>'
+             '<path d="M-16,-122 L4,-100 L29,-97" stroke="#e8d6bc" stroke-width="9"/><circle cx="30" cy="-97" r="4.5" fill="#b87a55"/>'
+             '<path d="M-10,-136 L-7,-144" stroke="#b87a55" stroke-width="10"/>'
+             f'<circle cx="-4" cy="-154" r="16" fill="#24364d"/><path d="M4,-160 L12,-156 L10,-146 L3,-147 Z" fill="#ffcf8f"/></g>')
+    b.append(glow(684, 672, 46, 22, "#fff3c4", 0.75))
+    # Birds going home
+    for x, y, r in ((560, 236, 11), (592, 222, 9), (618, 244, 8), (530, 254, 8)):
+        b.append(f'<path d="M{x - r},{y - 3} Q{x - r / 2},{y - 8} {x},{y} Q{x + r / 2},{y - 8} {x + r},{y - 3}" fill="none" stroke="#5a2f48" stroke-width="2.4" stroke-linecap="round"/>')
+    return svg("bagan", "".join(b), ("#5b4a86", "#ff9d5c"))
+
+
 PLACES = (("cerro-torre", cerro_torre),("hokkaido", hokkaido), ("lofoten", lofoten), ("patagonia", patagonia),
           ("bhutan", bhutan), ("samarkand", samarkand), ("pamir-highway", pamir_highway), ("faroe-islands", faroe),
           ("chamonix", chamonix), ("garibaldi", garibaldi), ("glacier-national-park", glacier), ("moorea", moorea),
           ("mexico-city", mexico_city), ("azores", azores), ("tonga", tonga),
           ("machu-picchu", machu_picchu), ("seattle-to-dc", seattle_to_dc), ("hunza", hunza),
           ("yosemite", yosemite), ("japan", japan), ("florence", florence),
-          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines), ("shasta", shasta), ("rainier", rainier))
+          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines), ("shasta", shasta), ("rainier", rainier), ("bagan", bagan))
 os.makedirs(OUT, exist_ok=True)
 for name, fn in PLACES:
     with open(os.path.join(OUT, f"{name}.svg"), "w") as f:

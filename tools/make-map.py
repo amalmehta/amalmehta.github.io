@@ -77,7 +77,7 @@ PINS = [
     ("been", "Malapascua and Oslob, Philippines", 10.4, 123.8, "place-philippines"),  # one pin between the two, off either end of Cebu; December 2018
     ("been", "Palau", 7.50, 134.60, None),
     ("been", "Jaipur, India", 26.92, 75.79, None),
-    ("been", "Burma", 21.0, 96.0, None),  # added 2026-12-24
+    ("been", "Bagan, Burma", 21.17, 94.86, "place-bagan"),  # the temples by motorbike at sunset; drawing added 2026-12-28
     ("been", "Costa Rica", 9.9, -84.1, None),  # added 2026-12-24
 ]
 # Countries tinted as visited (names as in the data)
