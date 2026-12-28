@@ -23,7 +23,7 @@ REPOS = {  # slug: (folder, GitHub name, public commit)
     "drone": ("drone_autonomy", "DroneAutonomy", "5131ecdf07e00473dbc30f2bd223aa666fa7ca02"),
     "alphago": ("algha_go_lite", "AlphaGoLite", "fd656ab6e17852c6258c055c22708d8c6814dd8f"),
     "post-training": ("post_training", "PostTrainingLab", "299ed43c3da705127a1e0abbeae7510b1b4fbb6d"),
-    "distributed-training": ("distributed_training_pytorch", "DistributedTraining", "2d56045df177d9bbec26fa5cc779d119120dd273"),
+    "distributed-training": ("distributed_training_pytorch", "DistributedTraining", "79b33fbefd956ec4a6807be68b47f030f892d64f"),
 }
 _seen = {}
 
@@ -295,25 +295,28 @@ OUT[s] = {
 
 # ---- Distributed Training -------------------------------------------------------------------------------------------
 s = "distributed-training"
-D = data(s, "site/data/results.json")["runs"]
+R = json.loads(src(s, "site/data/results.json"))  # the public copy: that repo’s own folder can be on another branch
+D = R["runs"]
 c = D[0]["config"]
-NM = {"single": "One process", "ddp": "DDP", "fsdp": "FSDP", "pipeline": "Pipeline"}
+NM = {"single": "One process", "ddp": "DDP", "fsdp": "FSDP", "pipeline": "Pipeline", "tensor": "Tensor", "tensor_ddp": "Tensor + DDP"}
+EVERY = [(NM[r.get("strategy") or r["config"]["strategy"]], r) for r in D + R["tensor"]] + [("Muon, " + NM[r["strategy"]].replace("One", "one"), r) for r in R["muon"]]
 mb = lambda b: num(b / 1e6, 1)
 OUT[s] = {
     "tables": [table("Every run", ["Strategy", "Processes", "Largest loss gap", "Final loss", "Memory, MB", "Sent a step, MB", "Tokens a second"],
-                     [[NM[r["config"]["strategy"]], str(r["world"]), sup(r["max_diff_vs_single"]) if r["max_diff_vs_single"] else "0", num(r["final_loss"], 4),
+                     [[name, str(r["world"]), sup(r["max_diff_vs_single"]) if r["max_diff_vs_single"] else "0", num(r["final_loss"], 4),
                        mb(max(k["memory"]["params"] + k["memory"]["grads"] + k["memory"]["optimizer"] for k in r["per_rank"])),
-                       mb(max(k["comm_bytes_per_step"] for k in r["per_rank"])), n_(r["tokens_per_s"])] for r in D],
-                     f"The gap is the largest at any of {c['steps']} steps. Memory is weights, gradients and optimizer state, on the fullest process. All of them share one laptop’s cores.")],
+                       mb(max(k["comm_bytes_per_step"] for k in r["per_rank"])), n_(r["tokens_per_s"]) if "tokens_per_s" in r else "not timed"] for name, r in EVERY],
+                     f"The gap is the largest at any of {c['steps']} steps, from one process with the same optimizer. AdamW unless it says Muon. Memory is weights, gradients and optimizer state, on the fullest process. All of them share one laptop’s cores.")],
     "settings": [
         ["Network", f"a transformer, {c['n_layers']} layers of {c['d_model']} with {c['n_heads']} heads: {n_(D[0]['n_params'])} parameters"],
         ["Data", f"sequences of {c['seq_len']} from a Markov chain over {c['vocab_size']} tokens"],
         ["Training", f"{c['steps']} steps of {c['global_batch']} sequences, shared across the processes"],
-        ["Optimizer", f"AdamW, learning rate {g_(c['lr'])}, weight decay {g_(c['weight_decay'])}"],
+        ["Optimizer", f"AdamW or Muon, learning rate {g_(c['lr'])}, weight decay {g_(c['weight_decay'])}"],
         ["Pipeline", f"each batch cut into {c['microbatches']}"],
         ["Seeds", "one, the same for every run: 0 for the model, 1234 for the data"], ["Hardware", f"Intel laptop, CPU only, PyTorch {D[0]['torch']}"]],
-    "code": [code(s, "disttrain/strategies/ddp.py", r"tokens, targets = self\.local_rows", r"self\.optimizer\.step", "DDP: a slice of the batch each, gradients averaged"),
-             code(s, "disttrain/strategies/fsdp.py", r"self\.model = FSDP\(", r"self\.optimizer = self", "FSDP: a slice of the model each")]}
+    "code": [code(s, "disttrain/strategies/ddp.py", r"tokens, targets = self\.local_rows", r"self\.optimizer_step", "DDP: a slice of the batch each, gradients averaged"),
+             code(s, "disttrain/strategies/fsdp.py", r"self\.model = FSDP\(", r"self\.optimizer = self", "FSDP: a slice of the model each"),
+             code(s, "disttrain/muon.py", r"^def joined", r"return whole", "Muon on cut matrices: join the pieces, update the whole, cut it again")]}
 
 # Rewarding's two training runs, for "Hear it learn to cheat": the mean of 3 seeds at each check, as shares
 real = data("rewarding", "results/summary.json")["runs"]

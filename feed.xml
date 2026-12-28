@@ -109,7 +109,7 @@
       <link>https://amalmehta.com/#distributed-training</link>
       <guid>https://amalmehta.com/#distributed-training</guid>
       <pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
-      <description>One PyTorch training loop, split across processes four ways (single, DDP, FSDP and pipeline), with proof that all four train the exact same model.</description>
+      <description>One PyTorch training loop, split across processes six ways, with AdamW or Muon, and proof that every split trains the same model.</description>
     </item>
     <item>
       <title>From the lab: 24 of 101 passes were wrong</title>
