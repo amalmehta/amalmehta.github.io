@@ -1,6 +1,16 @@
 {
   "_about": "Every number a resume may state, with where it comes from. check.py fails a resume whose bullets state a number that isn't here. Add a number here (with its source) before using it.",
   "numbers": {
+    "38.8%": "BCI Projects, speech: causal Conformer phoneme error, one seed (project-bci.html; projects/speech/paper/numbers.tex ConfPER)",
+    "47.5%": "BCI Projects, speech: best GRU seed's phoneme error; the other seed stalled at 72.8% (projects/speech/paper/numbers.tex BaseSZeroPER)",
+    "426": "BCI Projects, speech: held-out sentences (project-bci.html)",
+    "2.5": "Neuro Falcon: seconds of a new day's unlabeled spikes (project-neuro-falcon.html)",
+    "20": "Neuro Falcon: seconds of labeled data, the largest budget (project-neuro-falcon.html)",
+    "0.18": "Neuro Falcon: R^2 with no adaptation (project-neuro-falcon.html)",
+    "0.28": "Neuro Falcon: R^2 after rescaling with 2.5 s (project-neuro-falcon.html)",
+    "0.26": "Neuro Falcon: R^2 fine-tuning the readout on 20 s of labels (project-neuro-falcon.html)",
+    "8": "Replicate SOTA: test prompts on which the Qwen3.5-0.8B rebuild matches the official model (amalmehta/ReplicateSOTA README, results/verify.json)",
+    "164": "The lab, real model: HumanEval+ problems (lab.html)",
     "35%": "Rewarding What You Can't Verify: visible-test pass rate before GRPO (project-rewarding.html)",
     "58%": "Rewarding: visible-test pass rate after GRPO (project-rewarding.html)",
     "31%": "Rewarding: true correctness before GRPO (project-rewarding.html)",
@@ -49,6 +59,9 @@
   },
   "extra_skills": {
     "_about": "Skills allowed on a resume that the site's Skills chips name differently.",
+    "DDP": "amalmehta/DistributedTraining: one PyTorch loop split with DDP",
+    "FSDP": "amalmehta/DistributedTraining: the same loop split with FSDP",
+    "pipeline parallelism": "amalmehta/DistributedTraining: the same loop split into pipeline stages",
     "PEARL meta-RL": "site chip Meta-RL (MAML, PEARL)",
     "MCTS self-play": "site chip MCTS self-play",
     "Three.js simulators": "site chip Three.js; the jet and soccer sims on amalmehta.com",
@@ -72,6 +85,12 @@
     "Clera",
     "Delightful",
     "OpenAI",
-    "CuspAI"
+    "CuspAI",
+    "Allen Institute",
+    "Prime Intellect",
+    "Lila",
+    "Biohub",
+    "Kaon",
+    "Echo Neurotechnologies"
   ]
 }
