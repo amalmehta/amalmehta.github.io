@@ -746,8 +746,8 @@ PAGES = [
             "Berman, H. M., et al. <a href=\"https://doi.org/10.1093/nar/28.1.235\">The Protein Data Bank</a>. Nucleic Acids Research, 2000.",
         ],
         "figure": ("alphafold", 1200, 433, "The error left after training against how elongated the chain is, for the three loss schedules, with the exact distances on the left and random inputs on the right"),
-        # No code link yet: the repo isn't public. The paper draft is on the site.
-        "links": [("Paper draft (PDF, 174 KB)", "papers/alphafold-from-scratch.pdf")],
+        "links": [("Paper draft (PDF, 174 KB)", "papers/alphafold-from-scratch.pdf"),
+                  ("Code", "https://github.com/amalmehta/AlphaFoldFromScratch")],
     },
 ]
 
