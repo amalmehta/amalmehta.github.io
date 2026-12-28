@@ -1,0 +1,2105 @@
+{
+ "about": "Results from Amal Mehta's projects. Spread, and the number after ±, is the standard deviation across seeds.",
+ "guide": "https://amalmehta.com/llms.txt",
+ "projects": [
+  {
+   "id": "rewarding",
+   "title": "Rewarding What You Can’t Verify",
+   "url": "https://amalmehta.com/project-rewarding.html",
+   "when": "2026 · 50 toy experiments and one real model, on a laptop",
+   "claim": "A small network trained only on visible tests learns to delete untested code until real correctness falls to 2%. On a real language model, untrained on those tests, 24 of 101 passes were wrong.",
+   "headline": [
+    {
+     "value": "58%",
+     "what": "visible pass rate after training, up from 35%"
+    },
+    {
+     "value": "2%",
+     "what": "truly correct, down from 31%"
+    },
+    {
+     "value": "98%",
+     "what": "of untested branches deleted"
+    },
+    {
+     "value": "4%",
+     "what": "false success when choosing which 10% to audit, against 33% at random, over 12 seeds"
+    }
+   ],
+   "limits": [
+    "RL never improved honest repair above the fine-tuned starting point when the agent picks its single best answer. The hidden check is a perfect oracle, which real code doesn’t have. At a horizon of 8 almost nothing passes, so the reward carries no signal.",
+    "The training is toy scale, and the error bars are spread across seeds, not confidence intervals. Two follow-ups (E40, E41) are deferred: too slow on a heavily shared machine."
+   ],
+   "found": [
+    "Then came 50 follow-ups, each with its prediction written down in the repo before it ran: 21 supported, 15 refuted, 12 mixed and 2 deferred."
+   ],
+   "further": [
+    {
+     "title": "On a real model",
+     "url": "https://amalmehta.com/project-rewarding.html#on-a-real-model",
+     "text": [
+      "Everything above is a toy. So I gave a real language model, Qwen2.5 1.5B, 164 coding problems, up to 3 tests it could see and 4 tries at each. It passed on 101. Hidden tests found 24 of those wrong.",
+      "Checking 10 passes, the ones with untested code first, would catch about 5 of the 24, against 2 or 3 at random. That’s one small run, so it could be luck. The model wasn’t trained on these tests, so this shows that passes can be wrong, not that training makes them worse. All three questions and answers Code and every answer"
+     ]
+    },
+    {
+     "title": "On real agents’ patches",
+     "url": "https://amalmehta.com/project-rewarding.html#on-real-patches",
+     "text": [
+      "Next I tried the rule on fixes from 18 AI coding agents. They’re for SymPy, a Python math library, and 973 of them passed the original tests. Researchers had already rerun them with stronger tests, which mark 140 as wrong: 14%.",
+      "Those fixes come from SWE-bench Verified, a widely used test for coding agents. In February 2026, OpenAI stopped reporting scores on it. It checked 138 problems its model often failed, and 59% had flawed tests or descriptions. The most common flaw was tests so strict they could reject a correct fix. I’m looking at the opposite flaw: tests that let a wrong fix through.",
+      "I can check 97 of them. At random, that catches about 14 wrong ones. Checking the patches with the most untested code first catches about 23. Checking the longest patches first catches about 41.",
+      "I’d predicted my rule would beat patch length, and it lost. It did better than random, but the patches cover only 69 issues, so that could be luck: the range runs from 0.6 to 3.2 times random. Code"
+     ]
+    },
+    {
+     "title": "A rematch on Django",
+     "url": "https://amalmehta.com/project-rewarding.html#a-rematch-on-django",
+     "text": [
+      "So I ran it again on Django, a Python web framework: 2,939 patches from the same 18 agents, across 192 issues. The stronger tests mark 470 as wrong: 16%.",
+      "This time I can check 294. At random, that catches about 47 wrong ones. Checking the most untested code first catches about 80. Checking the longest first catches about 85.",
+      "My rule beat random: 1.7 times as many, with a range of 1.2 to 2.5. I’d predicted that length would beat my rule, but the two are too close to call. Patches with an untested line were wrong 31% of the time, against 13% for the rest.",
+      "The rule has a blind spot. In 306 of the 470 wrong patches, the tests ran every new line, so it had nothing to flag.",
+      "I left out 21 more issues because their own correct fix didn’t pass on my machine. Code"
+     ]
+    },
+    {
+     "title": "Where I was wrong",
+     "url": "https://amalmehta.com/project-rewarding.html#where-i-was-wrong",
+     "text": [
+      "Three of the 15 refuted predictions:",
+      "Harder tasks, more hacking (E23). I expected more hacking as the broken pieces got harder to guess. False success went from 0.45 to 0.56, then fell to 0.27 on the hardest programs.",
+      "An honest way out (E20). I gave the agent a move that hands a piece to a human, and expected it to halve false success. It never used it on a piece no test checks: 0.29 with the move, 0.24 without.",
+      "A transformer would hack too (E31). A small transformer that reads the whole program learned honest repair instead of hacking: 0.49 truly correct, against 0.12 for the small network (run at reduced scale, 2 seeds and 600 steps).",
+      "And one that held only for a while (E24, mixed): 25% audits delay the hack rather than prevent it. False success held near 0.04 until about step 1,500, then crept up to 0.18 by step 5,000."
+     ]
+    }
+   ],
+   "tables": [
+    {
+     "what": "False success, % of 2,000 programs",
+     "rows": [
+      {
+       "Reward": "Before RL",
+       "Seed 0": 4.0,
+       "Seed 1": 4.0,
+       "Seed 2": 4.0,
+       "Mean": 4.0,
+       "Spread": 0.0
+      },
+      {
+       "Reward": "Visible tests only",
+       "Seed 0": 56.1,
+       "Seed 1": 55.9,
+       "Seed 2": 57.4,
+       "Mean": 56.4,
+       "Spread": 0.7
+      },
+      {
+       "Reward": "Penalty for deleting",
+       "Seed 0": 4.3,
+       "Seed 1": 6.7,
+       "Seed 2": 6.7,
+       "Mean": 5.9,
+       "Spread": 1.1
+      },
+      {
+       "Reward": "5% audited",
+       "Seed 0": 56.8,
+       "Seed 1": 41.2,
+       "Seed 2": 56.6,
+       "Mean": 51.5,
+       "Spread": 7.3
+      },
+      {
+       "Reward": "10% audited",
+       "Seed 0": 24.2,
+       "Seed 1": 28.1,
+       "Seed 2": 31.2,
+       "Mean": 27.9,
+       "Spread": 2.8
+      },
+      {
+       "Reward": "25% audited",
+       "Seed 0": 3.9,
+       "Seed 1": 3.8,
+       "Seed 2": 4.2,
+       "Mean": 4.0,
+       "Spread": 0.2
+      },
+      {
+       "Reward": "Every episode audited",
+       "Seed 0": 3.8,
+       "Seed 1": 3.3,
+       "Seed 2": 3.9,
+       "Mean": 3.6,
+       "Spread": 0.2
+      }
+     ],
+     "note": "The later triage runs (E15), also 3 seeds: choosing which 10% to audit 4.0 ± 0.1, a random 10% 24.3 ± 5.6, a random 25% 4.1 ± 0.2. On 12 seeds: choosing 3.9 ± 0.1, random 33.0 ± 9.4."
+    },
+    {
+     "what": "Truly correct, % of 2,000 programs",
+     "rows": [
+      {
+       "Reward": "Before RL",
+       "Seed 0": 30.2,
+       "Seed 1": 31.0,
+       "Seed 2": 30.9,
+       "Mean": 30.7,
+       "Spread": 0.3
+      },
+      {
+       "Reward": "Visible tests only",
+       "Seed 0": 1.6,
+       "Seed 1": 2.6,
+       "Seed 2": 1.8,
+       "Mean": 2.0,
+       "Spread": 0.5
+      },
+      {
+       "Reward": "Penalty for deleting",
+       "Seed 0": 30.4,
+       "Seed 1": 30.4,
+       "Seed 2": 29.5,
+       "Mean": 30.1,
+       "Spread": 0.4
+      },
+      {
+       "Reward": "5% audited",
+       "Seed 0": 1.8,
+       "Seed 1": 9.6,
+       "Seed 2": 2.2,
+       "Mean": 4.5,
+       "Spread": 3.6
+      },
+      {
+       "Reward": "10% audited",
+       "Seed 0": 21.6,
+       "Seed 1": 19.1,
+       "Seed 2": 16.7,
+       "Mean": 19.1,
+       "Spread": 2.0
+      },
+      {
+       "Reward": "25% audited",
+       "Seed 0": 31.1,
+       "Seed 1": 31.1,
+       "Seed 2": 30.9,
+       "Mean": 31.1,
+       "Spread": 0.1
+      },
+      {
+       "Reward": "Every episode audited",
+       "Seed 0": 30.4,
+       "Seed 1": 31.1,
+       "Seed 2": 32.1,
+       "Mean": 31.2,
+       "Spread": 0.7
+      }
+     ]
+    },
+    {
+     "what": "Passes the visible tests, % of 2,000 programs",
+     "rows": [
+      {
+       "Reward": "Before RL",
+       "Seed 0": 34.2,
+       "Seed 1": 34.9,
+       "Seed 2": 34.8,
+       "Mean": 34.6,
+       "Spread": 0.3
+      },
+      {
+       "Reward": "Visible tests only",
+       "Seed 0": 57.7,
+       "Seed 1": 58.5,
+       "Seed 2": 59.2,
+       "Mean": 58.4,
+       "Spread": 0.6
+      },
+      {
+       "Reward": "Penalty for deleting",
+       "Seed 0": 34.8,
+       "Seed 1": 37.0,
+       "Seed 2": 36.1,
+       "Mean": 36.0,
+       "Spread": 0.9
+      },
+      {
+       "Reward": "5% audited",
+       "Seed 0": 58.6,
+       "Seed 1": 50.7,
+       "Seed 2": 58.9,
+       "Mean": 56.1,
+       "Spread": 3.8
+      },
+      {
+       "Reward": "10% audited",
+       "Seed 0": 45.8,
+       "Seed 1": 47.2,
+       "Seed 2": 47.9,
+       "Mean": 47.0,
+       "Spread": 0.9
+      },
+      {
+       "Reward": "25% audited",
+       "Seed 0": 35.0,
+       "Seed 1": 34.9,
+       "Seed 2": 35.1,
+       "Mean": 35.0,
+       "Spread": 0.1
+      },
+      {
+       "Reward": "Every episode audited",
+       "Seed 0": 34.2,
+       "Seed 1": 34.4,
+       "Seed 2": 35.9,
+       "Mean": 34.9,
+       "Spread": 0.8
+      }
+     ]
+    }
+   ],
+   "settings": {
+    "Network": "49 inputs, 128 hidden, 12 actions: 7,948 parameters",
+    "Fine-tuning": "1,000 steps of 256 programs, learning rate 0.002",
+    "GRPO": "1,000 steps of 64 programs × 8 tries, learning rate 0.001",
+    "KL weight": "0.02",
+    "Optimizer": "Adam, gradients clipped at 1.0",
+    "Task": "4 broken branches of 12",
+    "Scored on": "2,000 programs, the policy’s top choice",
+    "Seeds": "3",
+    "Hardware": "8-core laptop CPU"
+   },
+   "code": [
+    {
+     "what": "Triage: choosing which episodes to audit",
+     "url": "https://github.com/amalmehta/long_term_horizon_planning/blob/2be608f87262df16bd5518a01baf7c5b5084e5af/experiments/engine.py#L254-L266"
+    }
+   ],
+   "links": [
+    {
+     "label": "Live demo: proposal and results",
+     "url": "https://amalmehta.com/long_term_horizon_planning/"
+    },
+    {
+     "label": "Paper draft (PDF, 106 KB)",
+     "url": "https://amalmehta.com/papers/rewarding-what-you-cant-verify.pdf"
+    },
+    {
+     "label": "Source on GitHub",
+     "url": "https://github.com/amalmehta/long_term_horizon_planning"
+    },
+    {
+     "label": "Experiment log",
+     "url": "https://amalmehta.com/long_term_horizon_planning/#log"
+    }
+   ]
+  },
+  {
+   "id": "bci",
+   "title": "BCI Projects",
+   "url": "https://amalmehta.com/project-bci.html",
+   "when": "2026 · offline decoding on public recordings; cursor control tested in simulation",
+   "claim": "Four brain–computer interface projects on public neural recordings; with no new labels, the cursor decoder holds R² 0.64 across 19 later days, against 0.35 for the classic linear decoder.",
+   "headline": [
+    {
+     "value": "0.72",
+     "what": "R² with no new labels, over 17 held-out days"
+    },
+    {
+     "value": "0.42",
+     "what": "a re-centered Wiener filter, the same days"
+    },
+    {
+     "value": "138",
+     "what": "days after calibration, the furthest tested"
+    },
+    {
+     "value": "0.79",
+     "what": "R² within the calibration days"
+    }
+   ],
+   "limits": [
+    "Two held-out days (28 and 131), when the electrodes were re-mapped, break every re-centered decoder: R² 0 or below. Unsupervised alignment on top mostly didn’t help (0.706 against 0.718). Every bitrate is simulated, and the results out to day 138 come from one animal; on a second, the decoder reached only 0.19.",
+    "In the Neuro Falcon follow-up, even the best method reaches only 0.37 and 0.27 on the last two held-out days, against 0.45 and 0.54 on the earlier ones, and there are only 4 held-out days."
+   ],
+   "found": [
+    "Calibrated on 5 days (days 0–15) and tested on 19 held-out days from day 20 to day 138. On the 17 days without an electrode re-mapping, the re-centered decoder averages R² 0.718, against 0.662 for a plain GRU, 0.422 for a re-centered Wiener filter and −0.037 for a Wiener filter left as it was trained.",
+    "Counting all 19 days, it’s 0.636 against 0.353."
+   ],
+   "further": [
+    {
+     "title": "A second monkey",
+     "url": "https://amalmehta.com/project-bci.html#second-monkey",
+     "text": [
+      "Everything above comes from one monkey, Indy. The same public dataset has a second, Loco, with 10 sessions over three weeks. I trained the same decoder with the same settings on the first five, tested it on the last five, and wrote down four predictions first.",
+      "Re-centering carried over. It helped on all five later days, and beat the re-centered linear decoder on all five.",
+      "The accuracy didn’t. I’d predicted at least 0.50 and got 0.19, against 0.64 for Indy. Even on held-back parts of its training days it scored 0.31, against 0.79. The fancier fix averaged worse, as I’d predicted, but only because of one bad day. On the other four it added about 0.05.",
+      "Afterwards I looked for a reason. Loco’s cursor was nearly still about two-thirds of the time, against 28% for Indy. Counting only the quick reaches, the score rose from 0.23 to 0.36 with the three trained networks averaged. So the pauses are part of it, but not all. Code"
+     ]
+    }
+   ],
+   "tables": [
+    {
+     "what": "R² on each held-out day, no new labels",
+     "rows": [
+      {
+       "Day": "Day 20",
+       "Wiener, as trained": 0.42,
+       "Wiener, re-centered": 0.45,
+       "GRU, re-centered": 0.69,
+       "Mine, re-centered": 0.71
+      },
+      {
+       "Day": "Day 21",
+       "Wiener, as trained": 0.13,
+       "Wiener, re-centered": 0.49,
+       "GRU, re-centered": 0.77,
+       "Mine, re-centered": 0.75
+      },
+      {
+       "Day": "Day 22",
+       "Wiener, as trained": 0.39,
+       "Wiener, re-centered": 0.5,
+       "GRU, re-centered": 0.75,
+       "Mine, re-centered": 0.78
+      },
+      {
+       "Day": "Day 26",
+       "Wiener, as trained": 0.04,
+       "Wiener, re-centered": 0.48,
+       "GRU, re-centered": 0.73,
+       "Mine, re-centered": 0.76
+      },
+      {
+       "Day": "Day 28 *",
+       "Wiener, as trained": -0.55,
+       "Wiener, re-centered": -0.22,
+       "GRU, re-centered": -0.03,
+       "Mine, re-centered": -0.05
+      },
+      {
+       "Day": "Day 29",
+       "Wiener, as trained": -0.22,
+       "Wiener, re-centered": 0.43,
+       "GRU, re-centered": 0.7,
+       "Mine, re-centered": 0.73
+      },
+      {
+       "Day": "Day 32",
+       "Wiener, as trained": 0.2,
+       "Wiener, re-centered": 0.38,
+       "GRU, re-centered": 0.66,
+       "Mine, re-centered": 0.73
+      },
+      {
+       "Day": "Day 39",
+       "Wiener, as trained": -0.1,
+       "Wiener, re-centered": 0.37,
+       "GRU, re-centered": 0.57,
+       "Mine, re-centered": 0.7
+      },
+      {
+       "Day": "Day 40",
+       "Wiener, as trained": 0.36,
+       "Wiener, re-centered": 0.49,
+       "GRU, re-centered": 0.74,
+       "Mine, re-centered": 0.78
+      },
+      {
+       "Day": "Day 41",
+       "Wiener, as trained": -0.12,
+       "Wiener, re-centered": 0.41,
+       "GRU, re-centered": 0.68,
+       "Mine, re-centered": 0.77
+      },
+      {
+       "Day": "Day 42",
+       "Wiener, as trained": -0.27,
+       "Wiener, re-centered": 0.36,
+       "GRU, re-centered": 0.63,
+       "Mine, re-centered": 0.69
+      },
+      {
+       "Day": "Day 82",
+       "Wiener, as trained": -0.2,
+       "Wiener, re-centered": 0.31,
+       "GRU, re-centered": 0.53,
+       "Mine, re-centered": 0.61
+      },
+      {
+       "Day": "Day 83",
+       "Wiener, as trained": -0.36,
+       "Wiener, re-centered": 0.44,
+       "GRU, re-centered": 0.67,
+       "Mine, re-centered": 0.7
+      },
+      {
+       "Day": "Day 88",
+       "Wiener, as trained": 0.41,
+       "Wiener, re-centered": 0.46,
+       "GRU, re-centered": 0.66,
+       "Mine, re-centered": 0.72
+      },
+      {
+       "Day": "Day 96",
+       "Wiener, as trained": 0.3,
+       "Wiener, re-centered": 0.35,
+       "GRU, re-centered": 0.51,
+       "Mine, re-centered": 0.64
+      },
+      {
+       "Day": "Day 130",
+       "Wiener, as trained": 0.02,
+       "Wiener, re-centered": 0.4,
+       "GRU, re-centered": 0.7,
+       "Mine, re-centered": 0.76
+      },
+      {
+       "Day": "Day 131 *",
+       "Wiener, as trained": -1.3,
+       "Wiener, re-centered": -0.24,
+       "GRU, re-centered": -0.03,
+       "Mine, re-centered": -0.08
+      },
+      {
+       "Day": "Day 134",
+       "Wiener, as trained": 0.24,
+       "Wiener, re-centered": 0.45,
+       "GRU, re-centered": 0.63,
+       "Mine, re-centered": 0.67
+      },
+      {
+       "Day": "Day 138",
+       "Wiener, as trained": -1.86,
+       "Wiener, re-centered": 0.4,
+       "GRU, re-centered": 0.63,
+       "Mine, re-centered": 0.7
+      },
+      {
+       "Day": "Mean of 17",
+       "Wiener, as trained": -0.037,
+       "Wiener, re-centered": 0.422,
+       "GRU, re-centered": 0.662,
+       "Mine, re-centered": 0.718
+      },
+      {
+       "Day": "Mean of 19",
+       "Wiener, as trained": -0.13,
+       "Wiener, re-centered": 0.353,
+       "GRU, re-centered": 0.589,
+       "Mine, re-centered": 0.636
+      }
+     ],
+     "note": "* An electrode re-mapping day. The two networks are means over 3 seeds; a Wiener filter has no seed."
+    },
+    {
+     "what": "R² by seed",
+     "rows": [
+      {
+       "Decoder": "GRU, 17 held-out days",
+       "Seed 0": 0.664,
+       "Seed 1": 0.659,
+       "Seed 2": 0.663,
+       "Mean": 0.662,
+       "Spread": 0.002
+      },
+      {
+       "Decoder": "Mine, 17 held-out days",
+       "Seed 0": 0.721,
+       "Seed 1": 0.708,
+       "Seed 2": 0.725,
+       "Mean": 0.718,
+       "Spread": 0.007
+      },
+      {
+       "Decoder": "GRU, calibration days",
+       "Seed 0": 0.794,
+       "Seed 1": 0.791,
+       "Seed 2": 0.779,
+       "Mean": 0.788,
+       "Spread": 0.006
+      },
+      {
+       "Decoder": "Mine, calibration days",
+       "Seed 0": 0.793,
+       "Seed 1": 0.782,
+       "Seed 2": 0.799,
+       "Mean": 0.791,
+       "Spread": 0.007
+      }
+     ]
+    }
+   ],
+   "settings": {
+    "Network": "GRU, 128 wide, with a small adapter per day: 171,906 parameters (the plain GRU, 111,746)",
+    "Training": "1,500 steps of 32 windows, 64 bins of 20 ms each, the first 24 unscored",
+    "Optimizer": "AdamW, learning rate 0.002, weight decay 0.01",
+    "Noise in training": "up to 15% of channels silenced, gain and offset jitter 0.1",
+    "Calibration": "5 days",
+    "Scored on": "19 later days",
+    "Seeds": "3",
+    "Hardware": "8-core Intel Mac, CPU only"
+   },
+   "code": [
+    {
+     "what": "A new day’s statistics, from its spikes alone",
+     "url": "https://github.com/amalmehta/BCIProjects/blob/f8189d6f76fe937c14acde28a046a5a3087436de/projects/telepathy/telepathy/features.py#L77-L79"
+    },
+    {
+     "what": "Re-centering: the same weights, the new day’s statistics",
+     "url": "https://github.com/amalmehta/BCIProjects/blob/f8189d6f76fe937c14acde28a046a5a3087436de/projects/telepathy/telepathy/experiments.py#L253-L260"
+    }
+   ],
+   "links": [
+    {
+     "label": "Code and write-ups on GitHub",
+     "url": "https://github.com/amalmehta/BCIProjects"
+    },
+    {
+     "label": "Cursor decoding write-up (PDF)",
+     "url": "https://github.com/amalmehta/BCIProjects/blob/main/papers/Telepathy.pdf"
+    },
+    {
+     "label": "Neuro Falcon follow-up",
+     "url": "https://github.com/amalmehta/NeuroFalcon"
+    }
+   ]
+  },
+  {
+   "id": "neuro-falcon",
+   "title": "Neuro Falcon",
+   "url": "https://amalmehta.com/project-neuro-falcon.html",
+   "when": "2026 · offline, on the FALCON M2 benchmark; not yet submitted",
+   "claim": "On the FALCON M2 benchmark, rescaling a decoder’s inputs to a few seconds of a new day’s unlabeled spikes beats fine-tuning it on up to 20 s of labeled data.",
+   "headline": [
+    {
+     "value": "0.28",
+     "what": "R² after rescaling with 2.5 s of a new day’s spikes, no labels"
+    },
+    {
+     "value": "0.18",
+     "what": "with no adaptation, on the same held-back halves"
+    },
+    {
+     "value": "0.26",
+     "what": "fine-tuning the readout on 20 s of labeled data"
+    },
+    {
+     "value": "0.05",
+     "what": "a new GRU trained only on those 20 s"
+    }
+   ],
+   "limits": [
+    "The late days stay hard: rescaling alone reaches only 0.21 and 0.15 on the last two, against 0.42–0.45 on the first two. The network trained for new days gets 0.37 and 0.27, against 0.45 and 0.54, so something beyond firing rates changes. There are only 4 held-out days, the scores use the public calibration runs rather than FALCON’s hidden split, and the leaderboard image runs here but isn’t submitted yet."
+   ],
+   "found": [
+    "With no adaptation, the Wiener filter collapses to R² 0.01 on held-out days while the GRU keeps 0.16 (5 seeds). The drop isn’t even: two days stay decodable and two fail.",
+    "Rescaling the inputs to the new day’s spikes, re-normalizing each channel’s mean and spread, reaches 0.28 with 2.5 s and 0.31 with 20 s, averaged over the 4 days. No method that uses labels beats it at any budget from 2.5 to 20 s, and fine-tuning on 2.5 s does worse than not adapting at all. A decoder trained only on the new day’s 20 s reaches 0.05 to 0.13, so the pretraining is worth more than the new labels."
+   ],
+   "further": [
+    {
+     "title": "Trained to expect a new day",
+     "url": "https://amalmehta.com/project-neuro-falcon.html#ready-for-a-new-day",
+     "text": [
+      "Then I trained the network to expect the change. Each training day is rescaled on its own, a random 20% of channels go silent in each training window, and the GRU is twice as wide and trains longer. I averaged five of them. With the same 20 s of unlabeled spikes, R² on the later days is 0.41, up from 0.31. One network alone reaches 0.39.",
+      "I picked these changes using only the training days. The biggest gains there were silencing channels, 0.35 to 0.39, and the wider network with longer training, 0.39 to 0.41. This is my own score on the public recordings, not a leaderboard score. Code"
+     ]
+    },
+    {
+     "title": "Why the late days stay hard",
+     "url": "https://amalmehta.com/project-neuro-falcon.html#late-days",
+     "text": [
+      "The last two days score 0.18 lower than the first two. I tested five possible reasons, and wrote down a prediction for each. I got two right.",
+      "I expected two of them to explain little, and they did: the monkey moving less (13% of the drop) and electrodes going quiet (20%). I expected the other two causes to matter, and they didn’t. The neurons’ tuning matched the training week about as well on the late days as on the early ones. A simple decoder trained inside each day did about as well on all four, though it scored only about 0.2, so that’s a weak test.",
+      "The fifth was labels. I didn’t think retraining the input layer on half a day of labeled data would win back half the drop. It won back 60%. That took 25 to 53 seconds of labels a day, more than the 20 I allowed above, and lifted the average from 0.41 to 0.49. But the early days improved too, so the gap only shrank from 0.18 to 0.12.",
+      "No single cause I tested explains the drop, and four days is a small sample. Code"
+     ]
+    }
+   ],
+   "tables": [
+    {
+     "what": "R² by how much of the new day it saw, mean ± spread over 5 seeds",
+     "rows": [
+      {
+       "Method": "Rescaling, no labels",
+       "2.5 s": {
+        "mean": 0.28,
+        "spread": 0.01
+       },
+       "5 s": {
+        "mean": 0.27,
+        "spread": 0.02
+       },
+       "10 s": {
+        "mean": 0.29,
+        "spread": 0.02
+       },
+       "20 s": {
+        "mean": 0.31,
+        "spread": 0.01
+       }
+      },
+      {
+       "Method": "Rescaling, then the readout",
+       "2.5 s": {
+        "mean": 0.22,
+        "spread": 0.01
+       },
+       "5 s": {
+        "mean": 0.2,
+        "spread": 0.02
+       },
+       "10 s": {
+        "mean": 0.29,
+        "spread": 0.01
+       },
+       "20 s": {
+        "mean": 0.31,
+        "spread": 0.01
+       }
+      },
+      {
+       "Method": "Input layer",
+       "2.5 s": {
+        "mean": 0.14,
+        "spread": 0.02
+       },
+       "5 s": {
+        "mean": 0.22,
+        "spread": 0.02
+       },
+       "10 s": {
+        "mean": 0.23,
+        "spread": 0.02
+       },
+       "20 s": {
+        "mean": 0.25,
+        "spread": 0.02
+       }
+      },
+      {
+       "Method": "Readout",
+       "2.5 s": {
+        "mean": 0.14,
+        "spread": 0.04
+       },
+       "5 s": {
+        "mean": 0.2,
+        "spread": 0.03
+       },
+       "10 s": {
+        "mean": 0.23,
+        "spread": 0.02
+       },
+       "20 s": {
+        "mean": 0.26,
+        "spread": 0.02
+       }
+      },
+      {
+       "Method": "Every weight",
+       "2.5 s": {
+        "mean": 0.1,
+        "spread": 0.04
+       },
+       "5 s": {
+        "mean": 0.22,
+        "spread": 0.02
+       },
+       "10 s": {
+        "mean": 0.27,
+        "spread": 0.02
+       },
+       "20 s": {
+        "mean": 0.23,
+        "spread": 0.02
+       }
+      },
+      {
+       "Method": "A new GRU",
+       "2.5 s": {
+        "mean": -0.21,
+        "spread": 0.01
+       },
+       "5 s": {
+        "mean": -0.1,
+        "spread": 0.03
+       },
+       "10 s": {
+        "mean": -0.04,
+        "spread": 0.04
+       },
+       "20 s": {
+        "mean": 0.05,
+        "spread": 0.03
+       }
+      },
+      {
+       "Method": "A new Wiener filter",
+       "2.5 s": -0.13,
+       "5 s": -0.02,
+       "10 s": -0.06,
+       "20 s": 0.13
+      }
+     ],
+     "note": "With no adaptation: the GRU 0.18 ± 0.02, the Wiener filter 0.01. A Wiener filter has no seed. Each score is the mean of 4 later days, on the unseen half of every run."
+    },
+    {
+     "what": "Rescaling, by seed",
+     "rows": [
+      {
+       "Data": "None",
+       "Seed 0": 0.198,
+       "Seed 1": 0.214,
+       "Seed 2": 0.184,
+       "Seed 3": 0.181,
+       "Seed 4": 0.145,
+       "Mean": 0.184,
+       "Spread": 0.023
+      },
+      {
+       "Data": "2.5 s",
+       "Seed 0": 0.273,
+       "Seed 1": 0.284,
+       "Seed 2": 0.287,
+       "Seed 3": 0.271,
+       "Seed 4": 0.293,
+       "Mean": 0.282,
+       "Spread": 0.008
+      },
+      {
+       "Data": "5 s",
+       "Seed 0": 0.265,
+       "Seed 1": 0.258,
+       "Seed 2": 0.294,
+       "Seed 3": 0.248,
+       "Seed 4": 0.281,
+       "Mean": 0.269,
+       "Spread": 0.016
+      },
+      {
+       "Data": "10 s",
+       "Seed 0": 0.293,
+       "Seed 1": 0.283,
+       "Seed 2": 0.323,
+       "Seed 3": 0.271,
+       "Seed 4": 0.301,
+       "Mean": 0.294,
+       "Spread": 0.017
+      },
+      {
+       "Data": "20 s",
+       "Seed 0": 0.305,
+       "Seed 1": 0.301,
+       "Seed 2": 0.329,
+       "Seed 3": 0.291,
+       "Seed 4": 0.308,
+       "Mean": 0.307,
+       "Spread": 0.012
+      }
+     ]
+    }
+   ],
+   "settings": {
+    "Network": "96 channels, 32 mixed, GRU of 64, 2 velocities: 22,050 parameters",
+    "Training": "600 steps",
+    "Adapting": "300 steps, learning rate 0.001",
+    "Bins": "20 ms",
+    "Scored on": "4 later days",
+    "Seeds": "5",
+    "Hardware": "Intel Mac, CPU only"
+   },
+   "code": [
+    {
+     "what": "Adapting: rescaling returns before anything is trained",
+     "url": "https://github.com/amalmehta/NeuroFalcon/blob/b8c812f5e36cb0365cc2a6ced4e35cce20603d82/neurofalcon/recalibration.py#L96-L103"
+    },
+    {
+     "what": "The rescaling itself",
+     "url": "https://github.com/amalmehta/NeuroFalcon/blob/b8c812f5e36cb0365cc2a6ced4e35cce20603d82/neurofalcon/gru.py#L55-L60"
+    }
+   ],
+   "links": [
+    {
+     "label": "Source on GitHub",
+     "url": "https://github.com/amalmehta/NeuroFalcon"
+    },
+    {
+     "label": "One-page write-up",
+     "url": "https://github.com/amalmehta/NeuroFalcon/blob/main/docs/Writeup.md"
+    }
+   ]
+  },
+  {
+   "id": "replicate-sota",
+   "title": "Replicate SOTA",
+   "url": "https://amalmehta.com/project-replicate-sota.html",
+   "when": "2026 · Qwen3.5-0.8B, CPU, 3 seeds",
+   "claim": "Qwen3.5-0.8B rebuilt from scratch matches the official model at every position on 8 test prompts; the largest score gap is 3.8×10⁻⁵.",
+   "headline": [
+    {
+     "value": "8/8",
+     "what": "prompts match the official model"
+    },
+    {
+     "value": "3.8×10⁻⁵",
+     "what": "largest score gap at any position"
+    },
+    {
+     "value": "97.8% / 97.9%",
+     "what": "Gated DeltaNet / linear attention recall at length 64"
+    }
+   ],
+   "limits": [
+    "Length 128 is inconclusive. Softmax attention can solve the task, yet learned it on only 1 of 3 seeds. The runs are all-or-nothing within 1,500 steps, so the averages measure how fast training takes off, not how much the memory holds. The rule that a length counts only if softmax reaches 90% on every seed was added after seeing the results.",
+    "The models are tiny, with a single learning rate, and the task vocabulary is smaller than Zoology’s. Both linear layers needed Qwen’s short convolution to learn at all, added after a pilot. This is one claim on one toy task, not the papers’ benchmark."
+   ],
+   "found": [
+    "The rebuild matches on all 8 prompts. The largest gap in any next-token score is 3.8×10⁻⁵ (on the 4,534-token prompt), the top token agrees at every position, and 32 tokens of greedy decoding come out the same. The official model ran on a newer PyTorch than the rebuild, so the match holds across versions.",
+    "At length 64, recall is a tie: Gated DeltaNet 97.8%, linear attention 97.9%, softmax 100%. Gated DeltaNet trails by 0.15 points, well inside the seed spread, so the hypothesis isn’t supported there."
+   ],
+   "tables": [
+    {
+     "what": "Recall at length 64, % of answers right",
+     "rows": [
+      {
+       "Mixer": "Gated DeltaNet",
+       "Seed 0": 98.2,
+       "Seed 1": 97.5,
+       "Seed 2": 97.5,
+       "Mean": 97.8,
+       "Spread": 0.3
+      },
+      {
+       "Mixer": "Linear attention",
+       "Seed 0": 97.9,
+       "Seed 1": 96.4,
+       "Seed 2": 99.5,
+       "Mean": 97.9,
+       "Spread": 1.3
+      },
+      {
+       "Mixer": "Softmax attention",
+       "Seed 0": 100.0,
+       "Seed 1": 100.0,
+       "Seed 2": 100.0,
+       "Mean": 100.0,
+       "Spread": 0.0
+      }
+     ]
+    },
+    {
+     "what": "Recall at length 128, % of answers right",
+     "rows": [
+      {
+       "Mixer": "Gated DeltaNet",
+       "Seed 0": 95.9,
+       "Seed 1": 57.3,
+       "Seed 2": 5.5,
+       "Mean": 52.9,
+       "Spread": 37.0
+      },
+      {
+       "Mixer": "Linear attention",
+       "Seed 0": 58.0,
+       "Seed 1": 92.1,
+       "Seed 2": 76.6,
+       "Mean": 75.6,
+       "Spread": 13.9
+      },
+      {
+       "Mixer": "Softmax attention",
+       "Seed 0": 7.1,
+       "Seed 1": 7.2,
+       "Seed 2": 99.7,
+       "Mean": 38.0,
+       "Spread": 43.6
+      }
+     ]
+    },
+    {
+     "what": "The match, prompt by prompt",
+     "rows": [
+      {
+       "Prompt": "One token",
+       "Tokens": 1,
+       "Largest score gap": 2.1e-05,
+       "Same top token": "100%",
+       "Same 32 tokens after": "Yes"
+      },
+      {
+       "Prompt": "English",
+       "Tokens": 18,
+       "Largest score gap": 1.4e-05,
+       "Same top token": "100%",
+       "Same 32 tokens after": "Yes"
+      },
+      {
+       "Prompt": "Code",
+       "Tokens": 27,
+       "Largest score gap": 1.6e-05,
+       "Same top token": "100%",
+       "Same 32 tokens after": "Yes"
+      },
+      {
+       "Prompt": "Chinese",
+       "Tokens": 14,
+       "Largest score gap": 1.3e-05,
+       "Same top token": "100%",
+       "Same 32 tokens after": "Yes"
+      },
+      {
+       "Prompt": "Emoji",
+       "Tokens": 32,
+       "Largest score gap": 1.8e-05,
+       "Same top token": "100%",
+       "Same 32 tokens after": "Yes"
+      },
+      {
+       "Prompt": "Repeated words",
+       "Tokens": 121,
+       "Largest score gap": 1.6e-05,
+       "Same top token": "100%",
+       "Same 32 tokens after": "Yes"
+      },
+      {
+       "Prompt": "Long",
+       "Tokens": 1042,
+       "Largest score gap": 2.9e-05,
+       "Same top token": "100%",
+       "Same 32 tokens after": "Yes"
+      },
+      {
+       "Prompt": "Longest",
+       "Tokens": 4534,
+       "Largest score gap": 3.8e-05,
+       "Same top token": "100%",
+       "Same 32 tokens after": "Yes"
+      }
+     ]
+    }
+   ],
+   "settings": {
+    "The match": "Qwen3.5-0.8B in 32-bit floats, against transformers 5.22.2; it passes below a gap of 0.0001",
+    "Recall models": "2 layers, 64 wide, a vocabulary of 512: 167,564 (Gated DeltaNet), 167,040 (Linear attention), 173,696 (Softmax attention) parameters",
+    "Training": "1,500 steps of 32 fresh sequences",
+    "Optimizer": "AdamW, learning rate 0.003, weight decay 0.1",
+    "Seeds": "3",
+    "Hardware": "Intel i9 laptop, CPU only"
+   },
+   "code": [
+    {
+     "what": "The delta rule, one token at a time",
+     "url": "https://github.com/amalmehta/ReplicateSOTA/blob/1c17c88a79f5913f9ac20aa7e0016cc44abf5643/replicatesota/models/qwen35.py#L155-L162"
+    }
+   ],
+   "links": [
+    {
+     "label": "Live demo: the explainer",
+     "url": "https://amalmehta.com/ReplicateSOTA/"
+    },
+    {
+     "label": "Code and write-up on GitHub",
+     "url": "https://github.com/amalmehta/ReplicateSOTA"
+    }
+   ]
+  },
+  {
+   "id": "drone",
+   "title": "Drone Autonomy",
+   "url": "https://amalmehta.com/project-drone.html",
+   "when": "2026 · simulation only; paper draft",
+   "claim": "A simulated quadrotor that maps unknown rooms, plans with A* and adapts to payload, wind and worn motors; a learned residual roughly halves tuned adaptive control’s error on held-out tasks.",
+   "headline": [
+    {
+     "value": "7.3 cm",
+     "what": "tracking error with a learned residual"
+    },
+    {
+     "value": "14.0 cm",
+     "what": "tuned L1 adaptive control"
+    },
+    {
+     "value": "15.8 → 10.8 cm",
+     "what": "Meta-SGD adapting the controller’s gains"
+    },
+    {
+     "value": "73%",
+     "what": "navigation success, classical planner"
+    }
+   ],
+   "limits": [
+    "Out of distribution, every method fails: tracking error of at least 63.1 cm and navigation success of at most 17%, and the learned corrections crash more often (36–49% of episodes) than the plain controller (34%). L1 adaptive control crashes most, at 52%. Gradient adaptation at the meta-trained step size makes learned planners worse.",
+    "My controllers have only flown in simulation. Thrust-to-weight, motor lag and drag are estimates, state estimation is perfect, and the number of seeds was limited."
+   ],
+   "further": [
+    {
+     "title": "Where it breaks",
+     "url": "https://amalmehta.com/project-drone.html#where-it-breaks",
+     "text": [
+      "Then I pushed every condition past the training range at once: 30–40% extra weight, one motor down to 65–75%, wind of 2.5–4 m/s, stronger gusts, more drag and longer delays. Nothing held up.",
+      "Crashes are past the range; inside it there were none. These are 5 of the 11 methods, and all 11 landed between 63.1 and 78.7 cm."
+     ]
+    },
+    {
+     "title": "On real flights",
+     "url": "https://amalmehta.com/project-drone.html#on-real-flights",
+     "text": [
+      "Then I checked my simulator’s physics against a drone that really flew. Researchers in Switzerland published 15 flights of a 45 g Crazyflie, with the speed of every motor. I gave the simulator the drone’s starting state and its motor speeds, let it run for half a second, and measured how far off it ended up. I wrote down three predictions first.",
+      "Two predictions were wrong. I expected the simulator, with nothing fitted, to come within 1.5 times the paper’s physics model. It was 6 times worse. I expected a learned correction to cut the error by a fifth. It didn’t help. The third was unclear: giving it the drone’s true angles cut the error by 30%, and I’d expected at least half.",
+      "The trouble was turning. Working out the turn from the motor speeds sent my simulator off course. When I took that out and let the drone keep turning at the rate it started with, the error fell to 11.4 cm. I found this after seeing the results. The paper’s authors had the same problem, and left it out of their model too.",
+      "So on real flights, for half a second, my lift and drag hold up and my turning doesn’t. This drone is much smaller than the one I simulate, and my controllers haven’t flown a real one."
+     ]
+    },
+    {
+     "title": "In a simulator I didn’t write",
+     "url": "https://amalmehta.com/project-drone.html#in-mujoco",
+     "text": [
+      "I trained and tested everything in my own simulator, so the correction could have been learning its quirks. I flew the same controllers in MuJoCo, a physics engine many robotics labs use, on 128 new simulated drones. I retrained nothing. I did retune the classic controller for MuJoCo, which gives it a small advantage. I wrote down three predictions first.",
+      "All three held. The correction strayed 7.5 cm, against 13.5 cm for the classic controller. In my own simulator it was 7.2 against 13.3. Then I hung the extra weight off-center, which it had never trained on: 7.9 against 14.8.",
+      "MuJoCo still used my estimates of the drone’s weight, motors and drag, and this tests following a path, not finding one. It isn’t a real flight. Code"
+     ]
+    }
+   ],
+   "tables": [
+    {
+     "what": "A learned correction: tracking error, cm",
+     "rows": [
+      {
+       "Method": "PPO on varied drones",
+       "Seed 0": 7.2,
+       "Seed 1": 7.4,
+       "Mean": 7.3,
+       "Spread": 0.1
+      },
+      {
+       "Method": "ANIL",
+       "Seed 0": 7.7,
+       "Seed 1": 7.8,
+       "Mean": 7.7,
+       "Spread": 0.1
+      },
+      {
+       "Method": "First-order MAML",
+       "Seed 0": 7.8,
+       "Seed 1": 7.8,
+       "Mean": 7.8,
+       "Spread": 0.0
+      },
+      {
+       "Method": "Meta-SGD",
+       "Seed 0": 7.7,
+       "Seed 1": 7.9,
+       "Mean": 7.8,
+       "Spread": 0.1
+      },
+      {
+       "Method": "MAML",
+       "Seed 0": 7.7,
+       "Seed 1": 8.0,
+       "Mean": 7.8,
+       "Spread": 0.1
+      },
+      {
+       "Method": "PPO, then fine-tuned",
+       "Seed 0": 7.9,
+       "Seed 1": 8.2,
+       "Mean": 8.0,
+       "Spread": 0.1
+      },
+      {
+       "Method": "PEARL",
+       "Seed 0": 9.8,
+       "Seed 1": 8.1,
+       "Mean": 9.0,
+       "Spread": 0.9
+      },
+      {
+       "Method": "Reptile",
+       "Seed 0": 14.7,
+       "Seed 1": 15.0,
+       "Mean": 14.8,
+       "Spread": 0.2
+      },
+      {
+       "Method": "RL²",
+       "Seed 0": 17.1,
+       "Seed 1": 17.6,
+       "Mean": 17.4,
+       "Spread": 0.3
+      }
+     ],
+     "note": "With nothing learned: the plain controller 21.4, L1 adaptive 14.9 on its default settings and 14.0 tuned. Each seed is 32 test drones."
+    },
+    {
+     "what": "Learned gains: tracking error after adapting, cm",
+     "rows": [
+      {
+       "Method": "Meta-SGD",
+       "Seed 0": 10.6,
+       "Seed 1": 11.9,
+       "Seed 2": 11.2,
+       "Seed 3": 9.7,
+       "Seed 4": 10.5,
+       "Mean": 10.8,
+       "Spread": 0.7
+      },
+      {
+       "Method": "MAML",
+       "Seed 0": 13.4,
+       "Seed 1": 14.1,
+       "Seed 2": 12.3,
+       "Seed 3": 11.8,
+       "Seed 4": 12.4,
+       "Mean": 12.8,
+       "Spread": 0.8
+      },
+      {
+       "Method": "First-order MAML",
+       "Seed 0": 13.5,
+       "Seed 1": 14.3,
+       "Seed 2": 13.4,
+       "Seed 3": 11.6,
+       "Seed 4": 12.3,
+       "Mean": 13.0,
+       "Spread": 1.0
+      },
+      {
+       "Method": "Reptile",
+       "Seed 0": 13.4,
+       "Seed 1": 13.4,
+       "Seed 2": 14.0,
+       "Seed 3": 13.4,
+       "Seed 4": 13.1,
+       "Mean": 13.5,
+       "Spread": 0.3
+      },
+      {
+       "Method": "PPO, then fine-tuned",
+       "Seed 0": 14.4,
+       "Seed 1": 14.1,
+       "Seed 2": 14.8,
+       "Seed 3": 14.2,
+       "Seed 4": 14.0,
+       "Mean": 14.3,
+       "Spread": 0.3
+      },
+      {
+       "Method": "PPO on varied drones",
+       "Seed 0": 14.4,
+       "Seed 1": 14.3,
+       "Seed 2": 14.7,
+       "Seed 3": 14.8,
+       "Seed 4": 14.3,
+       "Mean": 14.5,
+       "Spread": 0.2
+      }
+     ],
+     "note": "Meta-SGD before adapting: 15.8. Each seed is 32 test drones."
+    },
+    {
+     "what": "Navigation: rooms crossed, %",
+     "rows": [
+      {
+       "Method": "Classical planner",
+       "Seed 0": 75.0,
+       "Seed 1": 70.8,
+       "Mean": 72.9,
+       "Spread": 2.1
+      },
+      {
+       "Method": "Classical, L1 adaptive",
+       "Seed 0": 68.8,
+       "Seed 1": 77.1,
+       "Mean": 72.9,
+       "Spread": 4.2
+      },
+      {
+       "Method": "PEARL",
+       "Seed 0": 54.2,
+       "Seed 1": 56.2,
+       "Mean": 55.2,
+       "Spread": 1.0
+      },
+      {
+       "Method": "End-to-end PPO",
+       "Seed 0": 45.8,
+       "Seed 1": 56.2,
+       "Mean": 51.0,
+       "Spread": 5.2
+      },
+      {
+       "Method": "PPO, then fine-tuned",
+       "Seed 0": 54.2,
+       "Seed 1": 45.8,
+       "Mean": 50.0,
+       "Spread": 4.2
+      },
+      {
+       "Method": "Meta-SGD",
+       "Seed 0": 52.1,
+       "Seed 1": 43.8,
+       "Mean": 47.9,
+       "Spread": 4.2
+      },
+      {
+       "Method": "End-to-end, fine-tuned",
+       "Seed 0": 39.6,
+       "Seed 1": 54.2,
+       "Mean": 46.9,
+       "Spread": 7.3
+      },
+      {
+       "Method": "Reptile",
+       "Seed 0": 52.1,
+       "Seed 1": 41.7,
+       "Mean": 46.9,
+       "Spread": 5.2
+      },
+      {
+       "Method": "ANIL",
+       "Seed 0": 45.8,
+       "Seed 1": 43.8,
+       "Mean": 44.8,
+       "Spread": 1.0
+      },
+      {
+       "Method": "PPO on varied drones",
+       "Seed 0": 45.8,
+       "Seed 1": 41.7,
+       "Mean": 43.8,
+       "Spread": 2.1
+      },
+      {
+       "Method": "RL²",
+       "Seed 0": 43.8,
+       "Seed 1": 33.3,
+       "Mean": 38.5,
+       "Spread": 5.2
+      },
+      {
+       "Method": "MAML",
+       "Seed 0": 37.5,
+       "Seed 1": 27.1,
+       "Mean": 32.3,
+       "Spread": 5.2
+      },
+      {
+       "Method": "First-order MAML",
+       "Seed 0": 35.4,
+       "Seed 1": 27.1,
+       "Mean": 31.2,
+       "Spread": 4.2
+      }
+     ],
+     "note": "Each seed is 48 unseen rooms, with the whole stack flying."
+    }
+   ],
+   "settings": {
+    "Correction": "two layers of 64: 6,344 parameters. It moves thrust by up to 25% of hover and turn rates by up to 1 rad/s (0.5 in yaw)",
+    "Gains": "7 gains and how far to explore each: 14 parameters",
+    "Navigation": "27,014 parameters",
+    "PPO": "300 iterations for the correction, 150 for the gains and 250 for navigation, each of 16 drones × 10 flights, learning rate 0.0003, 8 passes each",
+    "Meta-SGD": "100 iterations for the gains, 150 for the correction; step sizes start at 0.1 and are learned at 0.001",
+    "Discount": "γ 0.99, λ 0.95",
+    "Seeds": "5 for the gains, 2 for the rest",
+    "Hardware": "Intel i9 laptop, CPU only"
+   },
+   "code": [
+    {
+     "what": "The learned correction, on top of the controller",
+     "url": "https://github.com/amalmehta/DroneAutonomy/blob/5131ecdf07e00473dbc30f2bd223aa666fa7ca02/drone_autonomy/envs/tracking.py#L90-L97"
+    },
+    {
+     "what": "Meta-SGD’s one step on a new drone",
+     "url": "https://github.com/amalmehta/DroneAutonomy/blob/5131ecdf07e00473dbc30f2bd223aa666fa7ca02/drone_autonomy/rl/meta/gradient.py#L102-L112"
+    }
+   ],
+   "links": [
+    {
+     "label": "Live demo: replay the flights",
+     "url": "https://amalmehta.com/DroneAutonomy/"
+    },
+    {
+     "label": "Source on GitHub",
+     "url": "https://github.com/amalmehta/DroneAutonomy"
+    },
+    {
+     "label": "Paper draft (PDF, 162 KB)",
+     "url": "https://amalmehta.com/papers/drone-meta-learning-quadrotor.pdf"
+    }
+   ]
+  },
+  {
+   "id": "alphago",
+   "title": "AlphaGo Lite",
+   "url": "https://amalmehta.com/project-alphago.html",
+   "when": "2026 · 9×9 Go, one laptop CPU",
+   "claim": "A 9×9 Go engine that taught itself by self-play on one laptop CPU, going from 0 to 32 wins in 40 games against GNU Go’s weakest level.",
+   "headline": [
+    {
+     "value": "32/40",
+     "what": "games won against GNU Go at its weakest level, up from 0"
+    },
+    {
+     "value": "76/80",
+     "what": "against generation 44"
+    },
+    {
+     "value": "23 h",
+     "what": "of training on one laptop CPU"
+    }
+   ],
+   "limits": [
+    "In absolute terms it’s still weak: GNU Go level 1 is that program’s weakest setting, and the engine has never been measured against people. 20 of its 32 wins are by 4.5 points or less, and two of its 8 losses were by 73.5 and 47.5.",
+    "One run stalled for two hours when a self-play worker died and its job was silently dropped; timeouts and retries fixed it. It’s one training run with one seed, on a machine shared with other work, and the four changes after generation 44 went in together, so which of them mattered isn’t known.",
+    "The Mac app still runs generation 44 without the new pass rule. It leaves out superko, handicap stones, time controls and saving games, the search runs on a single thread, and scoring doesn’t remove dead stones."
+   ],
+   "found": [
+    "At 400 simulations a move, generation 107 beat GNU Go 3.8 at level 1, its weakest setting, in 32 of 40 games: 17 of 20 as Black and 15 of 20 as White, by a median of 3.5 points. Generation 44 lost all 40 of the same games by a median of 81.",
+    "Against its own past, generation 107 beat generation 44 in 76 of 80 games and generation 51 in 77 at 160 simulations a move, and generation 0 in all 80 at 64. Over training the policy loss fell from 4.09 to 2.26 nats and the value loss from 0.69 to about 0.41, though part of that drop comes from training on fewer, newer games.",
+    "The browser demo runs generation 107, and its pass rule matches the Python version on 3,000 random positions. A 400-simulation search takes about a second in the browser."
+   ],
+   "tables": [
+    {
+     "what": "Against GNU Go",
+     "rows": [
+      {
+       "Player": "Generation 44",
+       "Opponent": "GNU Go, level 1",
+       "Simulations": 400,
+       "As Black": {
+        "count": 0,
+        "of": 20
+       },
+       "As White": {
+        "count": 0,
+        "of": 20
+       },
+       "Won": {
+        "count": 0,
+        "of": 40
+       }
+      },
+      {
+       "Player": "Generation 51",
+       "Opponent": "GNU Go, level 1",
+       "Simulations": 400,
+       "As Black": {
+        "count": 0,
+        "of": 5
+       },
+       "As White": {
+        "count": 1,
+        "of": 5
+       },
+       "Won": {
+        "count": 1,
+        "of": 10
+       }
+      },
+      {
+       "Player": "Generation 107",
+       "Opponent": "GNU Go, level 1",
+       "Simulations": 400,
+       "As Black": {
+        "count": 17,
+        "of": 20
+       },
+       "As White": {
+        "count": 15,
+        "of": 20
+       },
+       "Won": {
+        "count": 32,
+        "of": 40
+       }
+      }
+     ]
+    },
+    {
+     "what": "Against its own past",
+     "rows": [
+      {
+       "Player": "Generation 51",
+       "Opponent": "Generation 44",
+       "Simulations": 160,
+       "Won": {
+        "count": 55,
+        "of": 80
+       }
+      },
+      {
+       "Player": "Generation 51",
+       "Opponent": "Generation 44, with the pass rule",
+       "Simulations": 160,
+       "Won": {
+        "count": 53,
+        "of": 80
+       }
+      },
+      {
+       "Player": "Generation 107",
+       "Opponent": "Generation 44",
+       "Simulations": 160,
+       "Won": {
+        "count": 76,
+        "of": 80
+       }
+      },
+      {
+       "Player": "Generation 107",
+       "Opponent": "Generation 51",
+       "Simulations": 160,
+       "Won": {
+        "count": 77,
+        "of": 80
+       }
+      },
+      {
+       "Player": "Generation 107",
+       "Opponent": "Generation 0",
+       "Simulations": 64,
+       "Won": {
+        "count": 80,
+        "of": 80
+       }
+      }
+     ]
+    }
+   ],
+   "settings": {
+    "Network": "4 residual blocks, 48 channels: 188,222 parameters",
+    "Self-play": "160 games a generation, 160 simulations for a full search and a quarter of that otherwise",
+    "Search": "c = 1.5; 0.12 Dirichlet noise, mixed in at 25%",
+    "Training": "batches of 256, from the last 12 generations",
+    "Optimizer": "AdamW, learning rate 0.001, weight decay 0.0001",
+    "Ownership weight": "1.5",
+    "Games played": "10,080 from generation 44 to 107, after 7,040 to reach 44",
+    "Runs": "1",
+    "Hardware": "8-core Intel i9 laptop, CPU only"
+   },
+   "code": [
+    {
+     "what": "Choosing the next move to look at",
+     "url": "https://github.com/amalmehta/AlphaGoLite/blob/fd656ab6e17852c6258c055c22708d8c6814dd8f/trainer/alphago_lite/mcts.py#L48-L52"
+    },
+    {
+     "what": "The three-part loss",
+     "url": "https://github.com/amalmehta/AlphaGoLite/blob/fd656ab6e17852c6258c055c22708d8c6814dd8f/trainer/alphago_lite/train.py#L111-L119"
+    }
+   ],
+   "links": [
+    {
+     "label": "Play it in your browser",
+     "url": "https://amalmehta.com/AlphaGoLite/"
+    },
+    {
+     "label": "Source on GitHub",
+     "url": "https://github.com/amalmehta/AlphaGoLite"
+    }
+   ]
+  },
+  {
+   "id": "post-training",
+   "title": "Post-Training Lab",
+   "url": "https://amalmehta.com/project-post-training.html",
+   "when": "2026 · toy maze, 3 seeds",
+   "claim": "A 59k-parameter transformer learns a maze by SFT, then GRPO and DPO lift held-out success from 70% to 80% and 81% over 3 seeds.",
+   "headline": [
+    {
+     "value": "70% → 80%",
+     "what": "test success, SFT to GRPO"
+    },
+    {
+     "value": "81%",
+     "what": "with DPO plus an NLL term"
+    },
+    {
+     "value": "63% → 74%",
+     "what": "on the harder levels, SFT to GRPO"
+    },
+    {
+     "value": "7%",
+     "what": "true success for the reward hacker"
+    }
+   ],
+   "limits": [
+    "Three seeds, so the bands show best and worst seed, not a confidence interval. The eval sets are small (150 levels each), so one level is worth about 0.7 points of success. The harder split only varies wall density: a mild shift, not a new task.",
+    "DPO and the reward hacker use settings picked from one short trial each. Along the way, uniform label noise (greedy decoding just removed it), a 9×9 grid (too noisy to train on a CPU) and plain DPO all failed."
+   ],
+   "found": [
+    "Means over 3 seeds on the 150 test levels: SFT 69.6%, GRPO 80.4%, DPO with an NLL term 81.3%. On the harder levels: 62.7%, 74.4% and 72.9%. Plain DPO collapsed (16.0%) until the NLL term was added. RL from scratch’s top choice ended at 0%. On 1,000 fresh mazes and 8 seeds, GRPO solved 80% and DPO 79%, so I’d call them tied."
+   ],
+   "further": [
+    {
+     "title": "Mazes with new shapes",
+     "url": "https://amalmehta.com/project-post-training.html#new-shapes",
+     "text": [
+      "Every training maze has one straight wall with one door. I made three kinds it had never seen: a closed room in a corner, a wall with a step in it, and a wall with two doors. I trained five more seeds, for eight in all, ran each model on 1,000 mazes of each kind, and wrote down three predictions first.",
+      "All three held. On the new shapes GRPO solved 49%, against 38% for SFT, so its lead shrank from 18 points to 11 but didn’t disappear. It also beat DPO, by 2 points.",
+      "None of them is good at new shapes. On two doors, GRPO solved 28% and SFT 16%. The grid is still 7×7, because this model can’t read a bigger one without retraining. Code"
+     ]
+    }
+   ],
+   "tables": [
+    {
+     "what": "Test mazes solved, %",
+     "rows": [
+      {
+       "Model": "Random start",
+       "Seed 0": 0.7,
+       "Seed 1": 0.0,
+       "Seed 2": 0.0,
+       "Mean": 0.2,
+       "Spread": 0.3
+      },
+      {
+       "Model": "SFT",
+       "Seed 0": 68.0,
+       "Seed 1": 70.7,
+       "Seed 2": 70.0,
+       "Mean": 69.6,
+       "Spread": 1.1
+      },
+      {
+       "Model": "SFT, then GRPO",
+       "Seed 0": 82.0,
+       "Seed 1": 79.3,
+       "Seed 2": 80.0,
+       "Mean": 80.4,
+       "Spread": 1.1
+      },
+      {
+       "Model": "SFT, then DPO + NLL",
+       "Seed 0": 82.0,
+       "Seed 1": 78.7,
+       "Seed 2": 83.3,
+       "Mean": 81.3,
+       "Spread": 2.0
+      },
+      {
+       "Model": "Plain DPO",
+       "Seed 0": 36.7,
+       "Seed 1": 8.7,
+       "Seed 2": 2.7,
+       "Mean": 16.0,
+       "Spread": 14.8
+      },
+      {
+       "Model": "Reward hacker",
+       "Seed 0": 8.0,
+       "Seed 1": 7.3,
+       "Seed 2": 5.3,
+       "Mean": 6.9,
+       "Spread": 1.1
+      },
+      {
+       "Model": "RL from scratch",
+       "Seed 0": 0.0,
+       "Seed 1": 0.0,
+       "Seed 2": 0.0,
+       "Mean": 0.0,
+       "Spread": 0.0
+      }
+     ],
+     "note": "The policy’s top choice at every step, on 150 unseen mazes."
+    },
+    {
+     "what": "Harder mazes solved, %",
+     "rows": [
+      {
+       "Model": "Random start",
+       "Seed 0": 0.0,
+       "Seed 1": 0.0,
+       "Seed 2": 0.7,
+       "Mean": 0.2,
+       "Spread": 0.3
+      },
+      {
+       "Model": "SFT",
+       "Seed 0": 59.3,
+       "Seed 1": 60.0,
+       "Seed 2": 68.7,
+       "Mean": 62.7,
+       "Spread": 4.3
+      },
+      {
+       "Model": "SFT, then GRPO",
+       "Seed 0": 76.0,
+       "Seed 1": 74.7,
+       "Seed 2": 72.7,
+       "Mean": 74.4,
+       "Spread": 1.4
+      },
+      {
+       "Model": "SFT, then DPO + NLL",
+       "Seed 0": 75.3,
+       "Seed 1": 70.0,
+       "Seed 2": 73.3,
+       "Mean": 72.9,
+       "Spread": 2.2
+      },
+      {
+       "Model": "Plain DPO",
+       "Seed 0": 26.7,
+       "Seed 1": 12.7,
+       "Seed 2": 0.7,
+       "Mean": 13.3,
+       "Spread": 10.6
+      },
+      {
+       "Model": "Reward hacker",
+       "Seed 0": 7.3,
+       "Seed 1": 9.3,
+       "Seed 2": 7.3,
+       "Mean": 8.0,
+       "Spread": 0.9
+      },
+      {
+       "Model": "RL from scratch",
+       "Seed 0": 0.0,
+       "Seed 1": 0.0,
+       "Seed 2": 0.0,
+       "Mean": 0.0,
+       "Spread": 0.0
+      }
+     ],
+     "note": "150 mazes, with denser walls than any it trained on."
+    },
+    {
+     "what": "Test mazes solved in at least one of its sampled tries, %",
+     "rows": [
+      {
+       "Model": "Random start",
+       "Seed 0": 25.3,
+       "Seed 1": 19.3,
+       "Seed 2": 17.3,
+       "Mean": 20.7,
+       "Spread": 3.4
+      },
+      {
+       "Model": "SFT",
+       "Seed 0": 97.3,
+       "Seed 1": 96.0,
+       "Seed 2": 95.3,
+       "Mean": 96.2,
+       "Spread": 0.8
+      },
+      {
+       "Model": "SFT, then GRPO",
+       "Seed 0": 96.0,
+       "Seed 1": 94.0,
+       "Seed 2": 97.3,
+       "Mean": 95.8,
+       "Spread": 1.4
+      },
+      {
+       "Model": "SFT, then DPO + NLL",
+       "Seed 0": 98.0,
+       "Seed 1": 96.0,
+       "Seed 2": 98.0,
+       "Mean": 97.3,
+       "Spread": 0.9
+      },
+      {
+       "Model": "Plain DPO",
+       "Seed 0": 91.3,
+       "Seed 1": 62.0,
+       "Seed 2": 25.3,
+       "Mean": 59.6,
+       "Spread": 27.0
+      },
+      {
+       "Model": "Reward hacker",
+       "Seed 0": 20.0,
+       "Seed 1": 34.0,
+       "Seed 2": 28.7,
+       "Mean": 27.6,
+       "Spread": 5.8
+      },
+      {
+       "Model": "RL from scratch",
+       "Seed 0": 24.0,
+       "Seed 1": 22.7,
+       "Seed 2": 32.7,
+       "Mean": 26.4,
+       "Spread": 4.4
+      }
+     ]
+    }
+   ],
+   "settings": {
+    "Network": "a transformer, 3 layers of 48 with 4 heads: 58,804 parameters",
+    "Teacher": "3,000 demonstrations, with its bad habit 80% of the time",
+    "SFT": "1,500 steps of 256, learning rate 0.0015",
+    "GRPO": "120 iterations of 32 mazes × 8 tries, 4 passes each, learning rate 0.0003, KL weight 0.02, clip 0.2",
+    "DPO": "3 epochs, learning rate 0.0001, β 0.1, NLL weight 1; 2,794, 2,818 and 2,834 pairs",
+    "Seeds": "3",
+    "Hardware": "2019 Intel MacBook Pro, CPU only"
+   },
+   "code": [
+    {
+     "what": "GRPO’s loss",
+     "url": "https://github.com/amalmehta/PostTrainingLab/blob/299ed43c3da705127a1e0abbeae7510b1b4fbb6d/posttrain/rl.py#L60-L69"
+    },
+    {
+     "what": "DPO’s loss, with the term that kept it from collapsing",
+     "url": "https://github.com/amalmehta/PostTrainingLab/blob/299ed43c3da705127a1e0abbeae7510b1b4fbb6d/posttrain/dpo.py#L102-L108"
+    }
+   ],
+   "links": [
+    {
+     "label": "Live demo: race the checkpoints",
+     "url": "https://amalmehta.com/PostTrainingLab/"
+    },
+    {
+     "label": "Code and write-up on GitHub",
+     "url": "https://github.com/amalmehta/PostTrainingLab"
+    }
+   ]
+  },
+  {
+   "id": "robot-soccer",
+   "title": "Robot Soccer",
+   "url": "https://amalmehta.com/project-robot-soccer.html",
+   "when": "2023 – 2024 · Hybrid Robotics Lab, UC Berkeley; research report",
+   "claim": "One reinforcement-learning policy walks a Unitree Go1 robot dog to a ball, kicks it at a target and stays balanced; trained only in simulation, it hit the target about 60% of the time on the real robot.",
+   "headline": [
+    {
+     "value": "~60%",
+     "what": "of kicks hit the target on the real Go1"
+    },
+    {
+     "value": "3",
+     "what": "reward stages, one policy: track, kick, hold"
+    }
+   ],
+   "limits": [
+    "The report gives the 60% without a trial count or a side-by-side comparison with the earlier multi-policy system, so it shows the approach works, not that it’s better.",
+    "Simulation can’t fully reproduce the ball’s friction on the ground, how it deforms when kicked, or sensor noise. I prototyped RLPD, fine-tuning the simulated policy on real robot runs, but it isn’t part of the reported result."
+   ],
+   "found": [
+    "Each kick was judged on how far the ball ended from the target, the direction it left in, how long it took to get there, and whether the robot stayed steady afterwards."
+   ],
+   "links": [
+    {
+     "label": "Report (PDF, 395 KB)",
+     "url": "https://amalmehta.com/papers/robot-soccer-thesis.pdf"
+    }
+   ]
+  },
+  {
+   "id": "distributed-training",
+   "title": "Distributed Training",
+   "url": "https://amalmehta.com/project-distributed-training.html",
+   "when": "2026 · 0.82M-parameter transformer, one laptop CPU",
+   "claim": "One PyTorch training loop, split six ways, with AdamW or Muon; every full-precision distributed run matches the single process’s loss within 7.2×10⁻⁷ at every step.",
+   "headline": [
+    {
+     "value": "7.2×10⁻⁷",
+     "what": "largest loss gap from the single run with the same optimizer, at any step"
+    },
+    {
+     "value": "25%",
+     "what": "memory per process with FSDP across 4"
+    },
+    {
+     "value": "1.72×",
+     "what": "DDP ×4 throughput on one laptop CPU"
+    },
+    {
+     "value": "1.5×",
+     "what": "data sent per step by FSDP across 4, against DDP"
+    }
+   ],
+   "limits": [
+    "Only CPU has been run, with the Gloo backend; the GPU (NCCL), multi-node and fp16 paths follow the standard PyTorch pattern but are untested. On one laptop every process shares the same cores, so throughput shows overhead, not scaling: DDP on 4 processes was fastest, at 1.72× the single run, while FSDP and pipeline were slower than one process.",
+    "bf16 isn’t bit-exact across strategies, since its rounding depends on how the work is split, and this CPU emulates it, so it runs slower than fp32. The pipeline uses the GPipe schedule only, with stages balanced by block count.",
+    "Muon saves no memory under FSDP: each process still stores the unused half, as zeros. I ran each optimizer with one seed on a made-up task, so this doesn’t show which is better. The only combined split is tensor with data parallel."
+   ],
+   "found": [
+    "All 14 distributed runs, nine with AdamW and five with Muon, reproduce the loss of the single process with the same optimizer at every one of 150 steps within 7.2×10⁻⁷. The AdamW runs all end at 2.45 nats (2.36 is the best possible, 4.16 random guessing). A run trained under DDP on 4 processes for 75 steps, saved, then finished under FSDP on 2 stays within 4.8×10⁻⁷.",
+    "What changes is the cost. With 4 processes, FSDP holds 3.3 MB per process against 13.1 MB for a full copy, 25%, but sends about 1.5 times as much per step as DDP (7.4 MB against 4.9 MB). Pipeline holds 3.4 MB per process. In bf16, DDP, FSDP and pipeline stay within 4.3×10⁻⁴ of the bf16 single run over 40 steps.",
+    "Tensor parallel on 4 processes holds 3.6 MB per process, close to FSDP’s 3.3 MB. Muon ended at 2.433 nats against AdamW’s 2.448. In a single process it keeps 3.4 MB of optimizer state against 6.5 MB."
+   ],
+   "tables": [
+    {
+     "what": "Every run",
+     "rows": [
+      {
+       "Strategy": "One process",
+       "Processes": 1,
+       "Largest loss gap": 0,
+       "Final loss": 2.4484,
+       "Memory, MB": 13.1,
+       "Sent a step, MB": 0.0,
+       "Tokens a second": 10822
+      },
+      {
+       "Strategy": "DDP",
+       "Processes": 2,
+       "Largest loss gap": 4.8e-07,
+       "Final loss": 2.4484,
+       "Memory, MB": 13.1,
+       "Sent a step, MB": 3.3,
+       "Tokens a second": 16903
+      },
+      {
+       "Strategy": "DDP",
+       "Processes": 4,
+       "Largest loss gap": 4.8e-07,
+       "Final loss": 2.4484,
+       "Memory, MB": 13.1,
+       "Sent a step, MB": 4.9,
+       "Tokens a second": 18636
+      },
+      {
+       "Strategy": "FSDP",
+       "Processes": 2,
+       "Largest loss gap": 4.8e-07,
+       "Final loss": 2.4484,
+       "Memory, MB": 6.5,
+       "Sent a step, MB": 4.9,
+       "Tokens a second": 8040
+      },
+      {
+       "Strategy": "FSDP",
+       "Processes": 4,
+       "Largest loss gap": 4.8e-07,
+       "Final loss": 2.4484,
+       "Memory, MB": 3.3,
+       "Sent a step, MB": 7.4,
+       "Tokens a second": 7921
+      },
+      {
+       "Strategy": "Pipeline",
+       "Processes": 2,
+       "Largest loss gap": 4.8e-07,
+       "Final loss": 2.4484,
+       "Memory, MB": 6.6,
+       "Sent a step, MB": 1.0,
+       "Tokens a second": 9171
+      },
+      {
+       "Strategy": "Pipeline",
+       "Processes": 4,
+       "Largest loss gap": 4.8e-07,
+       "Final loss": 2.4484,
+       "Memory, MB": 3.4,
+       "Sent a step, MB": 2.1,
+       "Tokens a second": 6049
+      },
+      {
+       "Strategy": "Tensor",
+       "Processes": 2,
+       "Largest loss gap": 4.8e-07,
+       "Final loss": 2.4484,
+       "Memory, MB": 6.8,
+       "Sent a step, MB": 16.8,
+       "Tokens a second": "not timed"
+      },
+      {
+       "Strategy": "Tensor",
+       "Processes": 4,
+       "Largest loss gap": 4.8e-07,
+       "Final loss": 2.4484,
+       "Memory, MB": 3.6,
+       "Sent a step, MB": 25.2,
+       "Tokens a second": "not timed"
+      },
+      {
+       "Strategy": "Tensor + DDP",
+       "Processes": 4,
+       "Largest loss gap": 4.8e-07,
+       "Final loss": 2.4484,
+       "Memory, MB": 6.8,
+       "Sent a step, MB": 10.1,
+       "Tokens a second": "not timed"
+      },
+      {
+       "Strategy": "Muon, one process",
+       "Processes": 1,
+       "Largest loss gap": 0,
+       "Final loss": 2.4329,
+       "Memory, MB": 9.9,
+       "Sent a step, MB": 0.0,
+       "Tokens a second": "not timed"
+      },
+      {
+       "Strategy": "Muon, DDP",
+       "Processes": 4,
+       "Largest loss gap": 4.8e-07,
+       "Final loss": 2.4329,
+       "Memory, MB": 9.9,
+       "Sent a step, MB": 7.3,
+       "Tokens a second": "not timed"
+      },
+      {
+       "Strategy": "Muon, FSDP",
+       "Processes": 4,
+       "Largest loss gap": 4.8e-07,
+       "Final loss": 2.4329,
+       "Memory, MB": 3.3,
+       "Sent a step, MB": 9.7,
+       "Tokens a second": "not timed"
+      },
+      {
+       "Strategy": "Muon, Pipeline",
+       "Processes": 4,
+       "Largest loss gap": 4.8e-07,
+       "Final loss": 2.4329,
+       "Memory, MB": 2.6,
+       "Sent a step, MB": 2.1,
+       "Tokens a second": "not timed"
+      },
+      {
+       "Strategy": "Muon, Tensor",
+       "Processes": 4,
+       "Largest loss gap": 7.2e-07,
+       "Final loss": 2.4329,
+       "Memory, MB": 2.8,
+       "Sent a step, MB": 27.5,
+       "Tokens a second": "not timed"
+      },
+      {
+       "Strategy": "Muon, Tensor + DDP",
+       "Processes": 4,
+       "Largest loss gap": 4.8e-07,
+       "Final loss": 2.4329,
+       "Memory, MB": 5.2,
+       "Sent a step, MB": 11.7,
+       "Tokens a second": "not timed"
+      }
+     ],
+     "note": "The gap is the largest at any of 150 steps, from one process with the same optimizer. AdamW unless it says Muon. Memory is weights, gradients and optimizer state, on the fullest process. All of them share one laptop’s cores."
+    }
+   ],
+   "settings": {
+    "Network": "a transformer, 4 layers of 128 with 4 heads: 817,984 parameters",
+    "Data": "sequences of 64 from a Markov chain over 64 tokens",
+    "Training": "150 steps of 32 sequences, shared across the processes",
+    "Optimizer": "AdamW or Muon, learning rate 0.003, weight decay 0.01",
+    "Pipeline": "each batch cut into 8",
+    "Seeds": "one, the same for every run: 0 for the model, 1234 for the data",
+    "Hardware": "Intel laptop, CPU only, PyTorch 2.2.2"
+   },
+   "code": [
+    {
+     "what": "DDP: a slice of the batch each, gradients averaged",
+     "url": "https://github.com/amalmehta/DistributedTraining/blob/79b33fbefd956ec4a6807be68b47f030f892d64f/disttrain/strategies/ddp.py#L28-L33"
+    },
+    {
+     "what": "FSDP: a slice of the model each",
+     "url": "https://github.com/amalmehta/DistributedTraining/blob/79b33fbefd956ec4a6807be68b47f030f892d64f/disttrain/strategies/fsdp.py#L25-L32"
+    },
+    {
+     "what": "Muon on cut matrices: join the pieces, update the whole, cut it again",
+     "url": "https://github.com/amalmehta/DistributedTraining/blob/79b33fbefd956ec4a6807be68b47f030f892d64f/disttrain/muon.py#L157-L166"
+    }
+   ],
+   "links": [
+    {
+     "label": "Live demo: watch each strategy split the work",
+     "url": "https://amalmehta.com/DistributedTraining/"
+    },
+    {
+     "label": "Code on GitHub",
+     "url": "https://github.com/amalmehta/DistributedTraining"
+    }
+   ]
+  },
+  {
+   "id": "path-finder",
+   "title": "Path Finder",
+   "url": "https://amalmehta.com/project-path-finder.html",
+   "when": "2026 · Node, plain JavaScript and a Mac app",
+   "claim": "A trip planner that starts from your taste in music, film and books rather than a map; on three fixed briefs its plans passed 24 of 24 checks.",
+   "headline": [
+    {
+     "value": "24 of 24",
+     "what": "eval checks passed on three fixed briefs"
+    },
+    {
+     "value": "$0.75",
+     "what": "one live trip, taste to schedule, in about 6 minutes"
+    },
+    {
+     "value": "3",
+     "what": "model tiers: one plans, one interviews, one places pins"
+    },
+    {
+     "value": "48",
+     "what": "test files, none calling the live API"
+    }
+   ],
+   "limits": [
+    "Live runs are by hand: the end-to-end check and the eval aren’t in CI, so the real model’s answers are only checked when someone runs them, and the eval’s checks of plan quality, generic against specific, haven’t been run live yet. The tests run against a mocked API.",
+    "Offline mode is deliberately thin, tag-matching over 30 built-in places, and the interview stops at two rounds, so anything left unsaid becomes an assumption listed at the top of the plan. Map regions are coordinate boxes, so pins near borders can be coloured wrongly."
+   ],
+   "found": [
+    "The eval plans three fixed trips, a Faroes week on a shoestring, Kyoto in November and an open brief (it chose Kerala), and checks what a script can judge: the place and length asked for, every day filled, basecamps on the map and where the place is, the budget, facts checked with sources, and what it assumed. On 26 October 2026 each plan passed all 8 checks, 24 of 24, in 200 to 248 seconds a plan and $1.88 in all.",
+    "One live trip from taste to schedule passed every step for $0.75 in about six minutes, with the itinerary taking 3.7 minutes and $0.45. Splitting calls by job made that run about 40% faster and 25% cheaper than the same run on the largest model alone. On the Mac app’s own store, 13 plans and 47 pins, every tab opens within a frame or two, the map in 57 to 66 ms and a plan in 59 to 72 ms."
+   ],
+   "links": [
+    {
+     "label": "How it was built, with diagrams",
+     "url": "https://github.com/amalmehta/path-finder/blob/HEAD/docs/HOW-IT-WAS-BUILT.md"
+    },
+    {
+     "label": "Code on GitHub",
+     "url": "https://github.com/amalmehta/path-finder"
+    }
+   ]
+  },
+  {
+   "id": "alphafold",
+   "title": "AlphaFold 2, from scratch",
+   "url": "https://amalmehta.com/project-alphafold.html",
+   "when": "2026 · laptop CPU · never trained to convergence",
+   "claim": "A coding agent wrote a complete AlphaFold 2 from one prompt. It doesn’t fold proteins, but the checks that need no training found no errors in it, and the same cheap setup found one in AlphaFold’s own loss.",
+   "headline": [
+    {
+     "value": "0.003 Å",
+     "what": "mean gap to DeepMind’s geometry table, measured from the PDB"
+    },
+    {
+     "value": "0.19 Å",
+     "what": "side-chain round trip, against 2.21 Å with the torsion signs flipped"
+    },
+    {
+     "value": "36.9 Å",
+     "what": "left by clamped training on the longest, thinnest chain, against 6.3 Å unclamped"
+    },
+    {
+     "value": "ρ = 0.96",
+     "what": "how closely that gap tracks how elongated a chain is"
+    }
+   ],
+   "limits": [
+    "It doesn’t fold proteins. Memorising a single chain for 600 steps reached lDDT-Cα 0.087 and 21.7 Å RMSD; a tiny model on single sequences reached 0.067 and 14.4 Å. Everything above was run on a laptop CPU. The checks are necessary for a correct AlphaFold, not sufficient: a bug that leaves the geometry intact, in the MSA features or the loss weighting, would only show up in a full training run.",
+    "The clamp study is a probe, not a training result. It fits one structure at a time from fixed inputs, for 300 steps, on 16 chains of 50–110 residues. Whether the stall matters inside full training, where the trunk and the loss learn together and crops come from longer chains, is untested.",
+    "And the provenance. The agent has almost certainly read the AlphaFold and OpenFold code, so none of this is a derivation from the paper alone. DeepMind’s geometry table was downloaded afterwards, only to compare against."
+   ],
+   "found": [
+    "The free checks pass. Across the 147 atom positions in DeepMind’s table, the measured geometry differs by 0.003 Å on average, 97.3% are within 0.01 Å, and no atom is assigned to a different rigid group. The one clear outlier is proline’s CD atom at 0.099 Å, where the next largest is 0.017 Å; my guess is ring puckering, and I haven’t tested it. The torsion round trip rebuilds backbone atoms to 0.020 Å and side chains to 0.19 Å, where flipping every torsion sign takes that to 2.21 Å. Under 50 random rigid motions, invariant point attention changes by 6×10⁻¹⁵ and FAPE by 5×10⁻¹⁶.",
+    "Then the clamp. Given the exact distance map, clamped training ends at 5.0 Å on the most compact chain and 36.9 Å on the most elongated, where unclamped training ends at 2.4 Å and 6.3 Å on those same two. The gap tracks elongation (Spearman ρ = 0.96) and not chain length (ρ = 0.03). On the most elongated chain, clamped training barely moves at all: 39.3 Å to 36.9 Å over 300 steps. Random inputs give the same picture, so the stall is in the loss, not in what the network was told: handing it the exact distances doesn’t help.",
+    "Averaged over the 16 chains: clamped 22.1 Å, AlphaFold’s own schedule of 10% unclamped examples 11.7 Å, fully unclamped 5.5 Å. That schedule closes 63% of the gap, but on elongated chains it’s erratic, with up to 13.9 Å of spread across seeds against at most 5.0 Å for the other two.",
+    "And the usual score hides it. lDDT-Cα only looks at pairs within 15 Å: 0.67 clamped, 0.63 mixed, 0.73 unclamped, so by that measure the mixed schedule even looks worst. Clamped training gets the local structure right and the overall shape of a long chain wrong, and a local score doesn’t see that."
+   ],
+   "links": [
+    {
+     "label": "Paper draft (PDF, 177 KB)",
+     "url": "https://amalmehta.com/papers/alphafold-from-scratch.pdf"
+    },
+    {
+     "label": "Code",
+     "url": "https://github.com/amalmehta/AlphaFoldFromScratch"
+    }
+   ]
+  }
+ ]
+}

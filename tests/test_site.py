@@ -306,6 +306,49 @@ class DeepDataTest(unittest.TestCase):
             self.assertIn(f"{n} {v}", page)
 
 
+class AgentDataTest(unittest.TestCase):
+    """llms.txt and data/*.json, the papers, results and predictions an AI assistant can check a claim against."""
+
+    @classmethod
+    def setUpClass(cls):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("make_data", ROOT / "tools/make-data.py")
+        cls.tool = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.tool)
+        cls.made = cls.tool.build()
+
+    def test_files_are_current(self):
+        for name, words in self.made.items():
+            self.assertEqual((ROOT / name).read_text(encoding="utf-8"), words, f"{name} is out of date: run python3 tools/make-data.py")
+
+    def test_every_mean_and_spread_follows_from_its_seeds(self):
+        import json, statistics
+        checked = 0
+        for project in json.loads(self.made["data/results.json"])["projects"]:
+            for table in project.get("tables", []):
+                for row in table["rows"]:
+                    seeds = [v for k, v in row.items() if k.startswith("Seed ")]
+                    if not seeds:
+                        continue
+                    last = 1.01 * 10 ** -max(len(str(x).split(".")[1]) for x in seeds)  # one in the last digit: the seeds are rounded
+                    self.assertAlmostEqual(statistics.fmean(seeds), row["Mean"], delta=last, msg=f"{project['id']}: {row}")
+                    self.assertAlmostEqual(statistics.pstdev(seeds), row["Spread"], delta=last, msg=f"{project['id']}: {row}")
+                    checked += 1
+        self.assertGreater(checked, 50)
+
+    def test_everything_shown_is_there_in_plain_words(self):
+        import json
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        listed = re.search(r'<section id="writeups".*?</section>', re.sub(r"<!--.*?-->", "", index, flags=re.S), re.S)[0].count("<article")
+        self.assertEqual(len(json.loads(self.made["data/papers.json"])["papers"]), listed)
+        self.assertEqual({p["url"].rsplit("/", 1)[1] for p in json.loads(self.made["data/results.json"])["projects"]},
+                         {p.name for p in ROOT.glob("project-*.html")})
+        for name, words in self.made.items():
+            self.assertNotRegex(words, r"</?(p|a|strong|em|span|li|br|sub|sup)\b|&(amp|nbsp|#\d+);", f"{name} has HTML left in it")
+            for path in re.findall(r"https://amalmehta\.com/((?:data|papers)/[\w./-]+|[\w-]+\.html)", words):
+                self.assertTrue((ROOT / path).exists(), f"{name} links {path}")
+
+
 class ForEveryoneTest(unittest.TestCase):
     def test_every_deep_dive_figure_can_be_read_in_words(self):
         for page in sorted(ROOT.glob("project-*.html")):

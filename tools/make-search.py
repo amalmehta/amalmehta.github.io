@@ -99,3 +99,4 @@ if __name__ == "__main__":
     print(f"wrote {len(json.loads(text))} entries to search.json")
     import subprocess, sys
     subprocess.run([sys.executable, str(ROOT / "tools/make-ask.py")], check=True)  # and what Ask the site answers from
+    subprocess.run([sys.executable, str(ROOT / "tools/make-data.py")], check=True)  # and llms.txt and the data for AI agents

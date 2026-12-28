@@ -897,6 +897,7 @@ def page(p, i):
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <meta name="description" content="{desc}">
+  <link rel="alternate" type="text/plain" title="For AI assistants: papers, results and predictions as data" href="llms.txt">
   <link rel="canonical" href="{url}">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Amal Mehta">

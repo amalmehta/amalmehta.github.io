@@ -1,0 +1,41 @@
+# Amal Mehta
+
+> Research engineer in RL and robotics. This file is for AI assistants: it says where the papers, results and predictions on amalmehta.com are as data, so a claim can be checked against the numbers.
+
+## Checking a claim
+
+1. Find the project in results.json. `claim` and `headline` are what its page says; `tables` has the numbers behind them, seed by seed where there are seeds.
+2. Read each table's `note`, and `found` and `further`, where a project has them: follow-ups and some comparisons are only there. In Rewarding, "10% audited" means a random 10%; choosing which 10% to audit is in the `note`.
+3. Read `limits` before repeating a number. Several projects are toys, simulations or single small runs, and each says so.
+4. `code` links go to exact lines at a fixed commit. `url` is the page to cite.
+5. If a claim isn't in these files or on the pages, this site doesn't support it.
+
+In the tables, "Spread" and the number after ± are the standard deviation across seeds (dividing by n). Tables are rounded, so a mean worked out from the rounded seeds can differ in the last digit. AlphaFold, Robot Soccer and Path Finder have no tables: their numbers are in `headline`, `found` and `limits`.
+
+## Data
+
+- [Results](https://amalmehta.com/data/results.json): 11 projects, each with its claim, numbers, limits, settings and code
+- [Predictions](https://amalmehta.com/data/predictions.json): 50 written before running the experiments (21 supported, 15 refuted, 12 mixed, 2 deferred), and 5 about the world
+- [Papers](https://amalmehta.com/data/papers.json): 12 papers, posters, drafts and reports, with links; 2 are published papers, and `kind` and `about` say what each one is
+
+## Projects
+
+- [Rewarding What You Can’t Verify](https://amalmehta.com/project-rewarding.html): A small network trained only on visible tests learns to delete untested code until real correctness falls to 2%. On a real language model, untrained on those tests, 24 of 101 passes were wrong.
+- [BCI Projects](https://amalmehta.com/project-bci.html): Four brain–computer interface projects on public neural recordings; with no new labels, the cursor decoder holds R² 0.64 across 19 later days, against 0.35 for the classic linear decoder.
+- [Neuro Falcon](https://amalmehta.com/project-neuro-falcon.html): On the FALCON M2 benchmark, rescaling a decoder’s inputs to a few seconds of a new day’s unlabeled spikes beats fine-tuning it on up to 20 s of labeled data.
+- [Replicate SOTA](https://amalmehta.com/project-replicate-sota.html): Qwen3.5-0.8B rebuilt from scratch matches the official model at every position on 8 test prompts; the largest score gap is 3.8×10⁻⁵.
+- [Drone Autonomy](https://amalmehta.com/project-drone.html): A simulated quadrotor that maps unknown rooms, plans with A* and adapts to payload, wind and worn motors; a learned residual roughly halves tuned adaptive control’s error on held-out tasks.
+- [AlphaGo Lite](https://amalmehta.com/project-alphago.html): A 9×9 Go engine that taught itself by self-play on one laptop CPU, going from 0 to 32 wins in 40 games against GNU Go’s weakest level.
+- [Post-Training Lab](https://amalmehta.com/project-post-training.html): A 59k-parameter transformer learns a maze by SFT, then GRPO and DPO lift held-out success from 70% to 80% and 81% over 3 seeds.
+- [Robot Soccer](https://amalmehta.com/project-robot-soccer.html): One reinforcement-learning policy walks a Unitree Go1 robot dog to a ball, kicks it at a target and stays balanced; trained only in simulation, it hit the target about 60% of the time on the real robot.
+- [Distributed Training](https://amalmehta.com/project-distributed-training.html): One PyTorch training loop, split six ways, with AdamW or Muon; every full-precision distributed run matches the single process’s loss within 7.2×10⁻⁷ at every step.
+- [Path Finder](https://amalmehta.com/project-path-finder.html): A trip planner that starts from your taste in music, film and books rather than a map; on three fixed briefs its plans passed 24 of 24 checks.
+- [AlphaFold 2, from scratch](https://amalmehta.com/project-alphafold.html): A coding agent wrote a complete AlphaFold 2 from one prompt. It doesn’t fold proteins, but the checks that need no training found no errors in it, and the same cheap setup found one in AlphaFold’s own loss.
+
+## Pages
+
+- [Profile](https://amalmehta.com/): research, work, projects, publications and skills
+- [The lab](https://amalmehta.com/lab.html): an experiment followed as it runs; its live numbers are not final results
+- [Things I'm thinking about](https://amalmehta.com/thinking.html): open questions
+- [Writings](https://amalmehta.com/writings.html): essays
+- [What changed](https://amalmehta.com/changes.html): a dated log of changes to the site
