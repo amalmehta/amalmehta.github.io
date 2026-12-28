@@ -326,10 +326,13 @@
         <canvas class="fly-view" tabindex="0" role="application" aria-label="Two simulated drones side by side, following the same dot. Drag, or hold the arrow keys, to lead them."></canvas>
         <canvas class="fly-miss" role="img" aria-label="How far each drone is from the dot, in centimeters, over the last 12 seconds"></canvas>
         <p class="fly-key">How far each is from the dot, in cm. The numbers up top average the last 5 seconds.</p>
+        <div class="fly-where"><div class="try-buttons" role="group" aria-label="Which planet"><button type="button" data-planet="earth" aria-pressed="true">Earth</button><button type="button" data-planet="mars" aria-pressed="false">Mars</button></div>
+          <label class="fly-told" hidden><input type="checkbox"> Tell them the gravity</label></div>
         <div class="fly-set"><label><span>Wind</span> <output></output><input type="range" name="wind" min="0" max="4" step="0.1" value="2"></label><label><span>Extra weight</span> <output></output><input type="range" name="load" min="0" max="40" step="5" value="20"></label><label><span>Worn motor</span> <output></output><input type="range" name="motor" min="65" max="100" step="1" value="80"></label><label><span>Delay</span> <output></output><input type="range" name="delay" min="0" max="50" step="10" value="20"></label></div>
         <div class="try-buttons"><button type="button" class="fly-go">Fly</button><button type="button" class="fly-new">New path</button></div>
         <p class="fly-say" aria-live="polite"></p>
         <p class="try-note">This is my simulator and one of my two trained networks, running in your browser. It isn’t a recording, and it isn’t a real drone. On my 32 test drones, the correction strayed 7.3 cm and the classic controller 14.0. The settings here start out harder than most of those.</p>
+        <p class="try-note fly-mars" hidden>Mars has 38% of our gravity and air about 60 times thinner. My drone as I built it couldn’t take off there, because its rotors could lift only 9% of its weight. So here they push as hard as they do on Earth. The dot is slower too, because leaning moves a drone less when gravity is weak. I flew my 32 test drones there, three times each. When neither controller knew the gravity, the classic one strayed 4.1 cm and my correction 14.8. Once I told them, it flipped: 3.6 for the classic one and 2.1 for mine.</p>
       </div>
     </section>
 

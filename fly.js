@@ -4,6 +4,8 @@
 // line-by-line copy of the project's simulator (dynamics.py, control.py, tracking.py): 500 steps of physics a second, and
 // the tests fly 32 of the project's own flights here and check each lands in the same place.
 // Drag in the picture or use the arrow keys to lead them; sliders set the wind, the load, a worn motor and the delay.
+// On Mars the gravity and the air change, the rotors push as hard as here, and the dot slows to suit (tools/check-mars.js
+// measures how both do there). Tell them the gravity, and both controllers plan with it; otherwise they still think it's Earth.
 // Nothing moves until Fly is pressed, and it stops when scrolled away. Without JavaScript the part is hidden.
 (() => {
   // ---- the drone, its simulator and its two controllers
@@ -12,21 +14,23 @@
   const MX = [ARM, -ARM, ARM, -ARM], MY = [-ARM, ARM, ARM, -ARM], MS = [1, 1, -1, -1];  // where each motor is, and which way it spins
   const GAINS = { p: [6, 6, 8], d: [4, 4, 5], i: [0.5, 0.5, 1], att: 8 }, L1_POLE = 10, L1_CUT = 40;
   const TILT = Math.tan(35 * Math.PI / 180), START = [0, 0, 1.5], LOST = 1.5, TIPPED = Math.cos(70 * Math.PI / 180);
+  // drag: how much thinner the air is. pace: a lean pushes less in weak gravity, so the dot slows until the same leans do
+  const MARS = { g: 3.71, drag: 0.020 / 1.225, pace: Math.sqrt(3.71 / G) };
   const clip = (x, a, b) => Math.min(Math.max(x, a), b);
   const calm = () => ({ mass: 1, eff: [1, 1, 1, 1], drag: 1, wind: [0, 0, 0], gust: 0, delay: 0 });
 
   const drone = (task, p = START) => {
-    const f = MASS * task.mass * G / 4 / (task.eff.reduce((a, b) => a + b) / 4);
+    const g = task.g ?? G, hover = MASS * (task.told ? g : G), f = MASS * task.mass * g / 4 / (task.eff.reduce((a, b) => a + b) / 4);
     return {
       p: [...p], v: [0, 0, 0], R: [1, 0, 0, 0, 1, 0, 0, 0, 1], w: [0, 0, 0], wi: [0, 0, 0], f: [f, f, f, f], gust: [0, 0, 0],
-      sent: Array.from({ length: 7 }, () => [HOVER, 0, 0, 0]),  // commands on their way, newest first
-      sum: [0, 0, 0], guess: [0, 0, 0], push: [0, 0, 0], T: HOVER, last: [0, 0, 0, 0], act: [0, 0, 0, 0],
+      sent: Array.from({ length: 7 }, () => [hover, 0, 0, 0]),  // commands on their way, newest first
+      sum: [0, 0, 0], guess: [0, 0, 0], push: [0, 0, 0], T: hover, last: [0, 0, 0, 0], act: [0, 0, 0, 0],
     };
   };
 
   // One 10 ms tick of physics: five steps of the rate loop, the motors, the air and the body. noise: 15 normal numbers
   const physics = (d, task, noise) => {
-    const c = d.sent[task.delay], m = MASS * task.mass, k = 0.3 * task.drag, J = J0.map(j => j * (1 + 0.5 * (task.mass - 1))), { p, v, w, R } = d;
+    const c = d.sent[task.delay], g0 = task.g ?? G, m = MASS * task.mass, k = 0.3 * task.drag, J = J0.map(j => j * (1 + 0.5 * (task.mass - 1))), { p, v, w, R } = d;
     const want = [1, 2, 3].map(i => clip(c[i], -WMAX, WMAX)), kick = task.gust * Math.sqrt(2 * DT / GUST_TAU);
     for (let s = 0; s < 5; s++) {
       const h = J0.map((j, i) => j * w[i]), spin = [w[1] * h[2] - w[2] * h[1], w[2] * h[0] - w[0] * h[2], w[0] * h[1] - w[1] * h[0]], q = [0, 0, 0];
@@ -51,7 +55,7 @@
       }
       for (let i = 0; i < 3; i++) {
         d.gust[i] += -d.gust[i] * (DT / GUST_TAU) + kick * noise[s * 3 + i];
-        v[i] += (R[i * 3 + 2] * T / m - k / m * (v[i] - task.wind[i] - d.gust[i]) - (i === 2 ? G : 0)) * DT;
+        v[i] += (R[i * 3 + 2] * T / m - k / m * (v[i] - task.wind[i] - d.gust[i]) - (i === 2 ? g0 : 0)) * DT;
         p[i] += v[i] * DT;
       }
       const g = J.map((j, i) => j * w[i]);
@@ -77,20 +81,20 @@
   // The geometric controller: from where the dot is, how hard to push and how fast to turn. With adapt it's L1 adaptive
   // control, which guesses what else is pushing the drone from its speed, and cancels that
   const e1 = Math.exp(-L1_POLE * TICK), L1_GAIN = -L1_POLE * e1 / (1 - e1), L1_MIX = 1 - Math.exp(-L1_CUT * TICK);
-  const control = (d, ref, adapt) => {
+  const control = (d, ref, adapt, g) => {
     const { p, v, R } = d, a = [0, 0, 0];
     for (let i = 0; i < 3; i++) {
       const far = clip(ref.p[i] - p[i], -2, 2);
       d.sum[i] = clip(d.sum[i] + far * TICK, -4, 4);
-      a[i] = ref.a[i] + GAINS.p[i] * far + GAINS.d[i] * (ref.v[i] - v[i]) + GAINS.i[i] * d.sum[i] + (i === 2 ? G : 0);
+      a[i] = ref.a[i] + GAINS.p[i] * far + GAINS.d[i] * (ref.v[i] - v[i]) + GAINS.i[i] * d.sum[i] + (i === 2 ? g : 0);
       if (adapt) {
         const off = d.guess[i] - v[i], s = L1_GAIN * off;
         d.push[i] += L1_MIX * (s - d.push[i]);
-        d.guess[i] += (R[i * 3 + 2] * d.T / MASS + s - L1_POLE * off - (i === 2 ? G : 0)) * TICK;
+        d.guess[i] += (R[i * 3 + 2] * d.T / MASS + s - L1_POLE * off - (i === 2 ? g : 0)) * TICK;
         a[i] -= d.push[i];
       }
     }
-    a[2] = Math.max(a[2], 0.3 * G);
+    a[2] = Math.max(a[2], 0.3 * g);
     const side = Math.hypot(a[0], a[1]), most = TILT * a[2];
     if (side > most) { a[0] *= most / side; a[1] *= most / side; }
     const T = clip(MASS * (a[0] * R[2] + a[1] * R[5] + a[2] * R[8]), 0, 4 * FMAX), n = Math.hypot(...a), z = a.map(x => x / n);
@@ -119,9 +123,9 @@
   // One tick of one drone. net: the learned correction, asked every other tick; without it, the classic controller adapts
   const fly = (d, task, ref, net, think, noise) => {
     if (net && think) d.act = net(sees(d, ref));
-    const c = control(d, ref, !net);
-    d.last = [c[0] / HOVER - 1, c[1], c[2], c[3]];
-    if (net) { c[0] += 0.25 * HOVER * d.act[0]; c[1] += d.act[1]; c[2] += d.act[2]; c[3] += 0.5 * d.act[3]; }
+    const g = task.told ? task.g : G, hover = MASS * g, c = control(d, ref, !net, g);  // the gravity it believes in
+    d.last = [c[0] / hover - 1, c[1], c[2], c[3]];
+    if (net) { c[0] += 0.25 * hover * d.act[0]; c[1] += d.act[1]; c[2] += d.act[2]; c[3] += 0.5 * d.act[3]; }
     d.T = c[0];
     d.sent.pop(); d.sent.unshift(c);
     physics(d, task, noise);
@@ -135,16 +139,17 @@
   };
   const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
   const air = () => Array.from({ length: 15 }, gauss);
-  if (typeof document === "undefined") { module.exports = { drone, fly, along, network, lost, air, TICK }; return; }
+  if (typeof document === "undefined") { module.exports = { drone, fly, along, network, lost, air, TICK, MARS }; return; }
 
   // ---- the page
   const box = document.querySelector(".fly");
   if (!box) return;
   const view = box.querySelector(".fly-view"), chart = box.querySelector(".fly-miss"), say = box.querySelector(".fly-say");
-  const go = box.querySelector(".fly-go"), fresh = box.querySelector(".fly-new"), sliders = [...box.querySelectorAll("input")];
+  const go = box.querySelector(".fly-go"), fresh = box.querySelector(".fly-new"), sliders = [...box.querySelectorAll("input[type=range]")];
   const outs = ["classic", "learned"].map(n => box.querySelector(`[data-miss="${n}"]`));
+  const planets = [...box.querySelectorAll("[data-planet]")], ask = box.querySelector(".fly-told"), told = ask.querySelector("input"), marsNote = box.querySelector(".fly-mars");
   const task = calm(), WINDOW = 500, KEEP = 1200;  // the average is over the last 5 seconds, the chart shows 12
-  let net = null, on = false, frame = 0, was = 0, owed = 0, tick = 0, path, ref, goal = null, eye, pair, shown = 0;
+  let mars = false, shape, net = null, on = false, frame = 0, was = 0, owed = 0, tick = 0, path, ref, goal = null, eye, pair, shown = 0;
   const ink = name => getComputedStyle(box).getPropertyValue(name).trim();
   const side = (name, learned) => ({ name, learned, d: drone(task), trail: [], miss: [], fell: 0, spin: [0, 0, 0, 0] });
 
@@ -152,13 +157,16 @@
     const r = (a, b) => a + (b - a) * Math.random(), most = [2, 2, 0.6];
     const A = [0, 1, 2].map(i => [0, 1].map(() => r(0.2, 1) * (i === 2 ? 0.3 : 1))), w = A.map(x => x.map(() => 2 * Math.PI * r(0.1, 0.5)));
     A.forEach((x, i) => { const v = x[0] * w[i][0] + x[1] * w[i][1], k = Math.min(1, most[i] / v); x.forEach((a, j) => { x[j] = a * k * (Math.random() < 0.5 ? -1 : 1); }); });
-    path = along({ A, w }); ref = path(0); goal = null; tick = 0; owed = 0; eye = [...START];
+    shape = { A, w }; again();
+  };
+  const again = () => {  // the same path from the start, with two fresh drones
+    path = along({ A: shape.A, w: shape.w.map(r => r.map(x => x * (mars ? MARS.pace : 1))) }); ref = path(0); goal = null; tick = 0; owed = 0; eye = [...START];
     pair = [side("classic", false), side("learned", true)];
   };
   // Led by hand, the dot chases the pointer smoothly, never faster than the paths it trained on
   const lead = () => {
-    const far = [0, 1, 2].map(i => 2 * (goal[i] - ref.p[i])), fast = Math.hypot(...far), k = fast > 2 ? 2 / fast : 1;
-    const pull = far.map((x, i) => 4 * (x * k - ref.v[i])), hard = Math.hypot(...pull), h = hard > 5 ? 5 / hard : 1;
+    const far = [0, 1, 2].map(i => 2 * (goal[i] - ref.p[i])), fast = Math.hypot(...far), top = mars ? 2 * MARS.pace : 2, k = fast > top ? top / fast : 1;
+    const pull = far.map((x, i) => 4 * (x * k - ref.v[i])), hard = Math.hypot(...pull), push = mars ? 5 * MARS.g / G : 5, h = hard > push ? push / hard : 1;
     const a = ref.a.map((x, i) => x + (pull[i] * h - x) * TICK / 0.12), v = ref.v.map((x, i) => x + a[i] * TICK);
     return { a, v, p: ref.p.map((x, i) => x + v[i] * TICK) };
   };
@@ -228,6 +236,9 @@
       const color = s.learned ? c.accent : c.warm, at = lens(half * (i + 0.5), H * 0.46, f);
       g.save(); g.beginPath(); g.rect(half * i, 0, half, H); g.clip();
       const gx = Math.round(eye[0]), gy = Math.round(eye[1]);
+      if (mars) {  // red ground
+        g.globalAlpha = 0.09; g.fillStyle = c.warm; g.beginPath(); [[-5, -2], [5, -2], [5, 6], [-5, 6]].forEach(([x, y], n) => { const q = at([gx + x, gy + y, 0]); g[n ? "lineTo" : "moveTo"](q[0], q[1]); }); g.fill(); g.globalAlpha = 1;
+      }
       for (let k = -5; k <= 5; k++) {  // the floor, a line every meter
         line(g, [at([gx + k, gy - 2, 0]), at([gx + k, gy + 6, 0])], c.line, 1); if (k > -3) line(g, [at([gx - 5, gy + k, 0]), at([gx + 5, gy + k, 0])], c.line, 1);
       }
@@ -285,13 +296,22 @@
   };
   const words = () => {
     const past = sliders.filter(x => x.closest("label").classList.contains("past")).length;
-    say.textContent = past ? "That’s past what the correction trained on, so either one can lose it." : "";
+    say.textContent = past ? "That’s past what the correction trained on, so either one can lose it." : !mars ? "" : told.checked ? "Both know the gravity now." : "Neither one knows it left Earth.";
   };
   const set = x => {
     const [text, past] = SET[x.name](+x.value), l = x.closest("label");
     l.querySelector("output").textContent = text; l.classList.toggle("past", past); x.setAttribute("aria-valuetext", past ? `${text}, past what it trained on` : text);
   };
   sliders.forEach(x => x.addEventListener("input", () => { set(x); words(); if (!on) paint(); }));
+
+  // ---- which planet, and whether they know it
+  const land = () => {
+    task.g = mars ? MARS.g : G; task.drag = mars ? MARS.drag : 1; task.told = mars && told.checked;
+    planets.forEach(b => b.setAttribute("aria-pressed", (b.dataset.planet === "mars") === mars)); ask.hidden = marsNote.hidden = !mars;
+    again(); words(); tell(); paint();
+  };
+  planets.forEach(b => b.addEventListener("click", () => { mars = b.dataset.planet === "mars"; land(); }));
+  told.addEventListener("change", land);
 
   // ---- leading them: the dot goes to the pointer, at the height it's at; the camera follows, so holding to one side keeps going
   let hold = null; const keys = new Set();

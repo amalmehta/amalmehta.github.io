@@ -3653,6 +3653,11 @@ html.weather body > * { --bg: var(--page-bg); }
 .case-part .fly-names .fly-learned { color: var(--accent); border-left: 1px solid var(--line); }
 .fly-names strong { font-size: var(--t-xl); font-variant-numeric: tabular-nums; }
 .case-part .fly-key { margin: 0.5rem 0 0; font-size: var(--t-s); color: var(--muted); }
+.fly-where { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.4rem; margin: 1rem 0 0; }
+.fly-where .try-buttons { margin: 0; }
+.fly-told { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font: 500 var(--t-s)/1.6 var(--sans); cursor: pointer; }
+.fly-told[hidden] { display: none; }
+.fly-told input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
 .fly-set { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem 1.6rem; margin: 1rem 0 0; }
 .fly-set label { display: flex; flex-wrap: wrap; justify-content: space-between; font: 500 var(--t-s)/1.6 var(--sans); }
 .fly-set output { color: var(--muted); font-variant-numeric: tabular-nums; }

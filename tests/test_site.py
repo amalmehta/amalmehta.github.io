@@ -465,6 +465,21 @@ class PartsToTryTest(unittest.TestCase):
             self.assertLess(got["worst"][name], 1e-5, f"{name}: a drone strayed from the Python flight, in meters")
             self.assertAlmostEqual(got["rmse"][name] / got["python"][name], 1, delta=0.06)
 
+    def test_what_the_drone_page_says_about_mars(self):
+        # The note under Fly it yourself gives each controller's average miss on Mars; the flights must still give it.
+        import json, shutil, subprocess
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node isn't installed")
+        r = subprocess.run([node, str(ROOT / "tools/check-mars.js"), "1"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        got = json.loads(r.stdout)
+        note = re.search(r'fly-mars" hidden>(.*?)</p>', (ROOT / "project-drone.html").read_text(encoding="utf-8"))[1]
+        for said, know, name in ((r"classic one strayed ([\d.]+) cm", "untold", "classic"), (r"my correction ([\d.]+\d)", "untold", "learned"),
+                                 (r"([\d.]+) for the classic one", "told", "classic"), (r"and ([\d.]+) for mine", "told", "learned")):
+            self.assertAlmostEqual(float(re.search(said, note)[1]), got[know][name]["cm"], delta=0.3)
+            self.assertEqual(got[know][name]["lost"], 0)
+
     def test_train_it_yourself_learns_like_the_studys_python(self):
         import json, shutil, subprocess
         node = shutil.which("node")
