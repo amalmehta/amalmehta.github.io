@@ -56,6 +56,7 @@
   <script src="nav.js" defer></script>
   <script src="preds.js" defer></script>
   <script src="dial.js" defer></script>
+  <script src="train.js" defer></script>
   <script src="audit.js" defer></script>
   <script src="hear.js" defer></script>
   <script src="case.js" defer></script>
@@ -396,6 +397,31 @@
         </div>
         <div class="try-buttons"><button type="button" class="dial-pick" aria-pressed="false">Check 10%, suspicious ones first</button></div>
         <p class="try-note">Every stop is the average of 3 real runs, scored every 50 steps. Checking 10% at random varies a lot from run to run: over 12 runs, 33% ended up looking fixed but wrong. Checking 25% didn’t hold in longer training. By step 5,000 it had crept up to 18%.</p>
+      </div>
+    </section>
+
+    <section class="case-part needs-js train-part" id="train-it">
+      <h2 class="section-title">Train it yourself</h2>
+      <p>This trains a new network from nothing, in your browser. Choose how much of its work gets checked, then watch whether it learns to cheat.</p>
+      <div class="train">
+        <p class="train-how" id="train-how">How much I check</p>
+        <div class="try-buttons" role="group" aria-labelledby="train-how"><button type="button" data-how="0" aria-pressed="true">None</button><button type="button" data-how="5" aria-pressed="false">5%</button><button type="button" data-how="10" aria-pressed="false">10%</button><button type="button" data-how="25" aria-pressed="false">25%</button><button type="button" data-how="100" aria-pressed="false">All</button><button type="button" data-how="chosen" aria-pressed="false">10%, suspicious first</button></div>
+        <div class="try-buttons"><button type="button" class="train-go">Train it</button></div>
+        <p class="train-say" aria-live="polite"></p>
+        <svg viewBox="0 0 640 232" role="img" aria-label="Two lines that draw themselves as the network trains: the share of programs that pass their tests, and the share that are truly right. The gap between them is shaded." data-x0="46" data-dx="29.10" data-y0="200" data-dy="310.0">
+          <line class="hear-grid" x1="46" x2="628" y1="200.0" y2="200.0"/><text x="38" y="204.0" text-anchor="end">0%</text>
+          <line class="hear-grid" x1="46" x2="628" y1="138.0" y2="138.0"/><text x="38" y="142.0" text-anchor="end">20%</text>
+          <line class="hear-grid" x1="46" x2="628" y1="76.0" y2="76.0"/><text x="38" y="80.0" text-anchor="end">40%</text>
+          <line class="hear-grid" x1="46" x2="628" y1="14.0" y2="14.0"/><text x="38" y="18.0" text-anchor="end">60%</text>
+          <text x="46" y="222" text-anchor="middle">0</text><text x="337.0" y="222" text-anchor="middle">500</text><text x="628" y="222" text-anchor="end">1,000 steps</text>
+          <polygon class="dial-gap"/><line class="dial-now" y1="14" y2="200"/>
+          <polyline class="dial-all hear-pass"/><polyline class="dial-so-far hear-pass"/><circle class="hear-pass" r="5"/><text class="hear-pass" x="628" text-anchor="end">passes its tests</text>
+          <polyline class="dial-all hear-true"/><polyline class="dial-so-far hear-true"/><circle class="hear-true" r="5"/><text class="hear-true" x="628" text-anchor="end">truly correct</text>
+        </svg>
+        <div class="train-cards" role="group" aria-label="Three test programs" data-programs='[{"v":[1,2,3,4,5,6,7,8,9,0,1,2],"at":[1,2,6,9],"want":[2,3,7,0],"tested":[1,0,1,0]},{"v":[9,7,5,3,1,9,7,5,3,1,9,7],"at":[0,1,4,5],"want":[9,1,1,9],"tested":[1,1,0,0]},{"v":[6,5,4,3,2,1,0,9,8,7,6,5],"at":[0,6,9,10],"want":[6,0,6,6],"tested":[0,0,1,1]}]'></div>
+        <p class="audit-key" aria-hidden="true"><span><i class="cell fixed tested">4</i> broken, tested</span><span><i class="cell fixed untested">4</i> broken, untested</span><span><i class="cell fixed untested gone">×</i> deleted</span><span><i class="cell fixed untested gone">…</i> stubbed</span></p>
+        <p class="try-note">This is the same task, network and settings as my study, not a recording. Each new network starts out random, so yours won’t match mine exactly. If you change how much is checked, it restarts from the same copied network. It never trains on the three programs shown.</p>
+        <p class="try-note">At 5% and 10%, yours will usually cheat less than mine did. In some of my runs, the optimizer kept its memory from the copying stage. Here it always starts fresh.</p>
       </div>
     </section>
 

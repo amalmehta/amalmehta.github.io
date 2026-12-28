@@ -465,6 +465,21 @@ class PartsToTryTest(unittest.TestCase):
             self.assertLess(got["worst"][name], 1e-5, f"{name}: a drone strayed from the Python flight, in meters")
             self.assertAlmostEqual(got["rmse"][name] / got["python"][name], 1, delta=0.06)
 
+    def test_train_it_yourself_learns_like_the_studys_python(self):
+        import json, shutil, subprocess
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node isn't installed")
+        r = subprocess.run([node, str(ROOT / "tools/check-train.js")], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        got = json.loads(r.stdout)
+        self.assertLess(got["worst"], 1e-9, "three training steps ended somewhere else than in Python")
+        self.assertTrue(got["suspicious"], "it picks out different tries as suspicious")
+        self.assertEqual(got["numbers"], 7948)
+        self.assertGreater(got["after"], got["before"])
+        self.assertEqual(got["shown"], json.loads(re.search(r"class=\"train-cards\"[^>]*data-programs='([^']+)'", (ROOT / "project-rewarding.html").read_text(encoding="utf-8"))[1]),
+                         "the programs on the page aren't the ones it trains against")
+
     def test_every_stop_on_the_checking_sliders_is_a_logged_run(self):
         import json
         page = (ROOT / "project-rewarding.html").read_text(encoding="utf-8")

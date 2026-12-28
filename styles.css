@@ -3577,18 +3577,18 @@ html.weather body > * { --bg: var(--page-bg); }
 .case-part :is(.audit-say, .hand-say) { margin: 0.9rem 0 0; min-height: 3.4em; }
 .audit-say + .try-buttons { margin-top: 0.3rem; }
 .hear { margin: 0.4rem 0 0; }
-:is(.hear, .dial) svg { display: block; width: 100%; height: auto; overflow: visible; }
-:is(.hear, .dial) text { font: 500 12px var(--sans); fill: var(--muted); }
-:is(.hear, .dial) polyline { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
-:is(.hear, .dial) polyline.hear-pass { stroke: var(--accent); }
-:is(.hear, .dial) polyline.hear-true { stroke: var(--warm); }
-:is(.hear, .dial) text.hear-pass { fill: var(--accent); font-weight: 600; }
-:is(.hear, .dial) text.hear-true { fill: var(--warm); font-weight: 600; }
-:is(.hear, .dial) .hear-grid { stroke: var(--line); }
+:is(.hear, .dial, .train) svg { display: block; width: 100%; height: auto; overflow: visible; }
+:is(.hear, .dial, .train) text { font: 500 12px var(--sans); fill: var(--muted); }
+:is(.hear, .dial, .train) polyline { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+:is(.hear, .dial, .train) polyline.hear-pass { stroke: var(--accent); }
+:is(.hear, .dial, .train) polyline.hear-true { stroke: var(--warm); }
+:is(.hear, .dial, .train) text.hear-pass { fill: var(--accent); font-weight: 600; }
+:is(.hear, .dial, .train) text.hear-true { fill: var(--warm); font-weight: 600; }
+:is(.hear, .dial, .train) .hear-grid { stroke: var(--line); }
 .hear .hear-head line { stroke: var(--line); stroke-width: 1.5; }
-:is(.hear, .dial) circle { stroke: var(--bg); stroke-width: 2; }
-:is(.hear, .dial) circle.hear-pass { fill: var(--accent); }
-:is(.hear, .dial) circle.hear-true { fill: var(--warm); }
+:is(.hear, .dial, .train) circle { stroke: var(--bg); stroke-width: 2; }
+:is(.hear, .dial, .train) circle.hear-pass { fill: var(--accent); }
+:is(.hear, .dial, .train) circle.hear-true { fill: var(--warm); }
 .hear g[hidden] { display: none; }
 .hear-say { margin: 0.8rem 0 0; font-size: var(--t-m); color: var(--muted); font-variant-numeric: tabular-nums; }
 .hand canvas { display: block; width: 100%; }
@@ -3596,10 +3596,20 @@ html.weather body > * { --bg: var(--page-bg); }
 .hand-spikes { height: 120px; background: var(--surface); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px; }
 .case-part .hand-say { min-height: 1.7em; }
 .dial svg { cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.dial .dial-gap { fill: var(--warm); opacity: 0.13; }
+:is(.dial, .train) .dial-gap { fill: var(--warm); opacity: 0.13; }
+.train :is(text, circle)[hidden] { display: none; }
+.case-part .train-how { margin: 0; font: 500 var(--t-s)/1.6 var(--sans); }
+.train-how + .try-buttons { margin-top: 0.4rem; }
+.train .train-go { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+.train.going .train-go { color: var(--accent); background: var(--surface); }
+.case-part .train-say { min-height: 3.4em; margin: 1rem 0 0.8rem; font-variant-numeric: tabular-nums; }
+.train-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 1rem; }
+.train-cards .audit-card { cursor: default; }
+.train-cards .audit-card:hover { border-color: var(--line); }
+.train-cards .audit-row { grid-template-columns: repeat(6, 1fr); }
 .dial .dial-now { stroke: var(--line); stroke-width: 1.5; }
-.dial .dial-all { opacity: 0.28; }
-.dial text { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+:is(.dial, .train) .dial-all { opacity: 0.28; }
+:is(.dial, .train) text { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
 .case-part .dial-say { min-height: 3.4em; margin: 0.4rem 0 0.8rem; font-variant-numeric: tabular-nums; }
 .dial .fly-set label { align-content: flex-start; }
 .dial-ticks { display: flex; flex: 1 0 100%; justify-content: space-between; color: var(--muted); font-size: var(--t-xs); }
@@ -3629,12 +3639,14 @@ html.weather body > * { --bg: var(--page-bg); }
   .audit-grid { grid-template-columns: 1fr; }
   .audit { min-height: 87rem; }
   .try-buttons button, .side-bet button { min-height: 44px; }
-  :is(.hear, .dial) text { font-size: 19px; }
+  :is(.hear, .dial, .train) text { font-size: 19px; }
   .hand-pad { height: 240px; }
   .fly-view { height: 250px; }
   .fly-set input { min-height: 44px; }
   .dial .fly-set { grid-template-columns: 1fr; }
-  .case-part .dial-say { min-height: 7.2em; }
+  .case-part :is(.dial-say, .train-say) { min-height: 7.2em; }
+  .train-cards { grid-template-columns: 1fr; }
+  .train-cards .audit-row { grid-template-columns: repeat(12, 1fr); }
 }
 @media print { .needs-js, .side-bet, .side-foot, .try-buttons { display: none; } }
 :where(a, button, summary, li, figure, article, .project, .role, .app, .tile, .card, [tabindex]):is(:hover, :focus-visible) { --pace: 1; }

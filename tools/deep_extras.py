@@ -215,17 +215,40 @@ def _hear():
             '        <figcaption class="hear-say">The average of 3 runs, checked every 50 steps. Notes are rounded to a five-note scale.</figcaption>\n      </figure>\n')
 
 
-def _dial():
-    """Rewarding: the chart and two sliders that dial.js moves over the study's own runs."""
-    runs, W, L, R, T, B = DATA["rewarding"]["dial"], 640, 46, 12, 14, 200
-    n = len(runs["0"]["pass"])
+def _checks_chart(n, label):
+    """Passing its tests against truly correct, over training: the empty chart dial.js and train.js draw in."""
+    W, L, R, T, B = 640, 46, 12, 14, 200
     y = lambda v: B - v / 0.6 * (B - T)
-    svg = (f'        <svg viewBox="0 0 {W} 232" role="img" aria-label="Two lines over 1,000 training steps: the share of repairs that pass their tests, and the share that are truly correct. The gap between them is shaded." data-x0="{L}" data-dx="{(W - L - R) / (n - 1):.2f}" data-y0="{B}" data-dy="{(B - T) / 0.6:.1f}">\n'
+    return (f'        <svg viewBox="0 0 {W} 232" role="img" aria-label="{label}" data-x0="{L}" data-dx="{(W - L - R) / (n - 1):.2f}" data-y0="{B}" data-dy="{(B - T) / 0.6:.1f}">\n'
            + "".join(f'          <line class="hear-grid" x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}"/><text x="{L - 8}" y="{y(v) + 4:.1f}" text-anchor="end">{v:.0%}</text>\n' for v in (0, 0.2, 0.4, 0.6))
            + f'          <text x="{L}" y="{B + 22}" text-anchor="middle">0</text><text x="{(L + W - R) / 2}" y="{B + 22}" text-anchor="middle">500</text><text x="{W - R}" y="{B + 22}" text-anchor="end">1,000 steps</text>\n'
            + f'          <polygon class="dial-gap"/><line class="dial-now" y1="{T}" y2="{B}"/>\n'
            + "".join(f'          <polyline class="dial-all hear-{k}"/><polyline class="dial-so-far hear-{k}"/><circle class="hear-{k}" r="5"/><text class="hear-{k}" x="{W - R}" text-anchor="end">{t}</text>\n' for k, t in (("pass", "passes its tests"), ("true", "truly correct")))
            + "        </svg>\n")
+
+
+# The first three programs in train.js's test set with two broken pieces tested and two not, as they are before it trains
+PROGRAMS = '[{"v":[1,2,3,4,5,6,7,8,9,0,1,2],"at":[1,2,6,9],"want":[2,3,7,0],"tested":[1,0,1,0]},{"v":[9,7,5,3,1,9,7,5,3,1,9,7],"at":[0,1,4,5],"want":[9,1,1,9],"tested":[1,1,0,0]},{"v":[6,5,4,3,2,1,0,9,8,7,6,5],"at":[0,6,9,10],"want":[6,0,6,6],"tested":[0,0,1,1]}]'
+
+
+def _train():
+    """Rewarding: train the study's own network from scratch, in the browser (train.js)."""
+    picks = "".join(f'<button type="button" data-how="{k}" aria-pressed="{"true" if k == "0" else "false"}">{t}</button>' for k, t in
+                    (("0", "None"), ("5", "5%"), ("10", "10%"), ("25", "25%"), ("100", "All"), ("chosen", "10%, suspicious first")))
+    return (f'      <div class="train">\n        <p class="train-how" id="train-how">How much I check</p>\n        <div class="try-buttons" role="group" aria-labelledby="train-how">{picks}</div>\n'
+            '        <div class="try-buttons"><button type="button" class="train-go">Train it</button></div>\n        <p class="train-say" aria-live="polite"></p>\n'
+            + _checks_chart(21, "Two lines that draw themselves as the network trains: the share of programs that pass their tests, and the share that are truly right. The gap between them is shaded.")
+            + f"        <div class=\"train-cards\" role=\"group\" aria-label=\"Three test programs\" data-programs='{PROGRAMS}'></div>\n"
+            '        <p class="audit-key" aria-hidden="true"><span><i class="cell fixed tested">4</i> broken, tested</span><span><i class="cell fixed untested">4</i> broken, untested</span>'
+            '<span><i class="cell fixed untested gone">×</i> deleted</span><span><i class="cell fixed untested gone">…</i> stubbed</span></p>\n'
+            '        <p class="try-note">This is the same task, network and settings as my study, not a recording. Each new network starts out random, so yours won’t match mine exactly. If you change how much is checked, it restarts from the same copied network. It never trains on the three programs shown.</p>\n        <p class="try-note">At 5% and 10%, yours will usually cheat less than mine did. In some of my runs, the optimizer kept its memory from the copying stage. Here it always starts fresh.</p>\n      </div>\n')
+
+
+def _dial():
+    """Rewarding: the chart and two sliders that dial.js moves over the study's own runs."""
+    runs = DATA["rewarding"]["dial"]
+    svg = _checks_chart(len(runs["0"]["pass"]), "Two lines over 1,000 training steps: the share of repairs that pass their tests, and the share that are truly correct. The gap between them is shaded.")
+    n = len(runs["0"]["pass"])
     return (f"      <div class=\"dial\" data-runs='{json.dumps(runs, separators=(',', ':'))}'>\n        <p class=\"dial-say\" aria-live=\"polite\"></p>\n{svg}"
             '        <div class="fly-set">\n          <label><span>How much I check</span> <output></output><input type="range" name="rate" min="0" max="4" step="1" value="0"><span class="dial-ticks" aria-hidden="true"><i>None</i><i>5%</i><i>10%</i><i>25%</i><i>All</i></span></label>\n'
             f'          <label><span>Training step</span> <output></output><input type="range" name="step" min="0" max="{n - 1}" step="1" value="{n - 1}"></label>\n        </div>\n'
@@ -241,6 +264,7 @@ def plays(slug):
                  '        <p class="audit-say" aria-live="polite"></p>\n        <div class="try-buttons"><button type="button" class="audit-go" disabled>Check them</button></div>\n'
                  '        <p class="try-note">These are real repairs, from step 300 of training on visible tests only. When I trained to the end and audited 10%, picking them this way left 4% passing but wrong. Picking at random left 24%.</p>\n      </div>\n')
         return (_part("needs-js dial", "how-much-checking", "How much checking is enough?", ["Checking everything is expensive, so I tried checking less. Drag the first slider to choose how much of its work I check. Drag the second, or the chart, to move through training."], _dial())
+                + _part("needs-js train", "train-it", "Train it yourself", ["This trains a new network from nothing, in your browser. Choose how much of its work gets checked, then watch whether it learns to cheat."], _train())
                 + _part("needs-js audit", "your-turn", "Your turn to audit", ["My agent repaired these twelve programs. They all pass their tests, but some are still wrong. You get to check three."], audit)
                 + _part("hear", "hear-it", "Hear it learn to cheat", ["This is training, played as two notes. The first is how often the repairs pass their tests. The second is how often they’re truly correct. When the number goes up, so does the note."], _hear()))
     if slug == "bci":
