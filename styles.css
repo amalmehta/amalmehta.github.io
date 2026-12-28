@@ -573,6 +573,17 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .map-road .map-route-line { stroke-dasharray: 0.1 5.5; stroke-width: 3.5; }  /* dotted, so it reads apart from the bike */
 .map-route-reveal { fill: none; stroke: #fff; stroke-width: 12; }
 .map-route-end { fill: var(--warm); stroke: var(--surface); stroke-width: 2; }
+/* globe.js: the map folds into a globe */
+.travel-map { position: relative; }
+.travel-map svg { cursor: pointer; }
+.globe-btn { position: absolute; top: 0.7rem; right: 0.7rem; z-index: 2; padding: 0.45rem 0.75rem; border: 1px solid var(--line); border-radius: 8px; background: color-mix(in srgb, var(--surface) 90%, transparent); color: var(--text); font: 600 var(--t-s)/1.2 var(--sans); cursor: pointer; }
+.globe-btn:hover { border-color: var(--accent); }
+.travel-map.is-globe > svg { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.travel-map.is-spinning > svg, .travel-map.is-spinning > svg a { cursor: grabbing; }
+.is-spinning .pin-preview, .is-spinning .country-tag { visibility: hidden; }
+.travel-map .is-behind { opacity: 0; pointer-events: none; }
+@media (max-width: 640px) { .globe-btn { position: static; margin-top: 0.6rem; } }
+@media print { .globe-btn { display: none; } }
 /* map.js: pins drop in west to east the first time the map is seen, and the routes wait for them */
 .travel-map.pins-wait .pin { opacity: 0; }
 .travel-map.pins-in .pin { animation: pin-drop 0.55s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
