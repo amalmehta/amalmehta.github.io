@@ -56,6 +56,8 @@ PINS = [
     ("been", "Death Valley, California", 36.61, -117.11, "place-death-valley"),  # Mesquite Flat dunes, November 2026
     ("been", "Philadelphia, Pennsylvania", 39.97, -75.19, "place-philadelphia"),  # Boathouse Row, Thanksgiving 2026
     ("been", "Yosemite", 37.75, -119.53, "place-yosemite"),
+    ("been", "Mount Shasta, California", 41.41, -122.19, "place-shasta"),  # summited June 2022, added 2026-12-28
+    ("been", "Mount Rainier, Washington", 46.85, -121.76, "place-rainier"),  # summited May 2017, added 2026-12-28
     ("been", "Channel Islands", 34.0, -119.8, None),
     ("been", "Moab, Utah", 38.57, -109.55, None),  # mountain biking
     ("been", "Lake Tahoe", 39.10, -120.03, None),
