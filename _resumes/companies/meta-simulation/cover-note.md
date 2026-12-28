@@ -6,5 +6,5 @@ Thanks for reaching out. Yes, I'm interested. Simulation for computer vision is 
 
 My resume is attached. I'm free for a call on [times].
 
-Best,
+Thanks,
 Amal

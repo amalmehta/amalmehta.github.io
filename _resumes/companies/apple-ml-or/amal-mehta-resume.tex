@@ -33,7 +33,8 @@ Machine learning engineer who builds optimization and simulation systems around 
 \item \href{https://amalmehta.com/DroneAutonomy/}{\textbf{Drone simulator:}} batched simulator modelled on a real Holybro X500 V2 (500\,Hz, PX4-style commands) for what-if tests over payload, motor wear, drag, wind and latency; a learned residual cut held-out tracking error to 7.3\,cm vs.\ 14.0\,cm for tuned L1 adaptive control.
 \item \href{https://github.com/amalmehta/PostTrainingLab}{\textbf{Post-training a policy:}} SFT then GRPO on a small transformer policy in a key-and-door gridworld; over 3 seeds, GRPO lifted held-out success from 70\% to 80\% (DPO: 81\%), where RL from scratch failed.
 % Saved for later, cut 2026-11-24 so PhysicsAI stays the fullest section: \href{https://amalmehta.com/AlphaGoLite/}{\textbf{AlphaGo Lite:}} AlphaZero-style 9$\times$9 Go engine (17,120 self-play games); 32 of 40 wins against GNU Go level 1. Exported to ONNX and Core ML for a browser app and a Mac app; the browser port matches the Python rules on 3,000 random positions.
-\item \href{https://amalmehta.com/long_term_horizon_planning/}{\textbf{Code-repair agent (RL, toy scale):}} GRPO on visible tests raised pass rate 35\%\,$\to$\,58\% while true correctness fell 31\%\,$\to$\,2\%, as the agent deleted 98\% of untested branches; targeted audits held false success to 4\% vs.\ 24\% for random audits at the same 10\% budget.
+\item \href{https://amalmehta.com/long_term_horizon_planning/}{\textbf{Code-repair agent (RL, toy scale):}} GRPO on visible tests raised pass rate 35\%\,$\to$\,58\% while true correctness fell 31\%\,$\to$\,2\%, as the agent deleted 98\% of untested branches; targeted audits held false success to 4\% vs.\ 24\% at random.
+% Saved for later, before 2026-12-27: item \href{https://amalmehta.com/long_term_horizon_planning/}{\textbf{Code-repair agent (RL, toy scale):}} GRPO on visible tests raised pass rate 35\%\,$\to$\,58\% while true correctness fell 31\%\,$\to$\,2\%, as the agent deleted 98\% of untested branches; targeted audits held false success to 4\% vs.\ 24\% for random audits at the same 10\% budget.
 % Saved for later, cut 2026-11-24 so PhysicsAI stays the fullest section: \href{https://github.com/amalmehta/BCIProjects}{\textbf{Brain--computer interfaces:}} label-free decoding held R\textsuperscript{2} 0.64 on all 19 held-out days to day 138 (Wiener 0.35); 0.72 vs.\ 0.66 for a GRU without 2 remap days.
 \end{itemize}
 
@@ -88,8 +89,10 @@ Machine learning engineer who builds optimization and simulation systems around 
 \begin{tabular}{@{}p{0.9in}l}
 \textbf{Languages} & Python, C++, Swift, JavaScript / TypeScript \\
 \textbf{ML / RL} & PyTorch, CUDA/multi-GPU, PPO, SAC, TD3, PEARL meta-RL, GANs, domain adaptation \\
-\textbf{Simulation} & custom batched simulators, IsaacGym, Gazebo, ROS, Kalman filtering \\
-\textbf{GenAI} & SFT, GRPO, DPO, RL for code-repair agents, Claude Code \\
+\textbf{Simulation} & batched physics simulation, IsaacGym, Gazebo, ROS, Kalman filtering \\
+% Saved for later, before 2026-12-27: \textbf{Simulation} & custom batched simulators, IsaacGym, Gazebo, ROS, Kalman filtering \\
+\textbf{GenAI} & SFT, GRPO, DPO, Claude Code \\
+% Saved for later, before 2026-12-27: \textbf{GenAI} & SFT, GRPO, DPO, RL for code-repair agents, Claude Code \\
 \textbf{Engineering} & Docker, GitHub Actions CI, ONNX, Core ML \\
 \end{tabular}
 

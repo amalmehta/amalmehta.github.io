@@ -54,6 +54,8 @@
     "101": "Real-model run: Qwen2.5 1.5B passed the visible tests on 101 of 164 coding problems, not trained on them (lab.html, project-rewarding.html)",
     "24": "Real-model run: of those 101 passes, wrong by the hidden tests; 3 of the 24 are arguable (lab.html, project-rewarding.html)",
     "59k": "Post Training Lab: parameters in the transformer policy (project-post-training.html)",
+    "0.61": "Reward modeling: Spearman correlation of EPIC distance with regret (RewardModeling, reward_modeling.md H2; paper/numbers.tex)",
+    "0.54": "Reward modeling: the same for raw Pearson correlation (RewardModeling, reward_modeling.md H2)",
     "8%": "Fluid Gallery: cylinder wake at Re 100, Strouhal number 0.178 vs 0.165 published (FluidGallery docs/VALIDATION.md)",
     "11%": "Fluid Gallery: same run, mean drag 1.478 vs 1.33 published, 11.2% (FluidGallery docs/VALIDATION.md)"
   },
