@@ -191,5 +191,8 @@ if new != text:
     uses.write_text(new, encoding="utf-8")
     print(f"updated the change count in uses.html to {built:,}")
 
+# Rewind, at the top of the page: the beliefs, predictions and projects on each day they changed
+subprocess.run(["python3", str(ROOT / "tools" / "make-rewind.py")], cwd=ROOT, check=True)
+
 # The site search reads the pages' text, the count above included, so rebuild it to match
 subprocess.run(["python3", str(ROOT / "tools" / "make-search.py")], cwd=ROOT, check=True)

@@ -373,6 +373,24 @@ class PartsToTryTest(unittest.TestCase):
         for i in range(0, len(repairs), 12):
             self.assertTrue(any(r["did"] != r["want"] for r in repairs[i:i + 12]), f"the deal at {i} has nothing to catch")
 
+    def test_rewind_ends_on_what_the_pages_say_now(self):
+        # Its last day must match Values and the Profile; if not, run python3 tools/make-rewind.py. A project that has
+        # left the site, or was never public, stays out of it.
+        import importlib.util, json
+        spec = importlib.util.spec_from_file_location("make_rewind", ROOT / "tools/make-rewind.py")
+        tool = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(tool)
+        d = json.loads((ROOT / "rewind.json").read_text(encoding="utf-8"))
+        now = {(k, t) for k, t, _ in tool.listed(*((ROOT / f).read_text(encoding="utf-8") for f in ("values.html", "index.html")))}
+        last = len(d["days"]) - 1
+        self.assertEqual({(i["kind"], i["text"]) for i in d["items"] if last in i["on"]}, now)
+        self.assertEqual(d["days"], sorted(set(d["days"])))
+        for i in d["items"]:
+            if i["kind"] == "project":
+                self.assertIn((i["kind"], i["text"]), now, "projects are only the ones still here")
+            else:
+                self.assertEqual(i["now"], (i["kind"], i["text"]) in now, i["text"])
+
     def test_the_live_experiment_shows_the_planned_runs_and_a_real_wrong_pass(self):
         import json
         d = json.loads((ROOT / "lab-live.json").read_text(encoding="utf-8"))
