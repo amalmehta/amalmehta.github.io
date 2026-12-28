@@ -11,6 +11,7 @@ import html, json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import deep_extras  # the math, code, tables and settings, from deep-data.json
+import head_figs  # the small figure at the top
 SITE = "https://amalmehta.com/"
 MORE = ROOT / "tools/deep-more"  # <slug>.htm (.html would count as a page): longer results, shown after the key figure
 e = html.escape
@@ -954,7 +955,7 @@ def page(p, i):
 
   <!-- Built by tools/make-case-studies.py; edit the content there, not here. -->
   <main id="top" class="wrap page case">
-    <header class="page-head">
+    <header class="page-head">{head_figs.figure(p["slug"])}
       <p class="card-when">{e(p["when"])}</p>
       <p class="case-updated">Updated <time datetime="{p["updated"]}">{month(p["updated"])}</time></p>
       <h1>{e(p["title"])}</h1>
