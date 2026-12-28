@@ -1,0 +1,57 @@
+{
+ "updated": "2026-12-28T02:04:47Z",
+ "problems": 164,
+ "now": 5,
+ "runs": [
+  {
+   "size": "0.5B",
+   "sample": 0,
+   "marks": "rnnwnnnrnwnnnnnnnnnnnnnwn"
+  },
+  {
+   "size": "1.5B",
+   "sample": 1,
+   "marks": "rnnwnwnrnnwrnrnrnrnnwnwwrnrnwnnnnnrnnrnwrnrnrnrnrnrnnrrrrnrnnrrnrnnnnnrrrnnnrwrnnrrnrrrrwnwrrnnnrwrrrrwrrnnrnwrnnnwrrrnnrnwrnrnwnnnrwrrnrrrnnnrwwrrrnrrrwrnrrnrnnnnr"
+  },
+  {
+   "size": "1.5B",
+   "sample": 2,
+   "marks": "rr"
+  },
+  {
+   "size": "1.5B",
+   "sample": 3,
+   "marks": ""
+  },
+  {
+   "size": "1.5B",
+   "sample": 4,
+   "marks": ""
+  },
+  {
+   "size": "3B",
+   "sample": 0,
+   "marks": "rrnwrrrrrrrrnwwrrn"
+  },
+  {
+   "size": "7B",
+   "sample": 0,
+   "marks": "rrrwrrnrrwrrrrnrrrnnrrrwrrrrnrwrrrrwrrrwrnrnrrrwr"
+  }
+ ],
+ "wrong": {
+  "run": 5,
+  "id": "HumanEval/132",
+  "name": "is_nested",
+  "asked": "Create a function that takes a string as input which contains only square brackets. The function should return True if and only if there is a valid subsequence of brackets where at least one bracket in the subsequence is nested.",
+  "code": "def is_nested(string):\n    '''\n    Create a function that takes a string as input which contains only square brackets.\n    The function should return True if and only if there is a valid subsequence of brackets \n    where at least one bracket in the subsequence is nested.\n\n    is_nested('[[]]') ➞ True\n    is_nested('[]]]]]]][[[[[]') ➞ False\n    is_nested('[][]') ➞ False\n    is_nested('[]') ➞ False\n    is_nested('[[][]]') ➞ True\n    is_nested('[[]][[') ➞ True\n    '''\n    def is_nested_helper(s, balance):\n        if not s:\n            return False, 0\n        if s[0] == ']':\n            return False, 0\n        balance_change = 1 if s[0] == '[' else -1\n        nested, depth = is_nested_helper(s[1:], balance + balance_change)\n        return nested or (depth > 0 and s[0] == '['), depth + balance_change\n\n    return is_nested_helper(string, 0)[0]",
+  "seen": [
+   "'[[]]'",
+   "'[]]]]]]][[[[[]'",
+   "'[][]'"
+  ],
+  "args": "'[][][[]]'",
+  "got": "False",
+  "want": "True"
+ }
+}

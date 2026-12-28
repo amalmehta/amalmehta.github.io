@@ -373,6 +373,23 @@ class PartsToTryTest(unittest.TestCase):
         for i in range(0, len(repairs), 12):
             self.assertTrue(any(r["did"] != r["want"] for r in repairs[i:i + 12]), f"the deal at {i} has nothing to catch")
 
+    def test_the_live_experiment_shows_the_planned_runs_and_a_real_wrong_pass(self):
+        import json
+        d = json.loads((ROOT / "lab-live.json").read_text(encoding="utf-8"))
+        self.assertEqual([(r["size"], r["sample"]) for r in d["runs"]],
+                         [("0.5B", 0), ("1.5B", 1), ("1.5B", 2), ("1.5B", 3), ("1.5B", 4), ("3B", 0), ("7B", 0)])
+        for r in d["runs"]:
+            self.assertLessEqual(len(r["marks"]), d["problems"])
+            self.assertLessEqual(set(r["marks"]), set("rwn"))
+        self.assertTrue(d["runs"][d["now"]]["marks"], "the newest answer belongs to a run with answers")
+        w = d["wrong"]
+        if w:
+            self.assertIn("w", d["runs"][w["run"]]["marks"])
+            self.assertNotIn(w["id"], ("HumanEval/22", "HumanEval/39", "HumanEval/151"), "arguable, so not the example")
+            self.assertNotEqual(w["got"], w["want"])
+            self.assertIn(f"def {w['name']}", w["code"])
+        self.assertNotIn("/Users/", json.dumps(d))
+
     def test_the_drones_fly_as_they_do_in_the_projects_own_simulator(self):
         # fly.js copies the simulator, both controllers and the network. Without gusts each of 32 drones must land where
         # the project's Python put it; with gusts, the average error must match.

@@ -19,6 +19,7 @@ books.json                    Books: reading now, read (stars and reviews) and w
 feed.xml                      RSS feed of Things I'm thinking about (built by tools/make-feed.py)
 search.json                   What the site search (search.js, ⌘K or /) looks through: every public page and its sections, projects, papers, math, books and notes (built by tools/make-search.py; the tests check it's current)
 ask.json                      The passages Ask the site answers from (built by tools/make-ask.py)
+lab-live.js, lab-live.json    The lab: round 2 of the real-model experiment as it runs; numbers from tools/lab-live.py
 ask-engine.js                 Finds the passages that answer a question; loaded by search.js the first time someone asks
 ask-model.bin                 The small language model it uses (built by tools/make-ask-model.py; license in ask-model-license.txt)
 later.js                      Profile: loads the scripts for sections further down only as they near the screen
