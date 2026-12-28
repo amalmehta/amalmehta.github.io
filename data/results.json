@@ -35,6 +35,17 @@
    ],
    "further": [
     {
+     "title": "Fixing the tests instead",
+     "url": "https://amalmehta.com/project-rewarding.html#fixing-the-tests",
+     "text": [
+      "So far, a caught fake cost the agent a penalty. In November 2026, Lu et al. tried something else with coding agents: leave the reward alone and fix what the agent exploited. I tried that idea in my toy.",
+      "The hidden check reads a random 10% of tries. When it catches a fake, that program gets tests for the pieces the agent got wrong. Then I try the agent on 2,000 new programs whose tests were never fixed.",
+      "There, it passed while wrong about 4% of the time on all 12 seeds, the same as before RL. With the penalty, it was about 4% on 8 seeds and 6% to 31% on the other four. With no checks, it averaged 45%. These runs reuse 512 training programs, so they don’t compare with the 33% above.",
+      "I made three predictions, and one was right: fixing the tests all but ended the faking in training, to under 0.1%. I expected the agent to fake more on new programs than with the penalty. It did on only 5 of 12 seeds. I also expected that starting halfway through would be too late. It still ended at 4% to 6%, though the agent was only faking 17% when the fixes began.",
+      "My toy makes this easy: the check is never wrong, and it knows exactly which pieces need tests. The agent also didn’t get better at real repairs: 27% right, against 31% before RL. Code"
+     ]
+    },
+    {
      "title": "On a real model",
      "url": "https://amalmehta.com/project-rewarding.html#on-a-real-model",
      "text": [
