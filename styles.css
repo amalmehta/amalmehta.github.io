@@ -3604,6 +3604,41 @@ html.weather body > * { --bg: var(--page-bg); }
 .audit-key span { display: inline-flex; align-items: center; gap: 0.45rem; }
 .audit-key .cell { width: 1.35rem; }
 .case-part :is(.audit-say, .hand-say) { margin: 0.9rem 0 0; min-height: 3.4em; }
+.ship-scene { display: block; width: 100%; height: auto; margin: 0 0 1.8rem; scroll-margin-top: 5.5rem; --lit: #8fc49b; --hurt: #e0a37f; }
+.ship-night { fill: #15161c; }
+.ship-stars { fill: #cfd3dc; opacity: 0.55; }
+.ship-planet { fill: #5f7f9b; }
+.ship-shade { fill: #15161c; opacity: 0.45; }
+.ship-way { stroke: #cfd3dc; stroke-width: 1; stroke-dasharray: 2 7; opacity: 0.35; }
+.ship-hull { fill: #2c2e38; stroke: #b9bdc8; stroke-width: 1.2; stroke-linejoin: round; }
+.ship-light { fill: #4a4d59; transition: fill 0.6s; }
+.ship-light[data-how="green"] { fill: var(--lit); }
+.ship-light[data-how="caught"] { fill: var(--hurt); }
+.ship-body { transition: transform 2.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.ship-scene[data-watch="2"] .ship-body { transform: translateX(130px); }
+.ship-scene[data-watch="3"] .ship-body { transform: translateX(260px); }
+.ship-scene[data-watch="4"] .ship-body { transform: translateX(404px); }
+.ship-story { font-size: var(--t-l); line-height: 1.7; }
+.ship-story p { margin: 0 0 1rem; }
+.ship-title { margin: 0 0 0.8rem; font: 600 1.7rem/1.2 var(--serif); outline: none; }
+.ship-says { font-family: var(--serif); font-size: 1.25rem; line-height: 1.5; }
+.ship-who { margin-right: 0.35rem; font: 600 var(--t-s)/1 var(--sans); color: var(--muted); }
+.ship-grid { margin: 1.4rem 0 0; }
+.ship-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; }
+.ship-top strong { font-size: var(--t-m); color: var(--text); }
+.ship-mark { color: #3f7350; font-weight: 600; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ship-mark { color: #8fc49b; } }
+:root:where([data-theme="dark"]) .ship-mark { color: #8fc49b; }
+:root .ship-card.is-false .ship-mark { color: var(--warm); }
+.ship-story .ship-key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 1rem 0; font-size: var(--t-s); color: var(--muted); }
+.ship-lost { margin: 0 0 1.2rem; padding-left: 1.2rem; }
+.ship-lost li { margin: 0.2rem 0; }
+.ship-end { font-family: var(--serif); font-size: 1.25rem; line-height: 1.5; }
+.ship-count { color: var(--muted); }
+.ship-real { margin: 2.4rem 0 0; padding-top: 1.4rem; border-top: 1px solid var(--line); font-size: var(--t-m); }
+.ship-real h3 { margin: 0 0 0.6rem; font: 600 1.15rem/1.3 var(--serif); }
+.ship-links a { margin-right: 1.2rem; }
+@media (prefers-reduced-motion: reduce) { .ship-body, .ship-light { transition: none; } }
 .audit-say + .try-buttons { margin-top: 0.3rem; }
 .hear { margin: 0.4rem 0 0; }
 :is(.hear, .dial, .train) svg { display: block; width: 100%; height: auto; overflow: visible; }

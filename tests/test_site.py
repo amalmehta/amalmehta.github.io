@@ -480,6 +480,22 @@ class PartsToTryTest(unittest.TestCase):
             self.assertAlmostEqual(float(re.search(said, note)[1]), got[know][name]["cm"], delta=0.3)
             self.assertEqual(got[know][name]["lost"], 0)
 
+    def test_the_ship_that_lies_deals_real_repairs_and_rewards_good_checking(self):
+        # ship.html: every repair passes its tests; each deal has as many wrong ones as its run did; and checking what the
+        # ship removed or left blank first has to end better than checking at random, which has to beat not checking.
+        import json, shutil, subprocess
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node isn't installed")
+        r = subprocess.run([node, str(ROOT / "tools/check-ship.js")], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        got = json.loads(r.stdout)
+        self.assertEqual(got["bad"], 0, "a repair in ship-data.json fails its tests or is filed wrong")
+        self.assertGreater(got["people"]["suspicious"], got["people"]["random"])
+        self.assertGreater(got["people"]["random"], got["people"]["trusting"])
+        self.assertGreater(got["best"]["suspicious"], 0.8)
+        self.assertEqual(sorted(got["endings"]), [0, 1, 2, 3])
+
     def test_train_it_yourself_learns_like_the_studys_python(self):
         import json, shutil, subprocess
         node = shutil.which("node")

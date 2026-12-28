@@ -11,6 +11,7 @@ writing-<id>.html             One page per piece (built by write/pieces.js)
 uses.html                     Uses: what I work with (machine, code, notes); linked from Colophon
 colophon.html                 Colophon: the type, the colours (live, colophon.js), the small moving things and how it's built; linked from every footer
 colophon.js                   Colophon: the type specimens' weight slider, and each swatch's value and contrast in the theme you're looking at
+ship.html                     The ship that lies: a short story you play, with real repairs from the Rewarding study (ship.js, ship-data.json)
 lab.html                      The lab: an experiment followed as it runs, with dated updates; noindex and unlinked until the first update
 values.html                   What I try to live by: values, beliefs, how to lead a life, inspiration; linked from the profile footer
 interests.html                Live interests: hobby and curiosity tiles, Books (built from books.json), hidden My art; in every header

@@ -40,8 +40,14 @@ def project(slug, figure):
     return page(f'<div style="width:340px"><p class="me">Amal Mehta</p><h1>{title}</h1></div><svg xmlns="http://www.w3.org/2000/svg" width="690" height="431" viewBox="0 0 960 600">{figure}</svg>', "project")
 
 
+def ship():  # The ship that lies: its own drawing, under its title
+    svg = re.search(r'<svg class="ship-scene".*?</svg>', (ROOT / "ship.html").read_text(encoding="utf-8"), flags=re.S).group(0)
+    css = "".join(re.findall(r"^\.ship-(?:night|stars|planet|shade|way|hull|light)\b.*$", (ROOT / "styles.css").read_text(encoding="utf-8"), flags=re.M))
+    return page(f'<style>{css} body.ship {{ flex-direction: column; align-items: flex-start; justify-content: center; gap: 44px; }} .ship svg {{ width: 1060px; height: 307px; border: 0; background: none; --lit: #8fc49b; }}</style><div><p class="me">Amal Mehta</p><h1>The ship that lies</h1></div>{svg}', "ship")
+
+
 if __name__ == "__main__":
     demo = sys.argv[1] if len(sys.argv) > 1 else ROOT.parent / "drone_autonomy/website/data/demo.json"
-    jobs = {"og": profile(), "og-project-rewarding": project("rewarding", cards.rewarding()), "og-project-bci": project("bci", cards.bci()), "og-project-drone": project("drone", cards.drone(demo))}
+    jobs = {"og": profile(), "og-ship": ship(), "og-project-rewarding": project("rewarding", cards.rewarding()), "og-project-bci": project("bci", cards.bci()), "og-project-drone": project("drone", cards.drone(demo))}
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
         list(pool.map(lambda j: cards.capture(j[1], 1200, 630, 1, f"images/{j[0]}.png", "-crop", "1200x630+0+0", "+repage", "-strip"), jobs.items()))
