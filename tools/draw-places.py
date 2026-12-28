@@ -2159,6 +2159,112 @@ def budapest():
     return svg("budapest", "".join(b), ("#6f86b8", "#f8d3b0"), defs=grad("budapest-water", "#8d8aa6", "#3b4f78"))
 
 
+# ---------------------------------------------------------------- Mauritania: the iron ore train across the Sahara, a rider on top of the ore
+def iron_ore_train():
+    rng = random.Random(704)
+    b = []
+    HX, HY = 790, 392  # where the straight stretch of track would vanish
+
+    def at(side, up, z):
+        """The train in perspective. side: 0 its near face, 1 its far face; up: 0 the rails, 1 the wagon's rim; z: how far along.
+        Past z = 3 the track bends to the right, so the front of the train swings into view."""
+        bend = 30 * max(0.0, z - 3) ** 1.9 / z
+        return HX - (720 + 330 * side) / z + bend, HY + (450 - 310 * up) / z
+
+    b.append(glow(930, 372, 560, 250, "#fff0c4", 0.95))
+    b.append('<circle cx="930" cy="300" r="40" fill="#fff6dc"/>')
+    b.append(clouds(rng, 2, 70, 140, colour="#fff1dd", opacity=0.4))
+    # Far dunes, then the flat desert floor
+    b.append(poly(ridge(-20, W + 20, 396, rng, [(0.12, 0.16, 0.8), (0.42, 0.13, 0.5), (0.7, 0.18, 0.75), (0.97, 0.12, 0.9)], 74, step=14), "#dba873"))
+    b.append(poly(ridge(-20, W + 20, 402, rng, [(0.02, 0.12, 0.7), (0.3, 0.16, 0.8), (0.58, 0.1, 0.4), (0.86, 0.16, 0.9)], 40, step=14), "#cd9560"))
+    b.append(f'<rect y="394" width="{W}" height="{H - 394}" fill="url(#iron-ore-train-sand)"/>')
+    for _ in range(90):  # wind ripples, wider and further apart toward the front
+        y = 404 + 390 * rng.random() ** 1.6
+        k = (y - 392) / 400
+        x, w = rng.uniform(-40, W), 30 + 190 * k
+        b.append(f'<path d="M{x:.0f} {y:.0f} q{w / 2:.0f} {-3 - 12 * k:.0f} {w:.0f} 0" fill="none" stroke="{rng.choice(("#c68a52", "#f3cf98"))}" stroke-width="{1 + 3 * k:.1f}" stroke-linecap="round" opacity="0.5"/>')
+    # The track bed and the train's shadow on the sand beside it
+    zs = [0.5 + 0.1 * i for i in range(154)]
+    b.append(poly([at(-0.55, -0.03, z) for z in zs] + [at(1.2, -0.03, z) for z in reversed(zs)], "#a9764a"))
+    b.append(poly([at(-0.38, -0.02, z) for z in zs] + [at(1, 0, z) for z in reversed(zs)], "#6d4a35", opacity="0.75"))
+
+    def quad(z0, z1, u0, u1, fill, side=0, **kw):
+        return poly([at(side, u0, z0), at(side, u0, z1), at(side, u1, z1), at(side, u1, z0)], fill, **kw)
+
+    def haze(z):  # dust between here and there
+        return min(0.62, max(0.0, (z - 2.5) * 0.06))
+
+    def mix(c, z, dust=(226, 178, 124)):
+        k = haze(z)
+        return "#" + "".join(f"{round(int(c[i:i + 2], 16) * (1 - k) + d * k):02x}" for i, d in zip((1, 3, 5), dust))
+
+    def wagon(z0, z1, body):
+        out = []
+        for zw in (z0 + 0.13 * (z1 - z0), z0 + 0.27 * (z1 - z0), z0 + 0.73 * (z1 - z0), z0 + 0.87 * (z1 - z0)):  # wheels
+            x, y = at(0, 0.085, zw)
+            r = 27 / zw
+            out.append(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{r * 0.8:.1f}" ry="{r:.1f}" fill="{mix("#2b2422", zw)}"/>'
+                       f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{r * 0.3:.1f}" ry="{r * 0.4:.1f}" fill="{mix("#7d6a5c", zw)}"/>')
+        out.append(poly([at(0, 0.2, z0), at(0, 1, z0), at(1, 1, z0), at(1, 0.2, z0)], mix("#4a2f27", z0)))  # the end facing us
+        # The ore, heaped above the rim: a dark mound with a lit and a shaded side
+        n = 16
+        top = []
+        for i in range(n + 1):
+            t = i / n
+            z = z0 + (z1 - z0) * (0.03 + 0.94 * t)
+            heap = 0.2 * math.sin(math.pi * t) ** 0.55 + rng.uniform(-0.014, 0.014)
+            top.append(at(0.5, 1 + heap, z))
+        out.append(poly([at(1, 1, z0), *top, at(1, 1, z1)], mix("#54443f", z0)))
+        out.append(poly([at(0, 0.99, z0), *top, at(0, 0.99, z1)], mix("#3a302f", z0)))
+        if z0 < 5:
+            for _ in range(int(150 / z0)):
+                t, d = rng.uniform(0.06, 0.94), rng.random()
+                x, y = at(0.5 * d, 1 + 0.17 * d * math.sin(math.pi * t) ** 0.55, z0 + (z1 - z0) * t)
+                out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rng.uniform(1.6, 4.6) / z0:.1f}" fill="{rng.choice(("#6b5a54", "#241d1d", "#83685a", "#4d403d"))}"/>')
+        out.append(quad(z0, z1, 0.2, 1, mix(body, z0)))
+        out.append(quad(z0, z1, 0.2, 0.42, mix("#4f2f25", z0), opacity="0.45"))
+        for i in range(9):  # the ribs down its side
+            z = z0 + (z1 - z0) * (0.02 + 0.115 * i)
+            out.append(quad(z, z + (z1 - z0) * 0.03, 0.2, 0.96, mix("#5b372b", z0)))
+        out.append(quad(z0, z1, 0.94, 1.02, mix("#c07a55", z0)))
+        out.append(quad(z0, z1, 0.17, 0.23, mix("#33231f", z0)))
+        return "".join(out)
+
+    # Far to near, so each wagon covers the one ahead of it
+    L, GAP = 0.86, 0.09
+    starts = [0.5 + i * (L + GAP) for i in range(14)]
+    # The engines at the front, out where the track has swung round
+    zf = starts[-1] + L + GAP
+    for i in (1, 0):
+        z0 = zf + i * 0.95
+        z1 = z0 + 0.88
+        b.append(poly([at(0, 0.1, z0), at(0, 1.25, z0), at(1, 1.25, z0), at(1, 0.1, z0)], "#8a6a4c"))
+        b.append(quad(z0, z1, 0.1, 1.25, "#c99a52") + quad(z0, z1, 0.5, 0.72, "#efdcb4") + quad(z0, z1, 0.02, 0.2, "#6d5541"))
+        b.append(quad(z0 + 0.64, z0 + 0.8, 0.8, 1.1, "#5f5a55"))
+    x, y = at(0.5, 1.2, zf + 1.7)
+    b.append('<g class="drift">' + "".join(f'<ellipse cx="{x - 34 * k:.0f}" cy="{y - 9 - 5 * k:.0f}" rx="{20 + 9 * k}" ry="{6 + 2.4 * k:.0f}" fill="#8d7564" opacity="{0.34 - 0.05 * k:.2f}"/>' for k in range(6)) + "</g>")
+    for i in reversed(range(len(starts))):
+        z0 = starts[i]
+        b.append(wagon(z0, z0 + L, ("#8f543c", "#85503d", "#96593d")[i % 3]))
+        if i == 1:  # the rider, sitting on the ore in a red jacket and a blue headscarf, looking up the line
+            rx, ry = at(0.42, 1.16, z0 + 0.4)
+            b.append(f'<g transform="translate({rx:.0f} {ry + 6:.0f}) scale(1.4)">'
+                     '<ellipse cx="4" cy="2" rx="46" ry="7" fill="#1f1918" opacity="0.6"/>'
+                     '<path d="M-48 2 q-6 -34 14 -40 q20 -2 20 40 Z" fill="#6f7b54"/><path d="M-46 -14 h31" stroke="#4f5a3c" stroke-width="4"/>'  # a pack
+                     '<path d="M-4 -4 L28 -30 L46 0" fill="none" stroke="#3d4a5c" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>'
+                     '<path d="M40 1 h16" stroke="#2a211d" stroke-width="10" stroke-linecap="round"/>'
+                     '<path d="M-17 2 C-20 -30 -14 -56 2 -58 C16 -56 18 -30 13 2 Z" fill="#c8402f"/>'
+                     '<path d="M2 -46 Q10 -26 28 -28" fill="none" stroke="#a93325" stroke-width="10" stroke-linecap="round"/><circle cx="30" cy="-29" r="5" fill="#a9714c"/>'
+                     '<circle cx="5" cy="-70" r="12" fill="#a9714c"/>'
+                     '<path d="M-10 -66 C-12 -88 14 -92 18 -76 C10 -78 6 -74 4 -64 C12 -62 16 -60 15 -56 C4 -48 -8 -52 -10 -66 Z" fill="#2f6f9f"/>'
+                     '<path d="M-7 -60 C-24 -62 -36 -54 -54 -62 C-42 -48 -24 -46 -6 -52 Z" fill="#3b82b5"/></g>')
+    # Dust lifting off the wheels
+    for z in (1.0, 1.5, 2.2, 3.2, 4.6, 6.5):
+        x, y = at(-0.3, 0.02, z)
+        b.append(glow(round(x), round(y), round(230 / z ** 0.6), round(50 / z ** 0.7), "#f3d3a0", 0.6))
+    return svg("iron-ore-train", "".join(b), ("#e59a63", "#fbe3b6"), defs=grad("iron-ore-train-sand", "#e2b178", "#d79c5f"))
+
+
 # ---------------------------------------------------------------- Philippines: a whale shark above, a thresher shark below, a diver between
 def philippines():
     rng = random.Random(58)
@@ -2237,7 +2343,7 @@ PLACES = (("cerro-torre", cerro_torre),("hokkaido", hokkaido), ("lofoten", lofot
           ("mexico-city", mexico_city), ("azores", azores), ("tonga", tonga),
           ("machu-picchu", machu_picchu), ("seattle-to-dc", seattle_to_dc), ("hunza", hunza),
           ("yosemite", yosemite), ("japan", japan), ("florence", florence),
-          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("philippines", philippines))
+          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines))
 os.makedirs(OUT, exist_ok=True)
 for name, fn in PLACES:
     with open(os.path.join(OUT, f"{name}.svg"), "w") as f:
