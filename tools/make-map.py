@@ -25,7 +25,6 @@ PINS = [
     # Saved for later, archived 2026-11-18: ("going", "Lassen Volcanic, California", 40.54, -121.56, "place-lassen"),  # Manzanita Lake
     ("going", "Chamonix, France", 45.92, 6.87, "place-chamonix"),
     # Saved for later, archived 2026-12-15: ("want", "Lofoten, Norway", 67.93, 13.09, "place-lofoten"),
-    ("want", "Patagonia, Chile", -50.94, -73.41, "place-patagonia"),
     # Saved for later, archived 2026-12-15: ("want", "Bhutan", 27.49, 89.36, "place-bhutan"),
     # Saved for later, archived 2026-12-15: ("want", "Samarkand, Uzbekistan", 39.65, 66.96, "place-samarkand"),
     # Saved for later, archived 2026-12-15: ("want", "Pamir Highway, Tajikistan", 37.49, 71.55, "place-pamir-highway"),  # Khorog
@@ -71,6 +70,7 @@ PINS = [
     ("been", "Basra, Iraq", 30.51, 47.78, None),
     ("been", "Erbil, Iraq", 36.19, 44.01, None),
     ("been", "Machu Picchu, Peru", -13.16, -72.55, "place-machu-picchu"),
+    ("been", "Patagonia, Chile", -50.94, -73.41, "place-patagonia"),  # moved from want 2026-12-28
     ("been", "Kilimanjaro, Tanzania", -3.08, 37.35, "place-kilimanjaro"),
     ("been", "Masai Mara, Kenya", -1.49, 35.14, None),  # safari, added 2026-12-16
     ("been", "Sipadan, Malaysia", 4.11, 118.63, "place-scuba"),
@@ -82,7 +82,7 @@ PINS = [
 ]
 # Countries tinted as visited (names as in the data)
 SHORT = {"United States of America": "United States", "Myanmar": "Burma"}  # how a country's name shows on the map
-BEEN_COUNTRIES = {"United Kingdom", "Italy", "United States of America", "India", "Japan", "Thailand", "Pakistan", "Peru", "Tanzania", "Kenya", "Malaysia", "Canada", "Iraq", "Myanmar", "Costa Rica", "Hungary", "Philippines"}
+BEEN_COUNTRIES = {"United Kingdom", "Italy", "United States of America", "India", "Japan", "Thailand", "Pakistan", "Peru", "Chile", "Tanzania", "Kenya", "Malaysia", "Canada", "Iraq", "Myanmar", "Costa Rica", "Hungary", "Philippines"}
 def region(lat, lon):
     """Which part of the world a place is in, for grouping the Been list."""
     if lon < -30:
