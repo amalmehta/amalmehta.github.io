@@ -50,6 +50,7 @@ The living rulebook for every resume and cover note in `_resumes/` and `resume/`
 
 Newest first. Each run that teaches something adds a line here.
 
+- 2026-12-27 · Nineteen older resumes brought up to the rules; `check.py --all` passes 28 of 28. When PhysicsAI is a line short, shorten the project bullets above it before lengthening PhysicsAI: the longer line pushed three resumes to two pages. A clause saying the Go browser port matched all the Python rules was cut, because the check behind it covered one rule. Rebuild before trusting a pass, since the page count comes from the last PDF.
 - 2026-12-26 · Site and general resumes: the melanoma paper's title and author order didn't match the published record. Copy citations from the DOI's record (Crossref), not from an older resume. [checked]
 - 2026-12-26 · OpenAI: added the real language model result (24 of 101 passes wrong) next to the toy ones. Say "hidden tests marked", and never that training caused it: the model wasn't trained on those tests. The audit rule (4% vs. 24%) holds in the toy only; on real patches it lost to patch length. Check the lab for newer results before tailoring.
 - 2026-12-25 · Kaon (Applied AI Scientist, brain decoding): for a team of experts in the exact field, give the weak number with its limits (one run, on a CPU) and say in the note that it's far from clinical systems; they'll know. The sibling speech role fit the topic better but required a PhD and a year of speech BCI work.

@@ -1,4 +1,4 @@
-# Note to Francesca Torsiello (Adapt Talent): Head of Simulation, Real2Sim and Robot Learning
+# Reply to Francesca Torsiello (Adapt Talent): Head of Simulation, Real2Sim and Robot Learning
 
 Hi Francesca,
 

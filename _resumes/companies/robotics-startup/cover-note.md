@@ -6,5 +6,5 @@ Thanks, this sounds like a good fit. My recent work is on getting robot policies
 
 Happy to do a 15-minute call. I'm free [times]. My resume is attached.
 
-Best,
+Thanks,
 Amal
