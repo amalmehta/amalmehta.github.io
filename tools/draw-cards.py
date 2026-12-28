@@ -82,18 +82,26 @@ def drone(demo, n=3):
     return out + text(sx, sy + 48, "Start", INK, anchor="middle") + text(gx, gy + 50, "Goal", INK, anchor="middle")
 
 
-def shoot(name, body):
-    fonts = "".join(f'@font-face{{font-family:"{f}";font-weight:400 600;src:url("{(ROOT / "fonts" / p).as_uri()}")}}' for f, p in (("Newsreader", "newsreader-latin.woff2"), ("Inter", "inter-latin.woff2")))
-    page = f'<!doctype html><meta charset="utf-8"><style>{fonts}body{{margin:0}}svg{{display:block}}</style><svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}"><rect width="{W}" height="{H}" fill="{PAPER}"/>{body}</svg>'
+def fonts():
+    return "".join(f'@font-face{{font-family:"{f}";font-weight:400 600;src:url("{(ROOT / "fonts" / p).as_uri()}")}}' for f, p in (("Newsreader", "newsreader-latin.woff2"), ("Inter", "inter-latin.woff2")))
+
+
+def capture(page, w, h, scale, out, *convert):
+    """Photographs an HTML page with headless Chrome and saves it, sized by ImageMagick."""
     with tempfile.TemporaryDirectory() as t:
         t = pathlib.Path(t)
         (t / "c.html").write_text(page, encoding="utf-8")
         subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", f"--user-data-dir={t / 'p'}",
-                        f"--window-size={W},{H}", "--force-device-scale-factor=1.6666667", f"--screenshot={t / 'c.png'}", (t / "c.html").as_uri()],
+                        f"--window-size={w},{h}", f"--force-device-scale-factor={scale}", f"--screenshot={t / 'c.png'}", (t / "c.html").as_uri()],
                        capture_output=True, timeout=25)
         assert (t / "c.png").exists(), "Chrome didn't write the picture"
-        subprocess.run(["magick", str(t / "c.png"), "-resize", "1600x1000!", "-quality", "90", str(ROOT / f"images/{name}.jpg")], check=True)
-    print("wrote", f"images/{name}.jpg")
+        subprocess.run(["magick", str(t / "c.png"), *convert, str(ROOT / out)], check=True)
+    print("wrote", out)
+
+
+def shoot(name, body):
+    page = f'<!doctype html><meta charset="utf-8"><style>{fonts()}body{{margin:0}}svg{{display:block}}</style><svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}"><rect width="{W}" height="{H}" fill="{PAPER}"/>{body}</svg>'
+    capture(page, W, H, 1.6666667, f"images/{name}.jpg", "-resize", "1600x1000!", "-quality", "90")
 
 
 if __name__ == "__main__":

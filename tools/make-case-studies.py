@@ -56,6 +56,7 @@ BEHIND = {
 PAGES = [
     {
         "slug": "rewarding", "card": "unverifiable-rewards",
+        "preview": "Rewarding What You Can’t Verify, beside a chart: 58% of programs pass the tests, 2% are truly right",
         "scripts": ["preds.js", "dial.js", "train.js", "audit.js", "hear.js"],  # the filter over the 50 predictions
         "ink": "2%",  # circled in ink in the opening line (case.js)
         "title": "Rewarding What You Can’t Verify",
@@ -148,6 +149,7 @@ PAGES = [
     },
     {
         "slug": "bci", "card": "bci-projects",
+        "preview": "BCI Projects, beside a chart of 19 later days: R² 0.64 for my decoder, 0.35 for the classic linear one",
         "scripts": ["hand.js"],  # draw, and a simulated decoder redraws it
         "ink": "R² 0.64",  # circled in ink in the opening line (case.js)
         "title": "BCI Projects",
@@ -324,6 +326,7 @@ PAGES = [
     },
     {
         "slug": "drone", "card": "drone-autonomy",
+        "preview": "Drone Autonomy, beside one recorded flight from above, from start to goal around an obstacle",
         "ink": "roughly halves",  # circled in ink in the opening line (case.js)
         # The key figure opens the project's own flight simulator in place (simicon.js)
         "scripts": ["simicon.js", "fly.js"], "figure_attrs": ' data-embed="/DroneAutonomy/" data-icon="drone" data-label="Fly the drone simulator here"',
@@ -907,9 +910,9 @@ def page(p, i):
   <meta property="og:image" content="{SITE}images/og-project-{p["slug"]}.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="{e(p["title"])}: the deep dive, from the question to what didn’t work">
+  <meta property="og:image:alt" content="{e(p.get("preview", p["title"] + ": the deep dive, from the question to what didn’t work"))}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image:alt" content="{e(p["title"])}: the deep dive, from the question to what didn’t work">
+  <meta name="twitter:image:alt" content="{e(p.get("preview", p["title"] + ": the deep dive, from the question to what didn’t work"))}">
   <script type="application/ld+json">
 {ld(p, url)}
   </script>

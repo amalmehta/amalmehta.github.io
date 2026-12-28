@@ -5,12 +5,13 @@
   const NEAR = [
     ["#bci-projects", ["bci-demo.js"]],
     ["#research", ["sketches.js", "cite.js"]],
-    ["#more-projects", ["gamebox.js"]],
+    ["#more-projects", ["sketches.js", "gamebox.js"]],
     ["#apps", ["apps-live.js"]],
     ["#outside", ["games.js", "peaks.js", "outside.js"]],
   ];
   const SETTLED = ["mischief.js"];
-  const load = src => document.head.append(Object.assign(document.createElement("script"), { src }));
+  const loaded = new Set();  // a jump down the page can skip #research, so More projects asks for its sketches too
+  const load = src => loaded.has(src) || loaded.add(src) && document.head.append(Object.assign(document.createElement("script"), { src }));
   if (!("IntersectionObserver" in window)) {
     NEAR.flatMap(([, srcs]) => srcs).concat(SETTLED).forEach(load);
     return;
