@@ -1554,6 +1554,16 @@
       "All three held. On the new shapes GRPO solved 49%, against 38% for SFT, so its lead shrank from 18 points to 11 but didn’t disappear. It also beat DPO, by 2 points.",
       "None of them is good at new shapes. On two doors, GRPO solved 28% and SFT 16%. The grid is still 7×7, because this model can’t read a bigger one without retraining. Code"
      ]
+    },
+    {
+     "title": "Learning from a teacher",
+     "url": "https://amalmehta.com/project-post-training.html#learning-from-a-teacher",
+     "text": [
+      "Practice takes many tries. Could a model learn faster by copying a better one? I took the GRPO model after all 120 rounds as the teacher and started a student from SFT. The student plays its own mazes, and at every step it’s pulled toward the move the teacher would make. It gets no reward. This is called on-policy distillation.",
+      "The student got 40 rounds, a third of what its teacher had. On 1,000 fresh mazes and 8 seeds, it went from 63% to 78%. Its teacher solved 81%.",
+      "But plain GRPO also reached 78% after the same 40 rounds. I’d predicted that the student would win by at least 3 points. It won by 0.9, which could be luck. I’d set that bar too high: after 40 rounds, GRPO was only 3.4 points behind the teacher, so there was little left to win.",
+      "My other two predictions weren’t settled either. I expected a teacher from another seed to work about as well. The student’s own teacher did better by 2.2 points, just past the 2 I’d called a tie. And letting the student play its own mazes, instead of watching the teacher play, gained 0.8 points, which could also be luck. Code"
+     ]
     }
    ],
    "tables": [
