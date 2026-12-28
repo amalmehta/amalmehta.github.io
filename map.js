@@ -74,7 +74,7 @@
   const SHRINK = 0.6;  // pins are sized for the whole world; zoomed in they'd swamp the patch
 
   const buildPatch = (fig, name) => {
-    const s = map.cloneNode(true);
+    const s = (map.flat || map).cloneNode(true);  // map.flat: the map as drawn, kept by globe.js while it's a globe
     s.querySelectorAll("title, defs, mask").forEach(n => n.remove());  // the gradient, shadow and masks stay in the map, which the copy still points at
     s.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
     s.removeAttribute("aria-labelledby");
@@ -152,7 +152,7 @@
 // that place's pin pulse for a few seconds. Without JS the names are plain text.
 (() => {
   const map = document.querySelector(".travel-map svg");
-  const list = document.querySelector(".map-been");
+  const list = document.querySelector("div.map-been");  // not the tinted countries, which share the class
   if (!map || !list) return;
   const NS = "http://www.w3.org/2000/svg";
   const pins = new Map([...map.querySelectorAll(".pin-been")].map(g => [g.querySelector("title")?.textContent.replace(/: been$/, ""), g]));
