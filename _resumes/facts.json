@@ -1,6 +1,8 @@
 {
   "_about": "Every number a resume may state, with where it comes from. check.py fails a resume whose bullets state a number that isn't here. Add a number here (with its source) before using it.",
   "numbers": {
+    "73%": "Drone Autonomy: full-stack success reaching the goal in unseen rooms, classical planner, in simulation (project-drone.html)",
+    "96": "Drone Autonomy: flights in that test (project-drone.html)",
     "38.8%": "BCI Projects, speech: causal Conformer phoneme error, one seed (project-bci.html; projects/speech/paper/numbers.tex ConfPER)",
     "47.5%": "BCI Projects, speech: best GRU seed's phoneme error; the other seed stalled at 72.8% (projects/speech/paper/numbers.tex BaseSZeroPER)",
     "426": "BCI Projects, speech: held-out sentences (project-bci.html)",
@@ -71,11 +73,16 @@
     "Three.js simulators": "site chip Three.js; the jet and soccer sims on amalmehta.com",
     "two shipped Mac apps": "Apps you can use on index.html",
     "Claude API": "site chip Claude API & agents",
+    "YOLO": "MPC Lab, summer 2020: tested on fused lidar data (resume/amal-mehta-resume.tex; _archive/saved-for-later, near #mpc-lab)",
+    "Sensor fusion": "MPC Lab, summer 2020: the lab car's 2D and 3D lidar (same source)",
+    "Lidar": "MPC Lab, summer 2020 (same source)",
+    "RealSense": "Hybrid Robotics Lab: camera used for vision-based tracking (confirmed by Amal 2026-12-29)",
     "CTC decoding": "cut from the site on 2026-11-19 but used in BCIProjects speech decoding",
     "JavaScript/TypeScript": "site chip JavaScript / TypeScript",
     "shared autonomy": "site chip Shared autonomy"
   },
   "target_companies": [
+    "Apptronik",
     "Fleet",
     "Halluminate",
     "Anthropic",

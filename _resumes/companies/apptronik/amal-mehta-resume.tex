@@ -1,0 +1,89 @@
+% Apptronik, Senior Perception Learning Engineer, Sunnyvale. Made 2026-12-29.
+\documentclass[10pt]{article}
+\usepackage[margin=0.5in,vmargin=0.36in]{geometry}
+\usepackage{fontspec}\setmainfont{Times New Roman}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Amal Mehta — Resume}, pdfauthor={Amal Mehta}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-0.6em}\rule{\linewidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=2pt,topsep=2pt,parsep=0pt}
+\newcommand{\role}[4]{\par\vspace{5pt}\textbf{#1}\hfill#2\\\textit{#3}\hfill\textit{#4}\par}
+
+\begin{document}\fontsize{10.2}{12.2}\selectfont\raggedright
+% Saved for later, type before 2026-11-25: \fontsize{9.8}{10.5}
+
+\begin{center}
+{\LARGE\bfseries Amal Mehta}\\[3pt]
+San Francisco Bay Area \quad$\cdot$\quad \href{mailto:amal.mehta@gmail.com}{amal.mehta@gmail.com} \quad$\cdot$\quad \href{https://amalmehta.com/}{amalmehta.com}
+% Saved for later, cut 2026-11-17, once ended the line above: \quad$\cdot$\quad \href{https://www.linkedin.com/in/amal-mehta-264413a9/}{LinkedIn} \quad$\cdot$\quad \href{https://github.com/amalmehta}{GitHub}
+\end{center}
+
+Deep learning engineer for perception and robotics, with four years in industry on drone detectors judged by their accuracy on real footage. I've also run a learned policy on a real legged robot and worked with lidar and depth cameras.
+
+\section*{Experience}
+
+\role{Independent ML \& Robotics Research}{Sept 2025 -- Present}{Self-directed projects; details at \href{https://amalmehta.com/}{amalmehta.com}}{San Francisco Bay Area}
+\begin{itemize}
+\item \href{https://amalmehta.com/DroneAutonomy/}{\textbf{Depth mapping and navigation:}} a simulated quadrotor builds a 3D occupancy map from its depth camera and plans through it with A*; it reached the goal in 73\% of 96 flights in unseen rooms.
+\item \textbf{Driving perception, in simulation:} lidar clustering, camera and radar fusion, multi-object Kalman tracking.
+\item \textbf{Deployment and C++:} a \href{https://github.com/amalmehta/GraphicsLibrary}{C++ graphics library} compiled to WebAssembly; a \href{https://amalmehta.com/AlphaGoLite/}{board-game Go network} exported to ONNX and Core ML; an iOS photo search app running MobileCLIP in Core ML.
+\end{itemize}
+
+\role{Deep Learning Scientist}{Sept 2021 -- Aug 2025}{PhysicsAI (DARPA-funded)}{Pacifica, CA (remote)}
+\begin{itemize}
+\item Built a closed loop for training a spatiotemporal detector that spots cars from a drone: RL policies (TD3, PPO, DDPG) set a synthetic-image generator's parameters, the detector trained on its images, and accuracy on real drone footage was the reward.
+\item Implemented gradient-reversal domain adaptation from scratch to hold the detector's accuracy on real footage with few real labels (10--15\,GB of data, mostly synthetic).
+\item Built and benchmarked GAN pipelines (DCGAN, InfoGAN, FineGAN) that generated the detectors' training data.
+\item Built the PEARL meta-RL codebase for a fighter-jet simulation, and ran its multi-week GPU training.
+\end{itemize}
+
+\role{Deep RL Researcher}{Aug 2023 -- Mar 2024}{Hybrid Robotics Lab, UC Berkeley --- adv.\ Prof.\ Koushil Sreenath}{Berkeley, CA}
+\begin{itemize}
+\item Trained one multi-stage PPO policy in IsaacGym for a Unitree Go1 quadruped to track, approach and kick a ball at a target, then ran it on the real robot with $\sim$60\% kicking accuracy.
+\item Used OpenCV and a RealSense camera for vision-based tracking; designed the three-stage reward and gait tracking.
+\end{itemize}
+
+\role{Research Assistant}{June 2020 -- Dec 2022}{Video \& Image Processing Lab, BAIR --- adv.\ Prof.\ Avideh Zakhor}{UC Berkeley}
+\begin{itemize}
+\item Built a CNN segmentation pipeline for invasive melanoma in gigapixel tissue slides (F1 0.44 vs.\ 0.14 prior best), with multi-GPU PyTorch/CUDA training; benchmarked HRNet+OCR against U-Net and HookNet.
+\item Published as \href{https://doi.org/10.1117/12.2654672}{``Deep Learning Segmentation of Invasive Melanoma''} (SPIE Medical Imaging 2023), with a USCAP 2022 poster; mentored master's students extending it to vision transformers.
+\end{itemize}
+
+\role{Research Assistant}{June 2020 -- Aug 2020}{Model Predictive Control Lab, UC Berkeley}{Berkeley, CA}
+\begin{itemize}
+\item Helped a grad student fuse 2D and 3D lidar on the lab's car to locate objects; tested detectors such as YOLO on the result.
+\item Wrote tools that find a checkerboard in lidar range and intensity images, for lidar--camera calibration.
+\end{itemize}
+
+\textbf{Research Intern}, IBM Research: NLP that checks contract terms against invoices; patent submitted.\hfill May -- Aug 2021\par
+% Saved for later, cut 2026-12-29 for space: \textbf{Researcher}, Abbasi-Asl Lab, UCSF: image registration to align 2D and 3D brain scans across visits.\hfill\textbf{June -- Aug 2020}\par
+
+\section*{Education}
+
+\role{University of California, Berkeley}{2021}{B.A.\ Computer Science --- Regents Scholar}{Berkeley, CA}
+
+\role{Stanford University}{Aug 2021 -- May 2023}{Graduate coursework --- CS231N (Vision), AA273 (State Estimation), AA271A/B (Autonomy I \& II), CS330 (Meta-Learning)}{}
+
+
+\section*{Technical Skills}
+\begin{tabular}{@{}p{0.9in}l}
+\textbf{Languages} & Python, C++, Swift, JavaScript / TypeScript \\
+\textbf{Perception} & Object detection, Segmentation, YOLO, Sensor fusion, Lidar, Kalman filtering, OpenCV \\
+\textbf{ML} & PyTorch, TensorFlow, CUDA/multi-GPU, Synthetic data generation, Domain adaptation, GANs \\
+\textbf{Robotics} & ROS, IsaacGym, Gazebo, Unitree Go1, Sim-to-real \\
+\textbf{Deployment} & ONNX, Core ML, Docker, GitHub Actions CI \\
+\end{tabular}
+
+% Saved for later, the Publications section, cut 2026-12-29 for space (the first paper is in the Berkeley role):
+% \section*{Publications}
+% \begin{enumerate}[leftmargin=1.4em,itemsep=1pt,topsep=1pt]
+% \item Shah, A., \textbf{Mehta, A.}, Wang, M., Neumann, N., Zakhor, A., McCalmont, T. ``Deep Learning Segmentation of Invasive Melanoma.'' \textit{SPIE Medical Imaging}, 2023.
+% Saved for later, cut 2026-12-29 for space (USCAP is in the Berkeley role): \item Neumann, N., Wang, M., \textbf{Mehta, A.}, et al. ``Quantifying Invasive Melanoma Volume by Deep Learning Segmentation at the Pixel-Level.'' \textit{USCAP Annual Meeting}, 2022.
+% Saved for later, cut 2026-12-29 for space: item \textbf{Mehta, A.}, et al. ``Contract Information Extraction Using Watson NLP and Human-in-the-Loop.'' \textit{INFORMS Annual Meeting}, 2021.
+% \end{enumerate}
+
+\end{document}
