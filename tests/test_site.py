@@ -534,6 +534,22 @@ class PartsToTryTest(unittest.TestCase):
             for run in duel[name].values():
                 self.assertEqual((len(run["pass"]), len(run["true"])), (21, 21))
 
+    def test_the_late_map_shows_every_point_of_the_grid(self):
+        import json
+        page = (ROOT / "project-rewarding.html").read_text(encoding="utf-8")
+        late = json.loads((ROOT / "tools/deep-data.json").read_text(encoding="utf-8"))["rewarding"]["late"]
+        shown = json.loads(re.search(r"class=\"train late\" data-runs='([^']+)'", page)[1])
+        self.assertEqual(shown["before"], late["before"])
+        self.assertEqual(sorted(shown["cells"], key=str), sorted(late["cells"], key=str))
+        squares = re.findall(r'data-heat="(\d+)"[^>]*>(\d+)%</button>', page)
+        self.assertEqual(len(squares), 49)
+        for (heat, text), c in zip(squares, shown["cells"]):  # late.js matches squares to runs by their order
+            self.assertEqual((int(heat), text), (min(11, int(c["false"] * 20)), f"{c['false'] * 100:.0f}"))
+            self.assertEqual(len(c["curve"]), 11)
+            self.assertAlmostEqual(c["curve"][-1], c["false"], delta=0.0002)
+            self.assertAlmostEqual(c["curve"][0], late["before"][c["start"] // 50], delta=0.0002)  # checking picks up where the unchecked run was
+        self.assertIn('aria-pressed="true"', page[page.index('class="late-map"'):page.index('class="late-axis"')])
+
     def test_the_two_notes_play_the_studys_own_curves(self):
         import json
         page = (ROOT / "project-rewarding.html").read_text(encoding="utf-8")

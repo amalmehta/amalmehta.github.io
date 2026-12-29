@@ -344,6 +344,11 @@ for name, setup in (("early", (0.01, 0)), ("late", (0.02, 500)), ("more", (0.1, 
         duel.setdefault(name, {})[way] = {**{k: [round(mean([x["curve"][i][c] for x in r]), 4) for i in range(21)] for k, c in (("pass", 1), ("true", 2))},
             "found": round(mean([mean(x["found"][-2:]) for x in r]), 3)}
 OUT["rewarding"]["duel"] = duel
+# How late is too late? (late.js): E55's grid. false is the average at the end, stopped how many of the 12 runs ended under 10%
+late = data("rewarding", "results/experiments/E55.json")
+OUT["rewarding"]["late"] = {"before": [round(e[3], 4) for e in late["before"]], "cells": [
+    {"start": c["start"], "budget": c["budget"], "false": round(c["false_success"], 4), "low": round(c["low"], 4), "high": round(c["high"], 4),
+     "stopped": c["stopped"], "curve": [round(e[3], 4) for e in c["curve"]]} for c in late["cells"]]}
 
 (HERE / "deep-data.json").write_text(json.dumps(OUT, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 for k, v in OUT.items():

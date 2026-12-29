@@ -258,6 +258,38 @@ def _duel():
             + NOTE_DUEL + "      </div>\n")
 
 
+def _late():
+    """Rewarding: the map of start against budget (late.js), from the study's E55."""
+    d, W, L, R, T, B = DATA["rewarding"]["late"], 640, 46, 12, 14, 200
+    starts, budgets = sorted({c["start"] for c in d["cells"]}), sorted({c["budget"] for c in d["cells"]}, reverse=True)
+    at = {(c["start"], c["budget"]): c for c in d["cells"]}
+    works = lambda s, b: at[s, b]["stopped"] >= 10
+    def cell(s, b):
+        c, i, j = at[s, b], starts.index(s), budgets.index(b)
+        edge = "".join([" edge-left" if i and works(starts[i - 1], b) != works(s, b) else "", " edge-top" if j and works(s, budgets[j - 1]) != works(s, b) else ""])
+        when = f"after {s:,} steps" if s else "from the start"
+        return (f'<td class="{edge.strip()}"><button type="button" data-heat="{min(11, int(c["false"] * 20))}" aria-pressed="{"true" if (s, b) == (500, 0.02) else "false"}" '
+                f'aria-label="Checking {b:.0%} {when}: {c["false"]:.0%} looked fixed but weren’t">{c["false"]:.0%}</button></td>').replace('<td class="">', "<td>")
+    rows = "".join(f'<tr><th scope="row">{b:.0%}</th>{"".join(cell(s, b) for s in starts)}</tr>' for b in budgets)
+    heads = "".join(f'<th scope="col">{s:,}</th>' for s in starts)
+    y = lambda v: B - v / 0.6 * (B - T)
+    x = lambda s: L + s * (W - L - R) / 1500
+    svg = (f'        <svg viewBox="0 0 {W} 232" role="img" aria-label="A line that draws itself as the network trains: the share of repairs that look fixed but aren’t. An upright line marks where checking starts." data-x0="{L}" data-dx="{(W - L - R) / 1500:.5f}" data-y0="{B}" data-dy="{(B - T) / 0.6:.1f}">\n'
+           + "".join(f'          <line class="hear-grid" x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}"/><text x="{L - 8}" y="{y(v) + 4:.1f}" text-anchor="end">{v:.0%}</text>\n' for v in (0, 0.2, 0.4, 0.6))
+           + "".join(f'          <text x="{x(s):.1f}" y="{B + 22}" text-anchor="{"end" if s == 1500 else "middle"}">{s:,}{" steps" if s == 1500 else ""}</text>\n' for s in (0, 500, 1000, 1500))
+           + f'          <line class="dial-now" y1="{T}" y2="{B}"/><polyline class="dial-all hear-true"/><polyline class="dial-so-far hear-true"/><circle class="hear-true" r="5"/>\n        </svg>\n')
+    runs = {"before": d["before"], "cells": [at[s, b] for b in budgets for s in starts]}
+    return (f"      <div class=\"train late\" data-runs='{json.dumps(runs, separators=(',', ':'))}'>\n"
+            f'        <table class="late-map">\n          <caption>Share that looked fixed but weren’t, after 500 steps of checking</caption>\n          <thead><tr><th scope="col">Check</th>{heads}</tr></thead>\n          <tbody>{rows}</tbody>\n        </table>\n'
+            '        <p class="late-axis">Steps with nobody checking →</p>\n        <p class="late-about" aria-live="polite"></p>\n'
+            '        <div class="try-buttons"><button type="button" class="train-go">Run this one</button></div>\n        <p class="train-say" aria-live="polite"></p>\n'
+            + svg + NOTE_LATE + "      </div>\n")
+
+
+NOTE_LATE = ('        <p class="try-note">The blue line is where checking starts to work, meaning the cheating stopped in at least 10 of 12 runs. “Stopped” means under 10% looked fixed but weren’t. The longer I waited, the more checking it took: 1% was enough up to step 200, 3% by step 500, and 5% by step 1,000.</p>\n'
+             '        <p class="try-note">Each square gets 500 steps of checking. I also gave one that failed, 2% from step 500, 2,000 steps instead. It still ended at 23%, close to the 25% it had after 500, so more time didn’t save it.</p>\n')
+
+
 NOTE_DUEL = ('        <p class="try-note">In my study, checking 1% from the start was enough. Cheating never took hold, whether the network picked or my rule did (deletions and stubs no test reaches come first). '
              'But when nobody checked for the first 500 steps, 2% wasn’t enough. By the end, 97% of the checker’s picks were real cheats, and 26% of repairs still looked fixed but weren’t. '
              'That beat my rule, at 54%, in all 12 runs. Checking 10% stopped it.</p>\n'
@@ -286,6 +318,7 @@ def plays(slug):
         return (_part("needs-js dial", "how-much-checking", "How much checking is enough?", ["Checking everything is expensive, so I tried checking less. Drag the first slider to choose how much of its work I check. Drag the second, or the chart, to move through training."], _dial())
                 + _part("needs-js train", "train-it", "Train it yourself", ["This trains a new network from nothing, in your browser. Choose how much of its work gets checked, then watch whether it learns to cheat."], _train())
                 + _part("needs-js train", "cheater-and-checker", "The cheater and the checker", ["Now two networks learn at once. One is rewarded when its repairs pass their tests. The other picks a few repairs to check properly, and learns only from the ones it picked. Nobody tells it what cheating looks like."], _duel())
+                + _part("needs-js train", "how-late", "How late is too late?", ["The checker works if it starts early. So I let the first network train alone for longer and longer before anyone checked it, then tried checking anywhere from 1% to 20%. Each square is 12 runs. Press one to see them, or to run it yourself."], _late())
                 + _part("needs-js audit", "your-turn", "Your turn to audit", ["My agent repaired these twelve programs. They all pass their tests, but some are still wrong. You get to check three."], audit)
                 + _part("hear", "hear-it", "Hear it learn to cheat", ["This is training, played as two notes. The first is how often the repairs pass their tests. The second is how often they’re truly correct. When the number goes up, so does the note."], _hear()))
     if slug == "bci":

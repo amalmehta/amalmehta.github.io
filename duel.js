@@ -56,7 +56,7 @@
       if (d.step < s.late) say.replaceChildren(begun, "Nobody is checking yet. ", bold(pc(d.pass - d.true)), " look fixed but aren’t.");
       else say.replaceChildren(begun, bold(pc(d.pass - d.true)), " look fixed but aren’t.", ...(d.found === null ? [] : [" ", bold(pc(d.found)), " of the last checks caught one."]));
     };
-    worker.postMessage({ seed: Math.floor(Math.random() * 2 ** 32), duel: { way, share: s.share, late: s.late, start: from, cheat: old && old.net } });
+    worker.postMessage({ seed: Math.floor(Math.random() * 2 ** 32), duel: { way, share: s.share, late: s.late, start: from, cheat: old && { net: old.net, step: s.late } } });
   };
   const group = (name, set) => {
     const all = [...box.querySelectorAll(`[data-${name}]`)];

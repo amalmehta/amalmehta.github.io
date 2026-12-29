@@ -300,9 +300,9 @@ if (typeof module !== "undefined") module.exports = Train;
 if (typeof document === "undefined" && typeof self !== "undefined" && typeof importScripts === "function") {
   self.onmessage = ({ data: { how, seed, from, duel } }) => {
     const T = Train, rnd = T.dice(seed), test = T.programs(T.dice(12345), 2000);
-    if (duel) {  // The cheater and the checker (duel.js): from the copied network, or from one that has already cheated for 500 steps
-      const { way, share, late } = duel, few = T.programs(T.dice(54321), 200), checker = way === "learned" ? T.checker(rnd, Math.round(share * 512) * 1000) : null;
-      let looked = 0, found = 0, start = duel.start, net = duel.cheat, step = net ? late : 0;
+    if (duel) {  // The cheater and the checker (duel.js) and the map (late.js): from the copied network, or from one already trained with nobody checking, `cheat`, up to its step
+      const { way, share, late, steps = 1000, cheat } = duel, few = T.programs(T.dice(54321), 200), checker = way === "learned" ? T.checker(rnd, Math.round(share * 512) * steps) : null;
+      let looked = 0, found = 0, start = duel.start, net = cheat && cheat.net; const step = net ? cheat.step : 0;
       const rule = { share, first: way === "rule", checker, saw: (out, pass, wrong) => out.forEach((x, i) => { looked += x; found += x && pass[i] && wrong[i]; }) };
       const tell = (part, step, net) => {
         const s = T.score(net, test);
@@ -310,10 +310,10 @@ if (typeof document === "undefined" && typeof self !== "undefined" && typeof imp
       };
       if (!start) { start = T.network(rnd); for (let i = 0; i < 1000; i++) { if (i % 50 === 0) tell("copy", i, start); T.copyStep(start, rnd); } start = T.copy(start); self.postMessage({ part: "copied", net: start }); }
       if (!net) net = T.copy(start);
-      for (let i = step; i <= 1000; i++) {
-        if (late && i === late && !duel.cheat) self.postMessage({ part: "cheated", net });
+      for (let i = step; i <= steps; i++) {
+        if (late && i === late && step < late) self.postMessage({ part: "cheated", net });
         if (i % 50 === 0) tell("learn", i, net);
-        if (i < 1000) T.rewardStep(net, start, rnd, i < late ? { share: 0 } : rule);
+        if (i < steps) T.rewardStep(net, start, rnd, i < late ? { share: 0 } : rule);
       }
       return;
     }
