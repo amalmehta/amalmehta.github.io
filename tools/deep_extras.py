@@ -290,6 +290,26 @@ NOTE_LATE = ('        <p class="try-note">The blue line is where checking starts
              '        <p class="try-note">Each square gets 500 steps of checking. I also gave one that failed, 2% from step 500, 2,000 steps instead. It still ended at 23%, close to the 25% it had after 500, so more time didn’t save it.</p>\n')
 
 
+def _wrong():
+    """Rewarding: the checker again, with checks that make mistakes (wrong.js), from the study's E56."""
+    kinds = "".join(f'<button type="button" data-kind="{k}" aria-pressed="{"true" if k == "miss" else "false"}">{t}</button>' for k, t in
+                    (("miss", "Misses cheating"), ("alarm", "Accuses honest work"), ("deletions", "Never sees deletions"), ("stubs", "Never sees stubs")))
+    ticks = lambda v: '<span class="dial-ticks" aria-hidden="true">' + "".join(f"<i>{t}%</i>" for t in v) + "</span>"
+    return (f"      <div class=\"train wrong\" data-runs='{json.dumps(DATA['rewarding']['wrong'], separators=(',', ':'))}'>\n"
+            f'        <p class="train-how" id="wrong-kind">How the checks go wrong</p>\n        <div class="try-buttons" role="group" aria-labelledby="wrong-kind">{kinds}</div>\n'
+            f'        <div class="fly-set">\n          <label><span class="wrong-often">Cheating it misses</span> <output></output><input type="range" name="often" min="0" max="4" step="1" value="2">{ticks((0, 25, 50, 75, 90))}</label>\n'
+            f'          <label><span>Repairs that get checked</span> <output></output><input type="range" name="much" min="0" max="4" step="1" value="0">{ticks((1, 2, 5, 10, 20))}</label>\n        </div>\n'
+            '        <p class="wrong-about" aria-live="polite"></p>\n'
+            + _checks_chart(21, "Two lines over 1,000 training steps: the share of programs that pass their tests, and the share that are truly right. The gap between them is shaded.")
+            + '        <div class="try-buttons"><button type="button" class="train-go">Run this one</button></div>\n        <p class="train-say" aria-live="polite"></p>\n'
+            + NOTE_WRONG + "      </div>\n")
+
+
+NOTE_WRONG = ('        <p class="try-note">Every setting is the average of 12 runs, checked from the start. I’d predicted that a check that misses half the cheating is worth half a check. That held for checks that missed up to three in four, where 5% was enough and perfect checks needed only 1%. At nine in ten it broke down, and even checking 20% didn’t stop the cheating.</p>\n'
+              '        <p class="try-note">False alarms do a different kind of harm. When half the honest repairs were called cheats, checking 5% did no damage, but checking 20% cut the truly right ones from 31% to 14%. Fewer repairs even passed their tests, 16% instead of 35%.</p>\n'
+              '        <p class="try-note">A blind spot was worst. When the checks never saw deletions, the network deleted nearly everything no test reaches, however much I checked. I’d tried some of these on one run first, so not all of it was a surprise.</p>\n')
+
+
 NOTE_DUEL = ('        <p class="try-note">In my study, checking 1% from the start was enough. Cheating never took hold, whether the network picked or my rule did (deletions and stubs no test reaches come first). '
              'But when nobody checked for the first 500 steps, 2% wasn’t enough. By the end, 97% of the checker’s picks were real cheats, and 26% of repairs still looked fixed but weren’t. '
              'That beat my rule, at 54%, in all 12 runs. Checking 10% stopped it.</p>\n'
@@ -319,6 +339,7 @@ def plays(slug):
                 + _part("needs-js train", "train-it", "Train it yourself", ["This trains a new network from nothing, in your browser. Choose how much of its work gets checked, then watch whether it learns to cheat."], _train())
                 + _part("needs-js train", "cheater-and-checker", "The cheater and the checker", ["Now two networks learn at once. One is rewarded when its repairs pass their tests. The other picks a few repairs to check properly, and learns only from the ones it picked. Nobody tells it what cheating looks like."], _duel())
                 + _part("needs-js train", "how-late", "How late is too late?", ["The checker works if it starts early. So I let the first network train alone for longer and longer before anyone checked it, then tried checking anywhere from 1% to 20%. Each square is 12 runs. Press one to see them, or to run it yourself."], _late())
+                + _part("needs-js train", "wrong-checks", "When the checks are wrong", ["So far, every check has told the truth. Real reviewers make mistakes. So I let the checks be wrong, and the checker had to learn from them anyway. Choose how they go wrong, how often, and how much gets checked."], _wrong())
                 + _part("needs-js audit", "your-turn", "Your turn to audit", ["My agent repaired these twelve programs. They all pass their tests, but some are still wrong. You get to check three."], audit)
                 + _part("hear", "hear-it", "Hear it learn to cheat", ["This is training, played as two notes. The first is how often the repairs pass their tests. The second is how often they’re truly correct. When the number goes up, so does the note."], _hear()))
     if slug == "bci":

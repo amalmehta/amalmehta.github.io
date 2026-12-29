@@ -550,6 +550,20 @@ class PartsToTryTest(unittest.TestCase):
             self.assertAlmostEqual(c["curve"][0], late["before"][c["start"] // 50], delta=0.0002)  # checking picks up where the unchecked run was
         self.assertIn('aria-pressed="true"', page[page.index('class="late-map"'):page.index('class="late-axis"')])
 
+    def test_wrong_checks_have_a_run_for_every_stop(self):
+        import json
+        page = (ROOT / "project-rewarding.html").read_text(encoding="utf-8")
+        shown = json.loads(re.search(r"class=\"train wrong\" data-runs='([^']+)'", page)[1])
+        self.assertEqual(shown, json.loads((ROOT / "tools/deep-data.json").read_text(encoding="utf-8"))["rewarding"]["wrong"])
+        script = (ROOT / "wrong.js").read_text(encoding="utf-8")
+        stops = lambda name: [float(v) for v in re.search(name + r"\s*[=:] \[([^\]]+)\]", script)[1].split(",")]
+        want = {("none", 0.0, b) for b in stops("BUDGETS")} | {("blind", t, b) for t in ("deletions", "stubs") for b in stops("BUDGETS")}
+        want |= {(k, a, b) for k in ("miss", "alarm") for a in stops(k) if a for b in stops("BUDGETS")}
+        self.assertEqual({(c["kind"], c["amount"], c["budget"]) for c in shown}, want)
+        for c in shown:
+            self.assertEqual((len(c["pass"]), len(c["true"])), (21, 21))
+            self.assertAlmostEqual(c["pass"][-1] - c["true"][-1], c["false"], delta=0.0021)
+
     def test_the_two_notes_play_the_studys_own_curves(self):
         import json
         page = (ROOT / "project-rewarding.html").read_text(encoding="utf-8")

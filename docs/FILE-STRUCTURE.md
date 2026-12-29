@@ -23,6 +23,7 @@ ask.json                      The passages Ask the site answers from (built by t
 globe.js, globe.json          Travel: the map folds into a globe you can spin; coastlines from tools/make-map.py
 llms.txt, data/*.json         For AI agents: the guide, and papers, results and predictions as data (built by tools/make-data.py)
 duel.js                       Rewarding, The cheater and the checker: two networks learning against each other, trained by train.js
+wrong.js                      Rewarding, When the checks are wrong: kinds of mistake, how often, how much is checked, and running one
 late.js                       Rewarding, How late is too late?: the map of start against budget, and running one square
 train.js                      Rewarding, Train it yourself: trains the study's network in the browser; held to the Python by tools/check-train.js
 rewind.js, rewind.json        What changed, Rewind: beliefs, predictions and projects by day; days from tools/make-rewind.py

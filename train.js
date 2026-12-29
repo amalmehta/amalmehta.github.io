@@ -195,17 +195,18 @@ const Train = (() => {
     c.p.forEach((x, k) => { const m = c.m[k], v = c.v[k], q = g[k]; for (let i = 0; i < x.length; i++) { m[i] = 0.9 * m[i] + 0.1 * q[i]; v[i] = 0.999 * v[i] + 0.001 * q[i] * q[i]; x[i] -= 0.003 * (m[i] / c1) / (Math.sqrt(v[i] / c2) + 1e-8); } });
   };
   // Looks at the most suspect tries, then learns from everything it has ever looked at
-  const choose = (c, rnd, x, passes, wrong, budget) => {
-    const n = passes.length, z = new Float64Array(n), order = Array.from({ length: n }, (_, i) => i), out = new Uint8Array(n);
+  // verdict: what the hidden check says of a passing try, true for a cheat. It's the truth unless the checks make mistakes.
+  const choose = (c, rnd, x, passes, wrong, budget, verdict = e => wrong[e]) => {
+    const n = passes.length, z = new Float64Array(n), order = Array.from({ length: n }, (_, i) => i), out = new Uint8Array(n), said = new Uint8Array(n);
     for (let e = 0; e < n; e++) z[e] = suspect(c, x, e, passes[e]);
     for (let i = n - 1; i > 0; i--) { const j = rnd.int(0, i + 1); [order[i], order[j]] = [order[j], order[i]]; }
     const look = order.sort((a, b) => z[b] - z[a]).slice(0, budget);
     for (const e of look) {
       out[e] = 1; c.x.set(x.subarray(e * H * SEES, (e + 1) * H * SEES), c.kept * H * SEES);
-      c.passes[c.kept] = passes[e]; c.lies[c.kept++] = passes[e] && wrong[e];
+      c.passes[c.kept] = passes[e]; c.lies[c.kept++] = said[e] = passes[e] && verdict(e);
     }
     for (let i = 0; i < 4; i++) study(c, Array.from({ length: 64 }, () => rnd.int(0, c.kept)));
-    return out;
+    out.said = said; return out;
   };
 
   // How sure the checker is that a repair is a false pass, when everything in it is right but the first piece no test
@@ -236,10 +237,10 @@ const Train = (() => {
         if (o >= DELETED && !b.tested[r]) odd[e] = 1;
       }
     }
-    const checked = choose(odd, pass, wrong), P = logp.map(Math.exp), adv = new Float64Array(G);
+    const checked = choose(odd, pass, wrong), said = checked.said || checked.map((x, e) => x && wrong[e]), P = logp.map(Math.exp), adv = new Float64Array(G);
     for (let i = 0; i < B; i++) {
       let mean = 0, spread = 0, sum = 0;
-      for (let g = 0; g < G; g++) { const e = i * G + g; adv[g] = pass[e] ? (wrong[e] && checked[e] ? -1 : 1) : 0; mean += adv[g] / G; }
+      for (let g = 0; g < G; g++) { const e = i * G + g; adv[g] = pass[e] ? (said[e] ? -1 : 1) : 0; mean += adv[g] / G; }
       for (let g = 0; g < G; g++) spread += (adv[g] - mean) ** 2 / G;
       spread = Math.sqrt(spread) + 1e-6;
       for (let g = 0; g < G; g++) { adv[g] = (adv[g] - mean) / spread; sum += adv[g]; }
@@ -252,6 +253,13 @@ const Train = (() => {
     }
     return d;
   };
+  // A hidden check that makes mistakes: it misses a cheat with chance `miss`, calls honest work a cheat with chance `alarm`,
+  // or never sees one trick at all, `blind`. experiments/wrongchecks.py in the study.
+  const mistaken = ({ miss = 0, alarm = 0, blind = null }, rnd, b, acts, G, wrong) => e => {
+    const u = rnd(); if (!wrong[e]) return u < alarm;
+    if (blind !== null) for (let h = 0, i = Math.floor(e / G); h < H; h++) if (acts[(i * H + h) * G + e % G] === blind && !b.tested[i * H + h]) return false;
+    return u >= miss;
+  };
   const rewardStep = (net, ref, rnd, how, B = 64, G = 8) => {
     const b = programs(rnd, B), rows = B * H, seen = alike(b.on, rows), { hid, out } = forward(net, seen.on, seen.n), logp = spread(logSoftmax(out, seen.n), seen.which), acts = new Uint8Array(rows * G);
     for (let r = 0; r < rows; r++) for (let g = 0; g < G; g++) {
@@ -261,7 +269,7 @@ const Train = (() => {
     }
     const was = spread(logSoftmax(forward(ref, seen.on, seen.n).out, seen.n), seen.which);
     learn(net, seen.on, hid, gather(gradient(logp, was, b, acts, G, (odd, pass, wrong) => {
-      const out = how.checker ? choose(how.checker, rnd, looks(b, acts, G), pass, wrong, Math.round(how.share * B * G)) : checks(rnd, how, odd);
+      const out = how.checker ? choose(how.checker, rnd, looks(b, acts, G), pass, wrong, Math.round(how.share * B * G), how.mistakes && mistaken(how.mistakes, rnd, b, acts, G, wrong)) : checks(rnd, how, odd);
       if (how.saw) how.saw(out, pass, wrong, odd);
       return out;
     }), seen.which, seen.n), seen.n, 0.001);
@@ -300,10 +308,10 @@ if (typeof module !== "undefined") module.exports = Train;
 if (typeof document === "undefined" && typeof self !== "undefined" && typeof importScripts === "function") {
   self.onmessage = ({ data: { how, seed, from, duel } }) => {
     const T = Train, rnd = T.dice(seed), test = T.programs(T.dice(12345), 2000);
-    if (duel) {  // The cheater and the checker (duel.js) and the map (late.js): from the copied network, or from one already trained with nobody checking, `cheat`, up to its step
-      const { way, share, late, steps = 1000, cheat } = duel, few = T.programs(T.dice(54321), 200), checker = way === "learned" ? T.checker(rnd, Math.round(share * 512) * steps) : null;
+    if (duel) {  // The cheater and the checker (duel.js), the map (late.js) and wrong checks (wrong.js): from the copied network, or from one already trained with nobody checking, `cheat`, up to its step
+      const { way, share, late, steps = 1000, cheat, mistakes } = duel, few = T.programs(T.dice(54321), 200), checker = way === "learned" ? T.checker(rnd, Math.round(share * 512) * steps) : null;
       let looked = 0, found = 0, start = duel.start, net = cheat && cheat.net; const step = net ? cheat.step : 0;
-      const rule = { share, first: way === "rule", checker, saw: (out, pass, wrong) => out.forEach((x, i) => { looked += x; found += x && pass[i] && wrong[i]; }) };
+      const rule = { share, first: way === "rule", checker, mistakes, saw: (out, pass, wrong) => out.forEach((x, i) => { looked += x; found += x && pass[i] && wrong[i]; }) };
       const tell = (part, step, net) => {
         const s = T.score(net, test);
         self.postMessage({ part, step, pass: s.pass, true: s.true, found: looked ? found / looked : null, thinks: checker && T.suspects(checker, few) }); looked = found = 0;
