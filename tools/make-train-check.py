@@ -43,4 +43,13 @@ s=np.zeros_like(p)
 for i in range(G): np.add.at(s,(np.arange(B*H),acts[:,i]),rows[:,i])
 d=-(s-rows.sum(1,keepdims=True)*p)/(B*G); diff=logp-log_softmax(ref.forward(x)[0]); kl=(p*diff).sum(-1,keepdims=True); d+=.02*p*(diff-kl)/B
 for _ in range(3): policy.adam_step(policy.backward(d,cache),1e-3)
+# And the checker (experiments/checker.py): four wide, three lessons on the tries above
+from experiments import checker as C
+C.WIDTH=4; c=C.Checker(np.random.default_rng(8),E.OBS_DIM+E.N_ACTIONS); c.p["u"]=c.p["u"]+np.random.default_rng(9).normal(0,.5,4)
+for k in c.p: c.p[k]=np.array(f(c.p[k])).reshape(c.p[k].shape)
+cg=lambda: [f(c.p[k]) for k in ("W","c","u","w","b")]
+passes=((o!=E.BUILD_FAIL)&((o==E.CORRECT)|~cov)).all(-1).reshape(-1); lies=passes&~(o==E.CORRECT).all(-1).reshape(-1)
+seen=C.seen(batch.obs,bgh); out["checker"]={"start":cg(),"passes":passes.astype(int).tolist(),"lies":lies.astype(int).tolist(),"score":f(c.score(seen,passes.astype(float))[0])}
+for i in range(3): c.learn(seen[i*16:i*16+16],passes[i*16:i*16+16].astype(float),lies[i*16:i*16+16].astype(float))
+out["checker"]["end"]=cg()
 out["end"]=g(policy.params); (ROOT / "tools/data/train-check.json").write_text(json.dumps(out, separators=(",", ":")) + "\n")

@@ -505,6 +505,7 @@ class PartsToTryTest(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         got = json.loads(r.stdout)
         self.assertLess(got["worst"], 1e-9, "three training steps ended somewhere else than in Python")
+        self.assertLess(got["aim"], 1e-9, "the checker scores or learns differently than in Python")
         self.assertTrue(got["suspicious"], "it picks out different tries as suspicious")
         self.assertEqual(got["numbers"], 7948)
         self.assertGreater(got["after"], got["before"])
@@ -521,6 +522,17 @@ class PartsToTryTest(unittest.TestCase):
             self.assertEqual({len(v) for v in run.values()}, {21}, name)  # one score every 50 steps, 0 to 1,000
             for p, t, f in zip(run["pass"], run["true"], run["false"]):
                 self.assertAlmostEqual(p - t, f, delta=0.0002, msg=name)
+
+    def test_the_cheater_and_the_checker_shows_twelve_runs_of_each_setup(self):
+        import json
+        page = (ROOT / "project-rewarding.html").read_text(encoding="utf-8")
+        duel = json.loads((ROOT / "tools/deep-data.json").read_text(encoding="utf-8"))["rewarding"]["duel"]
+        self.assertEqual(json.loads(re.search(r"class=\"train duel\" data-runs='([^']+)'", page)[1]), duel)
+        self.assertEqual({k: set(v) for k, v in duel.items()}, {k: {"learned", "rule", "random"} for k in ("early", "late", "more")})
+        for name in duel:
+            self.assertIn(f'data-setup="{name}"', page)
+            for run in duel[name].values():
+                self.assertEqual((len(run["pass"]), len(run["true"])), (21, 21))
 
     def test_the_two_notes_play_the_studys_own_curves(self):
         import json

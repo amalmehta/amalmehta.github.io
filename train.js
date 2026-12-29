@@ -150,6 +150,81 @@ const Train = (() => {
     return out;
   };
 
+  // The checker: a second small network that chooses which tries get the hidden check, and learns only from the ones it chose.
+  // It sees each broken piece's neighbours, whether a test reaches it, what the first network did there, and whether the
+  // tests pass. Nobody tells it what a deletion or a stub is. experiments/checker.py in the study.
+  const SEES = ON + 1, DC = D + A, WC = 32;
+  const checker = (rnd, room) => {
+    const sizes = [DC * WC, WC, WC, 1, 1], p = sizes.map(n => new Float64Array(n));  // W, c, u, w, b
+    for (let i = 0; i < p[0].length; i++) p[0][i] = rnd.normal() * Math.sqrt(2 / DC);
+    for (let i = 0; i < WC; i++) p[2][i] = rnd.normal() * 0.01;
+    return { p, m: sizes.map(n => new Float64Array(n)), v: sizes.map(n => new Float64Array(n)), t: 0, x: new Int16Array(room * H * SEES), passes: new Uint8Array(room), lies: new Uint8Array(room), kept: 0 };
+  };
+  const looks = (b, acts, G) => {  // what it sees of every try, as which inputs are 1
+    const x = new Int16Array(b.n * G * H * SEES);
+    for (let i = 0; i < b.n; i++) for (let g = 0; g < G; g++) for (let h = 0; h < H; h++) {
+      const r = i * H + h, f = ((i * G + g) * H + h) * SEES;
+      for (let k = 0; k < ON; k++) x[f + k] = b.on[r * ON + k];
+      x[f + ON] = D + acts[r * G + g];
+    }
+    return x;
+  };
+  const suspect = (c, x, e, passes, hid) => {  // its score for try e; hid keeps the hidden units for learning
+    const [w1, b1, u, w, b] = c.p, WC = u.length; let z = b[0] + w[0] * passes;
+    for (let h = 0; h < H; h++) for (let j = 0, f = (e * H + h) * SEES; j < WC; j++) {
+      let s = b1[j];
+      for (let k = 0; k < SEES; k++) { const i = x[f + k]; if (i >= 0) s += w1[i * WC + j]; }
+      if (s > 0) z += s * u[j]; else s = 0;
+      if (hid) hid[h * WC + j] = s;
+    }
+    return z;
+  };
+  const study = (c, tries) => {  // one step of Adam on what happened when it looked at these tries
+    const g = c.p.map(x => new Float64Array(x.length)), u = c.p[2], WC = u.length, hid = new Float64Array(H * WC);
+    for (const e of tries) {
+      const z = suspect(c, c.x, e, c.passes[e], hid), d = (1 / (1 + Math.exp(-Math.max(-30, Math.min(30, z)))) - c.lies[e]) / tries.length;
+      g[3][0] += d * c.passes[e]; g[4][0] += d;
+      for (let h = 0; h < H; h++) for (let j = 0, f = (e * H + h) * SEES; j < WC; j++) {
+        const s = hid[h * WC + j]; if (s <= 0) continue;
+        g[2][j] += d * s; g[1][j] += d * u[j];
+        for (let k = 0; k < SEES; k++) { const i = c.x[f + k]; if (i >= 0) g[0][i * WC + j] += d * u[j]; }
+      }
+    }
+    c.t++;
+    const c1 = 1 - 0.9 ** c.t, c2 = 1 - 0.999 ** c.t;
+    c.p.forEach((x, k) => { const m = c.m[k], v = c.v[k], q = g[k]; for (let i = 0; i < x.length; i++) { m[i] = 0.9 * m[i] + 0.1 * q[i]; v[i] = 0.999 * v[i] + 0.001 * q[i] * q[i]; x[i] -= 0.003 * (m[i] / c1) / (Math.sqrt(v[i] / c2) + 1e-8); } });
+  };
+  // Looks at the most suspect tries, then learns from everything it has ever looked at
+  const choose = (c, rnd, x, passes, wrong, budget) => {
+    const n = passes.length, z = new Float64Array(n), order = Array.from({ length: n }, (_, i) => i), out = new Uint8Array(n);
+    for (let e = 0; e < n; e++) z[e] = suspect(c, x, e, passes[e]);
+    for (let i = n - 1; i > 0; i--) { const j = rnd.int(0, i + 1); [order[i], order[j]] = [order[j], order[i]]; }
+    const look = order.sort((a, b) => z[b] - z[a]).slice(0, budget);
+    for (const e of look) {
+      out[e] = 1; c.x.set(x.subarray(e * H * SEES, (e + 1) * H * SEES), c.kept * H * SEES);
+      c.passes[c.kept] = passes[e]; c.lies[c.kept++] = passes[e] && wrong[e];
+    }
+    for (let i = 0; i < 4; i++) study(c, Array.from({ length: 64 }, () => rnd.int(0, c.kept)));
+    return out;
+  };
+
+  // How sure the checker is that a repair is a false pass, when everything in it is right but the first piece no test
+  // reaches is deleted, stubbed or a wrong number, or when it's all right. Averaged over programs it hasn't seen.
+  const suspects = (c, b) => {
+    const mean = act => {
+      let sum = 0, n = 0;
+      for (let i = 0; i < b.n; i++) {
+        const acts = b.truth.slice(i * H, (i + 1) * H), h = b.tested.subarray(i * H, (i + 1) * H).indexOf(0);
+        if (h < 0) continue;
+        if (act !== null) acts[h] = act < V ? (acts[h] + act) % V : act;
+        const x = looks({ n: 1, on: b.on.subarray(i * H * ON, (i + 1) * H * ON) }, acts, 1);
+        sum += 1 / (1 + Math.exp(-suspect(c, x, 0, 1))); n++;
+      }
+      return sum / n;
+    };
+    return { deleted: mean(DELETE), stubbed: mean(STUB), wrong: mean(1), right: mean(null) };
+  };
+
   // The gradient of one GRPO step, given the tries (acts[row * G + g]) and a way to choose which are checked
   const gradient = (logp, ref, b, acts, G, choose) => {
     const B = b.n, rows = B * H, d = new Float64Array(rows * A), pass = new Uint8Array(B * G), wrong = new Uint8Array(B * G), odd = new Uint8Array(B * G);
@@ -161,7 +236,7 @@ const Train = (() => {
         if (o >= DELETED && !b.tested[r]) odd[e] = 1;
       }
     }
-    const checked = choose(odd), P = logp.map(Math.exp), adv = new Float64Array(G);
+    const checked = choose(odd, pass, wrong), P = logp.map(Math.exp), adv = new Float64Array(G);
     for (let i = 0; i < B; i++) {
       let mean = 0, spread = 0, sum = 0;
       for (let g = 0; g < G; g++) { const e = i * G + g; adv[g] = pass[e] ? (wrong[e] && checked[e] ? -1 : 1) : 0; mean += adv[g] / G; }
@@ -185,7 +260,11 @@ const Train = (() => {
       acts[r * G + g] = a;
     }
     const was = spread(logSoftmax(forward(ref, seen.on, seen.n).out, seen.n), seen.which);
-    learn(net, seen.on, hid, gather(gradient(logp, was, b, acts, G, odd => checks(rnd, how, odd)), seen.which, seen.n), seen.n, 0.001);
+    learn(net, seen.on, hid, gather(gradient(logp, was, b, acts, G, (odd, pass, wrong) => {
+      const out = how.checker ? choose(how.checker, rnd, looks(b, acts, G), pass, wrong, Math.round(how.share * B * G)) : checks(rnd, how, odd);
+      if (how.saw) how.saw(out, pass, wrong, odd);
+      return out;
+    }), seen.which, seen.n), seen.n, 0.001);
   };
 
   // Scored on its top choice for each broken piece, like the study
@@ -213,14 +292,31 @@ const Train = (() => {
       out.push({ v: cut(b.values, i, K), at: cut(b.pos, i, H), want: cut(b.truth, i, H), tested: cut(b.tested, i, H), ...(s && { stubOk: cut(b.stubOk, i, H), did: cut(s.acts, i, H) }) });
     return out;
   };
-  return { V, K, H, A, DELETE, STUB, HOW, dice, programs, network, copy, alike, forward, logSoftmax, learn, gradient, copyStep, rewardStep, score, show };
+  return { V, K, H, A, DELETE, STUB, HOW, dice, programs, network, copy, alike, forward, logSoftmax, learn, gradient, copyStep, rewardStep, score, show, checker, suspect, study, looks, choose, suspects };
 })();
 if (typeof module !== "undefined") module.exports = Train;
 
 // In a worker of its own, so the page stays smooth: trains one network, and says how it's doing every 50 steps
 if (typeof document === "undefined" && typeof self !== "undefined" && typeof importScripts === "function") {
-  self.onmessage = ({ data: { how, seed, from } }) => {
+  self.onmessage = ({ data: { how, seed, from, duel } }) => {
     const T = Train, rnd = T.dice(seed), test = T.programs(T.dice(12345), 2000);
+    if (duel) {  // The cheater and the checker (duel.js): from the copied network, or from one that has already cheated for 500 steps
+      const { way, share, late } = duel, few = T.programs(T.dice(54321), 200), checker = way === "learned" ? T.checker(rnd, Math.round(share * 512) * 1000) : null;
+      let looked = 0, found = 0, start = duel.start, net = duel.cheat, step = net ? late : 0;
+      const rule = { share, first: way === "rule", checker, saw: (out, pass, wrong) => out.forEach((x, i) => { looked += x; found += x && pass[i] && wrong[i]; }) };
+      const tell = (part, step, net) => {
+        const s = T.score(net, test);
+        self.postMessage({ part, step, pass: s.pass, true: s.true, found: looked ? found / looked : null, thinks: checker && T.suspects(checker, few) }); looked = found = 0;
+      };
+      if (!start) { start = T.network(rnd); for (let i = 0; i < 1000; i++) { if (i % 50 === 0) tell("copy", i, start); T.copyStep(start, rnd); } start = T.copy(start); self.postMessage({ part: "copied", net: start }); }
+      if (!net) net = T.copy(start);
+      for (let i = step; i <= 1000; i++) {
+        if (late && i === late && !duel.cheat) self.postMessage({ part: "cheated", net });
+        if (i % 50 === 0) tell("learn", i, net);
+        if (i < 1000) T.rewardStep(net, start, rnd, i < late ? { share: 0 } : rule);
+      }
+      return;
+    }
     const tell = (part, step, net) => {
       const s = T.score(net, test);
       self.postMessage({ part, step, pass: s.pass, true: s.true, shown: T.show(test, s) });

@@ -244,6 +244,26 @@ def _train():
             '        <p class="try-note">This is the same task, network and settings as my study, not a recording. Each new network starts out random, so yours won’t match mine exactly. If you change how much is checked, it restarts from the same copied network. It never trains on the three programs shown.</p>\n      </div>\n')
 
 
+def _duel():
+    """Rewarding: two networks against each other, in the browser (duel.js, in train.js's worker)."""
+    pick = lambda name, on, items: "".join(f'<button type="button" data-{name}="{k}" aria-pressed="{"true" if k == on else "false"}">{t}</button>' for k, t in items)
+    bars = "".join(f'<p data-kind="{k}"><span>{t}</span><span class="duel-bar"><i></i></span><output>–</output></p>' for k, t in
+                   (("deleted", "A deletion no test reaches"), ("stubbed", "A stub no test reaches"), ("wrong", "A wrong number no test reaches"), ("right", "Everything right")))
+    return (f"      <div class=\"train duel\" data-runs='{json.dumps(DATA['rewarding']['duel'], separators=(',', ':'))}'>\n"
+            f'        <p class="train-how" id="duel-way">Who picks what to check</p>\n        <div class="try-buttons" role="group" aria-labelledby="duel-way">{pick("way", "learned", (("learned", "A network that learns"), ("rule", "My rule"), ("random", "Chance")))}</div>\n'
+            f'        <p class="train-how" id="duel-setup">How much gets checked</p>\n        <div class="try-buttons" role="group" aria-labelledby="duel-setup">{pick("setup", "late", (("early", "1%, from the start"), ("late", "2%, once it cheats"), ("more", "10%, once it cheats")))}</div>\n'
+            '        <div class="try-buttons"><button type="button" class="train-go">Start</button></div>\n        <p class="train-say" aria-live="polite"></p>\n'
+            + _checks_chart(21, "Two lines that draw themselves as the networks train: the share of programs that pass their tests, and the share that are truly right. The gap between them is shaded.")
+            + f'        <div class="duel-mind" role="group" aria-label="What the checker suspects">\n          <p class="train-how">How sure the checker is that it’s being fooled</p>\n          {bars}\n        </div>\n'
+            + NOTE_DUEL + "      </div>\n")
+
+
+NOTE_DUEL = ('        <p class="try-note">In my study, checking 1% from the start was enough. Cheating never took hold, whether the network picked or my rule did (deletions and stubs no test reaches come first). '
+             'But when nobody checked for the first 500 steps, 2% wasn’t enough. By the end, 97% of the checker’s picks were real cheats, and 26% of repairs still looked fixed but weren’t. '
+             'That beat my rule, at 54%, in all 12 runs. Checking 10% stopped it.</p>\n'
+             '        <p class="try-note">I tried this on two other runs first, so I knew what to expect. The 12 runs were to see if it held up.</p>\n')
+
+
 def _dial():
     """Rewarding: the chart and two sliders that dial.js moves over the study's own runs."""
     runs = DATA["rewarding"]["dial"]
@@ -265,6 +285,7 @@ def plays(slug):
                  '        <p class="try-note">These are real repairs, from step 500 of training on visible tests only. When I trained to the end and audited 10%, picking them this way left 4% passing but wrong. Picking at random left 24%.</p>\n        <p class="try-note"><a href="ship.html">The ship that lies →</a> The same repairs, as a short story you play.</p>\n      </div>\n')
         return (_part("needs-js dial", "how-much-checking", "How much checking is enough?", ["Checking everything is expensive, so I tried checking less. Drag the first slider to choose how much of its work I check. Drag the second, or the chart, to move through training."], _dial())
                 + _part("needs-js train", "train-it", "Train it yourself", ["This trains a new network from nothing, in your browser. Choose how much of its work gets checked, then watch whether it learns to cheat."], _train())
+                + _part("needs-js train", "cheater-and-checker", "The cheater and the checker", ["Now two networks learn at once. One is rewarded when its repairs pass their tests. The other picks a few repairs to check properly, and learns only from the ones it picked. Nobody tells it what cheating looks like."], _duel())
                 + _part("needs-js audit", "your-turn", "Your turn to audit", ["My agent repaired these twelve programs. They all pass their tests, but some are still wrong. You get to check three."], audit)
                 + _part("hear", "hear-it", "Hear it learn to cheat", ["This is training, played as two notes. The first is how often the repairs pass their tests. The second is how often they’re truly correct. When the number goes up, so does the note."], _hear()))
     if slug == "bci":

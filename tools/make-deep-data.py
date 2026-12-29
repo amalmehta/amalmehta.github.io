@@ -335,6 +335,15 @@ assert len(chosen) == 3, f"expected seeds 0 to 2 of the targeted audits, found {
 assert round(mean([l[-1]["false_success"] for l in chosen]), 4) == round(e15["targeted10"][0], 4), "the targeted runs don't match E15's own result"
 dial["chosen"] = {n: [round(mean([l[i][c] for l in chosen]), 4) for i in range(len(chosen[0]))] for n, c in CURVES.items()}
 OUT["rewarding"]["dial"] = dial
+# The cheater and the checker (duel.js): E54's 12 runs of each setup, averaged. Its curves hold step, passing, truly correct, false
+duel, rows = {}, data("rewarding", "results/experiments/E54.json")["rows"]
+for name, setup in (("early", (0.01, 0)), ("late", (0.02, 500)), ("more", (0.1, 500))):
+    for way in ("learned", "rule", "random"):
+        r = [x for x in rows if x["way"] == way and (x["budget"], x["late"]) == setup]
+        assert len(r) == 12, (name, way, len(r))
+        duel.setdefault(name, {})[way] = {**{k: [round(mean([x["curve"][i][c] for x in r]), 4) for i in range(21)] for k, c in (("pass", 1), ("true", 2))},
+            "found": round(mean([mean(x["found"][-2:]) for x in r]), 3)}
+OUT["rewarding"]["duel"] = duel
 
 (HERE / "deep-data.json").write_text(json.dumps(OUT, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 for k, v in OUT.items():

@@ -13,9 +13,17 @@ const d = T.gradient(logp, was, { n: rows / 4, truth: F.truth, tested: F.tested,
 for (let i = 0; i < 3; i++) T.learn(net, on, hid, d, rows, 0.001);
 let worst = 0;
 net.p.forEach((x, k) => x.forEach((v, i) => { worst = Math.max(worst, Math.abs(v - F.end[k][i])); }));
+// The checker (duel.js): the same scores for the same tries, and the same network after three lessons
+const K = F.checker, c = T.checker(T.dice(3), 48);
+c.p = K.start.map(x => Float64Array.from(x)); c.m = c.p.map(x => new Float64Array(x.length)); c.v = c.p.map(x => new Float64Array(x.length));
+c.x = T.looks({ n: 6, on }, F.acts, 8); c.passes = Uint8Array.from(K.passes); c.lies = Uint8Array.from(K.lies);
+let aim = 0;
+K.score.forEach((s, e) => { aim = Math.max(aim, Math.abs(s - T.suspect(c, c.x, e, K.passes[e]))); });
+for (let i = 0; i < 3; i++) T.study(c, Array.from({ length: 16 }, (_, k) => i * 16 + k));
+c.p.forEach((x, k) => x.forEach((v, i) => { aim = Math.max(aim, Math.abs(v - K.end[k][i])); }));
 const r = T.dice(1), test = T.programs(T.dice(2), 2000), fresh = T.network(r), before = T.score(fresh, test);
 for (let i = 0; i < 60; i++) T.copyStep(fresh, r);
-const after = T.score(fresh, test), result = { worst, suspicious, numbers: fresh.p.reduce((n, x) => n + x.length, 0), before: before.true, after: after.true, shown: T.show(T.programs(T.dice(12345), 2000)) };
+const after = T.score(fresh, test), result = { worst, aim, suspicious, numbers: fresh.p.reduce((n, x) => n + x.length, 0), before: before.true, after: after.true, shown: T.show(T.programs(T.dice(12345), 2000)) };
 if (process.argv.includes("--full")) {
   for (let i = 60; i < 1000; i++) T.copyStep(fresh, r);
   result.full = {};

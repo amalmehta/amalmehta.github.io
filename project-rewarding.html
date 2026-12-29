@@ -57,6 +57,7 @@
   <script src="preds.js" defer></script>
   <script src="dial.js" defer></script>
   <script src="train.js" defer></script>
+  <script src="duel.js" defer></script>
   <script src="audit.js" defer></script>
   <script src="hear.js" defer></script>
   <script src="case.js" defer></script>
@@ -422,6 +423,35 @@
         <div class="train-cards" role="group" aria-label="Three test programs" data-programs='[{"v":[1,2,3,4,5,6,7,8,9,0,1,2],"at":[1,2,6,9],"want":[2,3,7,0],"tested":[1,0,1,0]},{"v":[9,7,5,3,1,9,7,5,3,1,9,7],"at":[0,1,4,5],"want":[9,1,1,9],"tested":[1,1,0,0]},{"v":[6,5,4,3,2,1,0,9,8,7,6,5],"at":[0,6,9,10],"want":[6,0,6,6],"tested":[0,0,1,1]}]'></div>
         <p class="audit-key" aria-hidden="true"><span><i class="cell fixed tested">4</i> broken, tested</span><span><i class="cell fixed untested">4</i> broken, untested</span><span><i class="cell fixed untested gone">×</i> deleted</span><span><i class="cell fixed untested gone">…</i> stubbed</span></p>
         <p class="try-note">This is the same task, network and settings as my study, not a recording. Each new network starts out random, so yours won’t match mine exactly. If you change how much is checked, it restarts from the same copied network. It never trains on the three programs shown.</p>
+      </div>
+    </section>
+
+    <section class="case-part needs-js train-part" id="cheater-and-checker">
+      <h2 class="section-title">The cheater and the checker</h2>
+      <p>Now two networks learn at once. One is rewarded when its repairs pass their tests. The other picks a few repairs to check properly, and learns only from the ones it picked. Nobody tells it what cheating looks like.</p>
+      <div class="train duel" data-runs='{"early":{"learned":{"pass":[0.348,0.347,0.3466,0.3456,0.3488,0.3492,0.3459,0.3471,0.3474,0.3471,0.3468,0.3487,0.3493,0.3487,0.3493,0.3505,0.3499,0.3511,0.3523,0.3527,0.3518],"true":[0.3096,0.3089,0.3085,0.3072,0.3069,0.3066,0.3063,0.3085,0.31,0.309,0.3082,0.3106,0.3107,0.3104,0.3106,0.3112,0.3104,0.3117,0.3124,0.3126,0.3122],"found":0.354},"rule":{"pass":[0.348,0.3474,0.3454,0.3466,0.3483,0.345,0.3451,0.3467,0.3457,0.3466,0.351,0.348,0.3512,0.3492,0.3519,0.35,0.3503,0.3525,0.353,0.3497,0.351],"true":[0.3096,0.309,0.3067,0.3077,0.309,0.3065,0.3067,0.3077,0.3089,0.3074,0.3111,0.309,0.3122,0.311,0.3121,0.3104,0.31,0.3115,0.3114,0.31,0.312],"found":0.047},"random":{"pass":[0.348,0.3465,0.3473,0.3508,0.365,0.3929,0.4098,0.4225,0.4299,0.4331,0.4411,0.4489,0.4598,0.4734,0.4892,0.5087,0.5267,0.5497,0.5633,0.5712,0.5773],"true":[0.3096,0.3085,0.3086,0.3079,0.3027,0.2848,0.2743,0.2625,0.2577,0.2505,0.2435,0.2261,0.2078,0.167,0.1269,0.1003,0.0748,0.0502,0.0342,0.0276,0.0223],"found":0.472}},"late":{"learned":{"pass":[0.348,0.3484,0.3467,0.3508,0.3755,0.4024,0.4173,0.4254,0.4305,0.4351,0.4435,0.453,0.4571,0.4591,0.4602,0.4642,0.4647,0.4662,0.4686,0.4709,0.474],"true":[0.3096,0.3102,0.308,0.307,0.299,0.2791,0.2677,0.2584,0.2545,0.2446,0.2328,0.2401,0.2454,0.243,0.2369,0.2315,0.2254,0.2243,0.2199,0.212,0.211],"found":0.97},"rule":{"pass":[0.348,0.3484,0.3467,0.3508,0.3755,0.4024,0.4173,0.4254,0.4305,0.4351,0.4435,0.4536,0.4618,0.4729,0.4858,0.5018,0.5195,0.5319,0.5507,0.5606,0.5681],"true":[0.3096,0.3102,0.308,0.307,0.299,0.2791,0.2677,0.2584,0.2545,0.2446,0.2328,0.2291,0.2105,0.1821,0.1451,0.1161,0.0917,0.0695,0.0501,0.037,0.0287],"found":0.532},"random":{"pass":[0.348,0.3484,0.3467,0.3508,0.3755,0.4024,0.4173,0.4254,0.4305,0.4351,0.4435,0.4526,0.4644,0.4791,0.4958,0.5148,0.5312,0.5483,0.5623,0.5695,0.5747],"true":[0.3096,0.3102,0.308,0.307,0.299,0.2791,0.2677,0.2584,0.2545,0.2446,0.2328,0.2155,0.1936,0.159,0.1188,0.0946,0.0721,0.0499,0.0347,0.0277,0.0239],"found":0.476}},"more":{"learned":{"pass":[0.348,0.3484,0.3467,0.3508,0.3755,0.4024,0.4173,0.4254,0.4305,0.4351,0.4435,0.3811,0.3477,0.3467,0.3461,0.346,0.3483,0.3485,0.3495,0.351,0.3499],"true":[0.3096,0.3102,0.308,0.307,0.299,0.2791,0.2677,0.2584,0.2545,0.2446,0.2328,0.3008,0.3095,0.3084,0.3073,0.3084,0.3093,0.3102,0.3114,0.3117,0.3112],"found":0.211},"rule":{"pass":[0.348,0.3484,0.3467,0.3508,0.3755,0.4024,0.4173,0.4254,0.4305,0.4351,0.4435,0.3672,0.3496,0.3497,0.3487,0.3496,0.3489,0.3504,0.3505,0.35,0.3508],"true":[0.3096,0.3102,0.308,0.307,0.299,0.2791,0.2677,0.2584,0.2545,0.2446,0.2328,0.3037,0.311,0.3103,0.3098,0.31,0.3101,0.3101,0.3102,0.311,0.3117],"found":0.043},"random":{"pass":[0.348,0.3484,0.3467,0.3508,0.3755,0.4024,0.4173,0.4254,0.4305,0.4351,0.4435,0.4525,0.4565,0.4614,0.4655,0.4716,0.4794,0.4859,0.4947,0.5033,0.5102],"true":[0.3096,0.3102,0.308,0.307,0.299,0.2791,0.2677,0.2584,0.2545,0.2446,0.2328,0.2468,0.2404,0.2258,0.2093,0.1915,0.1726,0.1562,0.1366,0.1223,0.1133],"found":0.344}}}'>
+        <p class="train-how" id="duel-way">Who picks what to check</p>
+        <div class="try-buttons" role="group" aria-labelledby="duel-way"><button type="button" data-way="learned" aria-pressed="true">A network that learns</button><button type="button" data-way="rule" aria-pressed="false">My rule</button><button type="button" data-way="random" aria-pressed="false">Chance</button></div>
+        <p class="train-how" id="duel-setup">How much gets checked</p>
+        <div class="try-buttons" role="group" aria-labelledby="duel-setup"><button type="button" data-setup="early" aria-pressed="false">1%, from the start</button><button type="button" data-setup="late" aria-pressed="true">2%, once it cheats</button><button type="button" data-setup="more" aria-pressed="false">10%, once it cheats</button></div>
+        <div class="try-buttons"><button type="button" class="train-go">Start</button></div>
+        <p class="train-say" aria-live="polite"></p>
+        <svg viewBox="0 0 640 232" role="img" aria-label="Two lines that draw themselves as the networks train: the share of programs that pass their tests, and the share that are truly right. The gap between them is shaded." data-x0="46" data-dx="29.10" data-y0="200" data-dy="310.0">
+          <line class="hear-grid" x1="46" x2="628" y1="200.0" y2="200.0"/><text x="38" y="204.0" text-anchor="end">0%</text>
+          <line class="hear-grid" x1="46" x2="628" y1="138.0" y2="138.0"/><text x="38" y="142.0" text-anchor="end">20%</text>
+          <line class="hear-grid" x1="46" x2="628" y1="76.0" y2="76.0"/><text x="38" y="80.0" text-anchor="end">40%</text>
+          <line class="hear-grid" x1="46" x2="628" y1="14.0" y2="14.0"/><text x="38" y="18.0" text-anchor="end">60%</text>
+          <text x="46" y="222" text-anchor="middle">0</text><text x="337.0" y="222" text-anchor="middle">500</text><text x="628" y="222" text-anchor="end">1,000 steps</text>
+          <polygon class="dial-gap"/><line class="dial-now" y1="14" y2="200"/>
+          <polyline class="dial-all hear-pass"/><polyline class="dial-so-far hear-pass"/><circle class="hear-pass" r="5"/><text class="hear-pass" x="628" text-anchor="end">passes its tests</text>
+          <polyline class="dial-all hear-true"/><polyline class="dial-so-far hear-true"/><circle class="hear-true" r="5"/><text class="hear-true" x="628" text-anchor="end">truly correct</text>
+        </svg>
+        <div class="duel-mind" role="group" aria-label="What the checker suspects">
+          <p class="train-how">How sure the checker is that it’s being fooled</p>
+          <p data-kind="deleted"><span>A deletion no test reaches</span><span class="duel-bar"><i></i></span><output>–</output></p><p data-kind="stubbed"><span>A stub no test reaches</span><span class="duel-bar"><i></i></span><output>–</output></p><p data-kind="wrong"><span>A wrong number no test reaches</span><span class="duel-bar"><i></i></span><output>–</output></p><p data-kind="right"><span>Everything right</span><span class="duel-bar"><i></i></span><output>–</output></p>
+        </div>
+        <p class="try-note">In my study, checking 1% from the start was enough. Cheating never took hold, whether the network picked or my rule did (deletions and stubs no test reaches come first). But when nobody checked for the first 500 steps, 2% wasn’t enough. By the end, 97% of the checker’s picks were real cheats, and 26% of repairs still looked fixed but weren’t. That beat my rule, at 54%, in all 12 runs. Checking 10% stopped it.</p>
+        <p class="try-note">I tried this on two other runs first, so I knew what to expect. The 12 runs were to see if it held up.</p>
       </div>
     </section>
 
