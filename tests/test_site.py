@@ -1255,7 +1255,7 @@ class TravelMapTest(unittest.TestCase):
         # Each expedition, trip, wishlist and been card has an id, and exactly the cards' ids are linked from pins.
         html = re.sub(r"<!--.*?-->", "", (ROOT / "photos.html").read_text(encoding="utf-8"), flags=re.S)
         cards = re.findall(r'<figure class="photo" id="(place-[a-z-]+)">', html)
-        self.assertEqual(len(cards), html.count('src="images/places/'), "a place card without an id")
+        self.assertEqual(len(cards), html.count('src="images/places/') - html.count('<img class="trip-draw"'), "a place card without an id")  # Trip posts show a drawing too
         linked = re.findall(r'<a href="#(place-[a-z-]+)"><g class="pin pin-(?:expedition|going|want|been)"(?: data-ll="-?[\d.]+,-?[\d.]+")?>', html)
         self.assertEqual(len(cards), len(set(cards)), "two place cards share an id")
         self.assertEqual(sorted(set(linked)), sorted(cards))  # a trip card can have several pins, one per city
