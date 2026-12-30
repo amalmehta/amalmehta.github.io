@@ -61,6 +61,9 @@ PINS = [
     ("been", "Mount Shasta, California", 41.41, -122.19, "place-shasta"),  # summited June 2022, added 2026-12-28
     ("been", "Mount Rainier, Washington", 46.85, -121.76, "place-rainier"),  # summited May 2017, added 2026-12-28
     ("been", "Seattle, Washington", 47.61, -122.33, "place-san-jose-to-seattle"),  # the drive up from San Jose, December 2026
+    ("been", "Santa Barbara, California", 34.42, -119.70, "place-southern-california"),  # these three: one road trip, December 2024
+    ("been", "Los Angeles, California", 34.05, -118.24, "place-southern-california"),
+    ("been", "San Diego, California", 32.72, -117.16, "place-southern-california"),
     ("been", "Channel Islands", 34.0, -119.8, None),
     ("been", "Moab, Utah", 38.57, -109.55, None),  # mountain biking
     ("been", "Lake Tahoe", 39.10, -120.03, None),
@@ -110,6 +113,7 @@ KINDS = {"expedition": "Expeditions", "going": "Going", "want": "Want to go", "b
 # Long trips drawn as lines: class, title, legend key, and the (lat, lon) points it passes through.
 # Two points make a gentle arc, more make a smooth curve through them; neither follows the exact roads.
 # (The Salkantay trek is a pin: at about 60 km it would be a single pixel at this scale.)
+# (Santa Barbara to San Diego is three pins: they cover a line that short.)
 ROUTES = [
     ("ride", "Seattle to Washington, DC, by bike", "Seattle to DC by bike", [(47.61, -122.33), (38.91, -77.04)]),
     ("road", "Road trip across Pakistan, Karachi to Hunza", "Road trip across Pakistan",

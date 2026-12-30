@@ -2846,13 +2846,91 @@ def namibia():
     return svg("namibia", "".join(b), ("#2f6fae", "#bfdcea"), defs=grad("namibia-clay", "#f6e6d0", "#e9d3b6"))
 
 
+# ---------------------------------------------------------------- Southern California: the coast highway at sunset, Santa Monica Pier across the bay
+def southern_california():
+    rng = random.Random(405)
+    b = []
+    b.append(glow(560, 400, 640, 330, "#ffe2a0", 0.95))
+    b.append(clouds(rng, 4, 70, 210, colour="#ffd9c2", opacity=0.45))
+    b.append('<circle cx="560" cy="372" r="54" fill="#fff1c4"/>')
+    # The Santa Monica Mountains, running out into the haze
+    b.append(poly(ridge(0, 560, 432, rng, [(0.1, 0.2, 1.0), (0.42, 0.2, 0.62), (0.72, 0.18, 0.3)], 108, jag=3), "#a77d94", opacity="0.75"))
+    b.append(poly(ridge(0, 330, 436, rng, [(0.05, 0.3, 1.0), (0.5, 0.25, 0.55)], 72, jag=3), "#7f5f80", opacity="0.85"))
+    # The ocean, with the sun laid across it
+    b.append(f'<rect x="0" y="430" width="{W}" height="370" fill="url(#socal-sea)"/>')
+    for k in range(46):
+        t = k / 46
+        y = 436 + 250 * t
+        w = 26 + 90 * t
+        b.append(f'<rect x="{560 - w / 2 + rng.uniform(-34, 34) * (0.4 + t):.0f}" y="{y:.0f}" width="{w * rng.uniform(0.5, 1.1):.0f}" height="{2 + 3 * t:.1f}" rx="2" fill="#ffe3ab" opacity="{0.85 - 0.5 * t:.2f}"/>')
+    # The pier: deck, piles, the Ferris wheel and the coaster
+    pier = "#3a2f45"
+    b.append(f'<rect x="60" y="446" width="372" height="9" fill="{pier}"/>')
+    b.append("".join(f'<path d="M{x},455 V{478 + (x % 3)}" stroke="{pier}" stroke-width="4"/>' for x in range(68, 432, 18)))
+    wx, wy, r = 196, 372, 62
+    spokes = "".join(f"M{wx},{wy} L{wx + r * math.cos(k * math.pi / 8):.1f},{wy + r * math.sin(k * math.pi / 8):.1f} " for k in range(16))
+    b.append(f'<g fill="none" stroke="{pier}"><circle cx="{wx}" cy="{wy}" r="{r}" stroke-width="4"/><circle cx="{wx}" cy="{wy}" r="{r - 12}" stroke-width="1.6"/><path d="{spokes}" stroke-width="1.6"/>'
+             f'<path d="M{wx},{wy} L{wx - 32},446 M{wx},{wy} L{wx + 32},446" stroke-width="5"/>'
+             '<path d="M270,446 C282,392 304,392 316,424 S346,440 358,408 S386,410 394,446" stroke-width="4"/>'
+             '<path d="M284,412 V446 M298,398 V446 M312,414 V446 M330,436 V446 M352,420 V446 M368,402 V446 M384,418 V446" stroke-width="1.8"/></g>')
+    for k in range(16):
+        a = k * math.pi / 8
+        b.append(f'<circle cx="{wx + r * math.cos(a):.1f}" cy="{wy + r * math.sin(a):.1f}" r="4.6" fill="{("#ffd27a", "#f2785c", "#f7efe0", "#7fc4c9")[k % 4]}"/>')
+    b.append(f'<path d="M92,446 V424 L110,412 L128,424 V446 Z M136,446 V430 H156 V446 Z M402,446 V426 L414,416 L426,426 V446 Z" fill="{pier}"/>')
+    # Gulls
+    b.append('<path d="M680,232 q10,-11 20,0 q10,-11 20,0 M742,262 q8,-9 16,0 q8,-9 16,0 M650,280 q7,-8 14,0 q7,-8 14,0" fill="none" stroke="#5a4660" stroke-width="3.4" stroke-linecap="round"/>')
+    # Surf and sand
+    b.append(f'<path d="M0,640 C160,622 330,650 480,690 S640,760 690,{H} L0,{H} Z" fill="#f4e9dc"/>')
+    b.append(f'<path d="M0,656 C160,640 320,668 462,706 S610,770 652,{H} L0,{H} Z" fill="#e2bd8d"/>')
+    b.append('<path d="M0,612 C150,598 330,622 500,664 M30,584 C190,574 360,600 520,632" fill="none" stroke="#f8eee2" stroke-width="5" stroke-linecap="round" opacity="0.7"/>')
+    # A surfer walking up with a board
+    b.append('<g transform="translate(248,726)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-9,0 L0,-26 L11,-1" stroke="#2a2738" stroke-width="8"/><path d="M0,-28 L3,-54" stroke="#2a2738" stroke-width="14"/>'
+             '<path d="M-36,-30 Q6,-52 50,-38 Q8,-26 -36,-30 Z" fill="#f2785c" stroke="#f7efe0" stroke-width="2"/><path d="M5,-50 L12,-36" stroke="#2a2738" stroke-width="6"/><circle cx="5" cy="-68" r="8.5" fill="#2a2738" stroke="none"/></g>')
+    # The bluff on the right, and the highway along it
+    b.append(f'<path d="M{W},372 C1120,380 1060,402 1000,432 C940,462 884,500 838,560 C790,622 742,700 690,{H} L{W},{H} Z" fill="#a8683f"/>')
+    b.append(f'<path d="M{W},372 C1120,380 1060,402 1000,432 C960,452 926,476 896,504 C960,490 1080,440 {W},430 Z" fill="#7d7a45"/>')
+    for _ in range(26):
+        t = rng.random()
+        x, y = 1000 - 290 * t + rng.uniform(-6, 26), 452 + 330 * t
+        b.append(f'<path d="M{x:.0f},{y:.0f} l{rng.uniform(-12, -4):.0f},{rng.uniform(16, 34):.0f}" stroke="#824a2c" stroke-width="{rng.uniform(3, 6):.1f}" stroke-linecap="round" opacity="0.55"/>')
+    b.append(f'<path d="M1010,446 C964,470 926,506 900,556 C866,624 834,706 800,{H} L1130,{H} C1090,706 1046,626 1020,566 C1000,520 1010,480 1030,447 Z" fill="#4c4a52"/>')
+    b.append(f'<path d="M1012,448 C968,472 932,508 907,558 C874,626 843,708 811,{H} M1026,449 C1004,482 994,521 1013,567 C1039,628 1081,708 1119,{H}" fill="none" stroke="#f3e6d2" stroke-width="4" opacity="0.8"/>')
+    for (x0, y0), (x1, y1), w in (((985, 492), (976, 508), 2.5), ((968, 528), (964, 548), 3.5), ((961, 572), (960, 600), 5), ((960, 630), (960, 668), 7), ((961, 706), (962, 760), 9)):
+        b.append(f'<path d="M{x0},{y0} L{x1},{y1}" stroke="#f1c04f" stroke-width="{w}" stroke-linecap="round"/>')
+    b.append(f'<path d="M{W},430 C1120,440 1060,452 1030,447 C1010,480 1000,520 1020,566 C1046,626 1090,706 1130,{H} L{W},{H} Z" fill="#8a7c44"/>')
+    # The car, heading south
+    cx, cy = 1012, 676
+    b.append(f'<g transform="translate({cx},{cy}) scale(0.82)"><ellipse cx="0" cy="33" rx="66" ry="8" fill="#26272a" opacity="0.45"/>'
+             '<rect x="-48" y="14" width="17" height="22" rx="4" fill="#1b1c1f"/><rect x="31" y="14" width="17" height="22" rx="4" fill="#1b1c1f"/>'
+             '<path d="M-36,-14 C-32,-38 -26,-43 -14,-44 L14,-44 C26,-43 32,-38 36,-14 Z" fill="#b9b2b4"/>'
+             '<path d="M-29,-15 C-26,-33 -22,-37 -12,-38 L12,-38 C22,-37 26,-33 29,-15 Z" fill="#4a4354"/>'
+             '<path d="M-54,24 C-56,2 -54,-10 -42,-15 L42,-15 C54,-10 56,2 54,24 Q0,31 -54,24 Z" fill="#d8cfcb"/>'
+             '<path d="M-54,12 Q0,20 54,12 L54,24 Q0,31 -54,24 Z" fill="#a79da0"/>'
+             '<path d="M-53,-5 L-31,-3 L-33,6 L-54,5 Z M53,-5 L31,-3 L33,6 L54,5 Z" fill="#c9302a"/>'
+             '<rect x="-14" y="-1" width="28" height="11" rx="2" fill="#f5f3ea"/></g>')
+    # Palms, dark against the light
+    palm = "#33293d"
+    for x, y, h, lean, s in ((1092, 640, 420, -34, 1.0), (1150, 700, 560, -20, 1.2), (1056, 540, 250, 14, 0.62)):
+        tx, ty = x + lean, y - h
+        b.append(f'<path d="M{x - 8 * s:.0f},{y} Q{x + lean * 0.1 - 5 * s:.0f},{y - h * 0.5:.0f} {tx - 4 * s:.0f},{ty} L{tx + 4 * s:.0f},{ty} Q{x + lean * 0.1 + 6 * s:.0f},{y - h * 0.5:.0f} {x + 9 * s:.0f},{y} Z" fill="{palm}"/>')
+        for k in range(13):
+            a = math.radians(-200 + k * 18.5 + rng.uniform(-5, 5))
+            l = 92 * s * rng.uniform(0.85, 1.1)
+            ex, ey = tx + l * math.cos(a), ty + l * math.sin(a) * 0.62 + l * 0.42
+            mx, my = tx + l * 0.58 * math.cos(a), ty + l * 0.86 * math.sin(a) - 6 * s
+            b.append(f'<path d="M{tx},{ty} Q{mx:.0f},{my - 8 * s:.0f} {ex:.0f},{ey:.0f} Q{mx:.0f},{my + 11 * s:.0f} {tx},{ty} Z" fill="{palm}"/>')
+        b.append(f'<ellipse cx="{tx}" cy="{ty + 12 * s:.0f}" rx="{9 * s:.0f}" ry="{15 * s:.0f}" fill="#4a3a48"/>')
+    return svg("southern-california", "".join(b), ("#6d78ae", "#ffb27e"),
+               '<linearGradient id="socal-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a08c"/><stop offset="0.18" stop-color="#8f8496"/><stop offset="0.5" stop-color="#3f6f8f"/><stop offset="1" stop-color="#34617f"/></linearGradient>')
+
+
 PLACES = (("cerro-torre", cerro_torre),("hokkaido", hokkaido), ("lofoten", lofoten), ("patagonia", patagonia),
           ("bhutan", bhutan), ("samarkand", samarkand), ("pamir-highway", pamir_highway), ("faroe-islands", faroe),
           ("chamonix", chamonix), ("garibaldi", garibaldi), ("glacier-national-park", glacier), ("moorea", moorea),
           ("mexico-city", mexico_city), ("azores", azores), ("tonga", tonga),
           ("machu-picchu", machu_picchu), ("seattle-to-dc", seattle_to_dc), ("hunza", hunza),
           ("yosemite", yosemite), ("japan", japan), ("florence", florence),
-          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines), ("shasta", shasta), ("rainier", rainier), ("bagan", bagan), ("san-jose-to-seattle", san_jose_to_seattle), ("cotopaxi", cotopaxi), ("aconcagua", aconcagua), ("namibia", namibia))
+          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines), ("shasta", shasta), ("rainier", rainier), ("bagan", bagan), ("san-jose-to-seattle", san_jose_to_seattle), ("cotopaxi", cotopaxi), ("aconcagua", aconcagua), ("namibia", namibia), ("southern-california", southern_california))
 os.makedirs(OUT, exist_ok=True)
 for name, fn in PLACES:
     with open(os.path.join(OUT, f"{name}.svg"), "w") as f:
