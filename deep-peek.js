@@ -47,8 +47,8 @@
     if (!el) return null;
     if (el.matches(".inspo-item")) {
       const strong = el.querySelector("strong");
-      const next = strong?.nextSibling;  // the authors and year, with the citation count once cited.js has added it
-      const by = next?.nodeType === 3 ? next.textContent.trim() : next?.matches?.(".paper-by") ? next.textContent.trim() : "";
+      const next = strong?.nextSibling;  // the authors and year
+      const by = next?.nodeType === 3 ? next.textContent.trim() : "";
       return { title: strong?.textContent.trim() || "", when: by, hook: el.querySelector(".paper-gist")?.textContent.trim() || "", img: null };
     }
     if (el.matches(".thought")) {

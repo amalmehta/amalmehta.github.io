@@ -59,7 +59,6 @@ PAGES = [
         "slug": "rewarding", "card": "unverifiable-rewards",
         "preview": "Rewarding What You Can’t Verify, beside a chart: 58% of programs pass the tests, 2% are truly right",
         "scripts": ["preds.js", "lab-tabs.js", "dial.js", "train.js", "duel.js", "late.js", "wrong.js", "audit.js", "hear.js"],  # the filter over the 50 predictions
-        "ink": "2%",  # circled in ink in the opening line (case.js)
         "title": "Rewarding What You Can’t Verify",
         "when": "2026 · 50 toy experiments and one real model, on a laptop",
         "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
@@ -159,7 +158,6 @@ PAGES = [
         "slug": "bci", "card": "bci-projects",
         "preview": "BCI Projects, beside a chart of 19 later days: R² 0.64 for my decoder, 0.35 for the classic linear one",
         "scripts": ["hand.js"],  # draw, and a simulated decoder redraws it
-        "ink": "R² 0.64",  # circled in ink in the opening line (case.js)
         "title": "BCI Projects",
         "when": "2026 · offline decoding on public recordings; cursor control tested in simulation",
         "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
@@ -228,7 +226,6 @@ PAGES = [
     },
     {
         "slug": "neuro-falcon", "card": "neuro-falcon",
-        "ink": "a few seconds",  # circled in ink in the opening line (case.js)
         "title": "Neuro Falcon",
         "when": "2026 · offline, on the FALCON M2 benchmark; not yet submitted",
         "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
@@ -286,7 +283,6 @@ PAGES = [
     },
     {
         "slug": "replicate-sota", "card": "replicate-sota",
-        "ink": "3.8×10⁻⁵",  # circled in ink in the opening line (case.js)
         "title": "Replicate SOTA",
         "when": "2026 · Qwen3.5-0.8B, CPU, 3 seeds",
         "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
@@ -335,7 +331,6 @@ PAGES = [
     {
         "slug": "drone", "card": "drone-autonomy",
         "preview": "Drone Autonomy, beside one recorded flight from above, from start to goal around an obstacle",
-        "ink": "roughly halves",  # circled in ink in the opening line (case.js)
         # The key figure opens the project's own flight simulator in place (simicon.js)
         "scripts": ["simicon.js", "fly.js"], "figure_attrs": ' data-embed="/DroneAutonomy/" data-icon="drone" data-label="Fly the drone simulator here"',
         "title": "Drone Autonomy",
@@ -403,7 +398,6 @@ PAGES = [
     },
     {
         "slug": "alphago", "card": "alphago-lite",
-        "ink": "32 wins in 40 games",  # circled in ink in the opening line (case.js)
         "title": "AlphaGo Lite",
         "when": "2026 · 9×9 Go, one laptop CPU",
         "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
@@ -454,7 +448,6 @@ PAGES = [
     },
     {
         "slug": "post-training", "card": "post-training-lab",
-        "ink": "80% and 81%",  # circled in ink in the opening line (case.js)
         "title": "Post-Training Lab",
         "when": "2026 · toy maze, 3 seeds",
         "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
@@ -514,7 +507,6 @@ PAGES = [
     },
     {
         "slug": "robot-soccer", "card": "hybrid-robotics",
-        "ink": "about 60%",  # circled in ink in the opening line (case.js)
         # The key figure opens the 3D soccer world in place (simicon.js, soccer.js)
         "scripts": ["simicon.js", "soccer.js"], "figure_attrs": ' data-sim="soccer"',
         "title": "Robot Soccer",
@@ -565,7 +557,6 @@ PAGES = [
     {
         "slug": "distributed-training",
         "card": "distributed-training",
-        "ink": "7.2×10⁻⁷",
         "title": "Distributed Training",
         "when": "2026 · 0.82M-parameter transformer, one laptop CPU",
         "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
@@ -642,7 +633,6 @@ PAGES = [
     {
         "slug": "path-finder",
         "card": "path-finder",
-        "ink": "24 of 24",
         "title": "Path Finder",
         "when": "2026 · Node, plain JavaScript and a Mac app",
         "updated": "2026-12",
@@ -713,7 +703,6 @@ PAGES = [
     },
     {
         "slug": "alphafold", "card": "alphafold",
-        "ink": "doesn’t fold proteins",  # circled in ink in the opening line (case.js)
         "title": "AlphaFold 2, from scratch",
         "desc": "A coding agent wrote a complete AlphaFold 2 from one prompt. It doesn’t fold proteins, but checks that need no training found no errors in it, and the same cheap setup found one in AlphaFold’s own loss: clamped FAPE stalls on long, thin chains.",
         "when": "2026 · laptop CPU · never trained to convergence",
@@ -823,7 +812,6 @@ def page(p, i):
     behind = f'\n    <p class="case-behind">The question behind it: <a href="thinking.html#{q[0]}">{e(q[1])} →</a></p>' if q else ""
     real = f'\n      <p class="case-real">{p["real"]}</p>' if p.get("real") else ""
     extra_scripts = "".join(f'  <script src="{js}" defer></script>\n' for js in p.get("scripts", []))
-    ink_attr = f' data-ink="{e(p["ink"])}"' if p.get("ink") and p["ink"] in p["hook"] else ""
     # "hook_saved" and "flow_note_saved" stay here as the archive; the pages no longer carry them (tools/archive-comments.py)
     more = (MORE / f"{p['slug']}.htm").read_text(encoding="utf-8") if (MORE / f"{p['slug']}.htm").is_file() else ""
     name, w, h, alt = p.get("figure") or ("", 0, 0, "")  # a page can go without one
@@ -902,7 +890,7 @@ def page(p, i):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://api.github.com https://api.open-meteo.com https://amalmehta.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://api.open-meteo.com https://amalmehta.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>{e(p["title"])} · Amal Mehta</title>
   <meta name="theme-color" content="#f8f3ea" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)">
@@ -944,7 +932,6 @@ def page(p, i):
   <script src="steps.js" defer></script>
   <script src="related.js" defer></script>
   <script src="deep-peek.js" defer></script>
-  <script src="github.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#top">Skip to content</a>
@@ -968,7 +955,7 @@ def page(p, i):
       <p class="card-when">{e(p["when"])}</p>
       <p class="case-updated">Updated <time datetime="{p["updated"]}">{month(p["updated"])}</time></p>
       <h1>{e(p["title"])}</h1>
-      <p class="case-hook"{ink_attr}>{e(p["hook"])}</p>{real}{links_p}
+      <p class="case-hook">{e(p["hook"])}</p>{real}{links_p}
       <details class="case-parts" hidden><summary>On this page</summary><p class="case-tools"></p></details>
     </header>
 {video}{spine}
