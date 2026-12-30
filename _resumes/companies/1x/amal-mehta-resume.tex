@@ -1,0 +1,76 @@
+% 1X, Researcher, Applied AI, San Carlos. Made 2026-12-29.
+\documentclass[10pt]{article}
+\usepackage[margin=0.5in,vmargin=0.36in]{geometry}
+\usepackage{fontspec}\setmainfont{Times New Roman}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Amal Mehta — Resume}, pdfauthor={Amal Mehta}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-0.6em}\rule{\linewidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=2pt,topsep=2pt,parsep=0pt}
+\newcommand{\role}[4]{\par\vspace{5pt}\textbf{#1}\hfill#2\\\textit{#3}\hfill\textit{#4}\par}
+
+\begin{document}\fontsize{10.2}{12.2}\selectfont\raggedright
+% Saved for later, type before 2026-11-25: \fontsize{9.8}{10.5}
+
+\begin{center}
+{\LARGE\bfseries Amal Mehta}\\[3pt]
+San Francisco Bay Area \quad$\cdot$\quad \href{mailto:amal.mehta@gmail.com}{amal.mehta@gmail.com} \quad$\cdot$\quad \href{https://amalmehta.com/}{amalmehta.com}
+% Saved for later, cut 2026-11-17, once ended the line above: \quad$\cdot$\quad \href{https://www.linkedin.com/in/amal-mehta-264413a9/}{LinkedIn} \quad$\cdot$\quad \href{https://github.com/amalmehta}{GitHub}
+\end{center}
+
+Research engineer in robot learning, with four years in industry. I've trained a policy that ran on a real legged robot and post-trained small models, and I check that a gain is real before I trust it.
+
+\section*{Experience}
+
+\role{Independent ML \& Robotics Research}{Sep 2025 -- Present}{Self-directed projects; details at \href{https://amalmehta.com/}{amalmehta.com}}{San Francisco Bay Area}
+\begin{itemize}
+\item \href{https://github.com/amalmehta/PostTrainingLab}{\textbf{Post-training:}} held-out success of a small transformer policy rose 70\%\,$\to$\,80\% over 3 seeds with SFT then GRPO (DPO: 81\%), where RL from scratch failed.
+\item \href{https://amalmehta.com/long_term_horizon_planning/}{\textbf{Catching false gains:}} in a toy code-repair task, GRPO raised the test pass rate 35\%\,$\to$\,58\% while true correctness fell 31\%\,$\to$\,2\%. In \href{https://amalmehta.com/RewardHackZoo/}{\textbf{Reward Hack Zoo}}, I showed the same failure in a 135M language model.
+\item \textbf{Robot arm for vision-language-action models:} a MuJoCo SO-101 pick-and-place task, 50 scripted demonstrations as a LeRobot dataset, and closed-loop evaluation. Next step: fine-tuning SmolVLA on them.
+\end{itemize}
+
+\role{Deep Learning Scientist}{Sep 2021 -- Aug 2025}{PhysicsAI (DARPA-funded)}{Pacifica, CA (remote)}
+\begin{itemize}
+\item Built a closed loop that worked out what training data a drone's car detector needed: RL policies (TD3, PPO, DDPG) set a synthetic-image generator's parameters, and the detector's accuracy on real drone footage was the reward.
+\item Implemented gradient-reversal domain adaptation from scratch to hold the detector's accuracy on real footage with few real labels (10--15\,GB of data, mostly synthetic).
+\item Built the PEARL meta-RL codebase for a fighter-jet simulation, and ran its multi-week GPU training.
+\item Built and benchmarked GAN pipelines (DCGAN, InfoGAN, FineGAN) that generated the detectors' training data.
+\end{itemize}
+
+\role{Deep RL Researcher}{Aug 2023 -- Mar 2024}{Hybrid Robotics Lab, UC Berkeley --- advised by Prof.\ Koushil Sreenath}{Berkeley, CA}
+\begin{itemize}
+\item $\sim$60\% accuracy kicking a ball at a target on a real Unitree Go1, with one multi-stage PPO policy trained only in IsaacGym.
+\item Designed its three-stage reward and gait tracking; used OpenCV and a RealSense camera for vision-based tracking.
+\item Prototyped RLPD to fine-tune the simulated policy on real robot runs (not part of the 60\% result).
+\end{itemize}
+
+\role{Research Assistant}{Jun 2020 -- Dec 2022}{Video \& Image Processing Lab, BAIR --- advised by Prof.\ Avideh Zakhor}{UC Berkeley}
+\begin{itemize}
+\item F1 0.44 segmenting melanoma in gigapixel tissue slides (prior best: 0.14). Built the data pipeline too: cut slides into patches, dropped empty ones, removed glue stains and rebalanced rare classes.
+\item Published as \href{https://doi.org/10.1117/12.2654672}{``Deep Learning Segmentation of Invasive Melanoma''} (SPIE Medical Imaging 2023), with a USCAP 2022 poster; mentored master's students.
+\end{itemize}
+
+\textbf{Research Intern}, IBM Research: NLP that checks contract terms against invoices; patent submitted.\hfill May -- Aug 2021\par
+\textbf{Research Assistant}, MPC Lab, UC Berkeley: helped fuse a car's 2D and 3D lidar; tested YOLO on the result.\hfill Jun -- Aug 2020\par
+
+\section*{Education}
+
+\role{University of California, Berkeley}{2021}{B.A.\ Computer Science --- Regents Scholar}{Berkeley, CA}
+
+\role{Stanford University}{Aug 2021 -- May 2023}{Graduate coursework --- CS231N (Vision), CS330 (Meta-Learning), AA271A/B (Autonomy I \& II), AA273 (State Estimation)}{}
+
+\section*{Technical Skills}
+\begin{tabular}{@{}p{0.9in}l}
+\textbf{Languages} & Python, C++, Swift, JavaScript / TypeScript \\
+\textbf{ML} & PyTorch, TensorFlow, Hugging Face Transformers, CUDA/multi-GPU, SFT, GRPO, DPO, PPO, SAC, TD3 \\
+\textbf{Robotics} & ROS, IsaacGym, MuJoCo, LeRobot, Gazebo, Unitree Go1, Sim-to-real, Kalman filtering \\
+\textbf{Data \& tools} & Synthetic data generation, Domain adaptation, OpenCV, Docker, GitHub Actions CI, ONNX \\
+\end{tabular}
+
+% Saved for later, the Publications section, cut 2026-12-29 for space: see general/ (the papers are in the Berkeley role)
+
+\end{document}
