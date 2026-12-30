@@ -22,4 +22,10 @@
   const follow = () => { const t = linked(); if (t) { show(t); bar.scrollIntoView({ behavior: "instant" }); } };
   show(tabs[0]); lab.classList.add("ready"); follow();
   addEventListener("hashchange", follow);
+  if (linked()) {  // the page above is still settling as it opens, so line up again once it has, unless you've moved on
+    let moved = false;
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach(e => addEventListener(e, () => { moved = true; }, { once: true, passive: true }));
+    const again = () => { if (!moved) follow(); };
+    addEventListener("load", () => { again(); document.fonts.ready.then(() => setTimeout(again, 300)); });
+  }
 })();
