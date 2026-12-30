@@ -345,7 +345,7 @@ def build():
             x, y = project(lon, lat)
             tip = html.escape(f"{label}: {'expedition' if k == 'expedition' else KINDS[k].lower()}")
             r = {"expedition": 11, "going": 11, "want": 9, "been": 7}[k]  # big enough to see and tap at phone width
-            ll = f' data-ll="{lat},{lon}"' if card else ""  # where it is, for far.js ("5,140 miles from home")
+            ll = f' data-ll="{lat},{lon}"' if card else ""  # where it is, for map.js and globe.js
             pin = (f'<g class="pin pin-{k}"{ll}><title>{tip}</title><circle class="pin-halo" cx="{x:.1f}" cy="{y:.1f}" r="{r * 1.9:.0f}"/>'
                    + (f'<circle class="pin-pulse" cx="{x:.1f}" cy="{y:.1f}" r="{r}"/>' if k in ("going", "expedition") else "")
                    + f'<circle class="pin-dot" cx="{x:.1f}" cy="{y:.1f}" r="{r}"/></g>')

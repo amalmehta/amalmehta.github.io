@@ -36,7 +36,7 @@ window.arrivals = false;
       if (px && Math.abs(k - 1) > 0.02) { root.setAttribute("data-os-text", ""); root.style.setProperty("--os-text", k.toFixed(3)); }
     }
   } catch (e) { /* the usual size */ }
-  // Data saver: when the device asks to save data, the site goes still too, and nav.js and deep-peek.js skip the
+  // Data saver: when the device asks to save data, the site goes still too, and nav.js skips the
   // extras that fetch pages in the background.
   const saver = navigator.connection?.saveData === true;
   if (saver) root.setAttribute("data-saver", "");

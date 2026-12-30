@@ -33,11 +33,10 @@ ask-engine.js                 Finds the passages that answer a question; loaded 
 ask-model.bin                 The small language model it uses (built by tools/make-ask-model.py; license in ask-model-license.txt)
 later.js                      Profile: loads the scripts for sections further down only as they near the screen
 morph.js                      Every page (via nav.js): opening a deep dive or piece from its card carries the card's title, year line and opening line into the new page's heading (cross-document view transitions)
-craft.js                      Every page (via nav.js): ink focus rings, evening lamplight that follows the mouse, and the keyboard shortcuts (? lists them; g then a letter; d; r)
+craft.js                      Every page (via nav.js): ink focus rings and the keyboard shortcuts (? lists them; g then a letter; d; r)
 redline.js                    The redline (r, or the Colophon's button): the page's column, rhythm and each element's type, colour and spacing, drawn over it; fetched by craft.js on first use
-images/ink/grain.svg          The paper grain inside the evening lamplight
 next-piece.js                 Writings pieces: a "Next piece" link below the piece, read from the Writings list
-deep-peek.js                  Profile: pointing at a "Deep dive →" link shows a card with that deep dive's title, opening line and figure
+read-tick.js                  Profile: a small tick after the "Deep dive →" link of each deep dive this browser has read to the end
 fold.js                       Profile, phones: More projects and Apps start folded behind a "Show the N …" button
 sitemap.xml                   Every public page for search engines, with the date each last changed (built by tools/make-sitemap.py; noindex pages stay out; the tests check the list)
 favicon.svg                   Browser-tab icon (AM monogram)

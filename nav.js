@@ -10,7 +10,7 @@ const navScriptAt = f => new URL(f, document.currentScript.src).href;  // beside
 { const s = document.createElement("script"); s.src = navScriptAt("fadein.js"); s.defer = true; document.head.append(s); }  // lazy pictures fade in as they arrive
 { const s = document.createElement("script"); s.src = navScriptAt("outbound.js"); s.defer = true; document.head.append(s); }  // ↗ beside links that leave the site
 { const s = document.createElement("script"); s.src = navScriptAt("morph.js"); s.defer = true; document.head.append(s); }  // a card's title carries across into the page it opens
-{ const s = document.createElement("script"); s.src = navScriptAt("craft.js"); s.defer = true; document.head.append(s); }  // ink focus rings, lamplight, shortcuts, redline
+{ const s = document.createElement("script"); s.src = navScriptAt("craft.js"); s.defer = true; document.head.append(s); }  // ink focus rings, shortcuts, redline
 if (!document.documentElement.hasAttribute("data-saver")) { const s = document.createElement("script"); s.src = navScriptAt("latest.js"); s.defer = true; document.head.append(s); }  // the header lists the last three changes when you point at it
 if (!document.documentElement.hasAttribute("data-saver")) { const s = document.createElement("script"); s.src = navScriptAt("labnew.js"); s.defer = true; document.head.append(s); }  // a dot on The lab when it has an update since your last visit
 if (document.querySelector(".col-more")) { const s = document.createElement("script"); s.src = navScriptAt("somewhere.js"); s.defer = true; document.head.append(s); }  // Colophon's "Somewhere new →": a deep dive or piece you haven't read
@@ -20,7 +20,7 @@ if (document.querySelector(".col-more")) { const s = document.createElement("scr
 { const s = document.createElement("script"); s.src = navScriptAt("leave.js"); s.defer = true; document.head.append(s); }  // an ink line runs under the header on the way to another page
 { const s = document.createElement("script"); s.src = navScriptAt("ease.js"); s.defer = true; document.head.append(s); }  // the footer's "Still the page", "Larger text" and "Easier reading" switches
 { const s = document.createElement("script"); s.src = navScriptAt("help.js"); s.defer = true; document.head.append(s); }  // RSS explained, pictures that don't load, skipping big widgets, Esc puts away hover cards
-{ const s = document.createElement("script"); s.src = navScriptAt("gentle.js"); s.defer = true; document.head.append(s); }  // a sprig for the season, ink marks between sections
+{ const s = document.createElement("script"); s.src = navScriptAt("gentle.js"); s.defer = true; document.head.append(s); }  // a sprig for the season, stars over the footer
 { const s = document.createElement("script"); s.src = navScriptAt("kindly.js"); s.defer = true; document.head.append(s); }  // back to where you were, reading offline
 { const s = document.createElement("script"); s.src = navScriptAt("readlater.js"); s.defer = true; document.head.append(s); }  // Read later, and the footer list of what's saved
 { const s = document.createElement("script"); s.src = navScriptAt("dates.js"); s.defer = true; document.head.append(s); }  // dates written day first where the visitor writes them that way

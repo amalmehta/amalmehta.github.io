@@ -1,5 +1,5 @@
 // Colophon: "Somewhere new →" at the end of the More links opens a deep dive or Writings piece picked
-// at random, from those this browser hasn't read to the end yet (the read marks deep-peek.js and writings.js
+// at random, from those this browser hasn't read to the end yet (the read marks read-tick.js and writings.js
 // already show: localStorage "read-case:<page>" and "read-writing:<id>"); once everything's been read, any of
 // them. The list comes from the site's search index (search.json). Pointing at the link (or tabbing to it) picks
 // where it'll go and shows that page's title in a small card above it first, so you know before you go; a click
