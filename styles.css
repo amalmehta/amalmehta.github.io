@@ -716,6 +716,33 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .work-stage li:first-child { border-top: 0; padding-top: 0; }
 .work-motto { margin: 1.6rem 0 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: var(--t-xl); color: var(--text); }
 .work-motto .sep { margin: 0 0.7rem; color: var(--warm); font-style: normal; }
+/* The dragon and the butterfly, between Beliefs and Ways I want to lead my life (tools/draw-dragon.py). Still until
+   it's pointed at; then the butterfly beats its wings three times. */
+.dragonfly{display:block;width:100%;height:auto;margin:3.5rem 0 1rem;overflow:visible}
+.dragonfly .paper{fill:var(--page-bg,var(--bg))}
+.dragonfly .wash{fill:var(--text);opacity:.09}
+.dragonfly .belly{fill:var(--warm);opacity:.1}
+.dragonfly .ink,.dragonfly .pupil{fill:var(--text)}
+.dragonfly .horn{fill:var(--text);opacity:.72}
+.dragonfly .line,.dragonfly .scale,.dragonfly .vein,.dragonfly .wline{fill:none;stroke:var(--text);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dragonfly .thin{stroke-width:.9;opacity:.5}
+.dragonfly .bold{stroke-width:2.4}
+.dragonfly .scale{stroke-width:.9;opacity:.42}
+.dragonfly .fin{fill:var(--warm);opacity:.74}
+.dragonfly .tooth,.dragonfly .glint{fill:var(--bg)}
+.dragonfly .tooth{stroke:var(--text);stroke-width:.9}
+.dragonfly .eye{fill:var(--bg);stroke:var(--text);stroke-width:1.3}
+.dragonfly .mist{fill:var(--accent);opacity:.38}
+.dragonfly .fore{fill:var(--accent);opacity:.72}
+.dragonfly .hind{fill:var(--accent);opacity:.48}
+.dragonfly .tip{fill:var(--text);opacity:.85}
+.dragonfly .vein{stroke-width:.8;opacity:.45}
+.dragonfly .wline{stroke-width:1.3}
+.dragonfly .dot{fill:var(--bg)}
+.dragonfly .spot{fill:var(--warm)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.dragonfly:hover .beat{animation:dragonfly-wings .9s ease-in-out 3}}
+@keyframes dragonfly-wings{50%{transform:scaleX(.35)}}
+.dragonfly + .section-mark { display: none; }  /* the drawing is the ornament here */
 #how-i-want-to-live .inspo { display: grid; gap: 0.75rem; }
 @media (min-width: 640px) { #how-i-want-to-live .inspo { grid-template-columns: repeat(2, minmax(0, 1fr)); } #how-i-want-to-live .inspo-item:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 #how-i-want-to-live .inspo-item { display: flex; align-items: center; margin: 0; padding: 0.85rem 1.1rem; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid color-mix(in srgb, var(--warm) 55%, var(--surface)); border-radius: 10px; }
