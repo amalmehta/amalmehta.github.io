@@ -3,7 +3,7 @@
 // training is train.js, in its worker; the setups, and the faint lines behind each run, are the study's E54 (12 runs each).
 (() => {
   const box = document.querySelector(".duel");
-  if (!box || !window.Worker) { if (box) box.closest(".case-part").hidden = true; return; }
+  if (!box || !window.Worker) return;
   const study = JSON.parse(box.dataset.runs), svg = box.querySelector("svg"), g = svg.dataset, part = c => svg.querySelector(c);
   const say = box.querySelector(".train-say"), go = box.querySelector(".train-go"), mind = box.querySelector(".duel-mind"), bars = [...mind.querySelectorAll("[data-kind]")];
   const x = i => +g.x0 + i * +g.dx, y = v => +g.y0 - v * +g.dy, at = (v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`, pc = v => `${Math.round(v * 100)}%`;

@@ -7,7 +7,7 @@
 
   // One part. `setting` reads its controls and gives the study's runs for them, a sentence about them, and what to train.
   const bench = (box, setting) => {
-    if (!box || !window.Worker) { if (box) box.closest(".case-part").hidden = true; return; }
+    if (!box || !window.Worker) return;
     const study = JSON.parse(box.dataset.runs), svg = box.querySelector("svg"), g = svg.dataset, part = c => svg.querySelector(c);
     const about = box.querySelector(".wrong-about"), say = box.querySelector(".train-say"), go = box.querySelector(".train-go");
     const x = i => +g.x0 + i * +g.dx, y = v => +g.y0 - v * +g.dy, at = (v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`;

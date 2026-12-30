@@ -194,6 +194,15 @@ def _part(cls, ident, title, words, inside):
             + "".join(f"      <p>{w}</p>\n" for w in words) + inside + "    </section>\n")
 
 
+def _lab(tabs):
+    """Rewarding: the experiments on checking in one box, one tab each (lab.js). Each keeps its own id, so a link to one opens it."""
+    bar = "".join(f'<button type="button" role="tab" id="tab-{i}" aria-controls="{i}" aria-selected="{"false" if n else "true"}"{" tabindex=" + chr(34) + "-1" + chr(34) if n else ""}>{name}</button>' for n, (name, i, *_) in enumerate(tabs))
+    panels = "".join(f'      <section class="lab-tab" role="tabpanel" id="{i}" aria-labelledby="tab-{i}">\n      <h3>{title}</h3>\n' + "".join(f"      <p>{w}</p>\n" for w in words) + inside + "      </section>\n"
+                     for _, i, title, words, inside in tabs)
+    return _part("needs-js lab", "checking-lab", "The checking lab", ["Six experiments on one question: how much do I have to check before the cheating stops?"],
+                 f'      <div class="lab-tabs" role="tablist" aria-label="Experiments">{bar}</div>\n' + panels)
+
+
 def _hear():
     runs, W, L, R, T, B = DATA["rewarding"]["hear"], 640, 46, 12, 14, 200
     n = len(runs["visible"]["steps"])
@@ -355,12 +364,13 @@ def plays(slug):
                  '<span><i class="cell fixed untested gone">×</i> deleted</span><span><i class="cell fixed untested gone">…</i> stubbed</span></p>\n'
                  '        <p class="audit-say" aria-live="polite"></p>\n        <div class="try-buttons"><button type="button" class="audit-go" disabled>Check them</button></div>\n'
                  '        <p class="try-note">These are real repairs, from step 500 of training on visible tests only. When I trained to the end and audited 10%, picking them this way left 4% passing but wrong. Picking at random left 24%.</p>\n        <p class="try-note"><a href="ship.html">The ship that lies →</a> The same repairs, as a short story you play.</p>\n      </div>\n')
-        return (_part("needs-js dial", "how-much-checking", "How much checking is enough?", ["Checking everything is expensive, so I tried checking less. Drag the first slider to choose how much of its work I check. Drag the second, or the chart, to move through training."], _dial())
-                + _part("needs-js train", "train-it", "Train it yourself", ["This trains a new network from nothing, in your browser. Choose how much of its work gets checked, then watch whether it learns to cheat."], _train())
-                + _part("needs-js train", "cheater-and-checker", "The cheater and the checker", ["Now two networks learn at once. One is rewarded when its repairs pass their tests. The other picks a few repairs to check properly, and learns only from the ones it picked. Nobody tells it what cheating looks like."], _duel())
-                + _part("needs-js train", "how-late", "How late is too late?", ["The checker works if it starts early. So I let the first network train alone for longer and longer before anyone checked it, then tried checking anywhere from 1% to 20%. Each square is 12 runs. Press one to see them, or to run it yourself."], _late())
-                + _part("needs-js train", "wrong-checks", "When the checks are wrong", ["So far, every check has told the truth. Real reviewers make mistakes. So I let the checks be wrong, and the checker had to learn from them anyway. Choose how they go wrong, how often, and how much gets checked."], _wrong())
-                + _part("needs-js train", "two-checkers", "Two checkers, two blind spots", ["A checker that never sees one trick failed however much I checked. So I added a second one that misses something else, and split the same number of checks between them. Choose what the second one misses, what they learn from, and how the checks are split."], _pair())
+        lab = [("How much", "how-much-checking", "How much checking is enough?", ["Checking everything is expensive, so I tried checking less. Drag the first slider to choose how much of its work I check. Drag the second, or the chart, to move through training."], _dial()),
+               ("Train it", "train-it", "Train it yourself", ["This trains a new network from nothing, in your browser. Choose how much of its work gets checked, then watch whether it learns to cheat."], _train()),
+               ("The checker", "cheater-and-checker", "The cheater and the checker", ["Now two networks learn at once. One is rewarded when its repairs pass their tests. The other picks a few repairs to check properly, and learns only from the ones it picked. Nobody tells it what cheating looks like."], _duel()),
+               ("Too late", "how-late", "How late is too late?", ["The checker works if it starts early. So I let the first network train alone for longer and longer before anyone checked it, then tried checking anywhere from 1% to 20%. Each square is 12 runs. Press one to see them, or to run it yourself."], _late()),
+               ("Wrong checks", "wrong-checks", "When the checks are wrong", ["So far, every check has told the truth. Real reviewers make mistakes. So I let the checks be wrong, and the checker had to learn from them anyway. Choose how they go wrong, how often, and how much gets checked."], _wrong()),
+               ("Two checkers", "two-checkers", "Two checkers, two blind spots", ["A checker that never sees one trick failed however much I checked. So I added a second one that misses something else, and split the same number of checks between them. Choose what the second one misses, what they learn from, and how the checks are split."], _pair())]
+        return (_lab(lab)
                 + _part("needs-js audit", "your-turn", "Your turn to audit", ["My agent repaired these twelve programs. They all pass their tests, but some are still wrong. You get to check three."], audit)
                 + _part("hear", "hear-it", "Hear it learn to cheat", ["This is training, played as two notes. The first is how often the repairs pass their tests. The second is how often they’re truly correct. When the number goes up, so does the note."], _hear()))
     if slug == "bci":

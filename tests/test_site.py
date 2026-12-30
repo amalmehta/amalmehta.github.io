@@ -564,6 +564,14 @@ class PartsToTryTest(unittest.TestCase):
             self.assertEqual((len(c["pass"]), len(c["true"])), (21, 21))
             self.assertAlmostEqual(c["pass"][-1] - c["true"][-1], c["false"], delta=0.0021)
 
+    def test_the_checking_lab_has_a_tab_for_every_experiment(self):
+        page = (ROOT / "project-rewarding.html").read_text(encoding="utf-8")
+        tabs = re.findall(r'role="tab" id="tab-([\w-]+)" aria-controls="([\w-]+)"', page)
+        want = ["how-much-checking", "train-it", "cheater-and-checker", "how-late", "wrong-checks", "two-checkers"]  # links people may have kept
+        self.assertEqual(tabs, [(i, i) for i in want])
+        self.assertEqual(re.findall(r'role="tabpanel" id="([\w-]+)" aria-labelledby="tab-', page), want)
+        self.assertLess(page.index("lab-tabs.js"), page.index("dial.js"))
+
     def test_two_checkers_have_a_run_for_every_stop(self):
         import json
         page = (ROOT / "project-rewarding.html").read_text(encoding="utf-8")

@@ -354,7 +354,7 @@ if (typeof document === "undefined" && typeof self !== "undefined" && typeof imp
 // The part on the page
 (() => {
   const box = typeof document !== "undefined" && document.querySelector(".train");
-  if (!box || !window.Worker) { if (box) box.closest(".case-part").hidden = true; return; }
+  if (!box || !window.Worker) return;
   const study = JSON.parse(document.querySelector(".dial").dataset.runs), svg = box.querySelector("svg"), g = svg.dataset, part = c => svg.querySelector(c);
   const say = box.querySelector(".train-say"), go = box.querySelector(".train-go"), picks = [...box.querySelectorAll("[data-how]")], cards = box.querySelector(".train-cards");
   const x = i => +g.x0 + i * +g.dx, y = v => +g.y0 - v * +g.dy, at = (v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`, pc = v => `${Math.round(v * 100)}%`;

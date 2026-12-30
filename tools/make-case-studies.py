@@ -58,7 +58,7 @@ PAGES = [
     {
         "slug": "rewarding", "card": "unverifiable-rewards",
         "preview": "Rewarding What You Can’t Verify, beside a chart: 58% of programs pass the tests, 2% are truly right",
-        "scripts": ["preds.js", "dial.js", "train.js", "duel.js", "late.js", "wrong.js", "audit.js", "hear.js"],  # the filter over the 50 predictions
+        "scripts": ["preds.js", "lab-tabs.js", "dial.js", "train.js", "duel.js", "late.js", "wrong.js", "audit.js", "hear.js"],  # the filter over the 50 predictions
         "ink": "2%",  # circled in ink in the opening line (case.js)
         "title": "Rewarding What You Can’t Verify",
         "when": "2026 · 50 toy experiments and one real model, on a laptop",

@@ -2,6 +2,7 @@
 // hover or focus; clicking it puts that entry's address in the address bar and on the clipboard.
 // Deep dives: the same "#" beside each part's title (Results, What didn't work…); a part without an id gets
 // one from its title, and a link that arrives with that address scrolls to it.
+// An experiment in The checking lab has one too.
 // Interests, What I try to live by, Travel and Uses: the same "#" beside each section's title, and the browser
 // tab's title follows the section you're reading ("Books · Live interests · Amal Mehta"), plain again at the top.
 (() => {
@@ -27,7 +28,7 @@
     addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(follow); } }, { passive: true });
     follow();
   }
-  [...document.querySelectorAll(".project[id] > div > h3, .role[id] > div > h3, .mini[id] > h3, .thought[id] > h2, .case .case-part[id] > h2.section-title"), ...sections].forEach(h => {
+  [...document.querySelectorAll(".project[id] > div > h3, .role[id] > div > h3, .mini[id] > h3, .thought[id] > h2, .case .case-part[id] > h2.section-title, .lab-tab[id] > h3"), ...sections].forEach(h => {
     const id = h.id || h.closest("[id]").id;
     const link = document.createElement("a");
     link.className = "anchor";

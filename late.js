@@ -3,7 +3,7 @@
 // with nobody checking is kept, so squares further along carry on from it. Without JavaScript the part is hidden.
 (() => {
   const box = document.querySelector(".late");
-  if (!box || !window.Worker) { if (box) box.closest(".case-part").hidden = true; return; }
+  if (!box || !window.Worker) return;
   const study = JSON.parse(box.dataset.runs), svg = box.querySelector("svg"), g = svg.dataset, cells = [...box.querySelectorAll(".late-map button")];
   const about = box.querySelector(".late-about"), say = box.querySelector(".train-say"), go = box.querySelector(".train-go");
   const x = step => +g.x0 + step * +g.dx, y = v => +g.y0 - v * +g.dy, pc = v => `${Math.round(v * 100)}%`, n0 = n => n.toLocaleString("en-US");
