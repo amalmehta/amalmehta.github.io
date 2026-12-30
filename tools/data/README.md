@@ -13,3 +13,5 @@ INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
 OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
+
+west-coast-50m.json: the coast from British Columbia to Baja California with state borders, cut from Natural Earth's public-domain 1:50m states and provinces (and countries, for Mexico). Longitude and latitude to two decimals. Used by tools/make-map.py for the close-up on Travel.

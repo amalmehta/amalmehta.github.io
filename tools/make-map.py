@@ -8,6 +8,7 @@ The tests fail if the page no longer matches, or if a trip or wishlist card has 
 The coastlines are Natural Earth's public-domain 1:110m countries, as packaged by world-atlas
 (tools/data/, see its README), in the Equal Earth projection. Colours come from styles.css, so the
 map follows the light and dark themes. A "going" or "want" pin links to its card (id="place-…").
+Under it, the West Coast again, close up, since its pins sit on top of each other at world scale.
 Also writes globe.json, the same coastlines as places on the Earth, for the globe the map folds into (globe.js).
 """
 import html, json, math, pathlib
@@ -16,6 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGE = ROOT / "photos.html"
 GLOBE = ROOT / "globe.json"
 DATA = ROOT / "tools/data/world-atlas-countries-110m.json"
+COAST = ROOT / "tools/data/west-coast-50m.json"
 START, END = "<!-- map:start (built by tools/make-map.py; don't edit by hand) -->", "<!-- map:end -->"
 I = "    "
 
@@ -113,7 +115,7 @@ KINDS = {"expedition": "Expeditions", "going": "Going", "want": "Want to go", "b
 # Long trips drawn as lines: class, title, legend key, and the (lat, lon) points it passes through.
 # Two points make a gentle arc, more make a smooth curve through them; neither follows the exact roads.
 # (The Salkantay trek is a pin: at about 60 km it would be a single pixel at this scale.)
-# (Santa Barbara to San Diego is three pins: they cover a line that short.)
+# (Santa Barbara to San Diego is on the close-up only: at this scale its three pins cover a line that short.)
 ROUTES = [
     ("ride", "Seattle to Washington, DC, by bike", "Seattle to DC by bike", [(47.61, -122.33), (38.91, -77.04)]),
     ("road", "Road trip across Pakistan, Karachi to Hunza", "Road trip across Pakistan",
@@ -252,6 +254,65 @@ def routes():
     return out, ends
 
 
+# The West Coast, close up: the same pins, with their names, and both road trips as lines
+WEST, EAST, COAST_SOUTH, COAST_NORTH, DEGREE = -130.5, -112.4, 31.9, 50.7, 25  # DEGREE: pixels per degree of latitude
+# Every pin inside that box needs a line here: its name, the side its name goes on, and how far to nudge it down
+COAST_NAMES = {
+    "Whistler, British Columbia": ("Whistler", "right", 0), "Glacier National Park, Montana": ("Glacier", "left", 0),
+    "Seattle, Washington": ("Seattle", "left", 0), "Mount Rainier, Washington": ("Mount Rainier", "right", 2),
+    "Mount Shasta, California": ("Mount Shasta", "right", 0), "Lake Tahoe": ("Lake Tahoe", "right", 0),
+    "Yosemite": ("Yosemite", "right", 0), "Death Valley, California": ("Death Valley", "right", 0),
+    "Santa Barbara, California": ("Santa Barbara", "left", -4), "Channel Islands": ("Channel Islands", "left", 7),
+    "Los Angeles, California": ("Los Angeles", "right", 0), "San Diego, California": ("San Diego", "left", 0),
+}
+COAST_ROUTES = [ROUTES[3][3], [(34.42, -119.70), (34.05, -118.24), (32.72, -117.16)]]
+COAST_STOPS = [("San Jose", 37.32, -121.93)]  # where a trip starts, with no pin of its own
+
+
+def coast_xy(lon, lat):
+    return (lon - WEST) * DEGREE * math.cos(math.radians(41)), (COAST_NORTH - lat) * DEGREE
+
+
+def smooth(xy):
+    """A curve through every point (Catmull-Rom)."""
+    d = f"M{xy[0][0]:.1f} {xy[0][1]:.1f}"
+    ends = [xy[0]] + xy + [xy[-1]]
+    for a, b, c, e in zip(ends, ends[1:], ends[2:], ends[3:]):
+        d += (f"C{b[0] + (c[0] - a[0]) / 6:.1f} {b[1] + (c[1] - a[1]) / 6:.1f} "
+              f"{c[0] - (e[0] - b[0]) / 6:.1f} {c[1] - (e[1] - b[1]) / 6:.1f} {c[0]:.1f} {c[1]:.1f}")
+    return d
+
+
+def coast():
+    w, h = (round(v) for v in coast_xy(EAST, COAST_SOUTH))
+    data = json.loads(COAST.read_text(encoding="utf-8"))
+    land = {k: "".join("M" + "L".join("{:.1f} {:.1f}".format(*coast_xy(*p)) for p in r) + "Z" for r in rings) for k, rings in data.items()}
+
+    def name(x, y, text, side, down):
+        return f'<text x="{x + (9 if side == "right" else -9):.1f}" y="{y + 4 + down:.1f}"' + (' text-anchor="end"' if side == "left" else "") + f">{html.escape(text)}</text>"
+
+    lines = ['  <div class="map-near">', '  <figure class="coast-map">',
+             f'    <svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="coast-title">',
+             '      <title id="coast-title">The West Coast, closer: the places I’ve been, and my road trips from San Jose to Seattle and from Santa Barbara to San Diego</title>',
+             f'      <rect class="coast-sea" width="{w}" height="{h}"/>',
+             f'      <path class="coast-land" d="{land["rest"]}"/>', f'      <path class="coast-land coast-been" d="{land["been"]}"/>']
+    for points in COAST_ROUTES:
+        d = smooth([coast_xy(lon, lat) for lat, lon in points])
+        lines += [f'      <path class="coast-route-glow" d="{d}"/>', f'      <path class="coast-route" d="{d}"/>']
+    for text, lat, lon in COAST_STOPS:
+        x, y = coast_xy(lon, lat)
+        lines.append(f'      <circle class="map-route-end" cx="{x:.1f}" cy="{y:.1f}" r="4"/>{name(x, y, text, "left", 0)}')
+    for k, label, lat, lon, card in PINS:
+        if not (WEST < lon < EAST and COAST_SOUTH < lat < COAST_NORTH):
+            continue
+        if label not in COAST_NAMES:
+            raise SystemExit(f"make-map.py: {label} is on the West Coast close-up, so give it a line in COAST_NAMES")
+        x, y = coast_xy(lon, lat)
+        pin = f'<g class="coast-pin pin-{k}"><circle class="pin-dot" cx="{x:.1f}" cy="{y:.1f}" r="5"/>{name(x, y, *COAST_NAMES[label])}</g>'
+        lines.append(f'      <a href="#{card}" aria-label="{html.escape(label)}">{pin}</a>' if card else f"      {pin}")
+    return lines + ["    </svg>", "    <figcaption>The West Coast, closer</figcaption>", "  </figure>"]
+
+
 def build():
     counts = {k: sum(1 for p in PINS if p[0] == k) for k in KINDS}
     summary = (f"World map of my travels: {counts['expedition']} expeditions I’m working toward, {counts['going']} place I’m going, {counts['want']} places I’d like to go "
@@ -293,12 +354,14 @@ def build():
               '  <figcaption class="map-legend">' + " ".join(
                   f'<span class="key key-{k}">{KINDS[k]} <span class="key-count">{counts[k]}</span></span>' for k in KINDS)
               + "".join(f' <span class="key key-{kind}">{html.escape(key)}</span>' for kind, _, key, _ in ROUTES) + "</figcaption>",
+              *coast(),
               # Pin names show on hover, which phones don't have, so the places I've been are listed too
               # (the trip and wishlist places have their cards just below)
               '  <div class="map-been"><p class="key key-been">Been</p>'
               + "".join(f'<div class="been-region"><p class="been-region-name">{region}</p><ul class="map-been-list">'
                         + "".join(f"<li>{html.escape(label)}</li>" for label in labels) + "</ul></div>"
                         for region, labels in been_by_region()) + "</div>",
+              "  </div>",
               "</figure>", END]
     return "\n".join(I + line for line in lines)
 

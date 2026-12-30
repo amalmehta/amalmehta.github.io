@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Draws the link previews (1200 x 630) for the profile and the three Featured projects: images/og.png and
-images/og-project-<slug>.png. The profile's has the name, the intro as index.html has it now, and the portrait; a
+"""Draws the link previews (1200 x 630) for the profile the three Featured projects, The lab, the colophon and
+the Thailand post: images/og.png and images/og-<page>.png. The profile's has the name, the intro as index.html has it now, and the portrait; a
 project's has its title and the figure from its card (draw-cards.py). Run it again when the intro, the portrait or a
 figure changes:
   python3 tools/draw-previews.py [path/to/drone_autonomy/website/data/demo.json]
@@ -46,8 +46,33 @@ def ship():  # The ship that lies: its own drawing, under its title
     return page(f'<style>{css} body.ship {{ flex-direction: column; align-items: flex-start; justify-content: center; gap: 44px; }} .ship svg {{ width: 1060px; height: 307px; border: 0; background: none; --lit: #8fc49b; }}</style><div><p class="me">Amal Mehta</p><h1>The ship that lies</h1></div>{svg}', "ship")
 
 
+def words(title):
+    return f'<div style="width:330px"><p class="me">Amal Mehta</p><h1>{title}</h1></div>'
+
+
+def trip(slug, title):  # A trip post: its drawing, beside its title
+    return page(words(title) + f'<img style="width:700px;height:467px;border-radius:14px;flex:none" src="{(ROOT / f"images/places/{slug}.svg").as_uri()}">', "project")
+
+
+def lab():  # The lab: its first result, a dot for each of the 101 passes and the 24 wrong ones filled in
+    html = (ROOT / "lab.html").read_text(encoding="utf-8")
+    wrong, passes = map(int, re.search(r"<h3>(\d+) of (\d+) passes were wrong</h3>", html).groups())
+    dots = "".join(f'<circle cx="{108 + i % 17 * 46.5:.1f}" cy="{120 + i // 17 * 54}" r="15" fill="{cards.WARM if i < wrong else "#d9d3c6"}"/>' for i in range(passes))
+    return page(words("The lab") + f'<svg xmlns="http://www.w3.org/2000/svg" width="690" height="431" viewBox="0 0 960 600">{dots}'
+                f'<text x="93" y="520" font-family="Newsreader" font-weight="600" font-size="50" fill="{cards.WARM}">{wrong} of {passes} passes were wrong</text></svg>', "project")
+
+
+def colophon():  # The colophon: the two typefaces and the colours, from the page and styles.css
+    names = re.findall(r'<li class="sw" data-t="([\w-]+)"', (ROOT / "colophon.html").read_text(encoding="utf-8"))
+    css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    colours = [re.search(rf"--{n}:\s*(#[0-9a-fA-F]+)", css).group(1) for n in names]
+    chips = "".join(f'<circle cx="{114 + i * 81}" cy="478" r="31" fill="{c}" stroke="#d9cfbf" stroke-width="2"/>' for i, c in enumerate(colours))
+    big = "".join(f'<text x="{x}" y="300" font-family="{f}" font-weight="600" font-size="250" fill="{cards.INK}">Aa</text><text x="{x + 6}" y="368" font-family="{f}" font-size="34" fill="#615950">{f}</text>' for x, f in ((80, "Newsreader"), (510, "Inter")))
+    return page(words("Colophon") + f'<svg xmlns="http://www.w3.org/2000/svg" width="690" height="431" viewBox="0 0 960 600">{big}{chips}</svg>', "project")
+
+
 if __name__ == "__main__":
     demo = sys.argv[1] if len(sys.argv) > 1 else ROOT.parent / "drone_autonomy/website/data/demo.json"
-    jobs = {"og": profile(), "og-ship": ship(), "og-project-rewarding": project("rewarding", cards.rewarding()), "og-project-bci": project("bci", cards.bci()), "og-project-drone": project("drone", cards.drone(demo))}
+    jobs = {"og-lab": lab(), "og-colophon": colophon(), "og-trip-thailand": trip("thailand", "Thailand"), "og": profile(), "og-ship": ship(), "og-project-rewarding": project("rewarding", cards.rewarding()), "og-project-bci": project("bci", cards.bci()), "og-project-drone": project("drone", cards.drone(demo))}
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
         list(pool.map(lambda j: cards.capture(j[1], 1200, 630, 1, f"images/{j[0]}.png", "-crop", "1200x630+0+0", "+repage", "-strip"), jobs.items()))
