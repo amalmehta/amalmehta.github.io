@@ -820,7 +820,7 @@ def page(p, i):
     url = f"{SITE}project-{p['slug']}.html"
     desc = e(p.get("desc", p["hook"]))  # the link preview may say more than the opening line
     q = BEHIND.get(p["slug"])
-    behind = f'\n      <p class="case-behind">The question behind it: <a href="thinking.html#{q[0]}">{e(q[1])} →</a></p>' if q else ""
+    behind = f'\n    <p class="case-behind">The question behind it: <a href="thinking.html#{q[0]}">{e(q[1])} →</a></p>' if q else ""
     real = f'\n      <p class="case-real">{p["real"]}</p>' if p.get("real") else ""
     extra_scripts = "".join(f'  <script src="{js}" defer></script>\n' for js in p.get("scripts", []))
     ink_attr = f' data-ink="{e(p["ink"])}"' if p.get("ink") and p["ink"] in p["hook"] else ""
@@ -968,7 +968,8 @@ def page(p, i):
       <p class="card-when">{e(p["when"])}</p>
       <p class="case-updated">Updated <time datetime="{p["updated"]}">{month(p["updated"])}</time></p>
       <h1>{e(p["title"])}</h1>
-      <p class="case-hook"{ink_attr}>{e(p["hook"])}</p>{real}{behind}{links_p}
+      <p class="case-hook"{ink_attr}>{e(p["hook"])}</p>{real}{links_p}
+      <details class="case-parts" hidden><summary>On this page</summary><p class="case-tools"></p></details>
     </header>
 {video}{spine}
     <section class="case-part">
@@ -1002,7 +1003,7 @@ def page(p, i):
 {paras(p["missed"])}
     </section>
 
-{next_part}{built_on}
+{next_part}{built_on}{behind}
     <nav class="case-nav" aria-label="Other projects">
       <a href="project-{prev_p["slug"]}.html">← {e(prev_p["title"])}</a>
       <a href="index.html#{p["card"]}">Back to the profile</a>

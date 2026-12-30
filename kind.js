@@ -1,11 +1,11 @@
 // Deep dives, three touches:
-//  1. Under the title, RL and BCI deep dives say where to begin if the field is new to you: "New to RL? Start with
+//  1. At the end, by the question behind it, RL and BCI deep dives say where to begin if the field is new to you: "New to RL? Start with
 //     A path into RL and BCI →", linking to that reading list on Interests.
 //  2. The page ends the way the writings do: "Thanks for reading." and a reply link with the subject filled in
 //     ("Re: <the deep dive>"); reply.js then writes the thanks in and folds the paper plane, as on a piece.
-//  3. Parts of the page: under the title, a quiet line of the page's parts (In 90 seconds · The question · … ·
-//     Results), so someone short on time can go straight to the part they want. (Until 2026-12-22 it was a folded
-//     "On this page" list.)
+//  3. Parts of the page: under the title, a folded "On this page" with the page's parts (In 90 seconds · The question ·
+//     … · Results), so someone short on time can go straight to the part they want. Listen, Read later and Share
+//     sit in it too (listen.js, readlater.js, kindly.js). (From 2026-12-22 to 2026-12-30 the parts were an open line.)
 // Without JavaScript none of these show. Loaded by nav.js.
 (() => {
   const main = document.querySelector("main.case");
@@ -24,7 +24,8 @@
     a.href = "interests.html#path";
     a.textContent = "A path into RL and BCI →";
     p.append(`New to ${field}? Start with `, a);
-    (head.querySelector(".case-behind") || head.querySelector(".case-hook") || head.querySelector("h1"))?.after(p);
+    const behind = main.querySelector(".case-behind"), end = main.querySelector(".case-nav");
+    behind ? behind.after(p) : end ? end.before(p) : main.append(p);
   }
 
   // 3. On this page
@@ -38,9 +39,9 @@
     if (!part.id) { const id = slug(name); if (id && !document.getElementById(id)) part.id = id; }
     return part.id && name ? { id: part.id, name } : null;
   }).filter(Boolean);
-  if (head && parts.length > 2) {
+  const fold = head?.querySelector("details.case-parts");
+  if (fold && parts.length > 2) {
     const line = document.createElement("nav");
-    line.className = "case-parts";
     line.setAttribute("aria-label", "Parts of this page");
     parts.forEach(({ id, name }, n) => {
       if (n) line.append(" · ");
@@ -50,7 +51,8 @@
       a.textContent = name;
       line.append(a);
     });
-    head.append(line);
+    fold.querySelector("summary").after(line);
+    fold.hidden = false;
   }
 
   const title = head?.querySelector("h1")?.textContent.trim();

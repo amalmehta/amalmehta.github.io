@@ -47,7 +47,9 @@
   btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>'
     + '<path class="listen-wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><span>Listen</span>';
   const label = btn.querySelector("span");
-  line.append(...(line.textContent.trim() ? [" · "] : []), btn);
+  const spot = main?.querySelector(".case-tools") || line;  // a deep dive keeps it behind "On this page"
+  spot.prepend(...(spot === line ? [] : [btn, ...(spot.childNodes.length ? [" · "] : [])]));
+  if (spot === line) line.append(...(line.textContent.trim() ? [" · "] : []), btn);
   synth.getVoices();  // some browsers only start loading them when asked
 
   // The most natural voice on the device for the page's language, the visitor's own accent first; null leaves it to the browser

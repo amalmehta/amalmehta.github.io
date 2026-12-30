@@ -1,5 +1,6 @@
 // Interests, Math I love: one 3D scene with twenty tabs, in the deep blue-and-yellow style of 3Blue1Brown.
-// Drag to turn it; left alone it turns slowly. Each scene frames itself to fit, glides between steps, and
+// Drag to turn it; left alone it holds still. It opens at rest, showing its result; picking a topic, or Play, plays
+// that scene once and then it rests again. Each scene frames itself to fit, glides between steps, and
 // has level curves (or cross-section lines) on the surface with their shadow on the floor. Each can be played with:
 //   Gradient descent: a narrow valley; plain steps zigzag across it, momentum glides down it. Click the valley
 //     to drop both balls there.
@@ -1050,7 +1051,7 @@
           const s = (st.s + t) / SPIN, k = Math.floor(s);
           return Math.min(N - 1, k + ease((s - k - 0.8) / 0.2));
         },
-        angle: (st, t) => (st.manual ? (reduce ? 0.6 : performance.now() / 30) : st.s + t) / SPIN * TAU,
+        angle: (st, t) => (st.manual ? 0.6 : st.s + t) / SPIN * TAU,
         draw(st, t) {
           const r = this.row(st, t), n = Math.round(r) + 1, th = this.angle(st, t), y = lerp(gx(N, Math.floor(r)), gx(N, Math.min(Math.floor(r) + 1, N - 1)), r - Math.floor(r));
           floor(); drawMesh(m, { glow: r, rows: 1, contours: false }); rowSlice(m, r, C.yellow);
@@ -1215,10 +1216,10 @@
   readout.className = "math3d-readout";
   key.after(readout);
   const items = Object.fromEntries([...list.querySelectorAll("li[data-scene]")].map(li => [li.dataset.scene, li]));
-  let name = tabs[0].dataset.scene, scene = sceneFor(name), state, stepsDone, acc = 0, hold = 0, last = 0, onScreen = false, lastTouch = -1e9, paused = false, pauseBtn = null;
-  const restart = () => {
-    state = scene.init(); stepsDone = 0; acc = 0; hold = 0;
-    if (reduce) while (stepsDone < scene.steps) { scene.step(state); stepsDone++; }
+  let name = tabs[0].dataset.scene, scene = sceneFor(name), state, stepsDone, acc = 0, last = 0, onScreen = false, paused = false, pauseBtn = null;
+  const restart = done => {
+    state = scene.init(); stepsDone = 0; acc = 0;
+    if (reduce || done) while (stepsDone < scene.steps) { scene.step(state); stepsDone++; }
   };
   const setPaused = p => { paused = p; if (pauseBtn) { pauseBtn.textContent = p ? "Play" : "Pause"; pauseBtn.setAttribute("aria-pressed", p); } };
   const ui = {
@@ -1235,9 +1236,9 @@
     hold(change) { state.manual = true; stepsDone = scene.steps; change(state); },  // the reader takes over: stop playing on its own
     replay() { restart(); setPaused(false); },
   };
-  const choose = (tab, focus) => {
+  const choose = (tab, focus, rest) => {
     tabs.forEach(t => { const on = t === tab; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
-    name = tab.dataset.scene; scene = sceneFor(name); restart(); setPaused(false);
+    name = tab.dataset.scene; scene = sceneFor(name); restart(rest);
     zTop = scene.zTop || LIFT + 0.1;
     const v = scene.view || [-0.75, 0.55];
     if (reduce || !W || !onScreen) { [yaw, pitch] = v; goal = null; } else goal = v;
@@ -1249,8 +1250,11 @@
     bar.replaceChildren();
     scene.controls?.(ui);
     const spacer = document.createElement("span"); spacer.className = "spacer"; bar.appendChild(spacer);
-    pauseBtn = reduce ? null : ui.button("Pause", () => setPaused(!paused), "quiet");
-    if (pauseBtn) pauseBtn.setAttribute("aria-pressed", "false");
+    pauseBtn = reduce ? null : ui.button("Pause", () => {
+      if (paused && stepsDone >= scene.steps) restart();  // played out: Play starts it over
+      setPaused(!paused);
+    }, "quiet");
+    setPaused(!!rest);
     ui.button("Replay", () => { scene.reset?.(); ui.replay(); }, "quiet");
     if (focus) tab.focus();
     paint();
@@ -1276,13 +1280,12 @@
     if (best && scene.click(...best)) { restart(); setPaused(false); paint(); }
   };
   let drag = null;
-  canvas.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY, yaw, pitch]; goal = null; canvas.setPointerCapture(e.pointerId); lastTouch = performance.now(); canvas.classList.add("grabbing"); });
+  canvas.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY, yaw, pitch]; goal = null; canvas.setPointerCapture(e.pointerId); canvas.classList.add("grabbing"); });
   canvas.addEventListener("pointermove", e => {
     if (!drag) return;
     yaw = drag[2] - (e.clientX - drag[0]) * 0.008;
     pitch = Math.min(1.25, Math.max(0.12, drag[3] + (e.clientY - drag[1]) * 0.005));
     fit();
-    lastTouch = performance.now();
     if (reduce || !onScreen) paint();
   });
   const end = e => {
@@ -1325,9 +1328,8 @@
     }
     if (!drag) fit(1 - Math.exp(-dt / 700));
     if (!reduce && !paused) {
-      if (!goal && now - lastTouch > 2500 && !drag) yaw += dt * 0.00012;  // a slow turn when left alone
       if (stepsDone < scene.steps) { acc += dt; while (acc >= scene.every && stepsDone < scene.steps) { acc -= scene.every; scene.step(state); stepsDone++; } }
-      else if (!state.manual && (hold += dt) > 4000) restart();
+      else setPaused(true);  // played once: rest
     }
     paint();
     requestAnimationFrame(frame);
@@ -1344,7 +1346,7 @@
   };
   size();
   new ResizeObserver(() => { size(); paint(); }).observe(canvas);
-  if (!fromHash()) choose(tabs[0]);
+  if (!fromHash()) choose(tabs[0], false, true);
   addEventListener("hashchange", fromHash);
   new IntersectionObserver(([e]) => {
     const was = onScreen; onScreen = e.isIntersecting;

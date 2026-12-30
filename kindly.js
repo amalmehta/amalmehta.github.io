@@ -58,9 +58,13 @@
     const title = (document.querySelector("main h1")?.textContent || document.title).replace(/\s+/g, " ").trim();
     const url = (document.querySelector('link[rel="canonical"]') || {}).href || location.href.split("#")[0];
     btn.addEventListener("click", () => navigator.share({ title, url }).catch(() => {}));
-    const read = line.querySelector(".read-later"), at0 = read ? read.previousSibling : null;  // before " · Read later"
-    line.insertBefore(document.createTextNode(" · "), at0);
-    line.insertBefore(btn, at0);
+    const tools = document.querySelector("main.case .case-tools");  // a deep dive keeps it behind "On this page"
+    if (tools) tools.append(...(tools.childNodes.length ? [" · "] : []), btn);
+    else {
+      const read = line.querySelector(".read-later"), at0 = read ? read.previousSibling : null;  // before " · Read later"
+      line.insertBefore(document.createTextNode(" · "), at0);
+      line.insertBefore(btn, at0);
+    }
   }
 
   // 4. Printed from

@@ -1,9 +1,9 @@
-// Home, More projects: "Play it" on a card with data-embed opens the game right inside the card, which widens
+// Home, More projects: "Play it here" on a card with data-embed opens the game right inside the card, which widens
 // to the full row; pressing it again (now "Close game") folds it away. A modified click (new tab or window)
 // still follows the link, and the card's Demo link always opens the full page.
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  for (const badge of document.querySelectorAll(".mini .try-badge[data-embed]")) {
+  for (const badge of document.querySelectorAll(".mini .links a[data-embed]")) {
     const card = badge.closest(".mini");
     const label = badge.textContent;
     const name = card.querySelector("h3").firstChild.textContent.trim();

@@ -1,5 +1,6 @@
 // Read later, for when there isn't time now:
-//  1. Deep dives, writings and trip posts get a quiet "Read later" at the end of the line under the title. Pressed, it
+//  1. Writings and trip posts get a quiet "Read later" at the end of the line under the title, and deep dives get it
+//     behind "On this page". Pressed, it
 //     reads "Saved to read later"; pressed again, it lets go.
 //  2. Every page's footer, while anything is saved, lists it under "Saved to read: 2", each with a Remove, and
 //     "ready offline" once its copy is kept for reading with no signal (sw.js).
@@ -55,7 +56,7 @@
 
   // 1. The mark under the title
   let mark = null;
-  const line = document.querySelector("main.case .case-updated") || document.querySelector("article.writing.piece p.when.posted");
+  const line = document.querySelector("main.case .case-tools") || document.querySelector("article.writing.piece p.when.posted");
   const title = document.querySelector("main h1")?.textContent.replace(/\s+/g, " ").trim();
   if (!line || !title) return;
   const btn = Object.assign(document.createElement("button"), { type: "button", className: "read-later" });
@@ -71,7 +72,7 @@
   });
   mark.paint();
   const sep = document.createTextNode(" · ");
-  line.append(sep, btn);
+  line.append(...(line.childNodes.length ? [sep] : []), btn);
   // The read time and Listen (listen.js) may land after it; keep Read later last on the line
   const mo = new MutationObserver(() => { if (line.lastChild !== btn) { mo.disconnect(); line.append(sep, btn); mo.observe(line, { childList: true }); } });
   mo.observe(line, { childList: true });

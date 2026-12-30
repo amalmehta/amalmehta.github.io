@@ -1,6 +1,7 @@
 // Travel's drawings, trip posts, a piece's photos and the deep dives' figures: a small "Describe" button under each picture shows its written
 // description (the same words screen readers hear) under it, for anyone who can't make out the picture. Press again
-// to put it away. Without JavaScript nothing changes. Loaded by nav.js.
+// to put it away. The button shows once its picture is pointed at, tapped or tabbed to; "Describe buttons" in Reading
+// settings (ease.js) keeps them all showing. Without JavaScript nothing changes. Loaded by nav.js.
 (() => {
   for (const fig of document.querySelectorAll("main figure.photo, main figure.writing-photo, main.case .case-figure")) {
     const img = fig.querySelector("img[alt]");
@@ -27,5 +28,6 @@
       btn.textContent = open ? "Hide description" : "Describe";
     });
     cap.append(btn, text);
+    fig.addEventListener("touchstart", () => fig.classList.add("touched"), { passive: true });
   }
 })();
