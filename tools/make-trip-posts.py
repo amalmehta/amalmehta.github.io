@@ -184,14 +184,17 @@ def page(post):
     return re.sub(r'<main id="top" class="wrap page photos-page">[\s\S]*?</main>', lambda m: main, out)
 
 
-def entry(post):
+def entry(post, lazy=""):  # the first two drawings load right away, the rest as you reach them
     href = f"trip-{post['id']}.html"
-    img, _ = card(post["place"])  # trips.js slides this drawing in beside the entry as you point at it
-    return "\n".join([f'        <article class="trip-entry" data-drawing="{img}">',
+    img, alt = card(post["place"])
+    return "\n".join([f'        <article class="trip-entry">',
+                      f'          <img class="trip-draw" src="{img}" alt="{alt}"{lazy} width="1200" height="800">',
+                      "          <div>",
                       f'          <h3><a href="{href}">{post["title"]}</a></h3>',
                       *([f'          <p class="when written">{span(*post["dates"])}</p>'] if post["dates"] else []),
                       f"          <p>{html.escape(first_sentence(post))}</p>",
                       f'          <p class="more"><a href="{href}">Read →</a></p>',
+                      "          </div>",
                       "        </article>"])
 
 
@@ -202,7 +205,7 @@ def main():
         print(f"wrote trip-{post['id']}.html")
     src = TRAVEL.read_text(encoding="utf-8")
     section = (f'    {START}\n    <section class="trip-posts" id="trip-posts">\n      <h2 class="section-title">Trip posts</h2>\n'
-               f'      <div class="trip-list">\n' + "\n".join(entry(p) for p in posts) + f"\n      </div>\n    </section>\n    {END}")
+               f'      <div class="trip-list">\n' + "\n".join(entry(p, ' loading="lazy"' if i > 1 else "") for i, p in enumerate(posts)) + f"\n      </div>\n    </section>\n    {END}")
     if START in src:
         src = re.sub(re.escape(START) + r"[\s\S]*?" + re.escape(END), lambda m: section.strip(), src)
     else:  # first run: right under the map

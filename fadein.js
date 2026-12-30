@@ -4,7 +4,7 @@
 // With arrivals off (paper.js) or reduced motion they simply show. Loaded by nav.js.
 (() => {
   if (!window.arrivals || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const own = ".photos-page .photo, .writing-photo, #joys, .portrait, .trip-peek, .zoom-layer";
+  const own = ".photos-page .photo, .writing-photo, #joys, .portrait, .zoom-layer";
   for (const img of document.querySelectorAll('img[loading="lazy"]')) {
     if (img.complete || img.closest(own)) continue;
     img.classList.add("img-wait");
