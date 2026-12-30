@@ -45,6 +45,7 @@ PINS = [
     ("want", "Austin, Texas", 30.26, -97.77, "place-austin"),  # Barton Springs
     ("want", "Washington, DC", 38.89, -77.02, "place-washington-dc"),  # the National Mall
     ("want", "Iron ore train, Mauritania", 21.30, -13.06, "place-iron-ore-train"),  # Choum, on the line from Zouérat to Nouadhibou
+    ("want", "Namibia", -24.76, 15.29, "place-namibia"),  # Deadvlei, added 2026-12-30
     # Saved for later, archived 2026-12-15: ("want", "Volcán Chimborazo, Ecuador", -1.47, -78.82, "place-chimborazo"),  # the Whymper refuge side
     # Saved for later, archived 2026-12-15: ("want", "Kathmandu, Nepal", 27.72, 85.36, "place-kathmandu"),  # Boudhanath Stupa
     ("been", "London", 51.51, -0.13, "place-europe"),

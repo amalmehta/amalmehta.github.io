@@ -2776,13 +2776,83 @@ def bagan():
     return svg("bagan", "".join(b), ("#5b4a86", "#ff9d5c"))
 
 
+# ---------------------------------------------------------------- Namibia: Deadvlei's dead camel thorns on white clay, under the red dunes
+def namibia():
+    rng = random.Random(24)
+    b = []
+    # Far dunes, softened by the morning air
+    b.append('<path d="M0,430 C120,380 210,350 300,372 C420,400 520,420 640,412 C800,400 930,330 1040,318 C1110,312 1160,330 1200,344 L1200,600 L0,600 Z" fill="#dd9a6c"/>')
+    b.append('<path d="M1040,318 C1080,372 1050,430 1090,600 L1200,600 L1200,344 C1160,330 1110,312 1040,318 Z" fill="#c67c55"/>')
+    # The big dune: one knife-edge crest winding down from the top, sunlit on the left, in shade on the right
+    crest = "C560,214 604,262 590,316 C576,372 660,412 648,470 C640,512 700,540 742,580"
+    b.append(f'<path d="M0,560 C130,500 300,330 420,226 C462,190 496,176 520,178 {crest} L0,590 Z" fill="#e0713a"/>')
+    b.append(f'<path d="M520,178 {crest} L1200,580 C1080,520 960,440 850,350 C740,262 620,190 520,178 Z" fill="#8f3b26"/>')
+    b.append('<path d="M520,178 C620,190 740,262 850,350 C960,440 1080,520 1200,580 L1080,580 C940,500 800,380 700,290 C640,238 580,200 520,178 Z" fill="#a84a2c" opacity="0.7"/>')
+    for k in range(9):  # wind ripples on the sunny side
+        y = 330 + k * 27
+        x = 330 - k * 34
+        b.append(f'<path d="M{x},{y} q{70 + k * 8},{-20 + k} {130 + k * 16},{-2 + k} t{90 + k * 12},{4 + k}" fill="none" stroke="#f0935a" stroke-width="3" stroke-linecap="round" opacity="0.5"/>')
+    b.append(f'<path d="M520,178 {crest}" fill="none" stroke="#ffb27a" stroke-width="3.5" stroke-linecap="round"/>')
+    # Three people walking up the crest, for scale
+    for x, y, c in ((588, 268, "#f4efe4"), (592, 298, "#2f6f8f"), (588, 330, "#f1c75b")):
+        b.append(f'<path d="M{x},{y} l-2,8 M{x},{y} l3,8" stroke="#2a1b18" stroke-width="2" stroke-linecap="round"/><path d="M{x},{y} v-7" stroke="{c}" stroke-width="4.5" stroke-linecap="round"/><circle cx="{x}" cy="{y - 12}" r="2.6" fill="#2a1b18"/>')
+    # The low dune that closes off the pan
+    b.append('<path d="M0,540 C180,508 380,552 600,562 S1010,520 1200,536 L1200,620 L0,620 Z" fill="#c95f33"/>')
+    # The pan: white clay, cracked into plates that widen toward us
+    b.append('<path d="M0,590 C260,572 520,584 760,580 S1080,574 1200,584 L1200,800 L0,800 Z" fill="url(#namibia-clay)"/>')
+    rows = [592, 602, 615, 632, 654, 682, 716, 756, 804]
+    for y0, y1 in zip(rows, rows[1:]):
+        w = (y1 - y0) * 3.6
+        x = -rng.uniform(0, w)
+        d = f"M0,{y1}"
+        while x < W:
+            x += w * rng.uniform(0.45, 1.4)
+            jy = y1 + rng.uniform(-0.42, 0.42) * (y1 - y0)
+            d += f" L{x:.0f},{jy:.0f}"
+            lean = (x - 600) / 600 * (y1 - y0) * 0.9
+            b.append(f'<path d="M{x:.0f},{jy:.0f} L{x - lean + rng.uniform(-0.5, 0.5) * (y1 - y0):.0f},{(y0 + jy) / 2:.0f} L{x - lean * 1.2 + rng.uniform(-0.6, 0.6) * (y1 - y0):.0f},{y0:.0f}" fill="none" stroke="#c9ad8f" stroke-width="{0.8 + (y1 - 592) / 110:.1f}" opacity="0.7"/>')
+        b.append(f'<path d="{d}" fill="none" stroke="#c9ad8f" stroke-width="{0.8 + (y1 - 592) / 110:.1f}" stroke-linejoin="round" opacity="0.7"/>')
+
+    # The trees: dead for centuries, too dry to rot. Each throws its own shape as a shadow on the clay
+    def tree(x, y, size, lean, seed):
+        r = random.Random(seed)
+        segs = []
+
+        def grow(x0, y0, a, n, w, depth):
+            bend = a + r.uniform(-0.28, 0.28)
+            mx, my = x0 + math.sin(a) * n * 0.5, y0 - math.cos(a) * n * 0.5
+            x1, y1 = mx + math.sin(bend) * n * 0.5, my - math.cos(bend) * n * 0.5
+            segs.append((x0, y0, mx, my, x1, y1, w))
+            if depth == 0:
+                return
+            for side in ((-1, 1) if r.random() < 0.8 else (-1, 0.1, 1)):
+                grow(x1, y1, bend + side * r.uniform(0.35, 0.8), n * r.uniform(0.6, 0.82), w * 0.62, depth - 1)
+        grow(0, 0, lean, size * 0.34, size * 0.075, 4)
+
+        def draw(colour, f, k=1):
+            out = []
+            for x0, y0, mx, my, x1, y1, w in segs:
+                (a, c), (e, g), (h, i) = f(x0, y0), f(mx, my), f(x1, y1)
+                out.append(f'<path d="M{a:.1f},{c:.1f} Q{e:.1f},{g:.1f} {h:.1f},{i:.1f}" stroke-width="{max(1.2, w * k):.1f}"/>')
+            return f'<g fill="none" stroke="{colour}" stroke-linecap="round">' + "".join(out) + "</g>"
+        shade = draw("#b08f78", lambda u, v: (x + u - v * 0.95, y - v * 0.16 + u * 0.05), 0.7)
+        foot = (f'<path d="M{x - size * 0.1:.0f},{y + size * 0.035:.0f} Q{x - size * 0.035:.0f},{y - size * 0.01:.0f} {x - size * 0.034:.0f},{y - size * 0.1:.0f} '
+                f'L{x + size * 0.03:.0f},{y - size * 0.1:.0f} Q{x + size * 0.04:.0f},{y - size * 0.01:.0f} {x + size * 0.1:.0f},{y + size * 0.035:.0f} Q{x},{y + size * 0.055:.0f} {x - size * 0.1:.0f},{y + size * 0.035:.0f} Z" fill="#2b1d1a"/>')
+        lit = draw("#7a5140", lambda u, v: (x + u - size * 0.014, y + v), 0.16)
+        return f'<g opacity="0.7">{shade}</g>' + draw("#2b1d1a", lambda u, v: (x + u, y + v)) + foot + lit
+    for x, y, size, lean, seed in ((430, 604, 80, 0.1, 3), (690, 606, 92, -0.12, 8), (1110, 610, 104, -0.1, 5), (70, 618, 120, 0.12, 11),
+                                   (860, 640, 210, 0.14, 21), (250, 706, 390, -0.1, 14)):
+        b.append(tree(x, y, size, lean, seed))
+    return svg("namibia", "".join(b), ("#2f6fae", "#bfdcea"), defs=grad("namibia-clay", "#f6e6d0", "#e9d3b6"))
+
+
 PLACES = (("cerro-torre", cerro_torre),("hokkaido", hokkaido), ("lofoten", lofoten), ("patagonia", patagonia),
           ("bhutan", bhutan), ("samarkand", samarkand), ("pamir-highway", pamir_highway), ("faroe-islands", faroe),
           ("chamonix", chamonix), ("garibaldi", garibaldi), ("glacier-national-park", glacier), ("moorea", moorea),
           ("mexico-city", mexico_city), ("azores", azores), ("tonga", tonga),
           ("machu-picchu", machu_picchu), ("seattle-to-dc", seattle_to_dc), ("hunza", hunza),
           ("yosemite", yosemite), ("japan", japan), ("florence", florence),
-          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines), ("shasta", shasta), ("rainier", rainier), ("bagan", bagan), ("san-jose-to-seattle", san_jose_to_seattle), ("cotopaxi", cotopaxi), ("aconcagua", aconcagua))
+          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines), ("shasta", shasta), ("rainier", rainier), ("bagan", bagan), ("san-jose-to-seattle", san_jose_to_seattle), ("cotopaxi", cotopaxi), ("aconcagua", aconcagua), ("namibia", namibia))
 os.makedirs(OUT, exist_ok=True)
 for name, fn in PLACES:
     with open(os.path.join(OUT, f"{name}.svg"), "w") as f:
