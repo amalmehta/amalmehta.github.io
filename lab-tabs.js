@@ -1,5 +1,5 @@
 // Rewarding deep dive, The checking lab: six experiments in one box, one tab at a time. A link to one of them
-// (#two-checkers) opens its tab, and choosing a tab puts its address in the address bar. A run keeps going if you
+// (#two-checkers) opens its tab, and choosing a tab puts its address in the address bar (anchors.js lines it up once the page has settled). A run keeps going if you
 // look at another tab. Without JavaScript the lab is hidden.
 (() => {
   const lab = document.querySelector(".lab-part"), bar = lab && lab.querySelector('[role="tablist"]');
@@ -22,10 +22,4 @@
   const follow = () => { const t = linked(); if (t) { show(t); bar.scrollIntoView({ behavior: "instant" }); } };
   show(tabs[0]); lab.classList.add("ready"); follow();
   addEventListener("hashchange", follow);
-  if (linked()) {  // the page above is still settling as it opens, so line up again once it has, unless you've moved on
-    let moved = false;
-    ["wheel", "touchstart", "pointerdown", "keydown"].forEach(e => addEventListener(e, () => { moved = true; }, { once: true, passive: true }));
-    const again = () => { if (!moved) follow(); };
-    addEventListener("load", () => { again(); document.fonts.ready.then(() => setTimeout(again, 300)); });
-  }
 })();

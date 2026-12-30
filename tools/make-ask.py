@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 BLOCK = {"p", "li", "figcaption", "blockquote"}
 HEAD = {"h1", "h2", "h3", "h4"}
-AWAY = {"script", "style", "svg", "nav", "footer", "template", "button", "form", "dialog", "table", "canvas", "math", "select", "noscript", "dl", "summary"}
+AWAY = {"script", "style", "svg", "nav", "footer", "template", "button", "form", "dialog", "table", "canvas", "math", "select", "noscript", "dl"}
 CONTROLS = {"needs-js", "try-buttons", "try-badge", "book-borrow", "skip-link", "fly-key", "audit-key",  # parts to press, not to read
             "flow", "refs", "links", "tags", "when", "card-when", "page-updated", "trip-nav", "nums", "book-group"}  # labels, links and citations
 POINTERS = re.compile(r"^(Reading on this|Work on this|Work behind it|The question behind it|Related|Read the|The math in it|Replay|←|All )")

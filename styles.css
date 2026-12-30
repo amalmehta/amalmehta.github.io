@@ -3529,6 +3529,11 @@ html.weather body > * { --bg: var(--page-bg); }
 .fold > summary { font-size: var(--t-m); font-weight: 600; color: var(--accent); cursor: pointer; padding-block: 0.8rem; }
 .fold > summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .fold[open] { padding-bottom: 1rem; }
+.case-figure + .fold { margin-top: 1.8rem; }
+.study > summary { flex-wrap: wrap; gap: 0 0.45rem; }
+.study > summary h3 { margin: 0; font: inherit; color: inherit; }
+.study > summary span { font-weight: 400; color: var(--muted); }
+@media (max-width: 600px) { .study > summary span { flex-basis: 100%; padding-left: 0.85rem; } }
 .fold-note { margin: 0 0 1.4rem; font-size: var(--t-m); color: var(--muted); }
 .nums-scroll { overflow-x: auto; margin: 0.2rem 0 0.7rem; }
 .nums { width: 100%; border-collapse: collapse; font: var(--t-s)/1.4 var(--sans); font-variant-numeric: tabular-nums; text-align: right; }

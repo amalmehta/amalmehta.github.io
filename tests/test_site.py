@@ -564,6 +564,15 @@ class PartsToTryTest(unittest.TestCase):
             self.assertEqual((len(c["pass"]), len(c["true"])), (21, 21))
             self.assertAlmostEqual(c["pass"][-1] - c["true"][-1], c["false"], delta=0.0021)
 
+    def test_the_side_studies_are_folded_whole(self):
+        page = (ROOT / "project-rewarding.html").read_text(encoding="utf-8")
+        more = (ROOT / "tools/deep-more/rewarding.htm").read_text(encoding="utf-8")
+        ids = re.findall(r'<h3 class="case-sub" id="([^"]+)"', more)
+        self.assertEqual(re.findall(r'<details class="fold study" id="([^"]+)"', page), ids)  # links people may have kept
+        for line in more.splitlines():
+            if "<h3" not in line:
+                self.assertIn(line.strip(), page)
+
     def test_the_checking_lab_has_a_tab_for_every_experiment(self):
         page = (ROOT / "project-rewarding.html").read_text(encoding="utf-8")
         tabs = re.findall(r'role="tab" id="tab-([\w-]+)" aria-controls="([\w-]+)"', page)

@@ -62,6 +62,13 @@
   // A deep-dive part's id is added above, after the browser has looked for it, so go there now
   const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (target && target.matches(".case-part")) target.scrollIntoView();
+  // The page above it is still settling as it opens, so line up again once it has, unless you've moved on
+  if (target && target.closest("main.case")) {
+    let moved = false;
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach(e => addEventListener(e, () => { moved = true; }, { once: true, passive: true }));
+    const again = () => { if (!moved) (target.matches(".lab-tab") ? document.querySelector(".lab-tabs") : target).scrollIntoView({ behavior: "instant" }); };
+    addEventListener("load", () => { again(); document.fonts.ready.then(() => setTimeout(again, 300)); });
+  }
   addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => { d.open = true; }));
 })();
 

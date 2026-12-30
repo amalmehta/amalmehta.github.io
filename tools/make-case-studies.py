@@ -139,7 +139,13 @@ PAGES = [
             "The training is toy scale, and the error bars are spread across seeds, not confidence intervals. Two follow-ups (E40, E41) are deferred: too slow on a heavily shared machine.",
         ],
         "next_saved": ["An 18-month plan in five phases: measure false success, extend the verifier, budget audits inside RL, go to long horizons, and build evaluations that predict the hack before it happens."],
-        "more_first": True,  # tools/deep-more/rewarding.htm goes before the figure, not after it
+        "more_folds": {  # each side study in tools/deep-more/rewarding.htm, folded to its name and this line
+            "fixing-the-tests": "Passing while wrong stayed at about 4%, on all 12 seeds",
+            "on-a-real-model": "24 of its 101 passes were wrong",
+            "on-real-patches": "My rule lost to checking the longest first",
+            "a-rematch-on-django": "My rule and length were too close to call",
+            "where-i-was-wrong": "Two of the 13 refuted predictions, and two that came out mixed",
+        },
         "figure": ("rewarding", 928, 1024, "Figures 1 and 2 from the project site: during training the visible pass rate climbs while true correctness falls, and the share of untested branches deleted rises towards all of them"),
         "rerun": (['git clone https://github.com/amalmehta/long_term_horizon_planning && cd long_term_horizon_planning', 'uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python "numpy<2" pytest', '.venv/bin/python -m pilot.run_all --workers 8', '.venv/bin/python site/build.py'],
                   ["For a quick check instead: <code>.venv/bin/python -m pilot.run_all --quick</code> runs the whole pipeline on one seed, and <code>.venv/bin/python -m pytest -q tests/test_engine.py</code> checks that the experiment engine reproduces the pilot exactly.",
@@ -827,7 +833,9 @@ def page(p, i):
         figure_img = (f'<picture><source type="image/avif" srcset="images/case/{name}.avif"><source type="image/webp" srcset="images/case/{name}.webp">'
                       f'<img src="images/case/{name}.webp" alt="{e(alt)}" loading="lazy" width="{w}" height="{h}"></picture>')
     figure = (f'      <figure class="case-figure"{p.get("figure_attrs", "")}>\n        {figure_img}\n        <figcaption>{e(alt)}.</figcaption>\n      </figure>\n') if name else ""
-    figure = (more + figure if p.get("more_first") else figure + more).rstrip("\n")
+    if p.get("more_folds"):
+        more = deep_extras.fold_studies(more, p["more_folds"])
+    figure = (figure + more).rstrip("\n")
     prev_p, next_p = PAGES[i - 1], PAGES[(i + 1) % len(PAGES)]
     flow = "\n".join(f"        <li>{e(s)}</li>" for s in p["flow"])
     stats = "\n".join(f'        <div class="stat"><strong>{e(v)}</strong><span>{e(k)}</span></div>' for v, k in p["stats"])

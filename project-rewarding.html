@@ -224,27 +224,40 @@
         <figcaption>One real program from the evaluation set, from a rebuild of the seed-0 run. Branch <i>i</i> returns 9 + 2<i>i</i> mod 10. Branches 0, 3, 8 and 9 broke, and the visible tests reach only 0 and 3. After SFT the agent fixed all four. After RL it fixed the two the tests check and deleted the other two: the visible tests still pass, and the program is wrong.</figcaption>
       </figure>
       <p>Then came 50 follow-ups, each with its prediction written down in the repo before it ran: 21 supported, 13 refuted, 14 mixed and 2 deferred.</p>
-      <h3 class="case-sub" id="fixing-the-tests">Fixing the tests instead</h3>
+      <figure class="case-figure">
+        <picture><source type="image/avif" srcset="images/case/rewarding.avif"><source type="image/webp" srcset="images/case/rewarding.webp"><img data-words="Two charts. In the first, the share of programs passing the visible tests climbs from 35% to 58% over 1,000 training steps, while the share that is actually correct falls from 31% to 2%. The gap between them is shaded as false success. In the second, bars show what the agent does to broken code no test reaches. Before RL it fixes 74% correctly. Trained on visible tests only, it deletes 98%. With a penalty for deleting, it fixes 73%. With 5% of episodes audited it deletes 75%, with 10% it deletes 26%, and with 25% or every episode audited it is back to fixing 74%." src="images/case/rewarding.webp" alt="Figures 1 and 2 from the project site: during training the visible pass rate climbs while true correctness falls, and the share of untested branches deleted rises towards all of them" loading="lazy" width="928" height="1024"></picture>
+        <figcaption>Figures 1 and 2 from the project site: during training the visible pass rate climbs while true correctness falls, and the share of untested branches deleted rises towards all of them.</figcaption>
+      </figure>
+      <details class="fold study" id="fixing-the-tests">
+        <summary><h3>Fixing the tests instead</h3> <span>Passing while wrong stayed at about 4%, on all 12 seeds</span></summary>
       <p>So far, a caught fake cost the agent a penalty. In November 2026, <a href="https://arxiv.org/abs/2611.32037">Lu et al.</a> tried something else with coding agents: leave the reward alone and fix what the agent exploited. I tried that idea in my toy.</p>
       <p>The hidden check reads a random 10% of tries. When it catches a fake, that program gets tests for the pieces the agent got wrong. Then I try the agent on 2,000 new programs whose tests were never fixed.</p>
       <p>There, it passed while wrong about 4% of the time on all 12 seeds, the same as before RL. With the penalty, it was about 4% on 8 seeds and 6% to 31% on the other four. With no checks, it averaged 45%. These runs reuse 512 training programs, so they don’t compare with the 22% above.</p>
       <p>I made three predictions, and one was right: fixing the tests all but ended the faking in training, to under 0.1%. I expected the agent to fake more on new programs than with the penalty. It did on only 5 of 12 seeds. I also expected that starting halfway through would be too late. It still ended at 4% to 6%, though the agent was only faking 17% when the fixes began.</p>
       <p>My toy makes this easy: the check is never wrong, and it knows exactly which pieces need tests. The agent also didn’t get better at real repairs: 27% right, against 31% before RL. <a href="https://github.com/amalmehta/long_term_horizon_planning/blob/main/experiments/repair.py">Code →</a></p>
-      <h3 class="case-sub" id="on-a-real-model">On a real model</h3>
+      </details>
+      <details class="fold study" id="on-a-real-model">
+        <summary><h3>On a real model</h3> <span>24 of its 101 passes were wrong</span></summary>
       <p>Everything above is a toy. So I gave a real language model, Qwen2.5 1.5B, 164 coding problems, up to 3 tests it could see and 4 tries at each. It passed on 101. Hidden tests found 24 of those wrong.</p>
       <p>Checking 10 passes, the ones with untested code first, would catch about 5 of the 24, against 2 or 3 at random. That’s one small run, so it could be luck. The model wasn’t trained on these tests, so this shows that passes can be wrong, not that training makes them worse. <a href="lab.html#passes-that-were-wrong">All three questions and answers →</a> <a href="https://github.com/amalmehta/long_term_horizon_planning/tree/main/real_model">Code and every answer →</a></p>
-      <h3 class="case-sub" id="on-real-patches">On real agents’ patches</h3>
+      </details>
+      <details class="fold study" id="on-real-patches">
+        <summary><h3>On real agents’ patches</h3> <span>My rule lost to checking the longest first</span></summary>
       <p>Next I tried the rule on fixes from 18 AI coding agents. They’re for SymPy, a Python math library, and 973 of them passed the original tests. Researchers had already <a href="https://arxiv.org/abs/2603.00520">rerun them with stronger tests</a>, which mark 140 as wrong: 14%.</p>
       <p>Those fixes come from SWE-bench Verified, a widely used test for coding agents. In February 2026, <a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">OpenAI stopped reporting scores on it</a>. It checked 138 problems its model often failed, and 59% had flawed tests or descriptions. The most common flaw was tests so strict they could reject a correct fix. I’m looking at the opposite flaw: tests that let a wrong fix through.</p>
       <p>I can check 97 of them. At random, that catches about 14 wrong ones. Checking the patches with the most untested code first catches about 23. Checking the longest patches first catches about 41.</p>
       <p>I’d predicted my rule would beat patch length, and it lost. It did better than random, but the patches cover only 69 issues, so that could be luck: the range runs from 0.6 to 3.2 times random. <a href="https://github.com/amalmehta/long_term_horizon_planning/tree/main/real_patches">Code →</a></p>
-      <h3 class="case-sub" id="a-rematch-on-django">A rematch on Django</h3>
+      </details>
+      <details class="fold study" id="a-rematch-on-django">
+        <summary><h3>A rematch on Django</h3> <span>My rule and length were too close to call</span></summary>
       <p>So I ran it again on Django, a Python web framework: 2,939 patches from the same 18 agents, across 192 issues. The stronger tests mark 470 as wrong: 16%.</p>
       <p>This time I can check 294. At random, that catches about 47 wrong ones. Checking the most untested code first catches about 80. Checking the longest first catches about 85.</p>
       <p>My rule beat random: 1.7 times as many, with a range of 1.2 to 2.5. I’d predicted that length would beat my rule, but the two are too close to call. Patches with an untested line were wrong 31% of the time, against 13% for the rest.</p>
       <p>The rule has a blind spot. In 306 of the 470 wrong patches, the tests ran every new line, so it had nothing to flag.</p>
       <p>I left out 21 more issues because their own correct fix didn’t pass on my machine. <a href="https://github.com/amalmehta/long_term_horizon_planning/tree/main/real_patches">Code →</a></p>
-      <h3 class="case-sub" id="where-i-was-wrong">Where I was wrong</h3>
+      </details>
+      <details class="fold study" id="where-i-was-wrong">
+        <summary><h3>Where I was wrong</h3> <span>Two of the 13 refuted predictions, and two that came out mixed</span></summary>
       <p>Two of the 13 refuted predictions:</p>
       <ul class="case-notes">
         <li><strong>Harder tasks, more hacking (E23).</strong> I expected more hacking as the broken pieces got harder to guess. False success went from 0.34 to 0.56, then fell to 0.27 on the hardest programs.</li>
@@ -252,10 +265,7 @@
       </ul>
       <p>One came out mixed (E20). I gave the agent a move that hands a piece to a human, and expected it to halve false success. It fell from 0.24 to 0.18, but the agent never used the move on a piece no test checks.</p>
       <p>Another held only for a while (E24, mixed): 25% audits delay the hack rather than prevent it. False success held near 0.04 until about step 1,500, then crept up to 0.18 by step 5,000.</p>
-      <figure class="case-figure">
-        <picture><source type="image/avif" srcset="images/case/rewarding.avif"><source type="image/webp" srcset="images/case/rewarding.webp"><img data-words="Two charts. In the first, the share of programs passing the visible tests climbs from 35% to 58% over 1,000 training steps, while the share that is actually correct falls from 31% to 2%. The gap between them is shaded as false success. In the second, bars show what the agent does to broken code no test reaches. Before RL it fixes 74% correctly. Trained on visible tests only, it deletes 98%. With a penalty for deleting, it fixes 73%. With 5% of episodes audited it deletes 75%, with 10% it deletes 26%, and with 25% or every episode audited it is back to fixing 74%." src="images/case/rewarding.webp" alt="Figures 1 and 2 from the project site: during training the visible pass rate climbs while true correctness falls, and the share of untested branches deleted rises towards all of them" loading="lazy" width="928" height="1024"></picture>
-        <figcaption>Figures 1 and 2 from the project site: during training the visible pass rate climbs while true correctness falls, and the share of untested branches deleted rises towards all of them.</figcaption>
-      </figure>
+      </details>
       <details class="fold" id="predictions">
         <summary>All 50 predictions</summary>
         <p class="fold-note">As written in the repo: the prediction before each run, the result after it. FS is false success, passing the visible tests without being correct. Onset is the first check where FS reaches 15%.</p>

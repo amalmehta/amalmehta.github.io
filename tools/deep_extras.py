@@ -157,6 +157,15 @@ def fold(title, id_, body):
     return f'\n      <details class="fold" id="{id_}">\n        <summary>{title}</summary>\n{body}      </details>'
 
 
+def fold_studies(more, lines):
+    """The side studies in a tools/deep-more file, one fold each: its name and what came of it, then the study as written."""
+    head, *parts = re.split(r'^ *<h3 class="case-sub" id="([^"]+)">(.*?)</h3>\n', more, flags=re.M)
+    names = parts[::3]
+    assert not head.strip() and names == list(lines), names
+    return "".join(f'      <details class="fold study" id="{i}">\n        <summary><h3>{name}</h3> <span>{e(lines[i])}</span></summary>\n{body.rstrip()}\n      </details>\n'
+                   for i, name, body in zip(names, parts[1::3], parts[2::3]))
+
+
 def table(t):
     strong = [k for k, h in enumerate(t["head"]) if h == "Mean"]
     head = "".join(f'<th scope="col">{e(h)}</th>' for h in t["head"])
