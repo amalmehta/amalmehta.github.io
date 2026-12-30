@@ -23,6 +23,7 @@ I = "    "
 PINS = [
     ("expedition", "Climbing Cerro Torre, Argentina", -49.29, -73.10, "place-cerro-torre"),
     ("expedition", "Climbing Cotopaxi, Ecuador", -0.68, -78.44, "place-cotopaxi"),  # added 2026-12-29
+    ("expedition", "Climbing Aconcagua, Argentina", -32.65, -70.01, "place-aconcagua"),  # added 2026-12-30
     # Saved for later, archived 2026-11-18: ("going", "Lassen Volcanic, California", 40.54, -121.56, "place-lassen"),  # Manzanita Lake
     ("going", "Chamonix, France", 45.92, 6.87, "place-chamonix"),
     # Saved for later, archived 2026-12-15: ("want", "Lofoten, Norway", 67.93, 13.09, "place-lofoten"),
@@ -44,6 +45,7 @@ PINS = [
     ("want", "Austin, Texas", 30.26, -97.77, "place-austin"),  # Barton Springs
     ("want", "Washington, DC", 38.89, -77.02, "place-washington-dc"),  # the National Mall
     ("want", "Iron ore train, Mauritania", 21.30, -13.06, "place-iron-ore-train"),  # Choum, on the line from Zouérat to Nouadhibou
+    ("want", "Namibia", -24.76, 15.29, "place-namibia"),  # Deadvlei, added 2026-12-30
     # Saved for later, archived 2026-12-15: ("want", "Volcán Chimborazo, Ecuador", -1.47, -78.82, "place-chimborazo"),  # the Whymper refuge side
     # Saved for later, archived 2026-12-15: ("want", "Kathmandu, Nepal", 27.72, 85.36, "place-kathmandu"),  # Boudhanath Stupa
     ("been", "London", 51.51, -0.13, "place-europe"),
