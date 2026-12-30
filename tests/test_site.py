@@ -375,6 +375,15 @@ class CalmArrivalTest(unittest.TestCase):
                 self.assertFalse(scripts[at][1], "paper.js has to run before the page shows")
                 self.assertTrue(all(defer for _, defer in scripts[:at]), "a script runs before paper.js")
 
+    def test_paper_groups_count_their_papers(self):
+        page = re.sub(r"<!--.*?-->", "", (ROOT / "interests.html").read_text(encoding="utf-8"), flags=re.S)
+        section = re.search(r'<section class="papers".*?</section>', page, re.S)[0]
+        groups = re.findall(r'<details class="paper-fold fold">(.*?)</details>', section, re.S)
+        self.assertEqual(sum(g.count('<li class="inspo-item"') for g in groups), section.count('<li class="inspo-item"'))
+        for g in groups:
+            n = g.count('<li class="inspo-item"')
+            self.assertIn(f'<span class="fold-line">{n} paper{"" if n == 1 else "s"}</span>', g)
+
     def test_publications_are_grouped_newest_first(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         section = html[html.index('<section id="writeups"'):]

@@ -95,14 +95,6 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 640px) { .wrap { padding: 0 32px; } }
 
 /* Header */
-/* Reading progress: a thin warm line along the header's bottom edge that fills as the page scrolls,
-   where browsers support scroll-driven animations (nothing shows elsewhere) */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .site-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--warm); transform-origin: left; transform: scaleX(0); animation: read-progress linear both; animation-timeline: scroll(root); }
-  }
-}
-@keyframes read-progress { to { transform: scaleX(1); } }
 /* "Updated <month>" beside the name, under it on a phone where the nav links need the room */
 .nav-brand { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.6rem; min-width: 0; }
 .nav-status { font-family: var(--serif); font-style: italic; font-size: var(--t-m); color: var(--warm); white-space: nowrap; }
@@ -855,9 +847,9 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .tile-icon .think { transform-origin: 12px 12px; }
 .tile-icon .antenna { transform-origin: 12px 6.5px; }
 .tile-icon .eyes { transform-origin: 12px 11.5px; }
-.tile:hover .think, .tile.is-live .think { animation: tile-pulse 1.4s ease-in-out infinite; }
-.tile:hover .antenna, .tile.is-live .antenna { animation: tile-swing 1s ease-in-out infinite; }
-.tile:hover .eyes, .tile.is-live .eyes { animation: tile-blink 2.2s ease-in-out infinite; }
+.tile.is-live .think { animation: tile-pulse 1.4s ease-in-out; }
+.tile.is-live .antenna { animation: tile-swing 1s ease-in-out; }
+.tile.is-live .eyes { animation: tile-blink 2.2s ease-in-out; }
 @keyframes tile-blink { 0%, 44%, 52%, 100% { transform: scaleY(1); } 48% { transform: scaleY(0.1); } }
 .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem 1.1rem; transition: border-color 0.2s var(--settle), transform 0.2s var(--settle), box-shadow 0.2s var(--settle); }
 .tile:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.28); transform: translateY(-2px); }
@@ -881,24 +873,24 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .tile-icon .sway { transform-origin: 13px 20.5px; }
 .tile-icon .reach { transform-origin: 7px 13.5px; }
 .tile-icon .twinkle { transform-origin: 19.5px 4px; }
-.tile:hover .wheel-a, .tile.is-live .wheel-a, .tile:hover .wheel-b, .tile.is-live .wheel-b { animation: tile-orbit 0.9s linear infinite; }
-.tile:hover .roll, .tile.is-live .roll { animation: tile-roll 1.6s ease-in-out infinite; }
-.tile:hover .sway, .tile.is-live .sway { animation: tile-sway 1.2s ease-in-out infinite; }
-.tile:hover .reach, .tile.is-live .reach { animation: tile-reach 1.4s ease-in-out infinite; }
-.tile:hover .twinkle, .tile.is-live .twinkle { animation: tile-pulse 1.2s ease-in-out infinite; }
+.tile.is-live .wheel-a, .tile.is-live .wheel-b { animation: tile-orbit 0.9s ease-in-out; }
+.tile.is-live .roll { animation: tile-roll 1.6s ease-in-out; }
+.tile.is-live .sway { animation: tile-sway 1.2s ease-in-out; }
+.tile.is-live .reach { animation: tile-reach 1.4s ease-in-out; }
+.tile.is-live .twinkle { animation: tile-pulse 1.2s ease-in-out; }
 @keyframes tile-roll { 0%, 100% { transform: translateX(-1px) rotate(-30deg); } 50% { transform: translateX(1px) rotate(30deg); } }
 @keyframes tile-sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
 @keyframes tile-reach { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
 .tile-icon { transition: transform 0.25s var(--settle); }
 .tile:hover .tile-icon, .tile.is-live .tile-icon { transform: translateY(-1px) scale(1.06); }
-.tile:hover .orbit, .tile.is-live .orbit { animation: tile-orbit 2.4s linear infinite; }
-.tile:hover .play, .tile.is-live .play { animation: tile-pulse 0.9s ease-in-out infinite; }
-.tile:hover .swing, .tile.is-live .swing { animation: tile-swing 0.7s ease-in-out infinite; }
-.tile:hover .write, .tile.is-live .write { animation: tile-write 1.4s ease-in-out infinite; }
-.tile:hover .page, .tile.is-live .page { animation: tile-page 1.6s ease-in-out infinite; }
-.tile:hover .steam, .tile.is-live .steam { animation: tile-steam 1.4s ease-in-out infinite; }
-.tile:hover .bounce, .tile.is-live .bounce { animation: tile-bounce 0.9s ease-in-out infinite; }
-.tile:hover .trail, .tile.is-live .trail { animation: tile-trail 1s linear infinite; }
+.tile.is-live .orbit { animation: tile-orbit 2.4s ease-in-out; }
+.tile.is-live .play { animation: tile-pulse 0.9s ease-in-out; }
+.tile.is-live .swing { animation: tile-swing 0.7s ease-in-out; }
+.tile.is-live .write { animation: tile-write 1.4s ease-in-out; }
+.tile.is-live .page { animation: tile-page 1.6s ease-in-out; }
+.tile.is-live .steam { animation: tile-steam 1.4s ease-in-out; }
+.tile.is-live .bounce { animation: tile-bounce 0.9s ease-in-out; }
+.tile.is-live .trail { animation: tile-trail 1s ease-in-out; }
 @keyframes tile-orbit { to { transform: rotate(360deg); } }
 @keyframes tile-pulse { 50% { transform: scale(1.18); } }
 @keyframes tile-swing { 0%, 100% { transform: rotate(0); } 45% { transform: rotate(-18deg); } 70% { transform: rotate(4deg); } }
@@ -3866,3 +3858,16 @@ details.pub-group + details.pub-group { margin-top: 0; }
 /* Featured pictures are ink on paper; in the dark they turn to light ink on dark paper, keeping their blue and brown */
 @media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) .featured .shot img, :where(:root:not([data-theme="light"])) .featured .project:hover .shot img { filter: invert(0.89) hue-rotate(180deg) saturate(1.15); } }
 :where(:root[data-theme="dark"]) .featured .shot img, :where(:root[data-theme="dark"]) .featured .project:hover .shot img { filter: invert(0.89) hue-rotate(180deg) saturate(1.15); }
+
+/* Calm (2026-12-29): Interests' papers fold by group, and tags on the Profile's projects and roles read as one
+   quiet line, "GRPO · Neural decoding · Sim-to-real". The Skills section keeps its chips. */
+.paper-line + .paper-fold { margin-top: 1.6rem; }
+.paper-fold > summary { flex-wrap: wrap; gap: 0 0.6rem; min-height: 44px; }
+.paper-fold > summary .paper-group { margin: 0; color: var(--accent); }
+.paper-fold[open] > summary { margin-bottom: 0.6rem; }
+.paper-fold.paper-lit > summary .paper-group { color: var(--warm); }
+.paper-dot { cursor: pointer; }
+:is(.project, .role) .tags:not(.pubs) { gap: 0; }
+:is(.project, .role) .chip { padding: 0.15rem 0; border: 0; border-radius: 2px; background: none; color: var(--muted); }
+@media screen { :is(.project, .role) .chip:not(:last-child)::after { content: "·"; display: inline-block; margin: 0 0.5rem; color: var(--faint); } }
+:is(.project, .role) .chip.tag-hit { background: none; color: var(--warm); }
