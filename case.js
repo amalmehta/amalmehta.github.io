@@ -3,7 +3,7 @@
 // The browser tab's title follows the part you're reading ("Results · Drone Autonomy · Amal Mehta"), and goes back
 // to the page's own title above the first part.
 // Reaching the end (after scrolling) is noted in this browser (localStorage "read-case:<page>"), so the profile can
-// tick that deep dive's link (deep-peek.js).
+// tick that deep dive's link (read-tick.js).
 // Added only with JavaScript; without it the page reads the same, every title in full ink.
 (() => {
   const main = document.querySelector("main.case");

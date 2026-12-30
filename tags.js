@@ -1,6 +1,6 @@
 // Profile: a tag that shows up on more than one project or role (Neural decoding, Sim-to-real, PPO...) is
-// linked. Pointing at it, focusing it or tapping it lights every project and role that carries the same tag
-// and dims the rest, so you can see a thread running through the work. Tags used only once stay plain.
+// linked. Pressing it lights every project and role that carries the same tag and dims the rest, so you can see a
+// thread running through the work; pressing it again, or anywhere else, or Escape, lets go. Tags used only once stay plain.
 (() => {
   const cards = [...document.querySelectorAll("main .project, main .role")];
   const key = chip => chip.textContent.trim().toLowerCase();
@@ -14,12 +14,13 @@
   const show = tag => {
     main.classList.add("tag-focus");
     for (const card of cards) card.classList.toggle("tag-match", byTag.get(tag).has(card));
-    for (const chip of document.querySelectorAll(".chip.linked")) chip.classList.toggle("tag-hit", key(chip) === tag);
+    for (const chip of document.querySelectorAll(".chip.linked")) { chip.classList.toggle("tag-hit", key(chip) === tag); chip.setAttribute("aria-pressed", String(key(chip) === tag)); }
   };
   const clear = () => {
     if (held) return;
     main.classList.remove("tag-focus");
     for (const el of document.querySelectorAll(".tag-match, .tag-hit")) el.classList.remove("tag-match", "tag-hit");
+    for (const chip of document.querySelectorAll(".chip.linked")) chip.setAttribute("aria-pressed", "false");
   };
   for (const card of cards) for (const chip of card.querySelectorAll(".tags .chip")) {
     const tag = key(chip), n = byTag.get(tag).size;
@@ -28,14 +29,14 @@
     chip.tabIndex = 0;
     chip.setAttribute("role", "button");
     chip.setAttribute("aria-label", `${chip.textContent.trim()}: show the ${n} entries that use it`);
-    chip.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") show(tag); });
-    chip.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") clear(); });
-    chip.addEventListener("focus", () => show(tag));
-    chip.addEventListener("blur", clear);
-    chip.addEventListener("click", () => {  // a tap holds it until the next tap anywhere
+    chip.setAttribute("aria-pressed", "false");
+    const press = () => {
       held = held === tag ? null : tag;
       if (held) show(tag); else clear();
-    });
+    };
+    chip.addEventListener("click", press);
+    chip.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); press(); } });
   }
   document.addEventListener("click", e => { if (held && !e.target.closest(".chip.linked")) { held = null; clear(); } });
+  addEventListener("keydown", e => { if (e.key === "Escape" && held) { held = null; clear(); } });
 })();

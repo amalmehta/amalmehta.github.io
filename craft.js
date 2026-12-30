@@ -1,13 +1,11 @@
-// Every page with the menu, four touches for people who look closely. Loaded by nav.js.
+// Every page with the menu, three touches for people who look closely. Loaded by nav.js.
 //  1. Ink focus rings: moving through the page with the keyboard, the focused link or button gets a loop drawn
 //     round it in ink, a little uneven and overshooting where it started, like circling a word with a pen.
 //     It replaces the plain outline only while this script runs; without it the outline stays.
-//  2. Lamplight: after sunset (paper.js's evening, 5 pm to 6 am), a soft warm pool of light follows the mouse over
-//     the paper, carried a beat behind it, with the paper's grain showing faintly inside it. Mouse only.
-//  3. Shortcuts: ? shows them all; g then a letter goes to a page (g w Writings, g i Interests…); d switches light
+//  2. Shortcuts: ? shows them all; g then a letter goes to a page (g w Writings, g i Interests…); d switches light
 //     and dark; r turns on the redline. Never while you're typing or with a modifier held.
-//  4. Redline (redline.js, fetched the first time): the page marks up its own layout like a designer's spec.
-// Reduced motion: the ring appears without drawing itself and the lamp follows the mouse without lagging.
+//  3. Redline (redline.js, fetched the first time): the page marks up its own layout like a designer's spec.
+// Reduced motion: the ring appears without drawing itself.
 (() => {
   const root = document.documentElement;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -84,34 +82,7 @@
   addEventListener("scroll", follow, { capture: true, passive: true });
   addEventListener("resize", follow, { passive: true });
 
-  // ---- 2. Lamplight ----
-  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    const lamp = document.createElement("div");
-    lamp.className = "lamp";
-    lamp.setAttribute("aria-hidden", "true");
-    let x = -999, y = -999, tx = x, ty = y, raf = 0, shown = false;
-    const set = () => { lamp.style.setProperty("--lx", `${x.toFixed(1)}px`); lamp.style.setProperty("--ly", `${y.toFixed(1)}px`); };
-    const tick = () => {
-      x += (tx - x) * 0.16; y += (ty - y) * 0.16;
-      set();
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.4 ? requestAnimationFrame(tick) : 0;
-    };
-    addEventListener("pointermove", e => {
-      if (e.pointerType !== "mouse" || !root.hasAttribute("data-evening")) { if (shown) { lamp.classList.remove("on"); shown = false; } return; }
-      tx = e.clientX; ty = e.clientY;
-      if (!shown) {
-        if (!lamp.isConnected) document.body.append(lamp);
-        if (x < -900) { x = tx; y = ty; }
-        shown = true;
-        requestAnimationFrame(() => lamp.classList.add("on"));
-      }
-      if (calm.matches) { x = tx; y = ty; set(); }
-      else if (!raf) raf = requestAnimationFrame(tick);
-    }, { passive: true });
-    document.documentElement.addEventListener("pointerleave", () => { lamp.classList.remove("on"); shown = false; });
-  }
-
-  // ---- 3. Shortcuts ----
+  // ---- 2. Shortcuts ----
   const GO = [
     ["h", "index.html", "Profile"],
     ["p", "index.html#featured", "Projects"],

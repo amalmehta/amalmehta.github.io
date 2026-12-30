@@ -1,16 +1,14 @@
-// Every page with the menu, five gentle touches. Loaded by nav.js. Each is simply there; with arrivals on
+// Every page with the menu, four gentle touches. Loaded by nav.js. Each is simply there; with arrivals on
 // (paper.js) and no reduced motion, each is drawn once, then rests.
 //  1. A sprig for the season: a small ink branch in the corner of each page's title, following the Bay Area's
 //     season: a bare twig with a little snow in winter, blossom in spring, full leaves in summer, and in autumn a
 //     few turned leaves, one drifting down. Not on phones, where the title needs the room.
-//  2. Ink marks between sections: on Interests, Values and Travel, a small brush mark rests between the major
-//     sections and draws itself in the first time it comes into view.
-//  3. Stars over the ridge: after sunset by the visitor's clock (html[data-evening], paper.js), reaching the footer,
+//  2. Stars over the ridge: after sunset by the visitor's clock (html[data-evening], paper.js), reaching the footer,
 //     the season's constellation comes out star by star, brightest first, in the sky above the five-pass ridge
 //     (Orion in winter, Leo in spring, Cygnus in summer, Cassiopeia in autumn), then holds still.
-//  4. First light: in the morning (5 to 10 by the visitor's clock), a faint shaft of warm light falls across the
+//  3. First light: in the morning (5 to 10 by the visitor's clock), a faint shaft of warm light falls across the
 //     page's title once as it opens, then fades.
-//  5. Pictures develop in: while a drawing or screenshot is still loading, its space shows a soft warm wash, and
+//  4. Pictures develop in: while a drawing or screenshot is still loading, its space shows a soft warm wash, and
 //     the picture clears in from a blur as it arrives. (Travel and the photos in a piece develop their own way,
 //     develop.js; the portrait has portrait.js.)
 (() => {
@@ -48,27 +46,7 @@
     if (!still && window.arrivals) requestAnimationFrame(() => requestAnimationFrame(() => sprig.classList.add("drawn")));
   }
 
-  // 2. Ink marks between sections
-  const PAGES = /(?:^|\/)(interests|values|photos)\.html$/;
-  if (PAGES.test(location.pathname)) {
-    const top = [...document.querySelectorAll("main > section")].filter(s => !s.hidden);
-    const marks = [];
-    top.forEach((sec, i) => {
-      if (!i) return;
-      const prev = top[i - 1];
-      if (prev.classList.contains("media") && sec.classList.contains("media")) return;  // the lists of films, shows… stay together
-      const mark = svg("section-mark", "0 0 80 16", '<circle cx="8" cy="9" r="1.3"/><path pathLength="1" d="M20 9C27 4 33 4 40 8.5S53 13 60 8"/><circle cx="72" cy="8" r="1.3"/>');
-      sec.before(mark);
-      marks.push(mark);
-    });
-    if (still || !window.arrivals) marks.forEach(m => m.classList.add("drawn"));
-    else {
-      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("drawn"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -15% 0px" });
-      marks.forEach(m => io.observe(m));
-    }
-  }
-
-  // 3. Stars over the ridge
+  // 2. Stars over the ridge
   const footer = document.querySelector(".footer");
   if (footer && "IntersectionObserver" in window) {
     // The season's own constellation over the Bay Area, from its stars' real places in the sky:
@@ -114,7 +92,7 @@
     io.observe(footer);
   }
 
-  // 4. First light
+  // 3. First light
   const h = new Date().getHours(), title = document.querySelector("main .page-head h1, main .hero h1");
   if (title && h >= 5 && h < 10 && !still && window.arrivals) {
     const words = document.createRange();
@@ -132,7 +110,7 @@
     box.append(light);
   }
 
-  // 5. Pictures develop in
+  // 4. Pictures develop in
   for (const img of document.querySelectorAll("main img")) {
     if (img.complete || img.closest(".photos-page .photo, .writing-photo, .portrait") || img.width < 120) continue;
     img.classList.add("img-wait");
