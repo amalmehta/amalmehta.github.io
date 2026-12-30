@@ -151,7 +151,7 @@ PAGES = [
                   ["For a quick check instead: <code>.venv/bin/python -m pilot.run_all --quick</code> runs the whole pipeline on one seed, and <code>.venv/bin/python -m pytest -q tests/test_engine.py</code> checks that the experiment engine reproduces the pilot exactly.",
                   'The full grid, 42 runs (14 settings over 3 seeds), takes a few minutes on an 8-core laptop; the last line prints every number on the project’s site. From <a href="https://github.com/amalmehta/long_term_horizon_planning/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.']),
         "links": [("Live demo: proposal and results", "https://amalmehta.com/long_term_horizon_planning/"),
-                  ("Paper draft (PDF, 139 KB)", "papers/rewarding-what-you-cant-verify.pdf"),
+                  ("Paper draft (PDF, 140 KB)", "papers/rewarding-what-you-cant-verify.pdf"),
                   ("Source on GitHub", "https://github.com/amalmehta/long_term_horizon_planning"),
                   ("Experiment log", "https://amalmehta.com/long_term_horizon_planning/#log")],
     },
