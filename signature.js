@@ -1,5 +1,5 @@
-// Profile: under the name, a pen signs a flourish (a long stroke with one small loop) as the page opens. It replaces the
-// static brush stroke styles.css draws without JavaScript; with reduced motion the flourish is simply there.
+// Profile: under the name, a pen flourish (a long stroke with one small loop). It replaces the static brush stroke
+// styles.css draws without JavaScript. (Until 2026-12-30 it drew itself as the page opened.)
 (() => {
   const h1 = document.querySelector(".hero h1");
   if (!h1) return;
@@ -15,6 +15,4 @@
   svg.appendChild(path);
   h1.appendChild(svg);
   h1.classList.add("signed");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { svg.classList.add("done"); return; }
-  requestAnimationFrame(() => svg.classList.add("signing"));
 })();

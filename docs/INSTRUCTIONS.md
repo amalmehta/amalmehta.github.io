@@ -109,9 +109,9 @@ A question in the search box (⌘K) gets an **Ask the site** row, which shows th
 - **Read in your language** (`tongue.js`): offered only where the browser has its own translator (Chrome on a computer) and isn't set to English. The page is translated on the visitor's device. To see it, set Chrome's first language to another one.
 - **Touch** (`swipe.js`, `give.js`): swipe trip photos, pull the photo viewer or search down to close; buttons give a little under a press.
 
-## The living hero
+## The ridge in the intro
 
-`hero.js` draws a faint five-pass ridge along the bottom of the profile's intro, with a few dots learning to cross it by the cross-entropy method: each dot is a plan of how hard to push on each stretch, and each round the best plans seed the next. The physics was tuned offline so crossing takes about 40–70 rounds; once most dots cross three rounds running, they rest across the ridge and it stops for good. It pauses off screen, and reduced motion shows only the ridge.
+`hero.js` draws a faint five-pass ridge along the bottom of the profile's intro. It doesn't move. (Until 2026-12-30 a few dots learned to cross it when you pointed at it; that version is in `_archive/saved-for-later/calm-2026-12-30-e.md`.)
 
 ## Visits
 

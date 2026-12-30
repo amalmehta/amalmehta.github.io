@@ -166,8 +166,8 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
   }
 })();
 
-// Header: once you scroll past the top it settles, a little more solid with a soft shadow and the name a touch
-// smaller, and relaxes back when you return to the top. Nothing moves on the page; only the bar changes.
+// Header: once you scroll past the top it settles, a little more solid with a soft shadow,
+// and relaxes back when you return to the top. Nothing moves on the page; only the bar changes.
 (() => {
   const header = document.querySelector(".site-header");
   if (!header) return;

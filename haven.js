@@ -3,7 +3,7 @@
 //     and the garden's sky are one sky, and a moon rises over the garden (--rise).
 //   A festoon string runs between the trees, and each lantern hangs from it; a row's string draws itself in
 //     as its lanterns light, one by one, as they scroll into view (never two at once: they light in turn).
-//   Stars twinkle and fireflies drift and blink low in the garden.
+//   Stars above and fireflies low in the garden, all still (until 2026-12-30 they moved while you pointed at it).
 // Without JS the lanterns are simply lit, with no moon, string or fireflies; with reduced motion everything is
 // there but still.
 (() => {
@@ -16,7 +16,7 @@
   const rand = (a, b) => a + Math.random() * (b - a);
   const items = [...list.children];
 
-  // ------------------------------------------------ the live night: moon, stars and fireflies
+  // ------------------------------------------------ the night: moon, stars and fireflies
   const sky = document.createElement("div");
   sky.className = "g-sky";
   sky.setAttribute("aria-hidden", "true");
@@ -28,8 +28,7 @@
     s.className = "g-star";
     s.style.setProperty("left", `${rand(2, 98).toFixed(1)}%`);
     s.style.setProperty("top", `calc(15rem + ${rand(0, 38).toFixed(1)}%)`);
-    s.style.setProperty("--t", `${rand(2.4, 5.5).toFixed(2)}s`);
-    s.style.setProperty("--d", `${rand(-5, 0).toFixed(2)}s`);
+    s.style.setProperty("opacity", rand(0.4, 1).toFixed(2));
     s.style.setProperty("scale", rand(0.5, 1).toFixed(2));
     sky.appendChild(s);
   }
@@ -38,11 +37,7 @@
     f.className = "g-fly";
     f.style.setProperty("left", `${rand(3, 97).toFixed(1)}%`);
     f.style.setProperty("bottom", `${rand(2, 22).toFixed(1)}%`);
-    f.style.setProperty("--dx", `${rand(-60, 60).toFixed(0)}px`);
-    f.style.setProperty("--dy", `${rand(-50, 10).toFixed(0)}px`);
-    f.style.setProperty("--t", `${rand(6, 13).toFixed(2)}s`);
-    f.style.setProperty("--b", `${rand(2.2, 4.5).toFixed(2)}s`);
-    f.style.setProperty("--d", `${rand(-12, 0).toFixed(2)}s`);
+    f.style.setProperty("opacity", rand(0.4, 1).toFixed(2));
     sky.appendChild(f);
   }
   section.prepend(sky);

@@ -163,11 +163,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ridge { display: block; width: 100%; height: 56px; margin: 0 0 1.8rem; overflow: visible; }
 .ridge path { fill: none; stroke: color-mix(in srgb, var(--warm) 55%, var(--line)); stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 @media (max-width: 600px) { .thoughts.threaded::before, .thoughts.threaded::after { left: -0.7rem; } .ridge { height: 36px; margin-bottom: 1.3rem; } }
-/* A trail map's contour lines, faint, behind Outside work and the Endurance tile */
-.outside, .tile-grit { position: relative; isolation: isolate; }
-.outside::before, .tile-grit::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url("images/contours.svg") right top / 480px repeat; opacity: 0.16; }
-.outside::before { inset: 3.5rem -16px 0; -webkit-mask-image: linear-gradient(to left, #000, transparent 75%); mask-image: linear-gradient(to left, #000, transparent 75%); }
-.tile-grit { overflow: hidden; }
+.outside { position: relative; isolation: isolate; }
 h3 { font-family: var(--serif); font-weight: 600; font-size: var(--t-xxl); line-height: 1.25; margin: 0 0 0.6rem; }
 
 /* Projects */
@@ -720,8 +716,7 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .work-stage li:first-child { border-top: 0; padding-top: 0; }
 .work-motto { margin: 1.6rem 0 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: var(--t-xl); color: var(--text); }
 .work-motto .sep { margin: 0 0.7rem; color: var(--warm); font-style: normal; }
-/* The dragon and the butterfly, between Beliefs and Ways I want to lead my life (tools/draw-dragon.py). Still until
-   it's pointed at; then the butterfly beats its wings three times. */
+/* The dragon and the butterfly, between Beliefs and Ways I want to lead my life (tools/draw-dragon.py). Both still. */
 .dragonfly{display:block;width:100%;height:auto;margin:3.5rem 0 1rem;overflow:visible}
 .dragonfly .paper{fill:var(--page-bg,var(--bg))}
 .dragonfly .wash{fill:var(--text);opacity:.09}
@@ -744,8 +739,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .dragonfly .wline{stroke-width:1.3}
 .dragonfly .dot{fill:var(--bg)}
 .dragonfly .spot{fill:var(--warm)}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.dragonfly:hover .beat{animation:dragonfly-wings .9s ease-in-out 3}}
-@keyframes dragonfly-wings{50%{transform:scaleX(.35)}}
 #how-i-want-to-live .inspo { display: grid; gap: 0.75rem; }
 @media (min-width: 640px) { #how-i-want-to-live .inspo { grid-template-columns: repeat(2, minmax(0, 1fr)); } #how-i-want-to-live .inspo-item:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 #how-i-want-to-live .inspo-item { display: flex; align-items: center; margin: 0; padding: 0.85rem 1.1rem; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid color-mix(in srgb, var(--warm) 55%, var(--surface)); border-radius: 10px; }
@@ -1079,7 +1072,6 @@ body { hanging-punctuation: first last; }
 .status-chips .status-chip { margin: 0; }
 .status-dot.open { box-sizing: border-box; background: transparent; border: 1.5px solid var(--warm); }
 .status-dot.pen { background: var(--accent); }
-.status-dot.pen::after { display: none !important; }
 @media print { .status-chip { display: none; } }
 
 /* Portrait: on hover the sketch warms and the rings swap colours */
@@ -1333,15 +1325,6 @@ body:has(#grateful-for) .footer .credits dd { color: #f6ecd4; }
 #grateful-for::after { content: ""; position: absolute; inset: auto 0 0; height: 5rem; background: linear-gradient(transparent, #181a30); pointer-events: none; }
 #grateful-for svg.festoon { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 #grateful-for .festoon path { fill: none; stroke: rgb(246 231 192 / 0.5); stroke-width: 1.2; stroke-linecap: round; }
-@media (prefers-reduced-motion: no-preference) {
-  #grateful-for .festoon path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  #grateful-for .festoon path.strung { stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s ease-out; }
-  #grateful-for .g-star { animation: g-twinkle var(--t, 3s) ease-in-out var(--d, 0s) infinite; }
-  #grateful-for .g-fly { animation: g-drift var(--t, 9s) ease-in-out var(--d, 0s) infinite alternate, g-blink var(--b, 3s) ease-in-out var(--d, 0s) infinite; }
-}
-@keyframes g-twinkle { 50% { opacity: 0.25; scale: 0.6; } }
-@keyframes g-drift { 33% { translate: calc(var(--dx) * 0.4) calc(var(--dy) * -0.6); } 100% { translate: var(--dx) var(--dy); } }
-@keyframes g-blink { 0%, 100% { opacity: 0.15; } 45%, 60% { opacity: 1; } }
 #grateful-for > * { position: relative; }
 #grateful-for .section-title { justify-content: center; color: #f6e7c0; border-bottom: 0; font-size: var(--t-m); margin-bottom: 2.6rem; }
 /* Saved for later, with the title dot: #grateful-for .section-title::before { background: #ffcf70; box-shadow: 0 0 12px 4px rgb(255 207 112 / 0.6); } */
@@ -1358,16 +1341,6 @@ body:has(#grateful-for) .footer .credits dd { color: #f6ecd4; }
   #grateful-for .inspo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #grateful-for .inspo-item:nth-child(even) { transform: translateY(1.6rem); }
 }
-@media (prefers-reduced-motion: no-preference) {
-  #grateful-for .inspo-item::before { transform-origin: 50% -2.25rem; }
-  #grateful-for .inspo-item::after { transform-origin: 50% 0; }
-  #grateful-for .inspo-item.lit::before { animation: lantern-breathe 5.5s ease-in-out infinite, lantern-sway 4.6s ease-in-out infinite; }
-  #grateful-for .inspo-item.lit::after { animation: lantern-sway 4.6s ease-in-out infinite; }
-  #grateful-for .inspo-item:nth-child(2n).lit::before, #grateful-for .inspo-item:nth-child(2n).lit::after { animation-delay: -2s; }
-  #grateful-for .inspo-item:nth-child(3n).lit::before, #grateful-for .inspo-item:nth-child(3n).lit::after { animation-delay: -3.6s; }
-}
-@keyframes lantern-sway { 0%, 100% { rotate: -3deg; } 50% { rotate: 3deg; } }
-@keyframes lantern-breathe { 50% { filter: brightness(1.14); box-shadow: 0 -0.32rem 0 -0.42rem #000, 0 0 22px 7px rgb(255 190 95 / 0.8), 0 0 60px 22px rgb(255 170 80 / 0.3); } }
 @media print { #grateful-for { margin: 1rem 0; padding: 0; background: none; } #grateful-for .section-title, #grateful-for .inspo-item strong { color: #000; text-shadow: none; } #grateful-for .inspo-item::before, #grateful-for .inspo-item::after { display: none; } #grateful-for .inspo-item.unlit { opacity: 1; } }
 
 /* Ink (ink.js): a pen line down the margin */
@@ -1377,11 +1350,6 @@ body:has(#grateful-for) .footer .credits dd { color: #f6ecd4; }
 .ink-thread path { stroke: var(--warm); stroke-width: 1.6; opacity: 0.38; }
 @media print { .ink-thread { display: none; } }
 
-/* case.js: on case studies, a thin warm line under the header fills as you read, and each part's title lights up when reached */
-.case-track .case-part > .section-title { color: var(--faint); transition: color 0.5s var(--settle); }
-.case-track .case-part > .section-title::after { opacity: 0.35; transition: opacity 0.5s var(--settle); }
-.case-track .case-part > .section-title.reached { color: var(--text); }
-.case-track .case-part > .section-title.reached::after { opacity: 1; }
 
 /* bets.js: a pen underline under each "Where I'd bet right now", drawn in as it scrolls into view */
 .bet.inked { position: relative; padding-bottom: 0.55rem; }
@@ -1425,9 +1393,6 @@ body:has(#grateful-for) .footer .credits dd { color: #f6ecd4; }
 .portrait { transition: box-shadow 0.7s ease-out; }
 
 /* The Now dot on the profile breathes, like a live status light */
-.status-dot:not(.open)::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #3fa364; animation: now-breathe 2.6s ease-out infinite; }
-@keyframes now-breathe { 0% { transform: scale(1); opacity: 0.55; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .status-dot:not(.open)::after { animation: none; display: none; } }
 
 /* nav.js: the back-to-top button on long pages */
 .to-top { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 8; width: 2.6rem; height: 2.6rem; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(6px); box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--text) 40%, transparent); color: var(--muted); cursor: pointer; opacity: 0; transform: translateY(0.6rem) scale(0.9); visibility: hidden; transition: opacity 0.3s var(--settle), transform 0.3s var(--settle), visibility 0.3s var(--settle), color 0.2s var(--settle); }
@@ -1583,12 +1548,10 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 @media print { .sketch { display: none; } }
 
 /* Sports I love: a tennis ball bounces across; a shuttlecock and a volleyball each arc over a net */
-/* Profile (signature.js): a pen flourish signs itself under the name, after the opening drawing */
+/* Profile (signature.js): a pen flourish under the name */
 .hero h1.signed::after { display: none; }
 .signature { position: absolute; left: -0.02em; bottom: -0.32em; width: 108%; height: 0.42em; overflow: visible; pointer-events: none; }
-.signature path { fill: none; stroke: color-mix(in srgb, var(--warm) 92%, transparent); stroke-width: 3.1; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.signature.signing path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.5s cubic-bezier(0.45, 0.05, 0.25, 1) 0.15s; }
-.signature.done path { stroke-dashoffset: 0; }
+.signature path { fill: none; stroke: color-mix(in srgb, var(--warm) 92%, transparent); stroke-width: 3.1; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 @media print { .signature { display: none; } }
 
 /* Profile, Research & work: earlier research in astrophysics and particle physics, one line each */
@@ -1600,11 +1563,6 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 .earlier-list strong { color: var(--text); font-weight: 600; margin-right: 0.35rem; }
 @media (max-width: 600px) { .earlier-list li { grid-template-columns: 3.4rem 1fr; } }
 
-/* Profile (nowchip.js): the Now chip's phrase slides up and out as the next one slides in */
-.now-what { display: inline-block; }
-.now-what.now-out { opacity: 0; translate: 0 -0.45em; transition: opacity 0.26s var(--settle), translate 0.26s var(--settle); }
-.now-what.now-in { opacity: 0; translate: 0 0.45em; }
-.now-what:not(.now-out):not(.now-in) { transition: opacity 0.3s var(--settle), translate 0.3s var(--settle); }
 
 /* Profile, Earlier research (sketches.js): a supernova flares, particle tracks spray out */
 .spark { display: inline-block; width: 1.15em; height: 1.15em; margin-left: 0.4rem; vertical-align: -0.2em; overflow: visible; }
@@ -1625,12 +1583,10 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 .spark-tracks.still .track { stroke-dashoffset: 0; transition: none; }
 @media print { .spark { display: none; } }
 
-/* Every page (nav.js): the header settles once you scroll, a touch more solid, a soft shadow, the name a little smaller */
+/* Every page (nav.js): the header settles once you scroll, a touch more solid, with a soft shadow */
 .site-header { transition: background-color calc(0.3s * var(--pace)) var(--settle), box-shadow calc(0.3s * var(--pace)) var(--settle); }
 .site-header.settled { background: color-mix(in srgb, var(--bg) 96%, transparent); box-shadow: 0 6px 18px -14px rgb(0 0 0 / 0.35); }
-.nav-name { display: inline-block; transform-origin: left center; transition: scale calc(0.3s * var(--pace)) var(--settle); }
-.site-header.settled .nav-name { scale: 0.94; }
-@media (prefers-reduced-motion: reduce) { .site-header, .nav-name { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .site-header { transition: none; } }
 
 /* Home, More projects: a game played right inside its card (gamebox.js) */
 .mini.playing { grid-column: 1 / -1; scroll-margin-top: 5rem; }
@@ -1972,6 +1928,7 @@ img.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 .place-patch .pin-dot { stroke-width: 2; }
 .place-patch-label { font-family: var(--sans); font-weight: 600; fill: var(--text); stroke: var(--surface); paint-order: stroke; stroke-linejoin: round; }
 .place-map-btn { position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1; width: 2rem; height: 2rem; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 88%, transparent); color: var(--text); display: grid; place-items: center; opacity: 0.7; cursor: pointer; transition: opacity 0.2s var(--settle); }
+@media (hover: hover) { .place-map-btn { opacity: 0; } }  /* a mouse sees it while pointing at the picture; touch always */
 .place-frame:hover .place-map-btn, .place-map-btn:focus-visible, .map-open .place-map-btn { opacity: 1; }
 .place-map-btn svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (prefers-reduced-motion: reduce) { .place-patch { transition: none; transform: none; } }
@@ -2037,13 +1994,7 @@ img.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 .pin-pulse { animation: none; opacity: 0; }
 a:hover > .pin .pin-pulse, .pin:hover .pin-pulse { opacity: 1; animation: pin-pulse 2.4s ease-out infinite; }
 .trip-countdown { animation: none; }
-.status-dot:not(.open)::after { animation: none; opacity: 0; }
-.status-chip:hover .status-dot:not(.open)::after { opacity: 1; animation: now-breathe 2.6s ease-out infinite; }
 
-@media (prefers-reduced-motion: no-preference) {
-  #grateful-for:not(:hover) .g-star, #grateful-for:not(:hover) .g-fly,
-  #grateful-for:not(:hover) .inspo-item.lit::before, #grateful-for:not(:hover) .inspo-item.lit::after { animation-play-state: paused; }
-}
 .skier { animation-play-state: paused; }
 .slope:hover .skier { animation-play-state: running; }
 

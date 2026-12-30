@@ -1,41 +1,15 @@
-// Case studies: each part's title lights up once the reading line reaches it, so you can see how far through you
-// are (the ring round the back-to-top arrow, nav.js, fills as you go).
-// The browser tab's title follows the part you're reading ("Results · Drone Autonomy · Amal Mehta"), and goes back
-// to the page's own title above the first part.
-// Reaching the end (after scrolling) is noted in this browser (localStorage "read-case:<page>"), so the profile can
-// tick that deep dive's link (read-tick.js).
-// Added only with JavaScript; without it the page reads the same, every title in full ink.
+// Case studies: reaching the end (after scrolling) is noted in this browser (localStorage "read-case:<page>"), so the
+// profile can tick that deep dive's link (read-tick.js). (Until 2026-12-30 each part's title also lit up as you
+// reached it, and the browser tab's title followed the part you were reading.)
 (() => {
-  const main = document.querySelector("main.case");
-  if (!main) return;
-  const titles = [...main.querySelectorAll(".case-part > .section-title")];
-  main.classList.add("case-track");
-  let queued = false;
-  const update = () => {
-    queued = false;
+  if (!document.querySelector("main.case")) return;
+  const note = () => {
     const end = document.documentElement.scrollHeight - innerHeight;
-    const read = end > 0 ? Math.min(Math.max(scrollY / end, 0), 1) : 1;
-    const line = innerHeight * 0.55;  // the reading line, a little above the middle of the screen
-    let part = null;
-    for (const t of titles) {
-      const reached = read >= 0.999 || t.getBoundingClientRect().top < line;
-      t.classList.toggle("reached", reached);
-      if (reached) part = t;
-    }
-    const name = part && [...part.childNodes].filter(n => !(n.nodeType === 1 && n.matches("a, button, svg"))).map(n => n.textContent).join("").trim();  // without the "#" link
-    const title = name && scrollY > 80 ? `${name} · ${baseTitle}` : baseTitle;
-    if (document.title !== title) document.title = title;
-    if (read >= 0.97 && scrollY > 200 && !noted) {
-      noted = true;
-      try { localStorage.setItem(`read-case:${location.pathname.split("/").pop()}`, "1"); } catch (e) { /* private mode: no tick */ }
-    }
+    if (scrollY <= 200 || end <= 0 || scrollY / end < 0.97) return;
+    removeEventListener("scroll", note);
+    try { localStorage.setItem(`read-case:${location.pathname.split("/").pop()}`, "1"); } catch (e) { /* private mode: no tick */ }
   };
-  let noted = false;
-  const baseTitle = document.title;
-  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
-  addEventListener("scroll", queue, { passive: true });
-  addEventListener("resize", queue);
-  update();
+  addEventListener("scroll", note, { passive: true });
 })();
 
 // The question: in each deep dive's opening part, its central question ("The question is…", else the first
