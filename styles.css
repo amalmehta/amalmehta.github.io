@@ -451,6 +451,7 @@ picture { display: contents; }
 .page-head { margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
 .page-head h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 0.75rem; }
 .page-head p { color: var(--muted); margin: 0; }
+@media (min-width: 641px) { .page-head > p:last-of-type { padding-right: 96px; } }  /* clear of the season's sprig (gentle.js) */
 .thoughts { list-style: none; padding: 0; margin: 0; counter-reset: thought; }
 .thought { counter-increment: thought; position: relative; padding: 0 0 1.75rem 2.75rem; margin-bottom: 1.75rem; border-bottom: 1px solid var(--line); }
 .thought::before { content: counter(thought, decimal-leading-zero); position: absolute; left: 0; top: 0.2rem; font-family: var(--serif); font-size: var(--t-l); color: var(--warm); }
@@ -2512,11 +2513,10 @@ polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
   100% { opacity: 0; translate: 3.2rem -1.6rem; rotate: -8deg; }
 }
 
-/* Travel, Trip posts (trips.js): a trip's drawing slides in beside it as you point at it (wide screens) */
-.trip-entry { position: relative; }
-.trip-peek { position: absolute; left: calc(100% + 1.75rem); top: 0.2rem; width: 13rem; height: auto; border-radius: 10px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.12); opacity: 0; translate: -0.6rem 0; pointer-events: none; transition: opacity 0.45s var(--settle), translate 0.45s var(--settle); }
-.trip-entry.peeking .trip-peek { opacity: 1; translate: 0 0; }
-@media (prefers-reduced-motion: reduce) { .trip-peek { transition: none; translate: 0 0; } }
+/* Travel, Trip posts (tools/make-trip-posts.py): each trip's drawing, beside its words */
+.trip-entry { display: grid; grid-template-columns: 13rem 1fr; gap: 0.2rem 1.5rem; align-items: start; }
+.trip-draw { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+@media (max-width: 600px) { .trip-entry { grid-template-columns: 7.5rem 1fr; column-gap: 1rem; } }
 
 /* Pieces and trip posts (reading.js): "3 min left", counting down at the bottom of the screen while you read */
 
@@ -2754,6 +2754,14 @@ html.redline .rl-badge { display: flex; }
 .lab-entry { margin: 1.6rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--line); }
 .lab-entry .when { margin: 0; font-size: var(--t-s); }
 .lab-entry h3 { margin: 0.25rem 0 0.4rem; }
+/* The lab's first result: a dot for each pass, the wrong ones filled in */
+.lab-dots { margin: 1.1rem 0 1.4rem; }
+.lab-dots svg { display: block; width: 100%; max-width: 29rem; height: auto; }
+.lab-dots .is-w { fill: var(--warm); background: var(--warm); }
+.lab-dots .is-r { fill: color-mix(in oklab, var(--accent) 30%, var(--bg)); background: color-mix(in oklab, var(--accent) 30%, var(--bg)); }
+.lab-dots figcaption { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin-top: 0.7rem; font-size: var(--t-s); color: var(--muted); }
+.lab-dots figcaption span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.lab-dots figcaption i { width: 10px; height: 10px; border-radius: 50%; }
 /* Round 2, as it runs (lab-live.js): a row per run, then how the chosen one's wrong passes added up */
 .lab-live { margin: 1.6rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--line); }
 .lab-live h3 { margin: 0.25rem 0 0.4rem; }
