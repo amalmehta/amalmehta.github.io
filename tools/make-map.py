@@ -23,6 +23,7 @@ I = "    "
 PINS = [
     ("expedition", "Climbing Cerro Torre, Argentina", -49.29, -73.10, "place-cerro-torre"),
     ("expedition", "Climbing Cotopaxi, Ecuador", -0.68, -78.44, "place-cotopaxi"),  # added 2026-12-29
+    ("expedition", "Climbing Aconcagua, Argentina", -32.65, -70.01, "place-aconcagua"),  # added 2026-12-30
     # Saved for later, archived 2026-11-18: ("going", "Lassen Volcanic, California", 40.54, -121.56, "place-lassen"),  # Manzanita Lake
     ("going", "Chamonix, France", 45.92, 6.87, "place-chamonix"),
     # Saved for later, archived 2026-12-15: ("want", "Lofoten, Norway", 67.93, 13.09, "place-lofoten"),

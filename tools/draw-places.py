@@ -1215,6 +1215,98 @@ def cotopaxi():
     return svg("cotopaxi", "".join(b), ("#39416f", "#f4b48f"), f'<clipPath id="cotopaxi-lake"><path d="{lake}"/></clipPath>')
 
 
+# ---------------------------------------------------------------- Aconcagua: the banded south face, seen up the Horcones valley
+def aconcagua():
+    rng = random.Random(71)
+    b = []
+    b.append(glow(620, 420, 760, 260, "#fff3dc", 0.55))
+    # The cap cloud that forms over the summit when the wind is up
+    b.append('<g class="drift">' + "".join(f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="#ffffff" opacity="{o}"/>' for x, y, rx, ry, o in (
+        (690, 92, 210, 17, 0.75), (650, 74, 150, 13, 0.85), (740, 110, 160, 10, 0.5))) + "</g>")
+    b.append(poly(ridge(0, W, 560, rng, [(0.04, 0.12, 0.8), (0.2, 0.1, 0.55), (0.86, 0.1, 0.7), (1.0, 0.1, 0.95)], 230, jag=7), "#9a8fa3"))
+
+    # The massif: a wide wall with the south summit on the left, the higher north summit on the right, a sagging ridge between
+    sky = [(190, 580), (262, 500), (300, 452), (352, 404), (388, 350), (430, 312), (462, 262), (498, 226), (522, 190), (546, 182), (572, 200), (602, 212), (636, 204),
+           (664, 176), (690, 150), (712, 146), (738, 166), (768, 212), (806, 250), (838, 306), (884, 348), (926, 410), (980, 452), (1030, 520), (1090, 580)]
+    wall = pts(sky)
+    b.append(f'<polygon points="{wall}" fill="#8d6f66"/>')
+    face = ['<g clip-path="url(#aconcagua-face)">']
+    # Bands of rock, tilted a little, ochre over grey over rust
+    for k, colour in enumerate(("#a5877a", "#7b6260", "#b08a70", "#6f5a5c", "#9c7462", "#80625c", "#b3876a", "#8a6358")):
+        y = 196 + k * 48
+        edge = [(x, y + 16 * math.sin(x / 130 + k) + (x - 640) * 0.05 + rng.uniform(-5, 5)) for x in range(160, 1121, 40)]
+        face.append(poly(edge + [(x, yy + 27) for x, yy in reversed(edge)], colour, opacity="0.8"))
+    # Buttresses: shade on one side of each rib
+    for x, y, w, h in ((470, 290, 50, 300), (560, 222, 46, 370), (650, 226, 54, 370), (748, 240, 50, 350), (850, 350, 48, 240), (380, 390, 44, 200)):
+        face.append(poly([(x, y), (x + w * 0.3, y + h * 0.4), (x + w, y + h), (x - w * 0.5, y + h), (x - w * 0.15, y + h * 0.5)], "#4c3d47", opacity="0.38"))
+    # Snow lying in the gullies: long thin streaks, widening as they fall
+    for x, y0, y1, lean, w in ((548, 250, 330, -6, 9), (588, 244, 326, 5, 7), (630, 250, 322, -3, 11), (676, 236, 318, 6, 9), (724, 226, 326, 12, 10), (772, 240, 350, 26, 7), (470, 296, 420, -30, 8), (520, 340, 424, -12, 11),
+                               (574, 356, 420, -4, 8), (640, 354, 580, -6, 15), (700, 352, 440, 10, 9), (752, 352, 440, 16, 12), (812, 330, 440, 30, 7), (430, 440, 560, -34, 12), (500, 450, 580, -20, 14), (560, 446, 540, -6, 8),
+                               (722, 466, 580, 8, 11), (786, 464, 580, 24, 15), (850, 456, 560, 36, 9), (900, 430, 530, 40, 7), (372, 440, 540, -34, 7)):
+        mid = (y0 + y1) / 2
+        face.append(poly([(x - 1.5, y0), (x + 1.5, y0), (x + lean * 0.4 + w * 0.45, mid), (x + lean + w * 0.7, y1), (x + lean - w * 0.7, y1), (x + lean * 0.4 - w * 0.3, mid)], "#f1f1ef", opacity="0.88"))
+    # Hanging glaciers: ragged shelves along the bands, thinning at both ends, each breaking off in a low blue cliff
+    for x0, x1, y, thick, slope in ((490, 800, 318, 30, 0.02), (396, 610, 416, 26, -0.05), (668, 892, 432, 28, 0.08), (560, 640, 500, 12, 0.02)):
+        n = max(8, int((x1 - x0) / 13))
+        upper, lower = [], []
+        for i in range(n + 1):
+            t = i / n
+            x = x0 + (x1 - x0) * t
+            swell = math.sin(math.pi * t) ** 0.6
+            base = y + (x - x0) * slope + 7 * math.sin(x / 34)
+            upper.append((x, base - thick * 0.45 * swell + rng.uniform(-6, 4) * swell))
+            lower.append((x, base + thick * 0.5 * swell + rng.uniform(-7, 9) * swell))
+        face.append(poly(upper + [(x, yy + 7) for x, yy in reversed(lower)], "#8fb0c9") + poly(upper + lower[::-1], "#f8f8f6"))
+    # The summit ice, running along the ridge between the two tops
+    cap = [(470, 256), (498, 226), (522, 190), (546, 182), (572, 200), (602, 212), (636, 204), (664, 176), (690, 150), (712, 146), (738, 166), (768, 212), (790, 236)]
+    hem = [(790, 236), (766, 226), (750, 238), (734, 214), (716, 228), (700, 252), (684, 230), (664, 240), (648, 258), (632, 238), (612, 246), (596, 264), (578, 240), (560, 248), (546, 262), (530, 236), (512, 244), (494, 250), (470, 256)]
+    face.append(poly(cap + [(x, yy + 6) for x, yy in hem], "#8fb0c9") + poly(cap + hem, "#f8f8f6"))
+    face.append(poly([(712, 146), (738, 166), (768, 212), (806, 250), (838, 306), (884, 348), (926, 410), (980, 452), (1030, 520), (1090, 580), (930, 580), (850, 430), (770, 300)], "#ffe2b8", opacity="0.28"))
+    b.append("".join(face) + "</g>")
+    b.append('<rect x="300" y="578" width="620" height="60" fill="#8f7a66"/>')
+    # The lower Horcones glacier, grey with rubble
+    b.append('<path d="M330,590 C430,548 560,556 640,552 S860,552 960,592 Z" fill="#dfe2e2"/><path d="M400,592 C500,566 600,572 680,568 S820,574 890,594 Z" fill="#a99c94"/>')
+
+    # The valley: scree slopes closing in from both sides, rust on the left and ochre on the right
+    b.append(poly([(0, 372), (70, 404), (150, 470), (250, 536), (380, 588), (560, 628), (0, 690)], "#a65f45"))
+    b.append(poly([(0, 440), (90, 490), (190, 556), (320, 606), (0, 660)], "#8b4a38"))
+    b.append(poly([(1200, 352), (1130, 398), (1060, 470), (960, 540), (830, 590), (640, 630), (1200, 690)], "#c58e58"))
+    b.append(poly([(1200, 440), (1110, 500), (1010, 566), (880, 610), (1200, 670)], "#a87242"))
+    for _ in range(70):
+        side = rng.random() < 0.5
+        x = rng.uniform(0, 240) if side else rng.uniform(980, 1200)
+        y = 500 + (x * 0.45 if side else (1200 - x) * 0.45) + rng.uniform(0, 50)
+        b.append(f'<path d="M{x:.0f},{y:.0f} l{16 if side else -16},{rng.uniform(10, 20):.0f}" stroke="{"#c47c5e" if side else "#dcae76"}" stroke-width="3" stroke-linecap="round" opacity="0.5"/>')
+    b.append('<path d="M0,622 C220,598 420,624 620,612 S1000,600 1200,620 L1200,800 L0,800 Z" fill="#b79257"/>')
+    # Laguna de Horcones, with the face upside down in it
+    lake = "M330,668 C420,642 640,638 770,646 C900,652 960,668 930,686 C890,708 700,714 560,710 C420,706 290,692 330,668 Z"
+    b.append(f'<path d="{lake}" fill="#5f93a8"/><g clip-path="url(#aconcagua-lake)">'
+             + poly([(430, 640), (850, 640), (724, 700), (690, 704), (640, 690), (556, 696)], "#8d7570", opacity="0.7")
+             + poly([(556, 696), (640, 690), (690, 704), (724, 700), (752, 684), (680, 680), (600, 678), (530, 684)], "#f2f3f1", opacity="0.85")
+             + "".join(f'<path d="M{rng.uniform(330, 880):.0f},{rng.uniform(652, 704):.0f} l{rng.uniform(26, 70):.0f},0" stroke="#d5e6ea" stroke-width="2" stroke-linecap="round" opacity="0.5"/>' for _ in range(22)) + "</g>")
+    b.append('<path d="M0,716 C260,700 560,734 820,722 S1110,708 1200,716 L1200,800 L0,800 Z" fill="#94703f"/>')
+    b.append('<path d="M0,770 C300,748 640,776 1200,748" fill="none" stroke="#d3ae74" stroke-width="13" opacity="0.7"/>')  # the trail to base camp
+    for _ in range(80):  # cushion plants and dry grass
+        x, y = rng.uniform(0, W), rng.uniform(722, 796)
+        if abs(y - 762) < 16:
+            continue
+        b.append(f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{rng.uniform(5, 12):.0f}" ry="{rng.uniform(2.5, 5):.1f}" fill="{rng.choice(("#6f7440", "#858548", "#c9a65f"))}" opacity="0.75"/>')
+
+    # The walk in: two climbers with big packs, then the mules that carry the rest
+    def walker(x, y, coat, pack):
+        return (f'<g transform="translate({x},{y})"><path d="M0,-18 l-8,18 M0,-18 l8,17" stroke="#2f2a2b" stroke-width="5" stroke-linecap="round"/><path d="M0,-20 l3,-19" stroke="{coat}" stroke-width="12" stroke-linecap="round"/>'
+                f'<rect x="-17" y="-47" width="13" height="27" rx="5" fill="{pack}"/><path d="M4,-36 l12,9 l3,26" fill="none" stroke="#2f2a2b" stroke-width="2.4" stroke-linecap="round"/><circle cx="6" cy="-52" r="6.5" fill="#c98f6b"/><path d="M-1,-54 a7,7 0 0 1 14,0 Z" fill="{pack}"/></g>')
+
+    def mule(x, y, coat, load):
+        legs = "".join(f'<path d="M{lx},-22 l{dx},22" stroke="{coat}" stroke-width="5" stroke-linecap="round"/>' for lx, dx in ((-21, -3), (-14, 3), (15, -2), (21, 4)))
+        return (f'<g transform="translate({x},{y})">{legs}<ellipse cx="0" cy="-30" rx="28" ry="12" fill="{coat}"/><path d="M22,-34 L38,-55" stroke="{coat}" stroke-width="11" stroke-linecap="round"/>'
+                f'<path d="M38,-56 l13,7" stroke="{coat}" stroke-width="9" stroke-linecap="round"/><path d="M35,-60 l-3,-12 M40,-61 l1,-12" stroke="{coat}" stroke-width="3.6" stroke-linecap="round"/>'
+                f'<path d="M-27,-33 q-8,10 -5,20" fill="none" stroke="#2f2522" stroke-width="3" stroke-linecap="round"/><rect x="-15" y="-49" width="27" height="24" rx="6" fill="{load}"/><path d="M-15,-38 h27 M-2,-49 v24" stroke="#f0e2c4" stroke-width="1.8"/></g>')
+    b.append(mule(300, 766, "#5b4335", "#d98324") + mule(392, 768, "#7a5a45", "#2f6f8f") + mule(484, 770, "#463630", "#c0392b"))
+    b.append(walker(586, 770, "#c0392b", "#2f6f8f") + walker(640, 770, "#e0a02e", "#7d2f3a"))
+    return svg("aconcagua", "".join(b), ("#3f78b5", "#cfe0ea"), f'<clipPath id="aconcagua-face"><polygon points="{wall}"/></clipPath><clipPath id="aconcagua-lake"><path d="{lake}"/></clipPath>')
+
+
 # ---------------------------------------------------------------- Tonga: swimming with a humpback mother and calf
 def humpback(x, y, s, tilt=0, flip=False):
     """A humpback in side view, facing left, nose at (x, y), scaled by s; a negative tilt dips the nose to dive."""
@@ -2690,7 +2782,7 @@ PLACES = (("cerro-torre", cerro_torre),("hokkaido", hokkaido), ("lofoten", lofot
           ("mexico-city", mexico_city), ("azores", azores), ("tonga", tonga),
           ("machu-picchu", machu_picchu), ("seattle-to-dc", seattle_to_dc), ("hunza", hunza),
           ("yosemite", yosemite), ("japan", japan), ("florence", florence),
-          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines), ("shasta", shasta), ("rainier", rainier), ("bagan", bagan), ("san-jose-to-seattle", san_jose_to_seattle), ("cotopaxi", cotopaxi))
+          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines), ("shasta", shasta), ("rainier", rainier), ("bagan", bagan), ("san-jose-to-seattle", san_jose_to_seattle), ("cotopaxi", cotopaxi), ("aconcagua", aconcagua))
 os.makedirs(OUT, exist_ok=True)
 for name, fn in PLACES:
     with open(os.path.join(OUT, f"{name}.svg"), "w") as f:
