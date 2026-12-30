@@ -25,7 +25,7 @@
   strip.className = "year-strip";
   for (let y = first; y <= last; y++) {
     const t = document.createElement("span");
-    t.className = "year-tick"; t.textContent = y; t.style.left = `calc(${x(y)} + ${(50 / n).toFixed(3)}%)`;
+    t.className = "year-tick"; t.innerHTML = `<span class="year-century">${String(y).slice(0, 2)}</span>${String(y).slice(2)}`; t.style.left = `calc(${x(y)} + ${(50 / n).toFixed(3)}%)`;
     strip.appendChild(t);
   }
   const lanes = [];  // the end year of the last bar in each lane

@@ -1474,11 +1474,6 @@ body:has(#grateful-for) .footer .credits dd { color: #f6ecd4; }
 .nav-links.glide-ready .nav-glide { transition: transform 0.35s cubic-bezier(.3,.7,.2,1), width 0.35s cubic-bezier(.3,.7,.2,1), opacity 0.2s var(--settle); }
 @media (prefers-reduced-motion: reduce) { .nav-links.glide-ready .nav-glide { transition: none; } }
 
-/* portrait.js: the portrait is swept in like a pencil drawing, then its rings ease in */
-.portrait.sketch-wait, .portrait.sketching { box-shadow: 0 0 0 0 var(--bg), 0 0 0 0 var(--accent), 0 0 0 0 var(--bg), 0 0 0 0 transparent; }
-.portrait.sketch-wait { opacity: 0; }
-.portrait.sketching { -webkit-mask: linear-gradient(110deg, #000 42%, transparent 58%) 100% 0 / 260% 100% no-repeat; mask: linear-gradient(110deg, #000 42%, transparent 58%) 100% 0 / 260% 100% no-repeat; animation: portrait-sweep 1.8s cubic-bezier(.45,.05,.35,1) 0.15s forwards; }
-@keyframes portrait-sweep { to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
 .portrait { transition: box-shadow 0.7s ease-out; }
 
 /* The Now dot on the profile breathes, like a live status light */
@@ -1614,6 +1609,7 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 .mini-fig .f-wall { fill: color-mix(in srgb, var(--muted) 38%, transparent); } .mini-fig .f-door { fill: none; stroke: var(--accent); stroke-width: 1.4; }
 .mini-fig .f-blue-line { stroke: var(--accent); stroke-width: 2.2; } .mini-fig .f-warm-thin { stroke: var(--warm); stroke-width: 1; opacity: 0.55; }
 .mini-fig .f-grey { fill: var(--muted); opacity: 0.6; } .mini-fig .f-gap { fill: color-mix(in srgb, var(--warm) 13%, transparent); } .mini-fig .f-room { fill: none; stroke: var(--line); stroke-width: 1.2; }
+.mini-fig .f-dog { fill: var(--bg); stroke: var(--muted); stroke-width: 1.6; stroke-linejoin: round; } .mini-fig .f-target { fill: none; stroke: var(--warm); stroke-width: 1.8; }
 @media (max-width: 600px) { .mini-fig { height: 54px; } }
 /* Deep dives: the project's figure at the top right (tools/head_figs.py) */
 .head-fig { float: right; height: 104px; margin: 0.1rem 0 0.8rem 1.6rem; }
@@ -2356,6 +2352,7 @@ polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
 /* Profile, Research & work: the years strip (years.js), roles as bars in lanes, papers and reports as dots */
 .year-strip { --lane-gap: 0.7rem; --dot-gap: 0.75rem; position: relative; height: calc(1.2rem + var(--lanes, 3) * var(--lane-gap) + 1.2rem); margin: 0.2rem 0 1.9rem; border-bottom: 1px solid var(--line); }
 .year-tick { position: absolute; bottom: -1.35rem; translate: -50% 0; font-size: var(--t-xs); color: var(--faint); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .year-century { font-size: 0; } .year-century::before { content: "’"; font-size: var(--t-xs); } }  /* ’16 on a phone, where whole years run together */
 .year-bar { position: absolute; bottom: calc(0.4rem + var(--lane) * var(--lane-gap)); height: 0.42rem; margin-left: 2px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 55%, var(--surface)); transition: background 0.2s var(--settle), scale 0.2s var(--settle); }
 .year-dot { position: absolute; bottom: calc(1.2rem + var(--lanes, 3) * var(--lane-gap) + var(--stack) * var(--dot-gap) - 0.3rem); width: 0.55rem; height: 0.55rem; margin-left: -0.275rem; border-radius: 50%; background: var(--warm); opacity: 0.8; transition: opacity 0.2s var(--settle), scale 0.2s var(--settle); }
 .year-bar:hover, .year-bar:focus-visible { background: var(--accent); }
