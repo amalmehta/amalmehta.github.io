@@ -1435,14 +1435,16 @@ class LinkingTest(unittest.TestCase):
         for line in lines:
             self.assertIn(line, unescape(values))
 
-    def test_header_says_when_the_site_last_changed(self):
-        # "Updated <month>" in every header links to What changed (changes.html) and matches the newest page in the sitemap.
-        newest = max(re.findall(r"<lastmod>(\d{4}-\d{2})", (ROOT / "sitemap.xml").read_text(encoding="utf-8")))
+    def test_what_changed_is_in_every_footer(self):
+        # The header is only the name and the menu; What changed (changes.html) is linked from every other page's footer.
         for page in sorted(ROOT.glob("*.html")):
             with self.subTest(page=page.name):
                 html = page.read_text(encoding="utf-8")
+                self.assertNotIn("nav-status", html)
+                if page.name == "changes.html":
+                    continue
                 href = "https://amalmehta.com/changes.html" if page.name == "404.html" else "changes.html"
-                self.assertIn(f'<a class="nav-status" href="{href}" title="What changed lately">Updated <time datetime="{newest}">', html)
+                self.assertIn(f'<a href="{href}">What changed</a>', html[html.index('class="footer-pages"'):])
 
     def test_places_im_going_is_a_reel(self):
         # reel.js rolls the Trip timeline past on its own; without it the row still scrolls by hand.
@@ -1554,17 +1556,13 @@ class ColoursTest(unittest.TestCase):
             with self.subTest(page=name):
                 self.assertEqual(found, {t: themes[t]["bg"].lower() for t in ("light", "dark")})
 
-    def test_reduced_motion_stops_hover_lifts(self):
-        # Anything that lifts on hover stays still with reduced motion on, and links jump instead of gliding.
+    def test_nothing_lifts_on_hover(self):
+        # Cards and pictures stay put under the cursor, for everyone; with reduced motion, links jump instead of gliding.
         css = re.sub(r"/\*.*?\*/", "", STYLES.read_text(encoding="utf-8"), flags=re.S)
+        for selector, rules in re.findall(r"([^{}\n]*:hover[^{}\n]*)\{([^{}]*)\}", css):
+            with self.subTest(selector=selector.strip()):
+                self.assertNotRegex(rules, r"transform:[^;]*(translate|rotate)")
         calm = "".join(re.findall(r"@media \(prefers-reduced-motion: reduce\) \{\n(.*?)\n\}", css, flags=re.S))
-        calm += "".join(re.findall(r"@media \(prefers-reduced-motion: reduce\) \{([^\n]*)\}\n", css))
-        lifts = re.findall(r"^([^@{}\n]*:hover[^{}\n]*)\{[^}]*transform: translate", css, flags=re.M)
-        self.assertTrue(lifts)
-        for selector in lifts:
-            for one in selector.split(","):
-                with self.subTest(selector=one.strip()):
-                    self.assertRegex(calm, re.escape(one.strip()) + r"[^{]*\{[^}]*transform: none")
         self.assertIn("scroll-behavior: auto", calm)
 
     def test_dark_mode_overrides_every_colour(self):

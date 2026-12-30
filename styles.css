@@ -95,14 +95,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 640px) { .wrap { padding: 0 32px; } }
 
 /* Header */
-/* "Updated <month>" beside the name, under it on a phone where the nav links need the room */
 .nav-brand { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.6rem; min-width: 0; }
-.nav-status { font-family: var(--serif); font-style: italic; font-size: var(--t-m); color: var(--warm); white-space: nowrap; }
-@media (max-width: 640px) { .nav-brand { flex-direction: column; row-gap: 0; line-height: 1.2; } .nav-status { font-size: var(--t-s); } }
-@media (max-width: 420px) { .nav-status { font-size: var(--t-xs); } }
-.nav-status { padding: 0.35rem 0; margin: -0.35rem 0; }  /* a taller tap target, same layout */
-.nav-status:hover { color: var(--warm); text-decoration: underline; text-underline-offset: 0.2em; }
-/* Phones: just "Updated 12 min. ago", so the line stays clear of the nav links beside it */
 .site-header {
   position: sticky; top: 0; z-index: 10;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
@@ -112,6 +105,9 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 3.5rem; }
 .nav-name { font-family: var(--serif); font-size: var(--t-xl); font-weight: 600; color: var(--text); }
 .nav-links { display: flex; gap: 1.25rem; font-size: var(--t-m); }
+/* Between a phone and a full window: the menu closes up a little, so the name keeps some air beside it */
+@media (min-width: 601px) and (max-width: 900px) { .nav-links { gap: 0.8rem; } .nav-links .file { display: none; } }
+@media (min-width: 601px) and (max-width: 760px) { .nav-links { gap: 0.55rem; font-size: var(--t-s); } }
 .nav-links a { color: var(--muted); }
 .nav-links a:hover { color: var(--text); }
 /* The page you're on (or, for Travel, Thinking and Values, the page they belong to) */
@@ -775,7 +771,7 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .book-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 .book-grid > .book:last-child:nth-child(odd) { grid-column: 1 / -1; }  /* a lone last book takes the whole row */
 .book { display: grid; grid-template-columns: 84px 1fr; gap: 1rem; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; transition: border-color 0.2s var(--settle), transform 0.2s var(--settle), box-shadow 0.2s var(--settle); }
-.book:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.28); transform: translateY(-2px); }
+.book:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.28); }
 .book-cover { aspect-ratio: 2 / 3; border-radius: 4px 7px 7px 4px; padding: 0.5rem 0.35rem 0.5rem 0.55rem; display: flex; align-items: flex-end;
   background: linear-gradient(160deg, hsl(var(--hue, 210) 45% 46%), hsl(calc(var(--hue, 210) + 25) 50% 30%));
   box-shadow: inset 5px 0 0 rgb(0 0 0 / 0.18), inset 6px 0 0 rgb(255 255 255 / 0.12), inset 9px 0 3px -2px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.15), 3px 3px 0 -1px var(--page), 3px 3px 0 0 rgb(0 0 0 / 0.08);
@@ -793,15 +789,7 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .cover-6 { --hue: 190; }
 .cover-7 { --hue: 0; }
 /* Saved for later, the tilt before covers swung open: .book-cover { transform: perspective(500px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform 0.25s ease-out; will-change: transform; } */
-/* A book opens: hovering it (or tapping, books.js) swings the cover open on its spine to the title page inside */
-.book-art { position: relative; perspective: 640px; align-self: start; }
-.book-page { position: absolute; inset: 0; border-radius: 2px 6px 6px 2px; padding: 0.6rem 0.45rem 0.6rem 0.9rem; display: flex; flex-direction: column; justify-content: center; gap: 0.35rem; text-align: center; background: var(--page); box-shadow: inset 8px 0 8px -7px rgb(0 0 0 / 0.3), 0 2px 6px rgb(0 0 0 / 0.12); }
-.book-page span:first-child { font: italic 600 var(--t-xs)/1.2 var(--serif); color: var(--text); hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
-.book-page span:last-child { font: 0.54rem/1.25 var(--sans); color: var(--muted); }
-.book-page span:first-child::after { content: ""; display: block; width: 1.2rem; height: 1px; margin: 0.4rem auto 0; background: color-mix(in srgb, var(--warm) 60%, transparent); }
-.book-cover { transform-origin: left center; transform-style: preserve-3d; }
-.book-cover > span { backface-visibility: hidden; }  /* no mirrored title on the inside of the cover */
-.book:hover .book-cover, .book.open .book-cover { transform: rotateY(-100deg); box-shadow: inset 5px 0 0 rgb(0 0 0 / 0.18), 6px 4px 14px rgb(0 0 0 / 0.25); }
+.book-art { position: relative; align-self: start; }
 @media (prefers-reduced-motion: no-preference) { .book-cover { transition: transform 0.75s cubic-bezier(0.3, 0.7, 0.2, 1), box-shadow 0.75s var(--settle); } }
 .book-cover span { font: 600 var(--t-xs)/1.2 var(--serif); color: #fff; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
 .book-body h4 { font-family: var(--serif); font-weight: 600; font-size: var(--t-l); line-height: 1.3; margin: 0.1rem 0 0.1rem; }
@@ -812,7 +800,7 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .stars { margin: 0; font-size: var(--t-l); letter-spacing: 0.08em; line-height: 1; width: max-content;
   background: linear-gradient(90deg, var(--warm) calc(var(--stars, 0) / 5 * 100%), var(--line) 0); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .stars[data-stars="0"] { --stars: 0; } .stars[data-stars="0.5"] { --stars: 0.5; } .stars[data-stars="1"] { --stars: 1; } .stars[data-stars="1.5"] { --stars: 1.5; } .stars[data-stars="2"] { --stars: 2; } .stars[data-stars="2.5"] { --stars: 2.5; } .stars[data-stars="3"] { --stars: 3; } .stars[data-stars="3.5"] { --stars: 3.5; } .stars[data-stars="4"] { --stars: 4; } .stars[data-stars="4.5"] { --stars: 4.5; } .stars[data-stars="5"] { --stars: 5; }
-@media (prefers-reduced-motion: reduce) { .book { transition: none; } .book:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .book { transition: none; } }
 /* Live interests: hobbies as tiles */
 /* Math I love: small dark canvases in a 3Blue1Brown-like style; without JS they stay dark panels above their text */
 .math-grid { list-style: none; padding: 0; margin: 0 0 3rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
@@ -841,7 +829,7 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .math3d-controls input[type="range"] { width: 10rem; accent-color: #e0a92a; }
 @media (max-width: 640px) { .math3d-canvas { aspect-ratio: 1 / 1; } }
 /* skills.js: a skill that's used in work on the page shows where, in a small card under it */
-#skills .chip.has-work { cursor: pointer; text-decoration: underline dotted color-mix(in srgb, var(--warm) 45%, transparent); text-underline-offset: 0.25em; }
+#skills .chip.has-work { cursor: pointer; }
 #skills .chip.has-work:hover, #skills .chip.open { background: var(--warm-soft); color: var(--warm); }
 .skill-pop { position: absolute; z-index: 5; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; max-width: 22rem; padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: 0 14px 30px -16px rgb(0 0 0 / 0.4); font-size: var(--t-s); animation: pop-in 0.16s ease-out; }
 .skill-pop[hidden] { display: none; }
@@ -873,10 +861,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .tile-icon .think { transform-origin: 12px 12px; }
 .tile-icon .antenna { transform-origin: 12px 6.5px; }
 .tile-icon .eyes { transform-origin: 12px 11.5px; }
-.tile.is-live .think { animation: tile-pulse 1.4s ease-in-out; }
-.tile.is-live .antenna { animation: tile-swing 1s ease-in-out; }
-.tile.is-live .eyes { animation: tile-blink 2.2s ease-in-out; }
-@keyframes tile-blink { 0%, 44%, 52%, 100% { transform: scaleY(1); } 48% { transform: scaleY(0.1); } }
 .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem 1.1rem; transition: border-color 0.2s var(--settle), transform 0.2s var(--settle), box-shadow 0.2s var(--settle); }
 .tile:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.28); }
 .tile-icon { display: block; width: 36px; height: 36px; padding: 7px; margin-bottom: 0.75rem; border-radius: 10px; background: var(--accent-soft); color: var(--accent);
@@ -899,31 +883,7 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .tile-icon .sway { transform-origin: 13px 20.5px; }
 .tile-icon .reach { transform-origin: 7px 13.5px; }
 .tile-icon .twinkle { transform-origin: 19.5px 4px; }
-.tile.is-live .wheel-a, .tile.is-live .wheel-b { animation: tile-orbit 0.9s ease-in-out; }
-.tile.is-live .roll { animation: tile-roll 1.6s ease-in-out; }
-.tile.is-live .sway { animation: tile-sway 1.2s ease-in-out; }
-.tile.is-live .reach { animation: tile-reach 1.4s ease-in-out; }
-.tile.is-live .twinkle { animation: tile-pulse 1.2s ease-in-out; }
-@keyframes tile-roll { 0%, 100% { transform: translateX(-1px) rotate(-30deg); } 50% { transform: translateX(1px) rotate(30deg); } }
-@keyframes tile-sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
-@keyframes tile-reach { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
 .tile-icon { transition: transform 0.25s var(--settle); }
-.tile.is-live .orbit { animation: tile-orbit 2.4s ease-in-out; }
-.tile.is-live .play { animation: tile-pulse 0.9s ease-in-out; }
-.tile.is-live .swing { animation: tile-swing 0.7s ease-in-out; }
-.tile.is-live .write { animation: tile-write 1.4s ease-in-out; }
-.tile.is-live .page { animation: tile-page 1.6s ease-in-out; }
-.tile.is-live .steam { animation: tile-steam 1.4s ease-in-out; }
-.tile.is-live .bounce { animation: tile-bounce 0.9s ease-in-out; }
-.tile.is-live .trail { animation: tile-trail 1s ease-in-out; }
-@keyframes tile-orbit { to { transform: rotate(360deg); } }
-@keyframes tile-pulse { 50% { transform: scale(1.18); } }
-@keyframes tile-swing { 0%, 100% { transform: rotate(0); } 45% { transform: rotate(-18deg); } 70% { transform: rotate(4deg); } }
-@keyframes tile-write { 0% { stroke-dashoffset: 11; } 60%, 100% { stroke-dashoffset: 0; } }
-@keyframes tile-page { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.82); } }
-@keyframes tile-steam { 0% { transform: translateY(1px); opacity: 0.2; } 50% { opacity: 1; } 100% { transform: translateY(-2px); opacity: 0; } }
-@keyframes tile-bounce { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-2.5px); } 60% { transform: translateY(0.5px); } }
-@keyframes tile-trail { to { stroke-dashoffset: -3.8; } }
 .tile h3 { font-family: var(--serif); font-weight: 600; font-size: var(--t-xl); line-height: 1.3; margin: 0 0 0.3rem; }
 /* A tile with somewhere to go: its title is the link, and the whole tile is clickable */
 .tile { position: relative; }
@@ -931,7 +891,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .tile-link::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
 .tile-link:hover { text-decoration: none; }
 .tile:has(.tile-link) h3::after { content: " →"; color: var(--accent); transition: margin 0.2s var(--settle); }
-.tile:has(.tile-link):hover h3::after { margin-left: 0.2rem; }
 .tile-link:focus-visible { outline: none; }
 .tile:has(.tile-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 .tile p { margin: 0; font-size: var(--t-m); line-height: 1.5; color: var(--muted); }
@@ -966,7 +925,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .pong-help { margin: 0.6rem 0 0; font-size: var(--t-s); color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   .tile, .tile-icon, .tile-icon * { animation: none !important; transition: none !important; }
-  .tile:hover, .tile:hover .tile-icon, .tile.is-live .tile-icon { transform: none; }
 }
 /* Reduced motion everywhere else: links jump instead of gliding, and hovered cards don't lift. */
 @media (prefers-reduced-motion: reduce) {
@@ -1060,8 +1018,9 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 
 /* Card links: the underline grows from the left on hover */
-.links a, .page-link a, .nav-links a { background: linear-gradient(currentColor, currentColor) left calc(100% - 0.15em) / 0 1px no-repeat; transition: background-size calc(0.3s * var(--pace)) var(--settle), color 0.2s var(--settle); }
-.links a:hover, .page-link a:hover, .nav-links a:hover { text-decoration: none; background-size: 100% 1px; }
+.links a, .page-link a, .nav-links a { transition: color 0.2s var(--settle); }
+.links a:hover, .page-link a:hover, .nav-links a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.nav-links a:hover { text-underline-offset: 0.4em; }
 .links a.buy, .links a.download { background-image: none; }
 .links a.download { background-color: var(--accent); }  /* the underline rule above would clear it */
 .links a.download:hover { background-color: color-mix(in srgb, var(--accent) 85%, #000); }
@@ -1125,9 +1084,9 @@ body { hanging-punctuation: first last; }
 
 /* Portrait: on hover the sketch warms and the rings swap colours */
 .portrait { transition: filter 0.6s var(--settle), transform 0.6s var(--settle), box-shadow 0.6s var(--settle); }
-.portrait:hover { filter: sepia(0.35) saturate(1.3); transform: rotate(-2deg) scale(1.03);
+.portrait:hover { filter: sepia(0.35) saturate(1.3);
   box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--warm), 0 0 0 9px var(--bg), 0 0 0 11px color-mix(in srgb, var(--accent) 70%, transparent); }
-@media (prefers-reduced-motion: reduce) { .portrait { transition: none; } .portrait:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .portrait { transition: none; } }
 
 /* Skills as a map: a card per group, each with its own icon */
 @media screen {
@@ -1137,15 +1096,14 @@ body { hanging-punctuation: first last; }
     .skill-row { grid-column: span 4; } .skill-row:nth-child(-n+3) { grid-column: span 3; } .skill-row.skill-methods { grid-column: span 6; }
   }
   .skill-row, .skill-row:first-child { display: block; padding: 1rem 1.1rem 1.1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); max-width: none; transition: border-color 0.2s var(--settle), box-shadow 0.2s var(--settle), transform 0.2s var(--settle); }
-  .skill-row:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.28); transform: translateY(-2px); }
+  .skill-row:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.28); }
   .skill-row h3 { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.75rem; font-size: var(--t-m); }
   /* Each group's icon: a hand-drawn sketch (tools/draw-skill-icons.py), inline so it draws in every browser */
   .skill-icon { flex: none; width: 1.9rem; height: 1.9rem; padding: 0.38rem; border-radius: 10px; background: var(--accent-soft); color: var(--accent);
     fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s var(--settle); }
   .skill-icon .again { stroke-width: 0.9; opacity: 0.55; }  /* the second pass of the pen */
   .skill-row:nth-child(even) .skill-icon { background: var(--warm-soft); color: var(--warm); }
-  .skill-row:hover .skill-icon { transform: rotate(-6deg) scale(1.08); }
-  @media (prefers-reduced-motion: reduce) { .skill-row, .skill-icon { transition: none; } .skill-row:hover, .skill-row:hover .skill-icon { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .skill-row, .skill-icon { transition: none; } }
 }
 
 /* 404: the lost hiker */
@@ -1231,7 +1189,6 @@ html:has(.case-figure.wide), body:has(.case-figure.wide) { overflow-x: clip; }
 /* Hidden supernova: the star by North star is a button once eggs.js shows it (nova.js) */
 .nova-egg { width: 0.95rem; height: 0.95rem; padding: 0; border: 0; cursor: pointer; background: var(--warm);
   -webkit-mask: url("images/icons/north-star.svg") center / contain no-repeat; mask: url("images/icons/north-star.svg") center / contain no-repeat; transition: transform 0.4s var(--settle); }
-.nova-egg:hover { transform: rotate(45deg) scale(1.25); }
 /* Saved for later, with the title dot: #north-star .section-title:has(.nova-egg:not([hidden]))::before { display: none; } */
 .nova { width: min(800px, calc(100vw - 32px)); }
 .pong.nova canvas { cursor: default; aspect-ratio: 760 / 500; background: #04050c; }
@@ -1240,7 +1197,6 @@ html:has(.case-figure.wide), body:has(.case-figure.wide) { overflow-x: clip; }
 /* Hidden dragon: the ring on The Lord of the Rings tile is a button once eggs.js shows it (dragon.js) */
 .dragon-egg { display: block; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 10px; }
 .dragon-egg .tile-icon { margin-bottom: 0.75rem; transition: transform 0.3s var(--settle); }
-.dragon-egg:hover .tile-icon { transform: rotate(-12deg) scale(1.12); }
 .dragon { width: min(800px, calc(100vw - 32px)); }
 .pong.dragon canvas { cursor: default; aspect-ratio: 760 / 500; background: #090b1f; }
 @media (prefers-reduced-motion: reduce) { .dragon-egg .tile-icon { transition: none; } }
@@ -1346,8 +1302,6 @@ html:has(.case-figure.wide), body:has(.case-figure.wide) { overflow-x: clip; }
 @media print { .trip-timeline.animated::before, .trip-timeline.animated li, .trip-timeline.animated li::before { opacity: 1; transform: none; } }
 
 /* A little mischief: "Question herd mentality." leans away from the rest of the list (the other half is in mischief.js). */
-#how-i-want-to-live .herd-dodge { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { #how-i-want-to-live .herd-dodge:hover { transform: translateX(10px) rotate(1.5deg); } }
 
 /* Grateful for: not a list but a lantern garden at dusk. The scene stays dark in both themes; haven.js lights the lanterns in turn. */
 main:has(#grateful-for) { overflow-x: visible; }  /* main clips to its column, which would crop the full-width scene */
@@ -1467,12 +1421,6 @@ body:has(#grateful-for) .footer .credits dd { color: #f6ecd4; }
 .stat strong { font-variant-numeric: lining-nums tabular-nums; }
 
 /* nav.js: the warm underline glides to the menu link you point at */
-.nav-links.has-glide { position: relative; }
-.nav-links.has-glide a[aria-current] { text-decoration: none; }
-.nav-links.has-glide a:hover { background-size: 0 1px; }
-.nav-glide { position: absolute; left: 0; top: 0; height: 1px; margin-top: 1px; background: var(--warm); pointer-events: none; opacity: 0; }
-.nav-links.glide-ready .nav-glide { transition: transform 0.35s cubic-bezier(.3,.7,.2,1), width 0.35s cubic-bezier(.3,.7,.2,1), opacity 0.2s var(--settle); }
-@media (prefers-reduced-motion: reduce) { .nav-links.glide-ready .nav-glide { transition: none; } }
 
 .portrait { transition: box-shadow 0.7s ease-out; }
 
@@ -1497,11 +1445,9 @@ body:has(#grateful-for) .footer .credits dd { color: #f6ecd4; }
 /* Featured cards: the green dot in each "Try it live" badge breathes, like the Now dot */
 @keyframes live-breathe { 0%, 100% { box-shadow: 0 0 0 3px rgb(155 227 168 / 0.3); } 50% { box-shadow: 0 0 0 6px rgb(155 227 168 / 0); } }
 
-
 /* Interests, Reading now: a ribbon bookmark slides down from each cover's top edge as it comes into view */
 .reading-now .book-cover > span::after { content: ""; position: absolute; top: -2px; right: 18%; width: 9px; height: 34%; background: var(--warm); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); box-shadow: 0 2px 3px rgb(0 0 0 / 0.2); }
 .reading-now .book-cover > span { position: static; }
-
 
 /* map.js: a small card with the place's drawing floats above the pin you point at */
 .pin-preview { position: absolute; z-index: 3; width: 160px; padding: 5px 5px 6px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.4); pointer-events: none; opacity: 0; transform: translate(-50%, calc(-100% - 14px)) scale(0.94); transform-origin: 50% 100%; transition: opacity 0.18s ease-out, transform 0.18s ease-out; }
@@ -1521,11 +1467,6 @@ body:has(#grateful-for) .footer .credits dd { color: #f6ecd4; }
 /* nav.js: the bike that rides along the footer's ridge once */
 .footer-bike { position: absolute; left: 0; top: 0; width: 28px; height: 17px; color: color-mix(in srgb, var(--warm) 80%, var(--text)); transform-origin: 14px 17px; pointer-events: none; opacity: 0; }
 @media print { .footer-bike { display: none; } }
-
-/* People I'm watching (plays.js): the moment plays over a copy of the drawing without the ball */
-.moment { display: block; position: relative; margin-bottom: 0.8rem; cursor: pointer; }
-.moment > .tile-drawing { margin-bottom: 0; }
-.moment-layer { position: absolute; inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px); pointer-events: none; }
 
 /* Where scroll-driven animation isn't supported (Safari, Firefox), nav.js paints the brush strokes in instead */
 .section-title.brush-wait::after { clip-path: inset(0 100% 0 0); }
@@ -1547,7 +1488,8 @@ body:has(#grateful-for) .footer .credits dd { color: #f6ecd4; }
 #papers .inspo-item.paper-lit strong a { color: var(--warm); }
 
 /* Profile (tags.js): a tag used on more than one entry lights every entry that carries it and dims the rest */
-.chip.linked { cursor: pointer; text-decoration: underline dotted color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 0.25em; }
+.chip.linked { cursor: pointer; }
+.chip.linked:hover { color: var(--warm); }
 .chip.linked:focus-visible { outline: 2px solid var(--warm); outline-offset: 2px; }
 .chip.tag-hit { background: var(--warm); color: var(--bg); }
 main .project, main .role { transition: opacity 0.35s var(--settle), filter 0.35s var(--settle); }
@@ -1640,69 +1582,7 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 .still .ed-doc { transform: translate(var(--dx), var(--dy)); transition: none; } .still .ed-ring { opacity: 0.55; transition: none; }
 @media print { .sketch { display: none; } }
 
-/* Interests, Hobbies (hobbies.js): bubbles rise in Scuba diving, snow drifts in Skiing, a shutter flash in Photography,
-   dust in Mountain biking, ice chips in Ice climbing, spray in Whitewater, a heartbeat in Endurance, a ball in Soccer,
-   streaks in F1, steam in Cooking and cuisines */
-.fx-tile { overflow: hidden; }
-.fx { position: absolute; pointer-events: none; z-index: 2; }
-.fx.bubble { bottom: -12px; width: var(--s); height: var(--s); border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--accent) 70%, transparent); background: radial-gradient(circle at 35% 35%, rgb(255 255 255 / 0.7), transparent 55%); opacity: 0; animation: fx-rise var(--t) ease-out var(--d) both; }
-.fx.flake { top: -8px; width: var(--s); height: var(--s); border-radius: 50%; background: color-mix(in srgb, var(--accent) 35%, #fff); box-shadow: 0 0 4px rgb(255 255 255 / 0.8); opacity: 0; animation: fx-fall var(--t) linear var(--d) both; }
-.fx.flash { inset: 0; border-radius: inherit; background: #fff; opacity: 0; animation: fx-flash 0.55s ease-out both; }
-.fx.flash::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 3px var(--text); opacity: 0.25; }
-@keyframes fx-rise { 0% { opacity: 0; translate: 0 0; } 15% { opacity: 0.9; } 100% { opacity: 0; translate: var(--dx) -150px; } }
-@keyframes fx-fall { 0% { opacity: 0; translate: 0 0; } 10% { opacity: 0.95; } 85% { opacity: 0.9; } 100% { opacity: 0; translate: var(--dx) 170px; } }
-@keyframes fx-flash { 0% { opacity: 0; } 12% { opacity: 0.85; } 100% { opacity: 0; } }
-.fx.dust { bottom: 6px; width: var(--s); height: var(--s); border-radius: 50%; background: color-mix(in srgb, #b08d64 55%, transparent); filter: blur(1.5px); opacity: 0; animation: fx-dust var(--t) ease-out var(--d) both; }
-.fx.chip { top: -6px; width: var(--s); height: calc(var(--s) * 1.4); clip-path: polygon(50% 0, 100% 40%, 70% 100%, 0 70%); background: color-mix(in srgb, var(--accent) 30%, #fff); opacity: 0; animation: fx-chip var(--t) cubic-bezier(0.5, 0, 0.9, 0.6) var(--d) both; }
-.fx.spray { bottom: -4px; width: var(--s); height: var(--s); border-radius: 50%; background: color-mix(in srgb, var(--accent) 55%, #fff); opacity: 0; animation: fx-spray-x var(--t) linear var(--d) both, fx-spray-y var(--t) linear var(--d) both; }
-.fx.beat { left: 32%; top: 14px; width: 62%; height: 30px; overflow: visible; animation: fx-fade 1.9s ease-out both; }
-.fx.beat path { fill: none; stroke: var(--warm); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: fx-draw 1.1s cubic-bezier(.4,.1,.3,1) both; }
-.fx.ball { bottom: 10px; left: -20px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, var(--text) 0 2px, transparent 2.5px), conic-gradient(from 0deg, color-mix(in srgb, var(--text) 85%, transparent) 0 25%, #f3ede2 0 50%, color-mix(in srgb, var(--text) 85%, transparent) 0 75%, #f3ede2 0); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 50%, transparent); animation: fx-roll 1.5s cubic-bezier(.3,.1,.4,1) both; }
-.fx.streak { right: -100px; width: var(--w); height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 70%, transparent)); opacity: 0; animation: fx-streak var(--t) linear var(--d) both; }
-.fx.steam { top: 14px; width: 6px; height: 22px; border-radius: 50%; background: color-mix(in srgb, var(--text) 18%, transparent); filter: blur(3px); opacity: 0; animation: fx-steam var(--t) ease-out var(--d) both; }
-@keyframes fx-draw { to { stroke-dashoffset: 0; } }
-@keyframes fx-fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
 /* Sports I love: a tennis ball bounces across; a shuttlecock and a volleyball each arc over a net */
-.fx.tennis { left: -14px; bottom: 30px; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 125% 50%, transparent 6px, #f6f3e4 6px 7px, transparent 7.5px), radial-gradient(circle at -25% 50%, transparent 6px, #f6f3e4 6px 7px, transparent 7.5px), #c9d43c; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 35%, transparent); animation: fx-tennis 1.5s linear both; }
-@keyframes fx-tennis {
-  0% { opacity: 0; left: -14px; bottom: 34px; animation-timing-function: ease-in; }
-  8% { opacity: 1; }
-  30% { left: 30%; bottom: 8px; animation-timing-function: ease-out; }
-  52% { left: 52%; bottom: 26px; animation-timing-function: ease-in; }
-  74% { left: 74%; bottom: 8px; animation-timing-function: ease-out; }
-  90% { opacity: 1; }
-  100% { opacity: 0; left: calc(100% + 4px); bottom: 18px; }
-}
-.fx.net { left: 50%; bottom: 8px; width: 1.5px; height: 26px; background: color-mix(in srgb, var(--text) 45%, transparent); border-top: 3px solid color-mix(in srgb, var(--text) 70%, transparent); animation: fx-net 1.7s ease both; }
-@keyframes fx-net { 0% { opacity: 0; } 15%, 80% { opacity: 1; } 100% { opacity: 0; } }
-.fx.shuttle { left: -24px; bottom: 14px; width: 20px; height: 12px; overflow: visible; animation: fx-shuttle 1.7s linear both; }
-.fx.shuttle path { fill: none; stroke: var(--text); stroke-width: 1; stroke-linejoin: round; opacity: 0.75; }
-.fx.shuttle circle { fill: var(--accent); }
-@keyframes fx-shuttle {
-  0% { opacity: 0; left: -24px; bottom: 14px; rotate: 160deg; animation-timing-function: ease-out; }
-  10% { opacity: 1; }
-  50% { left: calc(50% - 10px); bottom: 62px; rotate: 180deg; animation-timing-function: ease-in; }
-  90% { opacity: 1; }
-  100% { opacity: 0; left: calc(100% + 4px); bottom: 10px; rotate: 215deg; }
-}
-.fx.volley { left: -20px; bottom: 12px; width: 15px; height: 15px; border-radius: 50%; background: conic-gradient(from 20deg, #f3ede2 0 33.3%, var(--accent) 0 66.6%, #e0b84a 0); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 40%, transparent); animation: fx-volley 1.7s linear both; }
-@keyframes fx-volley {
-  0% { opacity: 0; left: -20px; bottom: 12px; rotate: 0deg; animation-timing-function: ease-out; }
-  10% { opacity: 1; }
-  50% { left: calc(50% - 7px); bottom: 58px; rotate: 90deg; animation-timing-function: ease-in; }
-  90% { opacity: 1; }
-  100% { opacity: 0; left: calc(100% + 4px); bottom: 10px; rotate: 180deg; }
-}
-@keyframes fx-roll { 0% { opacity: 0; left: -20px; rotate: 0deg; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; left: calc(100% + 4px); rotate: 720deg; } }
-@keyframes fx-streak { 0% { opacity: 0; translate: 0 0; } 20% { opacity: 1; } 100% { opacity: 0; translate: -420px 0; } }
-@keyframes fx-steam { 0% { opacity: 0; translate: 0 0; scale: 0.6 1; } 25% { opacity: 0.8; } 100% { opacity: 0; translate: var(--dx) -44px; scale: 1.6 1.4; } }
-@keyframes fx-dust { 0% { opacity: 0; transform: translate(0, 0) scale(0.4); } 20% { opacity: 0.8; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.8); } }
-@keyframes fx-chip { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 10% { opacity: 0.95; } 100% { opacity: 0; transform: translate(var(--dx), 150px) rotate(var(--r)); } }
-@keyframes fx-spray-x { from { translate: 0 0; } to { translate: var(--dx) 0; } }
-@keyframes fx-spray-y { 0% { opacity: 0; transform: translateY(0); animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1); } 12% { opacity: 0.9; } 50% { transform: translateY(var(--h)); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.3); } 100% { opacity: 0; transform: translateY(0); } }
-@media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) .fx.flash { background: #f6efe2; } }
-:where(:root[data-theme="dark"]) .fx.flash { background: #f6efe2; }
-
 /* Profile (signature.js): a pen flourish signs itself under the name, after the opening drawing */
 .hero h1.signed::after { display: none; }
 .signature { position: absolute; left: -0.02em; bottom: -0.32em; width: 108%; height: 0.42em; overflow: visible; pointer-events: none; }
@@ -1915,32 +1795,6 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 @keyframes sail-go { from { translate: 0 0; } to { translate: 11px 0; } }
 .spark-sail.still .sail-beam { stroke-dashoffset: 0; opacity: 0.3; } .spark-sail.still .sail-craft { translate: 11px 0; }
 
-/* Open to: a small light beside each line (outside.js) */
-
-/* Outside work: a small gauge over "Kilimanjaro" and "past 130 feet" (outside.js) */
-.gauge-word { position: relative; text-decoration: underline dotted color-mix(in srgb, var(--muted) 60%, transparent); text-underline-offset: 3px; cursor: default; }
-.gauge-pop { position: absolute; left: 50%; bottom: calc(100% + 6px); width: 96px; height: 58px; translate: -50% 4px; padding: 5px 8px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.45); opacity: 0; pointer-events: none; user-select: none; transition: opacity 0.2s var(--settle), translate 0.25s var(--settle); z-index: 4; }
-.gauge-pop svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.gauge-on .gauge-pop { opacity: 1; translate: -50% 0; }
-.gauge-ground { stroke: var(--line); stroke-width: 1; }
-.gauge-tick { stroke: var(--muted); stroke-width: 1; }
-.gauge-line { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.gauge-on .gauge-line { stroke-dashoffset: 0; transition: stroke-dashoffset 0.9s ease-out 0.1s; }
-.gauge-dot { fill: var(--warm); opacity: 0; }
-.gauge-on .gauge-dot { opacity: 1; transition: opacity 0.2s var(--settle) 0.9s; }
-.gauge-dive .gauge-dot.sink { opacity: 1; translate: 0 -37px; }
-.gauge-dive.gauge-on .gauge-dot.sink { translate: 0 0; transition: translate 1s cubic-bezier(0.4, 0, 0.3, 1) 0.1s; }
-.gauge-text { font: 600 8px/1 var(--sans); fill: var(--text); }
-.gauge-text.small { font-size: 7px; fill: var(--muted); }
-.gauge-bubble { fill: none; stroke: var(--accent); stroke-width: 0.8; opacity: 0; }
-.gauge-rock { fill: color-mix(in srgb, var(--muted) 18%, transparent); }
-.gauge-ice { fill: #eef4fa; stroke: var(--muted); stroke-width: 0.6; opacity: 0; }
-.gauge-on .gauge-ice { opacity: 1; transition: opacity 0.4s var(--settle) 0.9s; }
-.gauge-on .gauge-bubble { animation: gauge-bubble 1.6s ease-out 0.4s infinite; }
-@keyframes gauge-bubble { 0% { opacity: 0.8; translate: 0 6px; } 100% { opacity: 0; translate: 0 -8px; } }
-@media (prefers-reduced-motion: reduce) { .gauge-on .gauge-line, .gauge-on .gauge-dot, .gauge-dive.gauge-on .gauge-dot.sink { transition: none; } .gauge-on .gauge-bubble { animation: none; } }
-@media print { .gauge-pop { display: none; } }
-
 /* Every page, the header: a sun or moon for the visitor's local time (nav.js) */
 .site-header { isolation: isolate; }
 
@@ -1956,18 +1810,16 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 .next-case.risen { opacity: 1; translate: 0 0; }
 .next-kicker { margin: 0 0 0.6rem; font: 600 var(--t-xs)/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
 .next-card { display: grid; grid-template-columns: 9rem 1fr auto; gap: 1.1rem; align-items: center; padding: 0.8rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: inherit; text-decoration: none; transition: border-color 0.2s var(--settle), box-shadow 0.25s var(--settle), translate 0.25s var(--settle); }
-.next-card:hover { text-decoration: none; border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.35); translate: 0 -2px; }
+.next-card:hover { text-decoration: none; border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.35); }
 .next-thumb { display: block; aspect-ratio: 16 / 10; border-radius: 9px; overflow: hidden; background: #fcfcfa; }
 .next-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; scale: 1.06; }
-.next-case.risen .next-thumb img { animation: next-drift 14s ease-in-out infinite alternate; }
 @keyframes next-drift { from { scale: 1.06; translate: -2% 0; } to { scale: 1.14; translate: 2% -2%; } }
 .next-text { display: grid; gap: 0.25rem; }
 .next-text strong { font: 600 var(--t-xl)/1.25 var(--serif, Georgia, serif); }
 .next-line { font-size: var(--t-m); line-height: 1.45; color: var(--muted); }
 .next-arrow { font-size: var(--t-xxl); color: var(--accent); transition: translate 0.25s var(--settle); }
-.next-card:hover .next-arrow { translate: 4px 0; }
 @media (max-width: 560px) { .next-card { grid-template-columns: 1fr; } .next-arrow { display: none; } }
-@media (prefers-reduced-motion: reduce) { .next-case { transition: none; } .next-case.risen .next-thumb img { animation: none; } .next-card, .next-arrow { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .next-case { transition: none; } .next-card, .next-arrow { transition: none; } }
 
 /* Case studies: figures zoom open full screen (zoom.js) */
 img.zoomable { cursor: zoom-in; }
@@ -2028,22 +1880,6 @@ img.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 .bd-play:focus-visible, .bci-demo input:focus-visible { outline: 2px solid #7aa2ff; outline-offset: 2px; }
 .bci-demo input[type="range"] { flex: 1 1 8rem; accent-color: #7aa2ff; }
 .bd-note { flex: 1 1 100%; font-size: var(--t-xs); color: #9aa6b8; }
-
-/* Outside work, Games I made for fun (games.js): a tiny live glimpse above a game's name while you point at it */
-.games-line.has-peeks, .iphone-apps li.has-peeks, #outside p.has-peeks { position: relative; }
-.game-peek { position: absolute; left: var(--peek-x, 50%); top: var(--peek-y, 0); margin-top: -82px; z-index: 5; width: 160px; height: 72px; translate: -50% 4px; scale: 0.96; opacity: 0; pointer-events: none; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 12px 30px -16px rgb(0 0 0 / 0.45); transition: opacity 0.2s var(--settle), translate 0.25s var(--settle), scale 0.25s var(--settle); }
-.game-peek.on { opacity: 1; translate: -50% 0; scale: 1; }
-.game-peek svg { display: block; width: 100%; height: 100%; }
-.gp-type { font: 500 12px/1 ui-monospace, Menlo, monospace; fill: var(--text); }
-.gp-caret { fill: var(--accent); }
-.gp-num { font: 700 18px/1 var(--sans); fill: var(--accent); }
-.gp-label { font: 500 10.5px/1 var(--sans); fill: var(--muted); }
-.gp-face { font-size: 28px; }
-.gp-pitch { stroke: color-mix(in srgb, var(--accent) 35%, var(--line)); stroke-width: 2; stroke-linecap: round; }
-.gp-cone { fill: var(--warm); }
-.gp-ball { fill: var(--surface); stroke: var(--text); stroke-width: 1.6; }
-@media (prefers-reduced-motion: reduce) { .game-peek { transition: none; } }
-@media print { .game-peek { display: none; } }
 
 /* Case studies, How it works (steps.js): the numbered steps light up in turn, each joined to the next by a short line */
 .flow.steps-ready li { transition: border-color 0.4s var(--settle), box-shadow 0.4s var(--settle); }
@@ -2107,13 +1943,6 @@ img.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 .iphone-apps li { line-height: 1.55; }
 .iphone-apps strong { margin-right: 0.35rem; }
 .iphone-apps .soon { margin-left: 0.35rem; padding: 0.1rem 0.6rem; font-size: var(--t-xs); vertical-align: 0.08em; }
-.gp-dish { font: 600 12.5px/1 var(--serif); fill: var(--text); }
-.gp-track { fill: var(--line); }
-.gp-bar { fill: var(--warm); }
-.gp-stem { fill: none; stroke: #4f8a4f; stroke-width: 2.4; stroke-linecap: round; }
-.gp-leaf { fill: #6aa86a; transition: opacity 0.3s var(--settle); }
-.gp-bloom circle { fill: #f1a7b8; } .gp-bloom .gp-heart { fill: #f2c14e; }
-.gp-bloom { transition: opacity 0.35s var(--settle); }
 
 /* What changed (activity.js): the last eight weeks, a dot per day sized by how much changed */
 .activity { margin: 0 0 2rem; }
@@ -2211,8 +2040,6 @@ a:hover > .pin .pin-pulse, .pin:hover .pin-pulse { opacity: 1; animation: pin-pu
 .status-dot:not(.open)::after { animation: none; opacity: 0; }
 .status-chip:hover .status-dot:not(.open)::after { opacity: 1; animation: now-breathe 2.6s ease-out infinite; }
 
-.next-case.risen .next-thumb img { animation: none; }
-.next-card:hover .next-thumb img { animation: next-drift 14s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: no-preference) {
   #grateful-for:not(:hover) .g-star, #grateful-for:not(:hover) .g-fly,
   #grateful-for:not(:hover) .inspo-item.lit::before, #grateful-for:not(:hover) .inspo-item.lit::after { animation-play-state: paused; }
@@ -2244,14 +2071,8 @@ html.paper-live body { transition: background-color 4s var(--settle); }  /* only
 
 /* Header (nav.js): the latest change, shown while you point at "updated …" */
 .nav-brand { position: relative; }
-.latest-change { position: absolute; left: 0; top: calc(100% + 10px); z-index: 30; width: min(340px, 80vw); padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: 0 12px 30px -18px rgb(0 0 0 / 0.4); opacity: 0; translate: 0 -4px; pointer-events: none; transition: opacity 0.35s var(--settle), translate 0.35s var(--settle); }
-.latest-change.on { opacity: 1; translate: 0 0; }
-.latest-change .lc-when { display: block; margin-bottom: 0.2rem; font: 600 var(--t-xs)/1.3 var(--sans); letter-spacing: 0.05em; text-transform: uppercase; color: var(--warm); }
-.latest-change .lc-line { display: block; font: 400 var(--t-s)/1.5 var(--sans); color: var(--text); white-space: normal; }
-@media (prefers-reduced-motion: reduce) { .latest-change { transition: none; } }
 
 /* Every page (nav.js): a faint ink ring spreads from a click and fades */
-@media print { .latest-change { display: none; } }
 
 /* Depth, about 5% (2026-11-30): the profile's content sits a touch above the paper. Project pictures, app cards
    and the portrait rest on a soft shadow; secondary text is a shade darker. Dark mode gets a faint lighter edge
@@ -2281,12 +2102,6 @@ html.paper-live body { transition: background-color 4s var(--settle); }  /* only
 .rerun-caret { display: inline-block; width: 0.5ch; height: 1.05em; margin-left: 1px; vertical-align: -0.15em; background: var(--accent); }
 .rerun-rest { visibility: hidden; }
 .rerun-caret.rest { opacity: 0; transition: opacity 0.6s var(--settle) 0.8s; }
-
-/* Outside work: a peak's ridge line in a glimpse (peaks.js) */
-.pk-ground { stroke: var(--line); stroke-width: 1.5; stroke-linecap: round; }
-.pk-ridge { fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.pk-dot { fill: var(--warm); }
-.pk-num { font: 700 12px/1 var(--sans); fill: var(--warm); }
 
 /* What I try to live by: how far through the year until the predictions are checked (predclock.js) */
 .pred-clock { display: flex; align-items: center; gap: 0.7rem; max-width: 22rem; margin: -0.2rem 0 1rem; }
@@ -2452,12 +2267,6 @@ polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
 .fold-toggle:hover, .fold-toggle:focus-visible { border-color: var(--accent); }
 .fold-toggle[hidden], .folded, .folded ~ .apps-note { display: none !important; }
 @media print { .fold-toggle { display: none; } .folded, .folded ~ .apps-note { display: revert !important; } }
-/* Header: the small card "Updated <month>" shows while you point at it (latest.js) */
-.deep-peek { position: absolute; z-index: 40; width: 20rem; padding: 0.8rem 0.9rem 0.9rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--lift), 0 18px 40px -24px rgb(60 40 20 / 0.35); pointer-events: none; opacity: 0; translate: 0 4px; transition: opacity calc(0.18s * var(--pace)) var(--settle), translate calc(0.18s * var(--pace)) var(--settle); }
-.deep-peek.shown { opacity: 1; translate: 0 0; }
-/* Header (latest.js): the last three changes, under "Updated <month>"; fixed, since the header stays put */
-.latest-peek { position: fixed; z-index: 60; width: 19rem; }
-.latest-peek ul { margin: 0.2rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.45rem; font-size: var(--t-s); line-height: 1.4; color: var(--text); }
 .now-pushed { color: var(--muted); opacity: 0; transition: opacity 0.6s var(--settle); }
 .now-pushed.shown { opacity: 1; }
 .lab-commit { font-size: var(--t-s); color: var(--muted); opacity: 0; transition: opacity 0.6s var(--settle); }
@@ -2469,27 +2278,11 @@ polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
 .search ul.search-starts li:nth-child(3) { animation-delay: 0.12s; }
 @keyframes start-in { from { opacity: 0; translate: 0 4px; } }
 @media (prefers-reduced-motion: reduce) { .search ul.search-starts li { animation: none; } }
-.latest-day { display: inline-block; min-width: 3.6rem; color: var(--faint); font-size: var(--t-s); }
-.deep-peek p { margin: 0; }
-.deep-peek-when { font-size: var(--t-xs); color: var(--faint); }
-@media (prefers-reduced-motion: reduce) { .deep-peek { transition: none; translate: none; } }
-@media print { .deep-peek { display: none; } }
 
 /* Uses (uses.js): a small ink sketch of each thing draws at the end of its row as you point at it; the change count */
 .uses .inspo-item { position: relative; padding-right: 2.4rem; }
-.use-sketch { position: absolute; right: 0.2rem; top: 50%; width: 1.6rem; height: 1.6rem; translate: 0 -50%; overflow: visible; pointer-events: none; }
-.use-sketch path { fill: none; stroke: var(--warm); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 0.25s var(--settle), opacity 0.25s var(--settle); }
-.sketching .use-sketch path { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 0.9s var(--settle), opacity 0.2s var(--settle); }
 .built-count { white-space: nowrap; }
 .built-count .built-n { font-variant-numeric: tabular-nums; }
-.use-glow { fill: var(--warm); stroke: none; opacity: 0; }
-.use-lid { transform-box: fill-box; transform-origin: 50% 100%; }
-.waking .use-lid { animation: lid-open 0.8s cubic-bezier(.3,.7,.3,1) 0.35s both; }
-.waking .use-glow { animation: screen-glow 1.6s ease 1.05s both; }
-@keyframes lid-open { from { transform: scaleY(0.12); } to { transform: none; } }
-@keyframes screen-glow { 0% { opacity: 0; } 35% { opacity: 0.45; } 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .use-sketch path { transition: none; } }
-
 /* What changed (changes.js): each change since your last visit turns its dot warm, once, and the count above */
 .change-day li.is-new::before { transition: background-color 0.8s var(--settle), box-shadow 0.8s var(--settle); }
 .since-shown .change-day li.is-new::before { background: var(--warm); box-shadow: 0 0 0 3px color-mix(in srgb, var(--warm) 22%, transparent); }
@@ -2557,10 +2350,6 @@ time.has-ago::after { content: attr(data-ago); position: absolute; left: 50%; bo
 time.has-ago.ago-shown::after { opacity: 1; translate: -50% 0; }
 @media print { time.has-ago::after { display: none; } }
 
-/* Every page (underline.js): a text link's underline draws in from the left as you point at it */
-a.draw-line { background: linear-gradient(currentColor, currentColor) left calc(100% - 0.15em) / 0 1px no-repeat; transition: background-size calc(0.3s * var(--pace)) var(--settle); }
-a.draw-line:hover { text-decoration: none; background-size: 100% 1px; }
-
 /* Every page (fadein.js): pictures that load as you scroll fade in when they arrive */
 img.img-wait { opacity: 0; }
 img.img-in { transition: opacity 0.6s var(--settle); }
@@ -2580,11 +2369,6 @@ img.img-in { transition: opacity 0.6s var(--settle); }
 .photos-page figure.photo[id^="place-"] img { transition: filter 0.2s var(--settle); }
 .photos-page figure.photo[id^="place-"].develop img { transition: transform 0.25s ease-out, filter 1.8s ease-out, opacity 1.2s ease-out; }  /* develop.js keeps its slow colour */
 @media (prefers-reduced-motion: reduce) { .photos-page figure.photo[id^="place-"] img { transform: none; } }
-
-/* Every page (outbound.js): a link that leaves the site slides a small ↗ in beside it as you point at it */
-a.out::after { content: "↗"; display: inline-block; max-width: 0; overflow: hidden; vertical-align: top; font-size: 0.8em; opacity: 0; translate: -0.15em 0.15em; transition: max-width calc(0.2s * var(--pace)) var(--settle), opacity calc(0.2s * var(--pace)) var(--settle), translate calc(0.2s * var(--pace)) var(--settle), margin calc(0.2s * var(--pace)) var(--settle); }
-a.out:hover::after { max-width: 1em; margin-left: 0.12em; opacity: 0.8; translate: 0 0; }
-@media (prefers-reduced-motion: reduce) { a.out::after { transition: none; } }
 
 /* Page not found (lost.js): the page it guesses you meant, with an ink trail drawing itself toward it */
 .guess { display: flex; align-items: center; gap: 0.6rem; margin: -0.4rem 0 1.4rem; font-family: var(--serif); font-size: var(--t-l); color: var(--muted); }
@@ -2653,7 +2437,6 @@ html.ink-focus .search input:focus-visible, html.ink-focus input:focus-visible, 
 .focus-ink.drawn path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.34s cubic-bezier(0.5, 0.1, 0.25, 1); }
 @media (prefers-reduced-motion: reduce) { .focus-ink path, .focus-ink.drawn path { stroke-dashoffset: 0; transition: none; } }
 @media print { .focus-ink { display: none; } }
-
 
 /* Shortcuts (craft.js): ? opens the list; g waits for a letter */
 .keys-sheet { width: min(34rem, calc(100vw - 2rem)); max-height: calc(100vh - 4rem); margin: 10vh auto auto; padding: 1.3rem 1.5rem 1.4rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); box-shadow: 0 30px 60px -25px rgb(0 0 0 / 0.5); overflow-y: auto; }
@@ -2738,14 +2521,10 @@ html.redline .rl-badge { display: flex; }
 .col-btn[aria-pressed="true"] { border-color: var(--redline); color: var(--redline); }
 @media (prefers-reduced-motion: reduce) { .sw-chip { transition: none; } }
 
-/* Profile, Outside work (peaks.js): the small bike on the Seattle-to-DC glimpse */
-.rt-bike circle, .rt-bike path { fill: none; stroke: var(--warm); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
-
 /* Writings pieces and trip posts (initial.js): the first letter as a large ink initial that writes itself in once */
 .ink-initial { float: left; font-family: var(--serif); font-weight: 600; font-size: 3.4em; line-height: 0.85; margin: 0.06em 0.1em 0 0; color: var(--warm); }
 .ink-initial.to-write { -webkit-mask-image: linear-gradient(135deg, #000 40%, transparent 60%); mask-image: linear-gradient(135deg, #000 40%, transparent 60%); -webkit-mask-size: 300% 300%; mask-size: 300% 300%; -webkit-mask-position: 100% 100%; mask-position: 100% 100%; transition: -webkit-mask-position 1.4s ease-out 0.3s, mask-position 1.4s ease-out 0.3s; }
 .ink-initial.to-write.written { -webkit-mask-position: 0 0; mask-position: 0 0; }
-
 
 /* The lab: dated updates under the run they belong to, newest first */
 .lab-entry { margin: 1.6rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--line); }
@@ -2852,28 +2631,10 @@ html.redline .rl-badge { display: flex; }
 .cost-table tbody th a { color: var(--text); }
 .cost-table td.none { color: var(--faint); }
 
-/* Footer, "Say hi": a small ink hand waves once beside it (wave.js). It takes no room, so the line doesn't shift. */
-.wave-hand { position: relative; display: inline-block; width: 0; height: 1em; vertical-align: -0.15em; }
-.wave-hand svg { position: absolute; left: 0.3em; top: -0.05em; width: 0.95em; height: 1.05em; overflow: visible; transform-origin: 60% 95%; animation: hand-wave 1.3s ease-in-out both; }
-.wave-hand path { fill: none; stroke: var(--accent); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
-@keyframes hand-wave {
-  0% { opacity: 0; rotate: 0deg; }
-  12% { opacity: 1; rotate: 14deg; }
-  28% { rotate: -10deg; }
-  44% { rotate: 14deg; }
-  60% { rotate: -6deg; }
-  74% { rotate: 0deg; opacity: 1; }
-  100% { rotate: 0deg; opacity: 0; }
-}
-
 /* Pieces and trip posts, "Thanks for reading.": writes itself in once you reach it (reply.js) */
 .reply .thanks { display: inline-block; margin-bottom: 0.35rem; font-family: var(--serif); font-style: italic; color: var(--muted); }
 .reply .thanks.ink-ready { clip-path: inset(0 100% 0 0); }
 .reply .thanks.inked { animation: brush 1.1s cubic-bezier(0.55, 0.1, 0.35, 1) forwards; }
-
-/* Values, Kobe's drawing: the lights come on and the shot plays once, on a copy laid over the picture (gym.js) */
-.gym-host { position: relative; }
-.inspo-card .photo .gym-play { position: absolute; display: block; pointer-events: none; }
 
 /* Footer: a quiet "Take care." above the credits, on every page; a line under it for the time of day (oasis.js) */
 .footer .take-care { margin: 1.3rem 0 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: var(--t-l); color: var(--muted); }
@@ -2929,7 +2690,6 @@ html.redline .rl-badge { display: flex; }
 .somewhere-wrap.open .somewhere-card { opacity: 1; translate: -50% 0; }
 @media (prefers-reduced-motion: reduce) { .somewhere-card { transition: none; translate: -50% 0; } }
 
-
 /* Thinking, the question map: its lines draw out from each question the first time it's seen (qmap.js) */
 .qmap.qdraw-ready .qe { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
 .qmap.qdraw-ready .qe.qe-in { stroke-dashoffset: -1; }
@@ -2952,34 +2712,6 @@ html.redline .rl-badge { display: flex; }
 .test-tick path { fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
 .ticked .test-tick path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.45s ease-out var(--d, 0s); }
 
-/* Profile intro: "San Francisco Bay Area" shows the Golden Gate with fog rolling in under it (bayfog.js) */
-.hero-sub.has-peeks { position: relative; }
-.bay-peek .bay-ink path { fill: none; stroke: var(--text); stroke-width: 1.3; stroke-linecap: round; opacity: 0.8; }
-.bay-peek .bay-ink path:last-child { stroke: var(--warm); opacity: 1; }
-.bay-peek .bay-fog { fill: var(--muted); opacity: 0.3; translate: -150px 0; }
-.bay-play .bay-ink path { stroke-dasharray: 1 1; animation: bay-draw 0.9s ease-out both; }
-.bay-play .bay-ink path:nth-child(2) { animation-delay: 0.2s; }
-.bay-play .bay-ink path:nth-child(3) { animation-delay: 0.4s; }
-.bay-play .bay-fog { animation: bay-fog 2.6s cubic-bezier(0.25, 0.6, 0.35, 1) 1s both; }
-@keyframes bay-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes bay-fog { from { translate: -150px 0; opacity: 0; } 30% { opacity: 0.32; } to { translate: 0 0; opacity: 0.32; } }
-@media (prefers-reduced-motion: reduce) { .bay-play .bay-ink path, .bay-play .bay-fog { animation: none; } .bay-peek .bay-fog { translate: 0 0; } }
-
-/* Footer, "RSS": a dot and three ink waves go out from it once (wave.js) */
-.rss-waves svg { animation: none; top: -0.1em; }
-.rss-waves circle { fill: var(--accent); stroke: none; animation: rss-out 1.6s ease-out both; }
-.rss-waves path { animation: rss-out 1.6s ease-out both; }
-.rss-waves path:nth-of-type(1) { animation-delay: 0.15s; }
-.rss-waves path:nth-of-type(2) { animation-delay: 0.32s; }
-.rss-waves path:nth-of-type(3) { animation-delay: 0.49s; }
-@keyframes rss-out { 0% { opacity: 0; } 25% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
-
-/* Interests, Sites I read: pointing at a site writes the lines into its page icon, one after another
-   (the three lines are 18 units long in all; tiles.js plays it on tap too) */
-#sites .tile:is(:hover, :focus-within, .is-live) .tile-icon path { stroke-dasharray: 18 18; animation: site-write 1.1s ease-in-out both; }
-@keyframes site-write { from { stroke-dashoffset: 18; } to { stroke-dashoffset: 0; } }
-@media (prefers-reduced-motion: reduce) { #sites .tile .tile-icon path { animation: none; } }
-
 /* Travel map: a country I've been to warms and names itself when you point at it (map.js) */
 .travel-map.has-country-tag { position: relative; }
 .travel-map path.map-been { transition: fill 0.3s var(--settle); }
@@ -2987,48 +2719,10 @@ html.redline .rl-badge { display: flex; }
 .country-tag { position: absolute; left: var(--x, 0); top: var(--y, 0); translate: 12px -130%; padding: 0.15rem 0.55rem; border-radius: 999px; background: color-mix(in srgb, var(--bg) 92%, transparent); border: 1px solid var(--line); font-size: var(--t-s); color: var(--text); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.2s var(--settle); }
 .country-tag.shown { opacity: 1; }
 
-/* Interests, Films I love: each film's tile plays a bit of it once, in place of the bounce (films.js) */
-.film-inception .bounce { transform-origin: 12px 21px; }
-.tile.film-inception:is(:hover, .is-live) .bounce { animation: film-top 2.6s ease-out both; }
-@keyframes film-top {
-  0% { scale: 1 1; rotate: 0deg; } 8% { scale: 0.55 1; } 16% { scale: 1 1; } 24% { scale: 0.55 1; } 32% { scale: 1 1; }
-  40% { scale: 0.6 1; } 48% { scale: 1 1; } 56% { scale: 0.65 1; } 64% { scale: 1 1; rotate: 0deg; }
-  74% { rotate: 7deg; } 84% { rotate: -6deg; } 92% { rotate: 4deg; } 100% { scale: 1 1; rotate: 0deg; }
-}
-.film-matrix .code-rain rect { fill: #3fb950; stroke: none; }
-.film-matrix .code-rain g { opacity: 0; }
-.tile.film-matrix:is(:hover, .is-live) .bounce { animation: none; }
-.tile.film-matrix:is(:hover, .is-live) .code-rain g { animation: film-code 1.5s linear var(--d, 0s) both; }
-@keyframes film-code { 0% { opacity: 0; translate: 0 -12px; } 20% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; translate: 0 10px; } }
-.film-interstellar .bounce ellipse { transform-box: view-box; transform-origin: 12px 12px; }
-.tile.film-interstellar:is(:hover, .is-live) .bounce { animation: none; }
-.tile.film-interstellar:is(:hover, .is-live) .bounce ellipse { animation: film-ring 1.8s ease-in-out both; }
-@keyframes film-ring { from { rotate: 0deg; } to { rotate: 180deg; } }
-.film-ratatouille .bounce { transform-origin: 12px 19px; }
-.tile.film-ratatouille:is(:hover, .is-live) .bounce { animation: film-puff 1.4s ease-in-out both; }
-@keyframes film-puff { 0%, 50%, 100% { scale: 1; } 22%, 72% { scale: 1.1 1.16; } }
-
 /* Deep dives: the central question gets an ink underline that draws along it, line by line (case.js) */
 .case-q { background: linear-gradient(color-mix(in srgb, var(--warm) 70%, transparent), color-mix(in srgb, var(--warm) 70%, transparent)) 0 100% / 0% 0.12em no-repeat; padding-bottom: 0.08em; transition: background-size 1.6s cubic-bezier(0.45, 0, 0.3, 1) 0.2s; }
 .case-q.drawn { background-size: 100% 0.12em; }
 @media (prefers-reduced-motion: reduce) { .case-q { transition: none; } }
-
-/* Interests, Shows I've loved: each show's tile plays a bit of it once, in place of the bounce (films.js) */
-.tile:is(.film-buried, .film-yes, .film-avatar):is(:hover, .is-live) .bounce { animation: none; }
-.tile.film-buried:is(:hover, .is-live) .bounce > path:last-child { stroke-dasharray: 15 15; animation: show-list 1.6s ease-in-out both; }
-@keyframes show-list { from { stroke-dashoffset: 15; } to { stroke-dashoffset: 0; } }
-.film-yes .bounce > path:last-child { transform-box: view-box; transform-origin: 12px 12px; }
-.tile.film-yes:is(:hover, .is-live) .bounce > path:last-child { animation: show-needle 1.8s ease-out both; }
-@keyframes show-needle { 0% { rotate: 0deg; } 20% { rotate: 70deg; } 40% { rotate: -35deg; } 58% { rotate: 18deg; } 74% { rotate: -8deg; } 88% { rotate: 3deg; } 100% { rotate: 0deg; } }
-.film-avatar .bounce > path:last-child { transform-box: view-box; transform-origin: 12px 12px; }
-.tile.film-avatar:is(:hover, .is-live) .bounce > path:last-child { animation: show-air 1.5s cubic-bezier(0.4, 0, 0.2, 1) both; }
-@keyframes show-air { from { rotate: 0deg; } to { rotate: 360deg; } }
-.film-psych .bounce { transform-origin: 12px 21px; }
-.tile.film-psych:is(:hover, .is-live) .bounce { animation: show-wobble 1.4s ease-in-out both; }
-@keyframes show-wobble { 0%, 100% { rotate: 0deg; } 15% { rotate: -12deg; } 35% { rotate: 10deg; } 55% { rotate: -6deg; } 75% { rotate: 3deg; } }
-.film-community .bounce { transform-origin: 12px 19.5px; }
-.tile.film-community:is(:hover, .is-live) .bounce { animation: show-rise 1.1s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
-@keyframes show-rise { from { scale: 1 0.55; } to { scale: 1 1; } }
 
 /* What changed: a day in the list and its dot in the strip light each other (activity.js) */
 .activity circle.a-day { transition: fill calc(0.25s * var(--pace)) var(--settle), stroke-width calc(0.25s * var(--pace)) var(--settle); stroke: color-mix(in srgb, var(--warm) 45%, transparent); stroke-width: 0; }
@@ -3052,16 +2746,7 @@ html.redline .rl-badge { display: flex; }
 @keyframes sw-ripple { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--warm) 55%, transparent); } to { box-shadow: 0 0 0 14px color-mix(in srgb, var(--warm) 0%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .sw-chip.sw-ripple { animation: none; } }
 
-
-/* Every page: a link's "→" leans onward when you point at it (lean.js) */
-.lean-arrow { display: inline-block; transition: translate 0.3s cubic-bezier(0.3, 1.5, 0.5, 1); }
-a:is(:hover, :focus-visible) > .lean-arrow { translate: 0.2em 0; }
-
 /* Header: pointing at the name makes its warm dot swell and settle once, like a drop of ink landing */
-.nav-name:hover::before { animation: ink-drop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1); }
-@keyframes ink-drop { 0% { scale: 1; } 30% { scale: 1.7 1.3; } 55% { scale: 0.85 1.05; } 100% { scale: 1; } }
-@media (prefers-reduced-motion: reduce) { .nav-name:hover::before { animation: none; } }
-
 /* Footer clock: the digits that change roll up into place when the minute turns (localtime.js) */
 .lt-clock > span { display: inline-block; white-space: pre; }
 .lt-clock > .lt-roll { animation: lt-roll 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
@@ -3094,29 +2779,11 @@ a:is(:hover, :focus-visible) > .lean-arrow { translate: 0.2em 0; }
 @keyframes env-off { from { translate: 0 0; opacity: 1; } to { translate: 1.4em -0.8em; opacity: 0; } }
 @media print { .env-box { display: none; } }
 
-/* Every page: an ink line under the header on the way to another page (leave.js) */
-.leave-line { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--warm); transform-origin: left center; scale: 0 1; opacity: 0.75; animation: leave-line 1.8s cubic-bezier(0.2, 0.7, 0.3, 1) both; pointer-events: none; }
-@keyframes leave-line { to { scale: 0.85 1; } }
-@media (prefers-reduced-motion: reduce), print { .leave-line { display: none; } }
-
 /* Header, Resume PDF: the badge's corner folds down like a page while you point at it */
 .nav-links .file { position: relative; padding: 0 0.22em; margin: 0 -0.22em; border-radius: 2px; transition: box-shadow calc(0.25s * var(--pace)) var(--settle); }
 .nav-links a:is(:hover, :focus-visible) > .file { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--faint) 55%, transparent); }
-.nav-links a:is(:hover, :focus-visible) > .file::after { content: ""; position: absolute; top: 0; right: 0; width: 0.5em; height: 0.5em; border-bottom-left-radius: 1px; background: linear-gradient(to bottom left, var(--bg) 50%, var(--faint) 50%); transform-origin: top right; animation: page-curl 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
-@keyframes page-curl { from { scale: 0; } 55% { scale: 1.5; } to { scale: 1; } }
-@media (prefers-reduced-motion: reduce) { .nav-links a:is(:hover, :focus-visible) > .file::after { animation: none; } }
-
 /* Interests, events: a ticket punched above the name (events.js) */
 .events strong { position: relative; }
-.ticket-box { position: absolute; left: calc(100% - 0.5em); top: -0.85em; width: 0; height: 0; pointer-events: none; }
-.ticket-box svg { position: absolute; left: 0; top: 0; width: 1.35em; height: 0.8em; overflow: visible; fill: none; stroke: var(--warm); stroke-width: 1.2; stroke-linejoin: round; rotate: -8deg; animation: ticket-in 0.3s ease-out both, ticket-out 0.5s ease 1.5s forwards; }
-.ticket-perf { stroke-dasharray: 1 1.4; }
-.ticket-hole { fill: var(--warm); stroke: none; transform-box: fill-box; transform-origin: center; animation: ticket-punch 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) 0.45s both; }
-@keyframes ticket-in { from { opacity: 0; translate: 0 0.3em; } to { opacity: 1; translate: 0 0; } }
-@keyframes ticket-out { to { opacity: 0; translate: 0 -0.3em; } }
-@keyframes ticket-punch { from { scale: 0; } to { scale: 1; } }
-@media print { .ticket-box { display: none; } }
-
 /* Footer clock: a clear sky turns the sun's rays once; the hour rocks a small bell (localtime.js) */
 .lt-rays.lt-turn { transform-box: view-box; transform-origin: 10px 10px; animation: lt-turn 1.6s cubic-bezier(0.4, 0, 0.2, 1) both; }
 @keyframes lt-turn { to { rotate: 45deg; } }
@@ -3127,18 +2794,6 @@ a:is(:hover, :focus-visible) > .lean-arrow { translate: 0.2em 0; }
 @keyframes lt-bell-out { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce), print { .lt-bell-box { display: none; } .lt-rays.lt-turn { animation: none; } }
 
-/* Profile: a small ink redwood grows above "Redwood Center" (wave.js) */
-.redwood-box { position: relative; display: inline-block; width: 0; height: 1em; vertical-align: -0.15em; pointer-events: none; }
-.redwood-box svg { position: absolute; left: 1.4em; top: -0.35em; width: 0.75em; height: 1.25em; overflow: visible; fill: none; stroke: var(--accent); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; animation: redwood-out 0.6s ease 1.9s forwards; }
-.redwood-box path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: redwood-draw 0.45s ease-out forwards; }
-.redwood-box path:nth-of-type(2) { animation-delay: 0.3s; }
-.redwood-box path:nth-of-type(3) { animation-delay: 0.55s; }
-.redwood-box path:nth-of-type(4) { animation-delay: 0.8s; }
-@keyframes redwood-draw { to { stroke-dashoffset: 0; } }
-@keyframes redwood-out { to { opacity: 0; } }
-@media print { .redwood-box { display: none; } }
-
-/* Apps you can use: pressing Download drops its ↓ into a small tray (wave.js) */
 .download { position: relative; }
 .download::before { display: inline-block; }
 .download.dl-drop::before { animation: dl-drop 0.7s cubic-bezier(0.5, 0, 0.6, 1.4) both; }
@@ -3227,8 +2882,8 @@ html[data-contrast="more"], html[data-contrast="more"][data-evening] { --muted: 
 }
 html:where([data-theme="dark"])[data-contrast="more"], html:where([data-theme="dark"])[data-contrast="more"][data-evening] { --muted: #d6cec2; --faint: #c4c0b8; --line: #5e564d; --accent: #b0d0ee; --warm: #efbd9e; }
 
-/* Links seen without color: links in running text carry a faint underline all the time (pointing draws the full
-   one, underline.js), so they don't rely on color alone */
+/* Links seen without color: links in running text carry a faint underline all the time (pointing
+   shows the full one), so they don't rely on color alone */
 :where(main) :where(p:not(.links, .tags), li, dd, figcaption, td, blockquote) a:where(:not(:has(img, svg, picture, canvas), .quiet-link, .trip-read, .inspo-link, .deep, .download, .links a, .tags a)) { text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 32%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 :where(main) :where(p:not(.links, .tags), li, dd, figcaption, td, blockquote) a:where(:not(:has(img, svg, picture, canvas), .quiet-link, .trip-read, .inspo-link, .deep, .download, .links a, .tags a)):hover { text-decoration-color: currentColor; }
 
@@ -3287,7 +2942,6 @@ html:where([data-theme="dark"])[data-contrast="more"], html:where([data-theme="d
 @media (max-width: 640px) { .sprig { display: none; } }
 @media (prefers-reduced-motion: reduce) { .sprig *, .sprig .sp-falling { transition: none; } }
 @media print { .sprig { display: none; } }
-
 
 /* A little tooth to the paper: the grain behind the intro, very faint across the whole page, under the content */
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url("images/grain.svg") repeat; opacity: 0.045; }

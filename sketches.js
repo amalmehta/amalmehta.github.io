@@ -1,4 +1,4 @@
-// Profile: small working sketches, shown finished; each plays when you point at it.
+// Profile: small sketches, shown finished and still (until 2026-12-30 each played when you pointed at it).
 //   Publications, the melanoma paper: a slice of tissue, pink with purple nuclei, and the tumour's outline
 //     tracing itself around the dense cells, then filling in, like the model drawing its mask.
 //   Earlier research: a star flares into a supernova beside the cosmology line, and particle tracks spray out
@@ -29,12 +29,8 @@
   };
   let seed = 11;
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  // A sketch rests in its finished state and plays when you point at it; `go` restarts its animations
-  const playOnHover = (svg, go) => {
-    const run = () => { svg.classList.remove("played", "still"); void svg.getBoundingClientRect(); svg.classList.add("played"); go(); };
-    svg.classList.add("played", "still");
-    if (!reduce) svg.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") run(); });
-  };
+  // A sketch rests in its finished state
+  const rest = svg => svg.classList.add("played", "still");
 
   // ---------------------------------------------------------------- the tissue slice and its mask
   const paper = document.querySelector("#spie-2023 > div");
@@ -55,7 +51,7 @@
     el("path", { class: "seg-outline", d: tumour, pathLength: 1 }, svg);
     paper.prepend(svg);
     paper.classList.add("has-sketch");
-    playOnHover(svg, () => {});
+    rest(svg);
   }
 
   // ---------------------------------------------------------------- Edmodo: documents drifting into topics
@@ -77,7 +73,7 @@
       doc.style.setProperty("--k", (rand() * 0.5).toFixed(2));
     }
     edmodo.prepend(svg);
-    playOnHover(svg, () => {});
+    rest(svg);
   }
 
   // ---------------------------------------------------------------- the drone and its planned path
@@ -98,7 +94,7 @@
     if (reduce) quad.setAttribute("transform", "translate(142 22)");
     else quad.setAttribute("transform", "translate(18 20)");
     drone.prepend(svg);
-    playOnHover(svg, () => { quad.removeAttribute("transform"); try { fly.beginElement(); } catch { /* not ready */ } });
+    rest(svg);
   }
 
   // ---------------------------------------------------------------- Neuro Falcon: drift, then re-normalising
@@ -114,7 +110,7 @@
     el("path", { class: "nf-snap", d: `M118,${y(0.16)} C128,${y(0.16)} 132,${y(0.31)} 142,${y(0.31)}`, pathLength: 1 }, svg);
     el("circle", { class: "nf-end", cx: 142, cy: y(0.31), r: 3 }, svg);
     falcon.prepend(svg);
-    playOnHover(svg, () => {});
+    rest(svg);
   }
 
   // ---------------------------------------------------------------- the other More projects: a small still figure each
@@ -152,7 +148,7 @@
       el("circle", { class: "vertex", cx: 4, cy: 20, r: 1.6 }, svg);
     }
     li.lastElementChild.appendChild(svg);
-    playOnHover(svg, () => {});
+    rest(svg);
   }
 
   // ---------------------------------------------------------------- publications & reports
@@ -199,6 +195,6 @@
       el("circle", { class: "sumo-b", cx: 14, cy: 13, r: 2.6 }, svg);
     }
     h.appendChild(svg);
-    playOnHover(svg, () => {});
+    rest(svg);
   }
 })();

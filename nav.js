@@ -1,23 +1,15 @@
-// Every page's top menu: the warm underline under the page you're on glides to whichever link you point at,
-// and slides back when the pointer leaves the menu. Without JS the underline simply sits under the current page;
-// with reduced motion it moves without gliding. Below it: the back-to-top button for long pages, the glow on
+// Every page with the menu: loads the site-wide touches below, then the back-to-top button for long pages, the glow on
 // whatever a link lands you on, and the bike that rides along the footer's ridge.
 const navScriptAt = f => new URL(f, document.currentScript.src).href;  // beside nav.js, so the 404 page finds them at any depth
 { const s = document.createElement("script"); s.src = navScriptAt("search.js"); s.defer = true; document.head.append(s); }  // site search, on every page with this menu
 { const s = document.createElement("script"); s.src = navScriptAt("theme.js"); s.defer = true; document.head.append(s); }  // the light and dark switch beside it
 { const s = document.createElement("script"); s.src = navScriptAt("ago.js"); s.defer = true; document.head.append(s); }  // dates say how long ago, when you point at them
-{ const s = document.createElement("script"); s.src = navScriptAt("underline.js"); s.defer = true; document.head.append(s); }  // link underlines draw in
 { const s = document.createElement("script"); s.src = navScriptAt("fadein.js"); s.defer = true; document.head.append(s); }  // lazy pictures fade in as they arrive
-{ const s = document.createElement("script"); s.src = navScriptAt("outbound.js"); s.defer = true; document.head.append(s); }  // ↗ beside links that leave the site
 { const s = document.createElement("script"); s.src = navScriptAt("morph.js"); s.defer = true; document.head.append(s); }  // a card's title carries across into the page it opens
 { const s = document.createElement("script"); s.src = navScriptAt("craft.js"); s.defer = true; document.head.append(s); }  // ink focus rings, shortcuts, redline
-if (!document.documentElement.hasAttribute("data-saver")) { const s = document.createElement("script"); s.src = navScriptAt("latest.js"); s.defer = true; document.head.append(s); }  // the header lists the last three changes when you point at it
 if (!document.documentElement.hasAttribute("data-saver")) { const s = document.createElement("script"); s.src = navScriptAt("labnew.js"); s.defer = true; document.head.append(s); }  // a dot on The lab when it has an update since your last visit
 if (document.querySelector(".col-more")) { const s = document.createElement("script"); s.src = navScriptAt("somewhere.js"); s.defer = true; document.head.append(s); }  // Colophon's "Somewhere new →": a deep dive or piece you haven't read
-{ const s = document.createElement("script"); s.src = navScriptAt("wave.js"); s.defer = true; document.head.append(s); }  // the footer's "Say hi": a small ink hand waves once
 { const s = document.createElement("script"); s.src = navScriptAt("oasis.js"); s.defer = true; document.head.append(s); }  // "Take care." in the footer, and a note when the connection drops
-{ const s = document.createElement("script"); s.src = navScriptAt("lean.js"); s.defer = true; document.head.append(s); }  // a link's "→" leans onward when you point at it
-{ const s = document.createElement("script"); s.src = navScriptAt("leave.js"); s.defer = true; document.head.append(s); }  // an ink line runs under the header on the way to another page
 { const s = document.createElement("script"); s.src = navScriptAt("ease.js"); s.defer = true; document.head.append(s); }  // the footer's "Still the page", "Larger text" and "Easier reading" switches
 { const s = document.createElement("script"); s.src = navScriptAt("help.js"); s.defer = true; document.head.append(s); }  // RSS explained, pictures that don't load, skipping big widgets, Esc puts away hover cards
 { const s = document.createElement("script"); s.src = navScriptAt("gentle.js"); s.defer = true; document.head.append(s); }  // a sprig for the season, stars over the footer
@@ -35,31 +27,6 @@ if (document.querySelector("main figure.photo, main figure.writing-photo, main.c
 if (matchMedia("(any-pointer: coarse)").matches) { const s = document.createElement("script"); s.src = navScriptAt("swipe.js"); s.defer = true; document.head.append(s); }  // swipe between trip photos; pull the photo viewer or search down to close
 if ("Translator" in self && !/^en\b/i.test(navigator.language || "en")) { const s = document.createElement("script"); s.src = navScriptAt("tongue.js"); s.defer = true; document.head.append(s); }  // read the page in your own language, translated on your device
 if (document.querySelector("article.writing.piece")) { const s = document.createElement("script"); s.src = navScriptAt("initial.js"); s.defer = true; document.head.append(s); }  // the ink initial that opens a piece
-
-(() => {
-  const links = document.querySelector(".nav-links");
-  if (!links || !matchMedia("(hover: hover)").matches) return;
-  const glide = document.createElement("span");
-  glide.className = "nav-glide";
-  glide.setAttribute("aria-hidden", "true");
-  links.appendChild(glide);
-  links.classList.add("has-glide");
-  const current = () => links.querySelector("a[aria-current]");
-  const to = a => {
-    const r = a?.getBoundingClientRect();
-    if (!r || !r.width) { glide.style.opacity = "0"; return; }
-    const box = links.getBoundingClientRect();
-    glide.style.opacity = "1";
-    glide.style.transform = `translate(${(r.left - box.left).toFixed(1)}px, ${(r.bottom - box.top).toFixed(1)}px)`;
-    glide.style.width = `${r.width.toFixed(1)}px`;
-  };
-  for (const a of links.querySelectorAll("a")) a.addEventListener("pointerenter", () => to(a));
-  links.addEventListener("pointerleave", () => to(current()));
-  addEventListener("resize", () => to(current()));
-  document.fonts?.ready.then(() => to(current()));
-  to(current());
-  requestAnimationFrame(() => links.classList.add("glide-ready"));  // only glide after the first placement
-})();
 
 // Long pages: once you're well down, a small round button shows in the corner. A tap takes you back to the top
 // (gliding, unless reduced motion is on), and sends its arrow up and out, to settle back in from below.
@@ -274,35 +241,4 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
   };
   addEventListener("animationstart", soften, true);
   addEventListener("transitionrun", soften, true);
-})();
-
-// Every page's header: pointing at (or focusing) "Updated <month>" shows a small card with the most
-// recent change, in its own words, from the What changed page. Fetched once, the first time it's wanted.
-(() => {
-  const status = document.querySelector(".nav-status");
-  const brand = status && status.closest(".nav-brand");
-  if (!brand) return;
-  const card = document.createElement("span");
-  card.className = "latest-change";
-  card.setAttribute("aria-hidden", "true");
-  brand.appendChild(card);
-  let loaded = null;
-  const load = () => loaded ||= fetch(new URL(status.getAttribute("href"), location.href))
-    .then(r => (r.ok ? r.text() : Promise.reject()))
-    .then(html => {
-      const doc = new DOMParser().parseFromString(html, "text/html");
-      const day = doc.querySelector(".change-day");
-      const when = day?.querySelector("time")?.textContent.replace(/, \d{4}$/, "") || "";
-      const line = day?.querySelector("ul li")?.textContent.trim() || "";
-      if (!line) return Promise.reject();
-      card.innerHTML = '<span class="lc-when"></span><span class="lc-line"></span>';
-      card.querySelector(".lc-when").textContent = `Latest · ${when}`;
-      card.querySelector(".lc-line").textContent = line;
-    });
-  const show = () => load().then(() => card.classList.add("on"), () => {});
-  const hide = () => card.classList.remove("on");
-  status.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") show(); });
-  status.addEventListener("pointerleave", hide);
-  status.addEventListener("focus", show);
-  status.addEventListener("blur", hide);
 })();

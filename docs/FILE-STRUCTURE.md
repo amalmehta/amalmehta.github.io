@@ -49,7 +49,6 @@ anchors.js                    Adds the "#" link beside each entry's heading on t
 reel.js                       Rolls Travel's Trip timeline past on its own, looping, and marks past trips
 rotate.js                     Fades the profile's North star Belief card through my current beliefs
 beliefs.js                    Switches the Values page's Beliefs between its two tabs: current and Let go
-tiles.js                      Plays the Live interests tile icons once on scroll-in and on tap (phones have no hover)
 pong.js                       Hidden Pong game behind the skier on the Hokkaido drawing (photos.html)
 qmap.js                       Thinking's question map: pointing at a node lights its lines
 fonts/                        Self-hosted Newsreader and Inter (WOFF2) and their OFL licences

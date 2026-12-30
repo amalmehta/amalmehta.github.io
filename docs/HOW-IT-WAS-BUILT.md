@@ -78,7 +78,7 @@ flowchart TD
 | Weekly checks | `.github/workflows/links.yml`, `tools/check-links.py`, `tools/check-staleness.py` | Every Monday, checks external links and flags "kept current" dates older than six months. |
 | Ink loader gate (retired 2026-12-24) | `_archive/scripts/chaos.js` | Runs in `<head>` before the first paint. It decides whether to show the opening scene and which one. |
 | Seven ink scenes (retired 2026-12-24) | `_archive/scripts/chaos-scenes.js` | Simulates each scene up front, then draws it on a canvas in about two seconds. |
-| Small page scripts | `email.js`, `pong.js`, `messi.js`, `tiles.js`, and others | Restore the hidden email address, run the hidden games, and play the tile animations. |
+| Small page scripts | `email.js`, `pong.js`, `messi.js`, and others | Restore the hidden email address, and run the hidden games. |
 | Resumes | `resume/`, `_resumes/build.sh` | LaTeX sources built to PDF with Tectonic and to Word with pandoc, with a check that each fits on one page. |
 
 ## Concepts

@@ -57,7 +57,7 @@
   // the element worth describing under the pointer: the text itself where there is some, not a wrapper
   const pick = (x, y) => {
     let t = document.elementFromPoint(x, y);
-    if (!t || t === document.body || t === root || t.closest(".rl, .rl-badge, .site-header .nav-glide")) return null;
+    if (!t || t === document.body || t === root || t.closest(".rl, .rl-badge")) return null;
     if (t.matches("svg *")) t = t.closest("svg");
     return t;
   };

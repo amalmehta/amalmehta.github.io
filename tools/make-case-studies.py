@@ -768,11 +768,6 @@ def month(ym):  # "2026-12" -> "December 2026"
     return f"{MONTHS[int(m) - 1]} {y}"
 
 
-def header_month():
-    """The month in every header, as the profile has it."""
-    return re.search(r'class="nav-status"[^>]*>Updated (<time [^>]*>[^<]*</time>)', (ROOT / "index.html").read_text(encoding="utf-8"))[1]
-
-
 def paras(items, cls=""):
     c = f' class="{cls}"' if cls else ""
     return "\n".join(p if p.lstrip().startswith("<figure") else f"      <p{c}>{p}</p>" for p in items)  # a figure goes in as is
@@ -936,7 +931,7 @@ def page(p, i):
   <a class="skip" href="#top">Skip to content</a>
   <header class="site-header">
     <nav class="wrap nav">
-      <span class="nav-brand"><a class="nav-name" href="index.html">Amal Mehta</a><a class="nav-status" href="changes.html" title="What changed lately">Updated {header_month()}</a></span>
+      <span class="nav-brand"><a class="nav-name" href="index.html">Amal Mehta</a></span>
       <div class="nav-links">
         <a href="index.html">Profile</a>
         <a href="index.html#featured" aria-current="true">Projects</a>
@@ -999,7 +994,7 @@ def page(p, i):
 
   <footer class="wrap footer">
     <p>Amal Mehta · <a href="https://reachouts.me/?u=amal">Say hi</a> · <a class="email" href="https://reachouts.me/?u=amal" data-u="amal.mehta" data-d="gmail.com">amal.mehta [at] gmail.com</a> · <a rel="me" href="https://www.linkedin.com/in/amal-mehta-264413a9/">LinkedIn</a> · <a rel="me" href="https://github.com/amalmehta">GitHub</a></p>
-    <p class="footer-pages"><a href="thinking.html">Things I’m thinking about</a> · <a href="photos.html">Travel</a> · <a href="interests.html">Interests</a> · <a href="writings.html">Writings</a> · <a href="lab.html">The lab</a> · <a href="values.html">What I try to live by</a> · <a href="colophon.html">Colophon</a></p>
+    <p class="footer-pages"><a href="thinking.html">Things I’m thinking about</a> · <a href="photos.html">Travel</a> · <a href="interests.html">Interests</a> · <a href="writings.html">Writings</a> · <a href="lab.html">The lab</a> · <a href="values.html">What I try to live by</a> · <a href="colophon.html">Colophon</a> · <a href="changes.html">What changed</a></p>
     <p class="take-care">Take care.</p>
     <!-- Saved for later, once beside the sign-off: <span class="secrets">There are eight secrets here.</span> -->
   </footer>

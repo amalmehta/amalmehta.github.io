@@ -7,7 +7,6 @@
     ["#research", ["sketches.js", "cite.js"]],
     ["#more-projects", ["sketches.js", "gamebox.js"]],
     ["#apps", ["apps-live.js"]],
-    ["#outside", ["games.js", "peaks.js", "outside.js"]],
   ];
   const SETTLED = ["mischief.js"];
   const loaded = new Set();  // a jump down the page can skip #research, so More projects asks for its sketches too

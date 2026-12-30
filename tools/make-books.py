@@ -61,7 +61,6 @@ def card(book, kind, date_field, text_field, shelf_label=None):
     e = html.escape
     lines = [f'<article class="book cover-{cover}">',
              '  <div class="book-art" aria-hidden="true">',
-             f'    <div class="book-page"><span>{e(title)}</span><span>{e(author)}</span></div>',
              f'    <div class="book-cover"><span>{e(title)}</span></div>',
              '  </div>',
              '  <div class="book-body">']

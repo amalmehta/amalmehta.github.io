@@ -1,11 +1,11 @@
 // Every page with the menu: point at a date (a <time datetime="2026-11-20"> or "2026-11") and how long ago it was
 // shows above it ("3 weeks ago"), worked out from today in the visitor's browser. On touch screens a tap shows it.
-// Left out: dates still to come, the header's "updated" note, upcoming events (they count down already) and the
+// Left out: dates still to come, upcoming events (they count down already) and the
 // questions on Things I'm thinking about (they say how long they've been open). Loaded by nav.js.
 (() => {
   const DAY = 86400000;
   const now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-  const skip = ".nav-status, .events" + (document.querySelector('script[src="ticking.js"]') ? ", .when" : "");
+  const skip = ".events" + (document.querySelector('script[src="ticking.js"]') ? ", .when" : "");
   const plural = (n, unit) => `${n} ${unit}${n === 1 ? "" : "s"} ago`;
   const words = iso => {
     const [y, m, d] = iso.split("-").map(Number);

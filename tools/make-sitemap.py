@@ -38,26 +38,7 @@ def build():
             + "</urlset>\n")
 
 
-HEADER = re.compile(r'(<a class="nav-status"[^>]*>Updated <time datetime=")\d{4}-\d{2}(">)[A-Z][a-z]+ \d{4}(</time>)')
-
-
-def date_headers(sitemap):
-    """Point every header's "Updated <month>" at the newest change in the sitemap; True if any page moved."""
-    newest = datetime.date.fromisoformat(max(re.findall(r"<lastmod>([\d-]+)</lastmod>", sitemap)))
-    label = newest.strftime("%B %Y")
-    moved = False
-    for path in sorted(ROOT.glob("*.html")) + [ROOT / "tools" / "make-case-studies.py"]:
-        text = path.read_text(encoding="utf-8")
-        new = HEADER.sub(lambda m: f"{m.group(1)}{newest:%Y-%m}{m.group(2)}{label}{m.group(3)}", text)
-        if new != text:
-            path.write_text(new, encoding="utf-8")
-            moved = True
-    return moved
-
-
 if __name__ == "__main__":
     sitemap = build()
-    if date_headers(sitemap):
-        sitemap = build()  # the pages whose header changed now count as changed today
     (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     print("wrote sitemap.xml")

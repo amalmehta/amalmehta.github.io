@@ -1,5 +1,5 @@
-// Home, Apps you can use: a small live glimpse in the corner of the app screenshots. It rests on a still frame
-// and plays only while you point at the screenshot (until 2026-11-30 it played whenever the card was on screen).
+// Home, Apps you can use: a small still glimpse in the corner of the app screenshots, one frame each
+// (until 2026-12-30 it played while you pointed at the screenshot).
 //   LLM Understander: a tiny model training, its loss curve falling step by step, then starting again.
 //   RamClean: a memory bar filling app by app, then one idle app is quit and the memory comes back.
 //   Messaging Graph: a little web of people; one drifts away from you, its line thinning, then reconnects.
@@ -133,22 +133,7 @@
   function lerp(a, b, t) { return a + (b - a) * t; }
 
   if (!players.length) return;
-  for (const p of players) p.frame(5.5);  // a still frame until someone points at it
-  if (reduce) return;
-  for (const p of players) {
-    const shot = p.svg.closest(".app-shot");
-    shot.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { p.on = true; run(); } });
-    shot.addEventListener("pointerleave", () => { p.on = false; });
-  }
-  let raf = 0, last = 0;
-  const tick = now => {
-    raf = 0;
-    const dt = last ? Math.min((now - last) / 1000, 0.1) : 0; last = now;
-    let any = false;
-    for (const p of players) if (p.on) { p.t += dt; p.frame(p.t); any = true; }
-    if (any) raf = requestAnimationFrame(tick); else last = 0;
-  };
-  const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  for (const p of players) p.frame(5.5);  // one still frame
 })();
 
 // Apps you can use: pressing "Download for Mac" makes that app's icon hop twice, like an app opening in the Mac
@@ -164,5 +149,21 @@
       icon.classList.add("hop");
     });
     icon.addEventListener("animationend", () => icon.classList.remove("hop"));
+  }
+})();
+
+// Apps you can use: pressing Download also drops the button's ↓ into a small tray, once.
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (const a of document.querySelectorAll("a.download")) {
+    a.addEventListener("click", () => {
+      if (a.classList.contains("dl-drop")) return;
+      a.classList.add("dl-drop");
+      a.addEventListener("animationend", function done(e) {
+        if (e.animationName !== "dl-tray") return;
+        a.classList.remove("dl-drop");
+        a.removeEventListener("animationend", done);
+      });
+    });
   }
 })();

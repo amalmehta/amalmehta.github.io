@@ -153,7 +153,7 @@ print(f"wrote {len(changes)} changes across {sum(1 for l in out if 'change-day' 
 
 
 # Month labels that say how current the site is, kept true by this script (it runs after every commit): the
-# Now chip and every header's "Updated <Month YYYY>" take the month of the latest change to the site; the
+# Now chip takes the month of the latest change to the site; the
 # "Updated <Month YYYY>" lines under Skills and on Live interests take the month that page last changed.
 def last_month(*path):
     day = subprocess.run(["git", "log", "-1", "--format=%cs", "--", *path], cwd=ROOT, capture_output=True, text=True).stdout.strip()
@@ -169,7 +169,7 @@ def set_month(text, before, when):
 latest = last_month()
 for path in sorted(ROOT.glob("*.html")):
     text = path.read_text(encoding="utf-8")
-    new = set_month(text, 'title="What changed lately">Updated ', latest)
+    new = text
     if path.name == "index.html":
         new = set_month(new, "Now, ", latest)
         new = set_month(new, 'class="skills-updated">Updated ', last_month("index.html"))
