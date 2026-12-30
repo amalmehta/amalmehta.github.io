@@ -57,6 +57,7 @@ PINS = [
     ("been", "Yosemite", 37.75, -119.53, "place-yosemite"),
     ("been", "Mount Shasta, California", 41.41, -122.19, "place-shasta"),  # summited June 2022, added 2026-12-28
     ("been", "Mount Rainier, Washington", 46.85, -121.76, "place-rainier"),  # summited May 2017, added 2026-12-28
+    ("been", "Seattle, Washington", 47.61, -122.33, "place-san-jose-to-seattle"),  # the drive up from San Jose, December 2026
     ("been", "Channel Islands", 34.0, -119.8, None),
     ("been", "Moab, Utah", 38.57, -109.55, None),  # mountain biking
     ("been", "Lake Tahoe", 39.10, -120.03, None),
@@ -112,6 +113,8 @@ ROUTES = [
      [(24.86, 67.01), (31.55, 74.34), (33.68, 73.05), (36.32, 74.66)]),
     ("road", "Road trip across Iraq, Baghdad to Basra to Erbil", "Road trip across Iraq",
      [(33.31, 44.37), (30.51, 47.78), (36.19, 44.01)]),
+    ("road", "Road trip up the coast, San Jose to Seattle", "Road trip from San Jose to Seattle",  # Eureka, Grants Pass, Portland
+     [(37.32, -121.93), (40.80, -124.16), (42.44, -123.33), (45.52, -122.68), (47.61, -122.33)]),
 ]
 
 W = 1200

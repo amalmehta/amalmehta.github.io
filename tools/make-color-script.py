@@ -43,7 +43,7 @@ def build(page):
     trips = re.findall(r'<figure class="photo" id="(place-[a-z0-9-]+)">\s*<img src="(images/places/[a-z0-9-]+\.svg)".*?<strong>([^<]+)</strong>', body, re.S)
     w = len(trips) * (FW + GAP) - GAP
     out = [f'<svg class="color-script" viewBox="0 0 {w} {FH}" width="{w}" height="{FH}" role="img" aria-labelledby="color-script-title">',
-           '<title id="color-script-title">Color script: each trip’s colours, in date order</title>']
+           '<title id="color-script-title">Color script: each trip’s colors, in date order</title>']
     for i, (pid, img, name) in enumerate(trips):
         stops, picks = palette((ROOT / img).read_text(encoding="utf-8"))
         x = i * (FW + GAP)

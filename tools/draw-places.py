@@ -2447,6 +2447,67 @@ def rainier():
     return svg("rainier", "".join(b), ("#33477f", "#f7b795"))
 
 
+# ---------------------------------------------------------------- San Jose to Seattle: US-101 through the redwoods, morning fog
+def san_jose_to_seattle():
+    rng = random.Random(101)
+    b = []
+    b.append(glow(640, 330, 520, 380, "#fff6dc", 0.95))
+    # Trunks fading into the fog, far to near
+    for n, col, w0, w1, base in ((30, "#b9c4b4", 12, 24, 500), (20, "#93a291", 22, 40, 525), (13, "#6f7d6c", 36, 58, 555)):
+        for i in range(n):
+            x = (i + rng.uniform(0.15, 0.85)) * W / n
+            w = rng.uniform(w0, w1)
+            if abs(x - 640) < 60 + w:
+                continue
+            b.append(poly([(x - w * 0.42, 0), (x + w * 0.42, 0), (x + w * 0.5, base - 40), (x + w * 0.72, base + 10), (x - w * 0.72, base + 10), (x - w * 0.5, base - 40)], col))
+            for _ in range(5):  # high boughs
+                y, l, side = rng.uniform(0, 250), rng.uniform(26, 64), rng.choice((-1, 1))
+                b.append(f'<path d="M{x:.0f},{y:.0f} q{side * l * 0.6:.0f},{-4} {side * l:.0f},{l * 0.34:.0f} q{-side * l * 0.5:.0f},{l * 0.05:.0f} {-side * l:.0f},{-l * 0.1:.0f} Z" fill="{col}"/>')
+        b.append(f'<rect x="0" y="{base - 230}" width="{W}" height="250" fill="url(#redwood-fog)"/>')
+    # Light coming down through the fog
+    b.append('<g class="shafts">' + "".join(poly([(x, 0), (x + w, 0), (x + w - 190, 600), (x - 250 - w, 600)], "#fff8df", opacity="0.2") for x, w in ((560, 40), (690, 62), (850, 36), (1000, 54))) + "</g>")
+    # The forest floor, and the road curving away into it
+    b.append(f'<path d="M0,520 C240,500 460,512 640,506 S1010,500 {W},522 L{W},{H} L0,{H} Z" fill="#6d7a4c"/>')
+    b.append(f'<path d="M0,585 C200,560 440,592 690,548 C900,588 1040,560 {W},580 L{W},{H} L0,{H} Z" fill="#54653e"/>')
+    b.append(f'<path d="M628,507 C690,520 705,536 676,560 C610,612 420,690 330,{H} L980,{H} C930,690 800,610 742,560 C722,538 712,518 652,507 Z" fill="#55565a"/>')
+    b.append(f'<path d="M632,508 C692,521 706,537 678,561 C612,613 428,690 340,{H} M650,508 C710,519 720,539 739,561 C797,611 920,690 968,{H}" fill="none" stroke="#eee9da" stroke-width="4" opacity="0.8"/>')
+    for (x0, y0), (x1, y1), w in (((707, 540), (704, 552), 2.5), ((700, 564), (694, 584), 3.5), ((689, 600), (681, 630), 5), ((676, 650), (668, 692), 7), ((663, 718), (654, 790), 10)):
+        b.append(f'<path d="M{x0},{y0} L{x1},{y1}" stroke="#e8b84a" stroke-width="{w}" stroke-linecap="round"/>')
+    # Two giants in front, with fluted bark and a burn scar
+    for x, w, lit in ((150, 220, 1), (1075, 250, -1)):
+        flare = [(x - w * 0.44, -10), (x + w * 0.44, -10), (x + w * 0.5, 480), (x + w * 0.62, 610), (x + w * 0.86, 690), (x + w * 0.4, 676), (x, 704), (x - w * 0.4, 676), (x - w * 0.86, 690), (x - w * 0.62, 610), (x - w * 0.5, 480)]
+        b.append(poly(flare, "#8a4b32"))
+        for k in range(17):
+            t = -0.42 + k * 0.84 / 16
+            shade = "#5d2f22" if (t * lit) < 0.06 else "#b06a48"
+            xs = x + w * t
+            b.append(f'<path d="M{xs:.0f},-10 C{xs + rng.uniform(-9, 9):.0f},160 {xs + rng.uniform(-9, 9):.0f},330 {x + w * t * 1.14:.0f},480 S{x + w * t * 1.4:.0f},620 {x + w * t * 1.75:.0f},676" fill="none" stroke="{shade}" stroke-width="{rng.uniform(3, 9):.1f}" stroke-linecap="round" opacity="{rng.uniform(0.45, 0.8):.2f}"/>')
+    b.append('<path d="M118,684 C124,600 136,540 154,508 C172,552 182,620 186,690 Q150,702 118,684 Z" fill="#2c1a16"/>')
+    # Sword ferns along the verge
+    for x, y, r in ((40, 748, 74), (250, 742, 66), (352, 700, 40), (150, 792, 84), (930, 716, 46), (1010, 772, 74), (1150, 752, 80), (870, 660, 28), (430, 660, 26)):
+        for k in range(13):
+            a = math.radians(-165 + k * 12.5 + rng.uniform(-4, 4))
+            l = r * rng.uniform(0.8, 1.15)
+            ex, ey = x + l * math.cos(a), y + l * math.sin(a) * 0.8 + l * 0.18
+            mx, my = x + l * 0.5 * math.cos(a), y + l * 0.72 * math.sin(a)
+            g = rng.choice(("#3f6a38", "#4f7d42", "#2f5531", "#6a9450"))
+            n = r * 0.09
+            b.append(f'<path d="M{x},{y} Q{mx - n:.0f},{my - n:.0f} {ex:.0f},{ey:.0f} Q{mx + n:.0f},{my + n:.0f} {x},{y} Z" fill="{g}"/>')
+    # The Corolla, seen from behind, heading north
+    cx, cy = 752, 668
+    b.append(f'<g transform="translate({cx},{cy})"><ellipse cx="0" cy="33" rx="66" ry="8" fill="#26272a" opacity="0.45"/>'
+             '<rect x="-48" y="14" width="17" height="22" rx="4" fill="#1b1c1f"/><rect x="31" y="14" width="17" height="22" rx="4" fill="#1b1c1f"/>'
+             '<path d="M-36,-14 C-32,-38 -26,-43 -14,-44 L14,-44 C26,-43 32,-38 36,-14 Z" fill="#aab4bd"/>'
+             '<path d="M-29,-15 C-26,-33 -22,-37 -12,-38 L12,-38 C22,-37 26,-33 29,-15 Z" fill="#33424d"/>'
+             '<path d="M-54,24 C-56,2 -54,-10 -42,-15 L42,-15 C54,-10 56,2 54,24 Q0,31 -54,24 Z" fill="#c3ccd3"/>'
+             '<path d="M-54,12 Q0,20 54,12 L54,24 Q0,31 -54,24 Z" fill="#97a2ab"/>'
+             '<path d="M-53,-5 L-31,-3 L-33,6 L-54,5 Z M53,-5 L31,-3 L33,6 L54,5 Z" fill="#c9302a"/>'
+             '<rect x="-14" y="-1" width="28" height="11" rx="2" fill="#f5f3ea"/></g>')
+    b.append(glow(cx - 43, cy + 1, 30, 20, "#ff6a50", 0.55) + glow(cx + 43, cy + 1, 30, 20, "#ff6a50", 0.55))
+    return svg("san-jose-to-seattle", "".join(b), ("#dfe6d8", "#f4efdc"),
+               '<linearGradient id="redwood-fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ecdc" stop-opacity="0"/><stop offset="1" stop-color="#e9ecdc" stop-opacity="0.5"/></linearGradient>')
+
+
 # ---------------------------------------------------------------- Bagan: a motorbike on a dirt track among the temples, sunset
 def bagan_temple(x, base, s, brick, lit, dark, detail=True):
     """A brick temple: three stepped terraces with corner stupas, and a tall curved spire. x is its centre, s its scale."""
@@ -2556,7 +2617,7 @@ PLACES = (("cerro-torre", cerro_torre),("hokkaido", hokkaido), ("lofoten", lofot
           ("mexico-city", mexico_city), ("azores", azores), ("tonga", tonga),
           ("machu-picchu", machu_picchu), ("seattle-to-dc", seattle_to_dc), ("hunza", hunza),
           ("yosemite", yosemite), ("japan", japan), ("florence", florence),
-          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines), ("shasta", shasta), ("rainier", rainier), ("bagan", bagan))
+          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines), ("shasta", shasta), ("rainier", rainier), ("bagan", bagan), ("san-jose-to-seattle", san_jose_to_seattle))
 os.makedirs(OUT, exist_ok=True)
 for name, fn in PLACES:
     with open(os.path.join(OUT, f"{name}.svg"), "w") as f:
