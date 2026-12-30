@@ -556,10 +556,23 @@ class PartsToTryTest(unittest.TestCase):
         shown = json.loads(re.search(r"class=\"train wrong\" data-runs='([^']+)'", page)[1])
         self.assertEqual(shown, json.loads((ROOT / "tools/deep-data.json").read_text(encoding="utf-8"))["rewarding"]["wrong"])
         script = (ROOT / "wrong.js").read_text(encoding="utf-8")
-        stops = lambda name: [float(v) for v in re.search(name + r"\s*[=:] \[([^\]]+)\]", script)[1].split(",")]
+        stops = lambda name: [float(v) for v in re.search(r"\b" + name + r"\s*[=:] \[([^\]]+)\]", script)[1].split(",")]
         want = {("none", 0.0, b) for b in stops("BUDGETS")} | {("blind", t, b) for t in ("deletions", "stubs") for b in stops("BUDGETS")}
         want |= {(k, a, b) for k in ("miss", "alarm") for a in stops(k) if a for b in stops("BUDGETS")}
         self.assertEqual({(c["kind"], c["amount"], c["budget"]) for c in shown}, want)
+        for c in shown:
+            self.assertEqual((len(c["pass"]), len(c["true"])), (21, 21))
+            self.assertAlmostEqual(c["pass"][-1] - c["true"][-1], c["false"], delta=0.0021)
+
+    def test_two_checkers_have_a_run_for_every_stop(self):
+        import json
+        page = (ROOT / "project-rewarding.html").read_text(encoding="utf-8")
+        shown = json.loads(re.search(r"class=\"train pair\" data-runs='([^']+)'", page)[1])
+        self.assertEqual(shown, json.loads((ROOT / "tools/deep-data.json").read_text(encoding="utf-8"))["rewarding"]["pair"])
+        script = (ROOT / "wrong.js").read_text(encoding="utf-8")
+        stops = lambda name: [float(v) for v in re.search(r"\b" + name + r" = \[([^\]]+)\]", script)[1].split(",")]
+        want = {("different", n, s, b) for n in ("apart", "shared") for s in stops("SPLITS") for b in stops("PAIR_BUDGETS")} | {("same", "apart", 0.5, b) for b in stops("PAIR_BUDGETS")}
+        self.assertEqual({(c["team"], c["notes"], c["split"], c["budget"]) for c in shown}, want)
         for c in shown:
             self.assertEqual((len(c["pass"]), len(c["true"])), (21, 21))
             self.assertAlmostEqual(c["pass"][-1] - c["true"][-1], c["false"], delta=0.0021)

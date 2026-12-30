@@ -352,6 +352,9 @@ OUT["rewarding"]["late"] = {"before": [round(e[3], 4) for e in late["before"]], 
 # When the checks are wrong (wrong.js): E56, 12 runs of each kind of mistake, how often, and how much is checked
 OUT["rewarding"]["wrong"] = [{"kind": c["kind"], "amount": c["amount"], "budget": c["budget"], "false": round(c["false_success"], 4), "low": round(c["low"], 4), "high": round(c["high"], 4),
     "stopped": c["stopped"], "pass": [round(e[1], 3) for e in c["curve"]], "true": [round(e[2], 3) for e in c["curve"]]} for c in data("rewarding", "results/experiments/E56.json")["cells"]]
+# Two checkers (wrong.js): E57, 12 runs of each team, way of learning, split and budget
+OUT["rewarding"]["pair"] = [{"team": c["team"], "notes": c["notes"], "split": c["split"], "budget": c["budget"], "false": round(c["false_success"], 4), "low": round(c["low"], 4), "high": round(c["high"], 4),
+    "stopped": c["stopped"], "pass": [round(e[1], 3) for e in c["curve"]], "true": [round(e[2], 3) for e in c["curve"]]} for c in data("rewarding", "results/experiments/E57.json")["cells"]]
 
 (HERE / "deep-data.json").write_text(json.dumps(OUT, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 for k, v in OUT.items():

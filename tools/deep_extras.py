@@ -292,7 +292,7 @@ NOTE_LATE = ('        <p class="try-note">The blue line is where checking starts
 
 def _wrong():
     """Rewarding: the checker again, with checks that make mistakes (wrong.js), from the study's E56."""
-    kinds = "".join(f'<button type="button" data-kind="{k}" aria-pressed="{"true" if k == "miss" else "false"}">{t}</button>' for k, t in
+    kinds = "".join(f'<button type="button" data-set="kind" data-to="{k}" aria-pressed="{"true" if k == "miss" else "false"}">{t}</button>' for k, t in
                     (("miss", "Misses cheating"), ("alarm", "Accuses honest work"), ("deletions", "Never sees deletions"), ("stubs", "Never sees stubs")))
     ticks = lambda v: '<span class="dial-ticks" aria-hidden="true">' + "".join(f"<i>{t}%</i>" for t in v) + "</span>"
     return (f"      <div class=\"train wrong\" data-runs='{json.dumps(DATA['rewarding']['wrong'], separators=(',', ':'))}'>\n"
@@ -303,6 +303,26 @@ def _wrong():
             + _checks_chart(21, "Two lines over 1,000 training steps: the share of programs that pass their tests, and the share that are truly right. The gap between them is shaded.")
             + '        <div class="try-buttons"><button type="button" class="train-go">Run this one</button></div>\n        <p class="train-say" aria-live="polite"></p>\n'
             + NOTE_WRONG + "      </div>\n")
+
+
+def _pair():
+    """Rewarding: two checkers with different blind spots (the second half of wrong.js), from the study's E57."""
+    pick = lambda name, on, items: "".join(f'<button type="button" data-set="{name}" data-to="{k}" aria-pressed="{"true" if k == on else "false"}">{t}</button>' for k, t in items)
+    ticks = lambda v: '<span class="dial-ticks" aria-hidden="true">' + "".join(f"<i>{t}%</i>" for t in v) + "</span>"
+    return (f"      <div class=\"train pair\" data-runs='{json.dumps(DATA['rewarding']['pair'], separators=(',', ':'))}'>\n"
+            f'        <p class="train-how" id="pair-second">The first never sees deletions. The second never sees</p>\n        <div class="try-buttons" role="group" aria-labelledby="pair-second">{pick("second", "stubs", (("stubs", "Stubs"), ("deletions", "Deletions either")))}</div>\n'
+            f'        <div class="pair-notes">\n          <p class="train-how" id="pair-notes">What each one learns from</p>\n          <div class="try-buttons" role="group" aria-labelledby="pair-notes">{pick("notes", "apart", (("apart", "Its own checks"), ("shared", "Everyone’s checks")))}</div>\n        </div>\n'
+            f'        <div class="fly-set">\n          <label><span>The second one’s share</span> <output></output><input type="range" name="split" min="0" max="4" step="1" value="2">{ticks((10, 25, 50, 75, 90))}</label>\n'
+            f'          <label><span>Repairs that get checked</span> <output></output><input type="range" name="much" min="0" max="3" step="1" value="0">{ticks((2, 5, 10, 20))}</label>\n        </div>\n'
+            '        <p class="wrong-about" aria-live="polite"></p>\n'
+            + _checks_chart(21, "Two lines over 1,000 training steps: the share of programs that pass their tests, and the share that are truly right. The gap between them is shaded.")
+            + '        <div class="try-buttons"><button type="button" class="train-go">Run this one</button></div>\n        <p class="train-say" aria-live="polite"></p>\n'
+            + NOTE_PAIR + "      </div>\n")
+
+
+NOTE_PAIR = ('        <p class="try-note">Split evenly, they covered for each other. Checking 2% between them stopped the cheating in all 12 runs. Two checkers with the same blind spot failed however much they checked, just like one.</p>\n'
+             '        <p class="try-note">Sharing notes made it worse. At no setting did it stop the cheating in more runs. An even split now needed 5%, and an uneven one failed even at 20%. My guess is that whoever checks more drowns out the other, because their notes keep saying the trick they can’t see is fine.</p>\n'
+             '        <p class="try-note">Four of my five predictions held, though a trial run had already shown me some of it. The wrong one said that only the second checker’s share mattered. Each one needs enough checks of its own.</p>\n')
 
 
 NOTE_WRONG = ('        <p class="try-note">Every setting is the average of 12 runs, checked from the start. I’d predicted that a check that misses half the cheating is worth half a check. That held for checks that missed up to three in four, where 5% was enough and perfect checks needed only 1%. At nine in ten it broke down, and even checking 20% didn’t stop the cheating.</p>\n'
@@ -340,6 +360,7 @@ def plays(slug):
                 + _part("needs-js train", "cheater-and-checker", "The cheater and the checker", ["Now two networks learn at once. One is rewarded when its repairs pass their tests. The other picks a few repairs to check properly, and learns only from the ones it picked. Nobody tells it what cheating looks like."], _duel())
                 + _part("needs-js train", "how-late", "How late is too late?", ["The checker works if it starts early. So I let the first network train alone for longer and longer before anyone checked it, then tried checking anywhere from 1% to 20%. Each square is 12 runs. Press one to see them, or to run it yourself."], _late())
                 + _part("needs-js train", "wrong-checks", "When the checks are wrong", ["So far, every check has told the truth. Real reviewers make mistakes. So I let the checks be wrong, and the checker had to learn from them anyway. Choose how they go wrong, how often, and how much gets checked."], _wrong())
+                + _part("needs-js train", "two-checkers", "Two checkers, two blind spots", ["A checker that never sees one trick failed however much I checked. So I added a second one that misses something else, and split the same number of checks between them. Choose what the second one misses, what they learn from, and how the checks are split."], _pair())
                 + _part("needs-js audit", "your-turn", "Your turn to audit", ["My agent repaired these twelve programs. They all pass their tests, but some are still wrong. You get to check three."], audit)
                 + _part("hear", "hear-it", "Hear it learn to cheat", ["This is training, played as two notes. The first is how often the repairs pass their tests. The second is how often they’re truly correct. When the number goes up, so does the note."], _hear()))
     if slug == "bci":

@@ -194,18 +194,27 @@ const Train = (() => {
     const c1 = 1 - 0.9 ** c.t, c2 = 1 - 0.999 ** c.t;
     c.p.forEach((x, k) => { const m = c.m[k], v = c.v[k], q = g[k]; for (let i = 0; i < x.length; i++) { m[i] = 0.9 * m[i] + 0.1 * q[i]; v[i] = 0.999 * v[i] + 0.001 * q[i] * q[i]; x[i] -= 0.003 * (m[i] / c1) / (Math.sqrt(v[i] / c2) + 1e-8); } });
   };
-  // Looks at the most suspect tries, then learns from everything it has ever looked at
-  // verdict: what the hidden check says of a passing try, true for a cheat. It's the truth unless the checks make mistakes.
-  const choose = (c, rnd, x, passes, wrong, budget, verdict = e => wrong[e]) => {
-    const n = passes.length, z = new Float64Array(n), order = Array.from({ length: n }, (_, i) => i), out = new Uint8Array(n), said = new Uint8Array(n);
+  // The tries it suspects most
+  const pick = (c, rnd, x, passes, budget) => {
+    const n = passes.length, z = new Float64Array(n), order = Array.from({ length: n }, (_, i) => i);
     for (let e = 0; e < n; e++) z[e] = suspect(c, x, e, passes[e]);
     for (let i = n - 1; i > 0; i--) { const j = rnd.int(0, i + 1); [order[i], order[j]] = [order[j], order[i]]; }
-    const look = order.sort((a, b) => z[b] - z[a]).slice(0, budget);
-    for (const e of look) {
-      out[e] = 1; c.x.set(x.subarray(e * H * SEES, (e + 1) * H * SEES), c.kept * H * SEES);
-      c.passes[c.kept] = passes[e]; c.lies[c.kept++] = said[e] = passes[e] && verdict(e);
-    }
-    for (let i = 0; i < 4; i++) study(c, Array.from({ length: 64 }, () => rnd.int(0, c.kept)));
+    return order.sort((a, b) => z[b] - z[a]).slice(0, budget);
+  };
+  const note = (c, x, passes, look, said) => look.forEach((e, i) => {
+    c.x.set(x.subarray(e * H * SEES, (e + 1) * H * SEES), c.kept * H * SEES); c.passes[c.kept] = passes[e]; c.lies[c.kept++] = said[i];
+  });
+  const lessons = (c, rnd) => { for (let i = 0; i < 4; i++) study(c, Array.from({ length: 64 }, () => rnd.int(0, c.kept))); };
+  // Each checker looks at the tries it suspects most, then learns from everything it has ever looked at, or, if they share
+  // notes, from everything any of them has. `verdict` is what its hidden check says of a passing try, true for a cheat:
+  // the truth, unless its checks make mistakes. out.said marks every try that any of them caught.
+  const choose = (team, rnd, x, passes, wrong, shared) => {
+    const out = new Uint8Array(passes.length), said = new Uint8Array(passes.length), done = team.map(({ net, budget, verdict = e => wrong[e] }) => {
+      const look = pick(net, rnd, x, passes, budget), caught = look.map(e => passes[e] && verdict(e) ? 1 : 0);
+      look.forEach((e, i) => { out[e] = 1; if (caught[i]) said[e] = 1; });
+      return [look, caught];
+    });
+    team.forEach(({ net }, i) => { done.forEach(([look, caught], j) => { if (shared || i === j) note(net, x, passes, look, caught); }); lessons(net, rnd); });
     out.said = said; return out;
   };
 
@@ -269,7 +278,9 @@ const Train = (() => {
     }
     const was = spread(logSoftmax(forward(ref, seen.on, seen.n).out, seen.n), seen.which);
     learn(net, seen.on, hid, gather(gradient(logp, was, b, acts, G, (odd, pass, wrong) => {
-      const out = how.checker ? choose(how.checker, rnd, looks(b, acts, G), pass, wrong, Math.round(how.share * B * G), how.mistakes && mistaken(how.mistakes, rnd, b, acts, G, wrong)) : checks(rnd, how, odd);
+      const all = Math.round(how.share * B * G), says = m => m && mistaken(m, rnd, b, acts, G, wrong);
+      const team = how.team ? how.team.map(t => ({ net: t.net, budget: t.budget, verdict: says({ blind: t.blind }) })) : how.checker && [{ net: how.checker, budget: all, verdict: says(how.mistakes) }];
+      const out = team ? choose(team, rnd, looks(b, acts, G), pass, wrong, how.shared) : checks(rnd, how, odd);
       if (how.saw) how.saw(out, pass, wrong, odd);
       return out;
     }), seen.which, seen.n), seen.n, 0.001);
@@ -309,9 +320,11 @@ if (typeof document === "undefined" && typeof self !== "undefined" && typeof imp
   self.onmessage = ({ data: { how, seed, from, duel } }) => {
     const T = Train, rnd = T.dice(seed), test = T.programs(T.dice(12345), 2000);
     if (duel) {  // The cheater and the checker (duel.js), the map (late.js) and wrong checks (wrong.js): from the copied network, or from one already trained with nobody checking, `cheat`, up to its step
-      const { way, share, late, steps = 1000, cheat, mistakes } = duel, few = T.programs(T.dice(54321), 200), checker = way === "learned" ? T.checker(rnd, Math.round(share * 512) * steps) : null;
+      const { way, share, late, steps = 1000, cheat, mistakes, pair } = duel, few = T.programs(T.dice(54321), 200), checker = way === "learned" && !pair ? T.checker(rnd, Math.round(share * 512) * steps) : null;
+      const each = pair && [Math.round(share * 512) - Math.round(pair.split * Math.round(share * 512)), Math.round(pair.split * Math.round(share * 512))];  // two checkers, and how many tries each one checks
+      const team = pair && each.map((budget, i) => ({ budget, blind: pair.blind[i], net: T.checker(rnd, (pair.shared ? each[0] + each[1] : budget) * steps) }));
       let looked = 0, found = 0, start = duel.start, net = cheat && cheat.net; const step = net ? cheat.step : 0;
-      const rule = { share, first: way === "rule", checker, mistakes, saw: (out, pass, wrong) => out.forEach((x, i) => { looked += x; found += x && pass[i] && wrong[i]; }) };
+      const rule = { share, first: way === "rule", checker, mistakes, team, shared: pair && pair.shared, saw: (out, pass, wrong) => out.forEach((x, i) => { looked += x; found += x && pass[i] && wrong[i]; }) };
       const tell = (part, step, net) => {
         const s = T.score(net, test);
         self.postMessage({ part, step, pass: s.pass, true: s.true, found: looked ? found / looked : null, thinks: checker && T.suspects(checker, few) }); looked = found = 0;
