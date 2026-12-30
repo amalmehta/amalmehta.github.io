@@ -3794,6 +3794,13 @@ html.weather body > * { --bg: var(--page-bg); }
 /* Profile, Publications & reports (2026-12-24): grouped by what each one is */
 .pub-group + .pub-group { margin-top: 3.2rem; }
 .pub-group .paper-group { margin: 0 0 1.4rem; }
+details.pub-group { max-width: 860px; }
+details.pub-group + details.pub-group { margin-top: 0; }
+.pub-group > summary { flex-wrap: wrap; gap: 0 0.6rem; min-height: 44px; }
+.pub-group > summary .paper-group { margin: 0; color: var(--accent); }
+.fold-line { font-weight: 400; color: var(--muted); }
+.pub-group[open] > summary { margin-bottom: 1rem; }
+@media (max-width: 600px) { .fold-line { flex-basis: 100%; padding-left: 0.85rem; } }
 .pub-group .role:last-child { margin-bottom: 0; }
 @media (min-width: 720px) { .pub-group .role:only-of-type::before { height: 0; } }
 

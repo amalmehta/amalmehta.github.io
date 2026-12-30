@@ -379,7 +379,7 @@ class CalmArrivalTest(unittest.TestCase):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         section = html[html.index('<section id="writeups"'):]
         section = section[:section.index("</section>")]
-        groups = section.split('<div class="pub-group"')[1:]
+        groups = re.split(r'<(?:div|details) class="pub-group', section)[1:]
         self.assertEqual(sum(g.count('<article class="role"') for g in groups), section.count('<article class="role"'))
         for g in groups:
             years = [int(y) for y in re.findall(r'<p class="when">(\d{4})</p>', g)]

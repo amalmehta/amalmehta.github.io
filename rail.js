@@ -25,5 +25,6 @@
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", queue);
+  document.addEventListener("toggle", queue, true);  // a folded group of reports opening
   update();
 })();

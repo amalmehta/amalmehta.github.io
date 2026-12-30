@@ -72,8 +72,8 @@ def papers():
     page = (ROOT / "index.html").read_text(encoding="utf-8")
     section = re.sub(r"<!--.*?-->", "", re.search(r'<section id="writeups".*?</section>', page, re.S)[0], flags=re.S)
     out = []
-    for group in section.split('<p class="paper-group"')[1:]:
-        kind = text(re.match(r"[^>]*>(.*?)</p>", group, re.S)[1])
+    for group in re.split(r'<(?:p|span) class="paper-group"', section)[1:]:
+        kind = text(re.match(r"[^>]*>(.*?)</(?:p|span)>", group, re.S)[1])
         for id_, body in re.findall(r'<article class="role" id="([^"]+)"[^>]*>(.*?)</article>', group, re.S):
             where = re.search(r'<p class="where">(.*?)</p>', body, re.S)[1]
             authors, br, rest = where.partition("<br>")
