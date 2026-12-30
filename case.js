@@ -38,35 +38,6 @@
   update();
 })();
 
-// Case studies, the opening line: its key phrase (data-ink, set in tools/make-case-studies.py) is circled by
-// hand in ink once, shortly after the page opens, the same circle the Featured cards on the profile have.
-(() => {
-  const hook = document.querySelector(".case .case-hook[data-ink]");
-  const phrase = hook && hook.dataset.ink;
-  if (!phrase) return;
-  const walker = document.createTreeWalker(hook, NodeFilter.SHOW_TEXT);
-  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    const at = node.data.indexOf(phrase);
-    if (at < 0) continue;
-    const range = document.createRange();
-    range.setStart(node, at); range.setEnd(node, at + phrase.length);
-    const mark = document.createElement("span");
-    mark.className = "ink-mark";
-    range.surroundContents(mark);
-    const NS = "http://www.w3.org/2000/svg";
-    const ring = document.createElementNS(NS, "svg");
-    ring.setAttribute("class", "ink-ring"); ring.setAttribute("viewBox", "0 0 100 40");
-    ring.setAttribute("preserveAspectRatio", "none"); ring.setAttribute("aria-hidden", "true");
-    const path = document.createElementNS(NS, "path");
-    path.setAttribute("d", "M62,5 C26,0 3,9 4,21 C5,35 64,40 92,27 C104,18 84,3 44,7");
-    path.setAttribute("pathLength", "1");
-    ring.appendChild(path);
-    mark.appendChild(ring);
-    setTimeout(() => hook.classList.add("inked"), 700);
-    break;
-  }
-})();
-
 // The question: in each deep dive's opening part, its central question ("The question is…", else the first
 // sentence there that asks one, else the part's last line, which says what the work sets out to do) gets an ink underline that draws itself along the words, line by line, the first
 // time it comes into view. With reduced motion it's simply there. Decoration only.

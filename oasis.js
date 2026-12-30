@@ -1,8 +1,8 @@
 // Every page with the menu, two gentle touches. Loaded by nav.js.
 //  1. With arrivals on (paper.js), "Take care." writes itself in, left to right like a pen, the first time you
 //     reach the footer. Otherwise it's simply there.
-//  2. Offline: if the connection drops, a small note under the header says "You're offline. This page will keep working.",
-//     and "Back online." when it returns.
+//  2. Offline: if the connection drops, a small note under the header says "You're offline. This page will keep working."
+//     It goes by itself, and nothing is said when the connection returns.
 (() => {
   const care = document.querySelector(".footer .take-care");
   // 1. Take care writes itself in (the words go in an inner span, so the line itself stays visible to watch for)
@@ -41,5 +41,4 @@
     gone = setTimeout(() => { n.classList.remove("in"); setTimeout(() => n.remove(), reduce ? 0 : 900); }, rest);
   };
   addEventListener("offline", () => say("You’re offline. This page will keep working.", 6000));
-  addEventListener("online", () => say("Back online.", 3000));
 })();

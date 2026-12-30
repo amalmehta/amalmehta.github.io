@@ -1,6 +1,6 @@
 // Every page's top menu: the warm underline under the page you're on glides to whichever link you point at,
 // and slides back when the pointer leaves the menu. Without JS the underline simply sits under the current page;
-// with reduced motion it moves without gliding. Below it: the back-to-top ring for long pages, the glow on
+// with reduced motion it moves without gliding. Below it: the back-to-top button for long pages, the glow on
 // whatever a link lands you on, and the bike that rides along the footer's ridge.
 const navScriptAt = f => new URL(f, document.currentScript.src).href;  // beside nav.js, so the 404 page finds them at any depth
 { const s = document.createElement("script"); s.src = navScriptAt("search.js"); s.defer = true; document.head.append(s); }  // site search, on every page with this menu
@@ -61,9 +61,8 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
   requestAnimationFrame(() => links.classList.add("glide-ready"));  // only glide after the first placement
 })();
 
-// Long pages: once you're well down, a small round button shows in the corner. A warm ring around it fills
-// as you read, and a tap takes you back to the top (gliding, unless reduced motion is on). The tap sends its arrow
-// up and out of the ring, and it settles back in from below.
+// Long pages: once you're well down, a small round button shows in the corner. A tap takes you back to the top
+// (gliding, unless reduced motion is on), and sends its arrow up and out, to settle back in from below.
 (() => {
   const NS = "http://www.w3.org/2000/svg";
   const btn = document.createElement("button");
@@ -71,7 +70,7 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
   btn.className = "to-top";
   btn.setAttribute("aria-label", "Back to top");
   btn.innerHTML = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle class="to-top-track" cx="20" cy="20" r="17"/>'
-    + '<circle class="to-top-ring" cx="20" cy="20" r="17" pathLength="1"/><path d="M20 26V14M14.5 19.5 20 14l5.5 5.5"/></svg>';
+    + '<path d="M20 26V14M14.5 19.5 20 14l5.5 5.5"/></svg>';
   document.body.appendChild(btn);
   btn.addEventListener("animationend", () => btn.classList.remove("lift"));
   btn.addEventListener("click", () => {
@@ -87,7 +86,6 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
     const end = document.documentElement.scrollHeight - innerHeight;
     const long = end > innerHeight * 1.5;
     btn.classList.toggle("shown", long && scrollY > innerHeight * 1.2);
-    btn.style.setProperty("--read", end > 0 ? Math.min(scrollY / end, 1).toFixed(4) : "0");
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   addEventListener("scroll", queue, { passive: true });
@@ -307,21 +305,4 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
   status.addEventListener("pointerleave", hide);
   status.addEventListener("focus", show);
   status.addEventListener("blur", hide);
-})();
-
-// Every page: a click lets a single faint ink ring spread and fade from where you pressed, like a drop in still
-// water. Nothing else happens; with reduced motion there's none.
-(() => {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  addEventListener("pointerdown", e => {
-    if (e.button !== 0) return;
-    const ring = document.createElement("span");
-    ring.className = "ink-ripple";
-    ring.setAttribute("aria-hidden", "true");
-    ring.style.left = `${e.clientX}px`;
-    ring.style.top = `${e.clientY}px`;
-    document.body.appendChild(ring);
-    ring.addEventListener("animationend", () => ring.remove(), { once: true });
-    setTimeout(() => ring.remove(), 4000);  // a backstop
-  }, { passive: true });
 })();

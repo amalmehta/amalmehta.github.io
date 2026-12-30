@@ -1,23 +1,18 @@
 // Live from GitHub, two quiet lines, from GitHub's public API: my own recent pushes (public activity, its last 300
 // events, so a repo's daily bot commits don't count), and my public repos for anything older than that reaches. Kept for this tab's session
 // (sessionStorage "gh-repos") so moving between pages doesn't ask again for half an hour.
-//  1. Profile: each "Source on GitHub →" or "Code →" link to one of my repos gets a faint "updated 2 days ago" after it.
-//     Deep dives too: their "Code and write-ups on GitHub →" links. A repo the activity doesn't reach is asked for
-//     my own newest commit there instead (one small request per repo, kept as "gh-commits" for half an hour).
-//  2. Interests, Now: under "Building.", the repo I last pushed to, when, and what it is, from the repo's own GitHub
+//  1. Interests, Now: under "Building.", the repo I last pushed to, when, and what it is, from the repo's own GitHub
 //     description ("Last pushed to path-finder, 3 hours ago: a travel planner that reads your taste.").
 //     The site's own repo is left out; What changed covers it.
-//  3. The lab: under what's running, when I last committed to its repos (the section's data-repos):
+//  2. The lab: under what's running, when I last committed to its repos (the section's data-repos):
 //     "Last commit 3 hours ago, in PostTrainingLab." Commit messages are left out; they're often housekeeping.
 //     A small commit node (a dot on a line, like a git graph) draws itself in beside it as it arrives.
 // If GitHub doesn't answer, nothing is added. Public repos only; nothing about the visitor is sent.
 (() => {
   const USER = "amalmehta", SITE = "amalmehta.github.io", KEY = "gh-repos", FRESH = 30 * 60000;
-  const codeLinks = [...document.querySelectorAll(`main a[href^="https://github.com/${USER}/"]`)]
-    .filter(a => /GitHub|^Code/.test(a.textContent.trim()) && !a.closest(".app-meta"));
   const now = document.querySelector("#now li[data-github]");
   const lab = document.querySelector(".lab-run[data-repos]");
-  if (!codeLinks.length && !now && !lab) return;
+  if (!now && !lab) return;
   const repos = () => {
     try {
       const kept = JSON.parse(sessionStorage.getItem(KEY) || "null");
@@ -62,15 +57,6 @@
     if (/^[A-Z][a-z]/.test(d)) d = d[0].toLowerCase() + d.slice(1);
     return d.length > 3 ? d : "";
   };
-  const fresh = (a, iso) => {
-    const when = ago(iso);
-    if (!when) return;
-    const span = document.createElement("span");
-    span.className = "code-fresh";
-    span.textContent = `updated ${when}`;
-    span.title = new Date(iso).toLocaleString();
-    a.after(" ", span);
-  };
   const commit = name => {  // my newest commit in a repo: { when, msg }, or null
     let kept = {};
     try { kept = JSON.parse(sessionStorage.getItem("gh-commits") || "{}"); } catch (e) { /* none */ }
@@ -85,8 +71,6 @@
       })
       .catch(() => null);
   };
-  const newest = name => commit(name).then(c => c && c.when);  // a deep dive's repo: when I last committed there
-  const deepDive = !!document.querySelector("main .case-hook");
   if (lab) {
     const names = lab.dataset.repos.split(/\s+/).filter(Boolean);
     Promise.all(names.map(n => commit(n).then(c => c && { ...c, name: n }))).then(found => {
@@ -105,25 +89,15 @@
       requestAnimationFrame(() => p.classList.add("shown"));
     });
   }
-  (codeLinks.length || now ? repos() : Promise.resolve([])).then(list => {  // the lab needs only its commits
-    const by = new Map(list.map(r => [r[0], r]));
-    for (const a of codeLinks) {
-      const name = new URL(a.href).pathname.split("/")[2];
-      const repo = name && by.get(name.toLowerCase());
-      if (repo) fresh(a, repo[2]);
-      else if (name && deepDive) newest(name).then(when => when && fresh(a, when));
-    }
-    if (!list.length) return;
-    if (now) {
-      const last = list.find(r => r[0] !== SITE && Date.now() - Date.parse(r[2]) < 30 * 86400000);
-      if (!last) return;
-      const p = document.createElement("span");
-      p.className = "now-pushed";
-      const link = Object.assign(document.createElement("a"), { href: last[3], textContent: last[1] });
-      const about = what(last[1], last[4]);
-      p.append("Last pushed to ", link, `, ${ago(last[2])}${about ? ": " + about : ""}.`);
-      now.append(" ", p);
-      requestAnimationFrame(() => p.classList.add("shown"));
-    }
+  if (now) repos().then(list => {
+    const last = list.find(r => r[0] !== SITE && Date.now() - Date.parse(r[2]) < 30 * 86400000);
+    if (!last) return;
+    const p = document.createElement("span");
+    p.className = "now-pushed";
+    const link = Object.assign(document.createElement("a"), { href: last[3], textContent: last[1] });
+    const about = what(last[1], last[4]);
+    p.append("Last pushed to ", link, `, ${ago(last[2])}${about ? ": " + about : ""}.`);
+    now.append(" ", p);
+    requestAnimationFrame(() => p.classList.add("shown"));
   });
 })();
