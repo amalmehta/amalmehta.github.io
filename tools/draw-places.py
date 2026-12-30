@@ -1142,6 +1142,79 @@ def cerro_torre():
     return svg("cerro-torre", "".join(b), ("#6f8fb3", "#dfe7ef"))
 
 
+# ---------------------------------------------------------------- Cotopaxi: the snow cone at dawn, a rope team on its way up
+def cotopaxi():
+    rng = random.Random(67)
+    b = []
+    # The last stars, then first light behind the mountain
+    for _ in range(46):
+        b.append(f'<circle cx="{rng.uniform(0, W):.0f}" cy="{rng.uniform(10, 190):.0f}" r="{rng.uniform(0.8, 1.9):.1f}" fill="#fff6e6" opacity="{rng.uniform(0.3, 0.8):.2f}"/>')
+    b.append(glow(760, 520, 780, 330, "#ffc98f", 0.75))
+    b.append(clouds(rng, 3, 300, 390, colour="#ffe3cd", opacity=0.45))
+    b.append(poly(ridge(0, W, 590, rng, [(0.06, 0.14, 0.7), (0.95, 0.16, 0.8)], 120, jag=4), "#6d6286"))
+
+    # The cone: steep near the top, easing out at the foot, cut flat by the crater
+    def left(y):
+        return 545 - 455 * ((y - 150) / 450) ** 1.22
+
+    def right(y):
+        return 665 + 455 * ((y - 150) / 450) ** 1.22
+    ys = list(range(150, 601, 30))
+    rim = [(560, 144), (582, 152), (606, 156), (632, 151), (652, 144)]
+    b.append(poly([(left(y), y) for y in reversed(ys)] + rim + [(right(y), y) for y in ys], "#7c5a55"))
+    b.append(poly([(632, 151), (652, 144)] + [(right(y), y) for y in ys] + [(742, 600), (700, 500), (712, 430), (664, 360)], "#a8725a", opacity="0.75"))  # the side facing the sun
+    # Red-brown scree, in streaks down the slope
+    for _ in range(70):
+        y = rng.uniform(420, 575)
+        x = rng.uniform(left(y) + 30, right(y) - 30)
+        k = (x - 605) / 455
+        b.append(f'<path d="M{x:.0f},{y:.0f} l{k * 26:.0f},{rng.uniform(16, 30):.0f}" stroke="{rng.choice(("#5f423f", "#94645a", "#b07a62"))}" stroke-width="3" stroke-linecap="round" opacity="0.5"/>')
+    # The glaciers: a full cap, with tongues of ice running down into the rock
+    x0, x1 = left(385), right(385)
+    edge = [(x0 + (x1 - x0) * k, 385 + d) for k, d in (
+        (0, 0), (0.05, 14), (0.09, -14), (0.15, 40), (0.18, 46), (0.22, -4), (0.26, -30), (0.31, 6), (0.35, 12), (0.39, -20), (0.45, 58),
+        (0.48, 66), (0.52, 10), (0.56, -24), (0.61, 22), (0.64, 26), (0.68, -12), (0.74, 44), (0.77, 50), (0.82, -2), (0.86, -26), (0.92, 18), (0.96, -4), (1, 0))]
+    top = [(left(y), y) for y in range(360, 149, -30)] + rim + [(right(y), y) for y in range(150, 361, 30)]
+    b.append(poly(top + edge[::-1], "#e4e6f2"))
+    b.append(poly([(632, 151), (652, 144)] + [(right(y), y) for y in range(150, 361, 30)] + edge[:13:-1] + [(676, 330), (644, 262), (654, 210)], "#fff0de"))
+    # The crater's lip, and Yanasacha, the bare black wall under the summit
+    b.append('<path d="M560,144 C584,160 628,160 652,144 C630,150 584,151 560,144 Z" fill="#8b90ad"/>')
+    b.append(poly([(556, 206), (572, 190), (598, 186), (622, 191), (640, 204), (634, 214), (642, 232), (622, 228), (612, 240), (594, 231), (578, 236), (566, 222)], "#3f3540"))
+    for x, y, h in ((574, 198, 20), (590, 194, 30), (607, 194, 34), (624, 200, 20)):
+        b.append(f'<path d="M{x},{y} l-2,{h}" stroke="#75687a" stroke-width="2.6" stroke-linecap="round"/>')
+    for d in ("M500,262 q34,12 74,2", "M640,268 q44,12 88,-2", "M452,322 q50,14 104,0", "M590,312 q56,14 116,2", "M724,330 q40,8 74,-6"):  # crevasses
+        b.append(f'<path d="{d}" fill="none" stroke="#a7afca" stroke-width="3" stroke-linecap="round" opacity="0.85"/>')
+    # Three climbers on one rope, headlamps still on
+    team = ((520, 352), (546, 330), (570, 306))
+    b.append(f'<path d="M{team[0][0]},{team[0][1] - 9} Q534,340 {team[1][0]},{team[1][1] - 9} Q560,316 {team[2][0]},{team[2][1] - 9}" fill="none" stroke="#c0392b" stroke-width="1.8"/>')
+    for (x, y), coat in zip(team, ("#2f6f8f", "#d98324", "#c0392b")):
+        b.append(glow(x + 13, y - 18, 24, 14, "#fff3c4", 0.95))
+        b.append(f'<g transform="translate({x},{y})"><path d="M0,-5 l-4,8 M0,-5 l5,6" stroke="#2a2522" stroke-width="2.6" stroke-linecap="round"/>'
+                 f'<path d="M0,-6 l2,-9" stroke="{coat}" stroke-width="6" stroke-linecap="round"/><path d="M2,-12 l9,5 l1,9" fill="none" stroke="#2a2522" stroke-width="1.8" stroke-linecap="round"/>'
+                 f'<circle cx="3.5" cy="-20" r="3.6" fill="#2a2522"/></g>')
+    # The refuge below the ice, its windows lit
+    b.append(glow(742, 512, 60, 26, "#ffd98a", 0.6))
+    b.append('<rect x="716" y="498" width="54" height="22" fill="#e6cf9f"/><path d="M708,500 L724,482 L762,482 L778,500 Z" fill="#b5432f"/>'
+             + "".join(f'<rect x="{x}" y="505" width="8" height="8" fill="#fff0b8"/>' for x in (722, 738, 754)))
+    # The páramo, and Limpiopungo's shallow water holding the mountain upside down
+    b.append('<path d="M0,588 C220,566 420,604 640,590 S1010,566 1200,584 L1200,800 L0,800 Z" fill="#8c7a4a"/>')
+    b.append('<path d="M0,640 C240,622 520,650 780,636 S1090,622 1200,634 L1200,800 L0,800 Z" fill="#a38a4c"/>')
+    lake = "M250,690 C330,656 520,650 660,654 C830,656 960,672 960,696 C960,724 800,738 600,738 C400,738 220,722 250,690 Z"
+    b.append(f'<path d="{lake}" fill="#8f86ab"/>')
+    b.append(f'<g clip-path="url(#cotopaxi-lake)">{poly([(330, 652), (880, 652), (640, 728), (570, 728)], "#8a6664", opacity="0.8")}'
+             f'{poly([(462, 688), (748, 688), (640, 728), (570, 728)], "#f3ebec", opacity="0.85")}'
+             + "".join(f'<path d="M{rng.uniform(270, 880):.0f},{rng.uniform(662, 732):.0f} l{rng.uniform(30, 80):.0f},0" stroke="#e8d9d8" stroke-width="2" stroke-linecap="round" opacity="0.45"/>' for _ in range(26)) + "</g>")
+    b.append('<path d="M0,752 C300,734 640,768 900,756 S1120,744 1200,752 L1200,800 L0,800 Z" fill="#6f5c31"/>')
+    for _ in range(110):  # ichu grass, leaving the water clear
+        x, y = rng.uniform(0, W), rng.uniform(640, 794)
+        if 230 < x < 980 and y < 752:
+            continue
+        h = rng.uniform(10, 20) * (0.6 + (y - 640) / 300)
+        b.append(f'<path d="M{x:.0f},{y:.0f} l{-h * 0.35:.1f},{-h:.1f} M{x:.0f},{y:.0f} l0,{-h * 1.1:.1f} M{x:.0f},{y:.0f} l{h * 0.35:.1f},{-h:.1f}" '
+                 f'stroke="#d8bd77" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>')
+    return svg("cotopaxi", "".join(b), ("#39416f", "#f4b48f"), f'<clipPath id="cotopaxi-lake"><path d="{lake}"/></clipPath>')
+
+
 # ---------------------------------------------------------------- Tonga: swimming with a humpback mother and calf
 def humpback(x, y, s, tilt=0, flip=False):
     """A humpback in side view, facing left, nose at (x, y), scaled by s; a negative tilt dips the nose to dive."""
@@ -2617,7 +2690,7 @@ PLACES = (("cerro-torre", cerro_torre),("hokkaido", hokkaido), ("lofoten", lofot
           ("mexico-city", mexico_city), ("azores", azores), ("tonga", tonga),
           ("machu-picchu", machu_picchu), ("seattle-to-dc", seattle_to_dc), ("hunza", hunza),
           ("yosemite", yosemite), ("japan", japan), ("florence", florence),
-          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines), ("shasta", shasta), ("rainier", rainier), ("bagan", bagan), ("san-jose-to-seattle", san_jose_to_seattle))
+          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines), ("shasta", shasta), ("rainier", rainier), ("bagan", bagan), ("san-jose-to-seattle", san_jose_to_seattle), ("cotopaxi", cotopaxi))
 os.makedirs(OUT, exist_ok=True)
 for name, fn in PLACES:
     with open(os.path.join(OUT, f"{name}.svg"), "w") as f:

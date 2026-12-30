@@ -22,6 +22,7 @@ I = "    "
 # kind, label, latitude, longitude, card id. Soonest trips and favourites first.
 PINS = [
     ("expedition", "Climbing Cerro Torre, Argentina", -49.29, -73.10, "place-cerro-torre"),
+    ("expedition", "Climbing Cotopaxi, Ecuador", -0.68, -78.44, "place-cotopaxi"),  # added 2026-12-29
     # Saved for later, archived 2026-11-18: ("going", "Lassen Volcanic, California", 40.54, -121.56, "place-lassen"),  # Manzanita Lake
     ("going", "Chamonix, France", 45.92, 6.87, "place-chamonix"),
     # Saved for later, archived 2026-12-15: ("want", "Lofoten, Norway", 67.93, 13.09, "place-lofoten"),
@@ -247,7 +248,7 @@ def routes():
 
 def build():
     counts = {k: sum(1 for p in PINS if p[0] == k) for k in KINDS}
-    summary = (f"World map of my travels: {counts['expedition']} expedition I’m working toward, {counts['going']} place I’m going, {counts['want']} places I’d like to go "
+    summary = (f"World map of my travels: {counts['expedition']} expeditions I’m working toward, {counts['going']} place I’m going, {counts['want']} places I’d like to go "
                f"and {counts['been']} places I’ve been")
     lines = [START,
              '<figure class="travel-map">',
