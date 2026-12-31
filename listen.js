@@ -23,7 +23,7 @@
   let blocks = read();
   const text = el => {
     const c = el.cloneNode(true);
-    c.querySelectorAll(`svg, .anchor, .describe, .describe-text, .care-card, [aria-hidden='true']${list ? "" : ", button"}`).forEach(n => n.remove());
+    c.querySelectorAll(`svg, .anchor, .describe, .describe-text, [aria-hidden='true']${list ? "" : ", button"}`).forEach(n => n.remove());
     if (list) c.querySelectorAll("strong").forEach(n => { if (n.nextSibling?.textContent.trim() && !/[.?!]$/.test(n.textContent.trim())) n.append(". "); });  // a name, then its line
     return c.textContent.replace(/\s+/g, " ").trim();
   };

@@ -1,3 +1,10 @@
+# Saved for later: Hear it learn to cheat, 2026-12-31
+
+Cut from the Rewarding deep dive, after Your turn to audit. Its curves stay in tools/deep-data.json, which the figure beside the title uses. hear.js was in the page's "scripts" in tools/make-case-studies.py, and styles.css had .hear beside .dial and .train. The full earlier files are in git at 0476a78.
+
+## hear.js
+
+````
 // Rewarding deep dive, Hear it learn to cheat: training played as two voices, one answering the other at each of its 21
 // checks. The higher the share, the higher the note: the first voice is how often the tests pass, the second how often
 // the code is truly correct. Trained on visible tests alone the two pull apart; with one try in four audited they stay
@@ -90,3 +97,61 @@
   buttons.forEach(b => b.addEventListener("click", () => playing === b.dataset.run ? stop() : play(b)));
   document.addEventListener("visibilitychange", () => { if (document.hidden && playing) stop(); });
 })();
+````
+
+## tools/deep_extras.py
+
+````
+def _hear():
+    runs, W, L, R, T, B = DATA["rewarding"]["hear"], 640, 46, 12, 14, 200
+    n = len(runs["visible"]["steps"])
+    x = lambda i: L + i * (W - L - R) / (n - 1)
+    y = lambda v: B - v / 0.6 * (B - T)
+    line = lambda c, v: f'<polyline class="{c}" points="{" ".join(f"{x(i):.1f},{y(q):.1f}" for i, q in enumerate(v))}"/>'
+    svg = (f'        <svg viewBox="0 0 {W} 232" role="img" aria-label="Two lines over 1,000 training steps. On visible tests only, the share that passes rises from 35% to 58% while the share truly correct falls from 31% to 2%.">\n'
+           + "".join(f'          <line class="hear-grid" x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}"/><text x="{L - 8}" y="{y(v) + 4:.1f}" text-anchor="end">{v:.0%}</text>\n' for v in (0, 0.2, 0.4, 0.6))
+           + "".join(f'          <text x="{x(i):.1f}" y="{B + 22}" text-anchor="{a}">{t}</text>\n' for i, t, a in ((0, "0", "middle"), (10, "500", "middle"), (20, "1,000 steps", "end"))))
+    for k, r in runs.items():
+        up, low = r["pass"][-1], r["true"][-1]
+        svg += (f'          <g data-run="{k}" data-pass="{" ".join(map(str, r["pass"]))}" data-true="{" ".join(map(str, r["true"]))}"{" hidden" if k != "visible" else ""}>'
+                f'{line("hear-pass", r["pass"])}{line("hear-true", r["true"])}'
+                f'<text class="hear-pass" x="{W - R}" y="{y(up) - (9 if up < .55 else -26):.1f}" text-anchor="end">passes its tests</text>'
+                f'<text class="hear-true" x="{W - R}" y="{y(low) + (20 if low > .1 else -9):.1f}" text-anchor="end">truly correct</text></g>\n')
+    svg += f'          <g class="hear-head" data-x0="{x(0):.1f}" data-dx="{x(1) - x(0):.2f}" data-y0="{B}" data-dy="{(B - T) / 0.6:.1f}" hidden><line y1="{T}" y2="{B}"/><circle class="hear-pass" r="5"/><circle class="hear-true" r="5"/></g>\n        </svg>\n'
+    buttons = "".join(f'<button type="button" data-run="{k}" data-label="{t}" aria-pressed="false" hidden>{t}</button>' for k, t in (("visible", "Play it: visible tests only"), ("audited", "Play it: one in four audited")))
+    return (f'      <figure class="hear">\n{svg}        <div class="try-buttons">{buttons}</div>\n'
+            '        <figcaption class="hear-say">The average of 3 runs, checked every 50 steps. Notes are rounded to a five-note scale.</figcaption>\n      </figure>\n')
+
+
+
+
+# at the end of plays("rewarding")
+                + _part("hear", "hear-it", "Hear it learn to cheat", ["This is training, played as two notes. The first is how often the repairs pass their tests. The second is how often they’re truly correct. When the number goes up, so does the note."], _hear()))
+````
+
+## styles.css
+
+````
+.hear { margin: 0.4rem 0 0; }
+.hear .hear-head line { stroke: var(--line); stroke-width: 1.5; }
+.hear g[hidden] { display: none; }
+.hear-say { margin: 0.8rem 0 0; font-size: var(--t-m); color: var(--muted); font-variant-numeric: tabular-nums; }
+````
+
+## tests/test_site.py
+
+````
+    def test_the_two_notes_play_the_studys_own_curves(self):
+        import json
+        page = (ROOT / "project-rewarding.html").read_text(encoding="utf-8")
+        hear = json.loads((ROOT / "tools/deep-data.json").read_text(encoding="utf-8"))["rewarding"]["hear"]
+        for name, run in hear.items():
+            self.assertEqual(len(run["pass"]), len(run["true"]))
+            self.assertIn(f'data-run="{name}" data-pass="{" ".join(map(str, run["pass"]))}" data-true="{" ".join(map(str, run["true"]))}"', page)
+````
+
+## docs/INSTRUCTIONS.md
+
+````
+- **Hear it learn to cheat** (Rewarding, `hear.js`): the two curves come from `tools/make-deep-data.py`, and the page builder draws them.
+````

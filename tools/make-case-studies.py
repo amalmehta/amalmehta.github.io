@@ -58,7 +58,7 @@ PAGES = [
     {
         "slug": "rewarding", "card": "unverifiable-rewards",
         "preview": "Rewarding What You Can’t Verify, beside a chart: 58% of programs pass the tests, 2% are truly right",
-        "scripts": ["preds.js", "lab-tabs.js", "dial.js", "train.js", "duel.js", "late.js", "wrong.js", "audit.js", "hear.js"],  # the filter over the 50 predictions
+        "scripts": ["preds.js", "lab-tabs.js", "dial.js", "train.js", "duel.js", "late.js", "wrong.js", "audit.js"],  # the filter over the 50 predictions
         "title": "Rewarding What You Can’t Verify",
         "when": "2026 · 50 toy experiments and one real model, on a laptop",
         "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
@@ -988,7 +988,7 @@ def page(p, i):
 
   <footer class="wrap footer">
     <p>Amal Mehta · <a href="https://reachouts.me/?u=amal">Say hi</a> · <a class="email" href="https://reachouts.me/?u=amal" data-u="amal.mehta" data-d="gmail.com">amal.mehta [at] gmail.com</a> · <a rel="me" href="https://www.linkedin.com/in/amal-mehta-264413a9/">LinkedIn</a> · <a rel="me" href="https://github.com/amalmehta">GitHub</a></p>
-    <p class="footer-pages"><a href="thinking.html">Things I’m thinking about</a> · <a href="photos.html">Travel</a> · <a href="interests.html">Interests</a> · <a href="writings.html">Writings</a> · <a href="lab.html">The lab</a> · <a href="values.html">What I try to live by</a> · <a href="colophon.html">Colophon</a> · <a href="changes.html">What changed</a></p>
+    <p class="footer-pages"><a href="thinking.html">Things I’m thinking about</a> · <a href="photos.html">Travel</a> · <span class="footer-in-menu"><a href="interests.html">Interests</a> · <a href="writings.html">Writings</a> · <a href="lab.html">The lab</a> · </span><a href="values.html">What I try to live by</a> · <a href="colophon.html">Colophon</a> · <a href="changes.html">What changed</a></p>
     <p class="take-care">Take care.</p>
     <!-- Saved for later, once beside the sign-off: <span class="secrets">There are eight secrets here.</span> -->
   </footer>

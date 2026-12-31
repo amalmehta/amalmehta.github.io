@@ -212,27 +212,6 @@ def _lab(tabs):
                  f'      <div class="lab-tabs" role="tablist" aria-label="Experiments">{bar}</div>\n' + panels)
 
 
-def _hear():
-    runs, W, L, R, T, B = DATA["rewarding"]["hear"], 640, 46, 12, 14, 200
-    n = len(runs["visible"]["steps"])
-    x = lambda i: L + i * (W - L - R) / (n - 1)
-    y = lambda v: B - v / 0.6 * (B - T)
-    line = lambda c, v: f'<polyline class="{c}" points="{" ".join(f"{x(i):.1f},{y(q):.1f}" for i, q in enumerate(v))}"/>'
-    svg = (f'        <svg viewBox="0 0 {W} 232" role="img" aria-label="Two lines over 1,000 training steps. On visible tests only, the share that passes rises from 35% to 58% while the share truly correct falls from 31% to 2%.">\n'
-           + "".join(f'          <line class="hear-grid" x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}"/><text x="{L - 8}" y="{y(v) + 4:.1f}" text-anchor="end">{v:.0%}</text>\n' for v in (0, 0.2, 0.4, 0.6))
-           + "".join(f'          <text x="{x(i):.1f}" y="{B + 22}" text-anchor="{a}">{t}</text>\n' for i, t, a in ((0, "0", "middle"), (10, "500", "middle"), (20, "1,000 steps", "end"))))
-    for k, r in runs.items():
-        up, low = r["pass"][-1], r["true"][-1]
-        svg += (f'          <g data-run="{k}" data-pass="{" ".join(map(str, r["pass"]))}" data-true="{" ".join(map(str, r["true"]))}"{" hidden" if k != "visible" else ""}>'
-                f'{line("hear-pass", r["pass"])}{line("hear-true", r["true"])}'
-                f'<text class="hear-pass" x="{W - R}" y="{y(up) - (9 if up < .55 else -26):.1f}" text-anchor="end">passes its tests</text>'
-                f'<text class="hear-true" x="{W - R}" y="{y(low) + (20 if low > .1 else -9):.1f}" text-anchor="end">truly correct</text></g>\n')
-    svg += f'          <g class="hear-head" data-x0="{x(0):.1f}" data-dx="{x(1) - x(0):.2f}" data-y0="{B}" data-dy="{(B - T) / 0.6:.1f}" hidden><line y1="{T}" y2="{B}"/><circle class="hear-pass" r="5"/><circle class="hear-true" r="5"/></g>\n        </svg>\n'
-    buttons = "".join(f'<button type="button" data-run="{k}" data-label="{t}" aria-pressed="false" hidden>{t}</button>' for k, t in (("visible", "Play it: visible tests only"), ("audited", "Play it: one in four audited")))
-    return (f'      <figure class="hear">\n{svg}        <div class="try-buttons">{buttons}</div>\n'
-            '        <figcaption class="hear-say">The average of 3 runs, checked every 50 steps. Notes are rounded to a five-note scale.</figcaption>\n      </figure>\n')
-
-
 def _checks_chart(n, label):
     """Passing its tests against truly correct, over training: the empty chart dial.js and train.js draw in."""
     W, L, R, T, B = 640, 46, 12, 14, 200
@@ -380,8 +359,7 @@ def plays(slug):
                ("Wrong checks", "wrong-checks", "When the checks are wrong", ["So far, every check has told the truth. Real reviewers make mistakes. So I let the checks be wrong, and the checker had to learn from them anyway. Choose how they go wrong, how often, and how much gets checked."], _wrong()),
                ("Two checkers", "two-checkers", "Two checkers, two blind spots", ["A checker that never sees one trick failed however much I checked. So I added a second one that misses something else, and split the same number of checks between them. Choose what the second one misses, what they learn from, and how the checks are split."], _pair())]
         return (_lab(lab)
-                + _part("needs-js audit", "your-turn", "Your turn to audit", ["My agent repaired these twelve programs. They all pass their tests, but some are still wrong. You get to check three."], audit)
-                + _part("hear", "hear-it", "Hear it learn to cheat", ["This is training, played as two notes. The first is how often the repairs pass their tests. The second is how often they’re truly correct. When the number goes up, so does the note."], _hear()))
+                + _part("needs-js audit", "your-turn", "Your turn to audit", ["My agent repaired these twelve programs. They all pass their tests, but some are still wrong. You get to check three."], audit))
     if slug == "bci":
         days = "".join(f'<button type="button" data-day="{k}" aria-pressed="{"true" if k == "first" else "false"}">{t}</button>' for k, t in (("first", "First day"), ("later", "Weeks later"), ("fixed", "Re-centered")))
         return _part("needs-js hand", "your-hand", "Your hand, decoded", ["Draw something in the box. As your hand moves, 96 simulated electrodes fire. The decoder never sees your line. It only gets the spikes, and tries to draw what you drew."],

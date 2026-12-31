@@ -1,27 +1,10 @@
-// What I try to live by, three quiet touches:
-//  1. Things I care about: pointing at (or tabbing to) a line shows a small card under it linking to where that
-//     care lives on the site (its data-at), a deep dive or a question. On phones the card simply sits under it.
-//  2. Someday: the first time it comes into view, a faint horizon line draws across and the two lines rise above
+// What I try to live by, two quiet touches:
+//  1. Someday: the first time it comes into view, a faint horizon line draws across and the two lines rise above
 //     it one after the other, like a sunrise, then rest.
-//  3. Ways I want to lead my life: beside "Lead with love.", a small ink heart draws itself once, the first time
+//  2. Ways I want to lead my life: beside "Lead with love.", a small ink heart draws itself once, the first time
 //     the line comes into view, and its inside warms. Decoration only (hidden from screen readers).
-// Without JavaScript, or with reduced motion for the second, the lists read as written.
+// Without JavaScript, or with reduced motion for the first, the lists read as written.
 (() => {
-  for (const li of document.querySelectorAll("#things-i-care-about .inspo-item[data-at]")) {
-    const card = document.createElement("a");
-    card.className = "care-card";
-    card.href = li.dataset.at;
-    const where = document.createElement("span");
-    where.className = "care-where";
-    where.textContent = li.dataset.atWhere || "";
-    const title = document.createElement("span");
-    title.className = "care-title";
-    title.textContent = (li.dataset.atTitle || "") + " →";
-    card.append(where, title);
-    li.classList.add("has-card");
-    li.append(card);
-  }
-
   const someday = document.querySelector("#someday .inspo");
   if (!someday || matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) return;
   someday.classList.add("to-rise");
@@ -33,7 +16,7 @@
   io.observe(someday);
 })();
 
-// 3. Lead with love: an ink heart draws itself once
+// 2. Lead with love: an ink heart draws itself once
 (() => {
   const li = [...document.querySelectorAll("#how-i-want-to-live .inspo-item")].find(l => l.textContent.trim() === "Lead with love.");
   if (!li) return;

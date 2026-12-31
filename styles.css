@@ -1227,6 +1227,7 @@ html:has(.case-figure.wide), body:has(.case-figure.wide) { overflow-x: clip; }
 
 /* Footer: contact links on one row, the other pages on the next */
 .footer .footer-pages { margin-top: 0.35rem; }
+@media (min-width: 601px) { .footer-in-menu { display: none; } }  /* already in the menu above; a phone's menu is shorter, so they stay there */
 
 /* Thinking: other topics on my mind, small cards with an icon each, above the questions */
 .other-thoughts { margin: 0 0 3rem; }
@@ -2345,15 +2346,6 @@ img.img-in { transition: opacity 0.6s var(--settle); }
 @keyframes picked-up { 0%, 30% { background: color-mix(in srgb, var(--warm) 18%, transparent); } 100% { background: transparent; } }
 @media (prefers-reduced-motion: reduce) { .pick-up { transition: none; } .picked-up { animation: none; } }
 
-/* What I try to live by (care.js): Things I care about lines link to where they live on the site */
-#things-i-care-about .inspo-item.has-card { position: relative; }
-.care-card { position: absolute; left: 0; top: calc(100% - 0.35rem); z-index: 3; display: flex; flex-direction: column; gap: 0.1rem; min-width: 14rem; max-width: 22rem; padding: 0.55rem 0.8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 12px 28px -16px rgb(0 0 0 / 0.4); text-decoration: none; opacity: 0; visibility: hidden; translate: 0 -4px; transition: opacity calc(0.2s * var(--pace)) var(--settle), translate calc(0.2s * var(--pace)) var(--settle), visibility 0s var(--settle) 0.2s; }
-#things-i-care-about .inspo-item.has-card:hover .care-card, .care-card:focus-visible, #things-i-care-about .inspo-item.has-card:focus-within .care-card { opacity: 1; visibility: visible; translate: 0 0; transition: opacity calc(0.2s * var(--pace)) var(--settle), translate calc(0.2s * var(--pace)) var(--settle); }
-.care-card:hover { text-decoration: none; border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
-.care-where { font: 600 var(--t-xs) var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
-.care-title { font-family: var(--serif); font-size: var(--t-l); color: var(--accent); }
-@media (hover: none) { .care-card { position: static; margin-top: 0.4rem; min-width: 0; padding: 0; border: 0; background: none; box-shadow: none; opacity: 1; visibility: visible; translate: none; } }
-@media print { .care-card { display: none; } }
 
 /* Someday (care.js): a horizon draws across, then the lines rise above it, once */
 #someday .inspo.to-rise { position: relative; overflow: hidden; padding-bottom: 0.6rem; }
@@ -2919,7 +2911,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 @media (forced-colors: active) {
   .sprig path, .sprig circle { stroke: CanvasText; fill: none; }
   .sprig .sp-flake { fill: CanvasText; }
-  .chip, .back-pill, .welcome-back, .line-link > *, .to-top, .care-card { border: 1px solid CanvasText; }
+  .chip, .back-pill, .welcome-back, .line-link > *, .to-top { border: 1px solid CanvasText; }
   .read-later, .listen { text-decoration-color: currentColor; }
   .travel-map a:focus-visible, .tile-link:focus-visible, .sim-canvas:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
   :focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
@@ -3109,7 +3101,7 @@ html.weather body > * { --bg: var(--page-bg); }
   .preds :is(th, td) { padding: 0.1rem 0; border: 0; }
 }
 
-/* Parts to try: Your turn to audit and Hear it learn to cheat (Rewarding), Your hand, decoded (BCI), the strip of ice,
+/* Parts to try: Your turn to audit (Rewarding), Your hand, decoded (BCI), the strip of ice,
    sand and honey (Thinking), and Agree or Disagree beside My predictions (Values) */
 @media (scripting: none) { .needs-js { display: none; } }
 .lab-tabs { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin: 1.2rem 0 1.6rem; border-bottom: 1px solid var(--line); }
@@ -3181,21 +3173,17 @@ html.weather body > * { --bg: var(--page-bg); }
 .ship-links a { margin-right: 1.2rem; }
 @media (prefers-reduced-motion: reduce) { .ship-body, .ship-light { transition: none; } }
 .audit-say + .try-buttons { margin-top: 0.3rem; }
-.hear { margin: 0.4rem 0 0; }
-:is(.hear, .dial, .train) svg { display: block; width: 100%; height: auto; overflow: visible; }
-:is(.hear, .dial, .train) text { font: 500 12px var(--sans); fill: var(--muted); }
-:is(.hear, .dial, .train) polyline { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
-:is(.hear, .dial, .train) polyline.hear-pass { stroke: var(--accent); }
-:is(.hear, .dial, .train) polyline.hear-true { stroke: var(--warm); }
-:is(.hear, .dial, .train) text.hear-pass { fill: var(--accent); font-weight: 600; }
-:is(.hear, .dial, .train) text.hear-true { fill: var(--warm); font-weight: 600; }
-:is(.hear, .dial, .train) .hear-grid { stroke: var(--line); }
-.hear .hear-head line { stroke: var(--line); stroke-width: 1.5; }
-:is(.hear, .dial, .train) circle { stroke: var(--bg); stroke-width: 2; }
-:is(.hear, .dial, .train) circle.hear-pass { fill: var(--accent); }
-:is(.hear, .dial, .train) circle.hear-true { fill: var(--warm); }
-.hear g[hidden] { display: none; }
-.hear-say { margin: 0.8rem 0 0; font-size: var(--t-m); color: var(--muted); font-variant-numeric: tabular-nums; }
+:is(.dial, .train) svg { display: block; width: 100%; height: auto; overflow: visible; }
+:is(.dial, .train) text { font: 500 12px var(--sans); fill: var(--muted); }
+:is(.dial, .train) polyline { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+:is(.dial, .train) polyline.hear-pass { stroke: var(--accent); }
+:is(.dial, .train) polyline.hear-true { stroke: var(--warm); }
+:is(.dial, .train) text.hear-pass { fill: var(--accent); font-weight: 600; }
+:is(.dial, .train) text.hear-true { fill: var(--warm); font-weight: 600; }
+:is(.dial, .train) .hear-grid { stroke: var(--line); }
+:is(.dial, .train) circle { stroke: var(--bg); stroke-width: 2; }
+:is(.dial, .train) circle.hear-pass { fill: var(--accent); }
+:is(.dial, .train) circle.hear-true { fill: var(--warm); }
 .hand canvas { display: block; width: 100%; }
 .hand-pad { height: 280px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px 10px 0 0; cursor: crosshair; touch-action: none; }
 .hand-spikes { height: 120px; background: var(--surface); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px; }
@@ -3288,7 +3276,7 @@ html.weather body > * { --bg: var(--page-bg); }
   .audit-grid { grid-template-columns: 1fr; }
   .audit { min-height: 87rem; }
   .try-buttons button, .side-bet button { min-height: 44px; }
-  :is(.hear, .dial, .train) text { font-size: 19px; }
+  :is(.dial, .train) text { font-size: 19px; }
   .hand-pad { height: 240px; }
   .fly-view { height: 250px; }
   .fly-set input { min-height: 44px; }
