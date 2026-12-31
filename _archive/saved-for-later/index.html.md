@@ -1726,3 +1726,80 @@ After: “…ning CS285 Deep Reinforcement Learning, UC Berkeley · with Aman Sh
 <!-- Saved for later, the class report's description and tags: <p>Training agents to resist adversarial policies by mixing past selves and freshly trained adversaries into the opponent pool, instead of plain self-play. In SumoAnts it slightly beat self-play; in the harder SumoHumans it fell behind, because the interruptions came before the agent had learned to stay on its feet.</p>
           <p class="tags"><span class="chip">Multi-agent RL</span> <span class="chip">Adversarial policies</span> <span class="chip">PPO</span></p> -->
 ```
+
+## Moved 2026-12-31
+
+### Near #independent-research (was line 309)
+
+After: “…B) → More projects ↓ Research &amp; work 2025 – now Independent ML &amp; Robotics Research”
+
+```html
+<!-- Saved for later, cut 2026-12-31 (the featured cards say it):
+<p><strong>Code agents.</strong> I trained a small network to repair code, one choice per branch, with reinforcement learning (GRPO), rewarding it whenever the tests it could see passed, and it learned to delete the code no test checks.</p>
+          <p><strong>Brain–computer interfaces.</strong> The signals an implant records <a class="quiet-link" href="interests.html#math-walk">drift from day to day</a>, so a decoder slowly stops working unless someone recalibrates it. Mine keeps working with no new labels.</p> -->
+```
+
+### Near #edmodo (was line 372)
+
+After: “…rning platform for schools · Summer 2019 Used NLP to pull insights from 100,000 documents.”
+
+```html
+<!-- Saved for later, cut 2026-12-31 (Thinking covers it):
+<p>I’ve been interested in education for a long time, and I still think about <a href="thinking.html#revamping-education">how to revamp it</a>.</p> -->
+```
+
+### Near #pubs-reports-and-drafts (was line 432)
+
+After: “…· poster · IBM Research – Almaden Abstract (IBM Research) → Reports My robot soccer thesis”
+
+```html
+<!-- Saved for later, cut 2026-12-31 (each is linked from its deep dive):
+<article class="role" id="rewarding-report-2026" data-added="2026-12-17">
+        <p class="when">2026</p>
+        <div>
+          <h3>Rewarding What You Can’t Verify</h3>
+          <p class="where">Paper draft · auditing the edits that tests don’t see, with 50 pre-registered results</p>
+          <p class="links"><a href="papers/rewarding-what-you-cant-verify.pdf" type="application/pdf">Paper draft (PDF, 140 KB) →</a> <a href="https://amalmehta.com/long_term_horizon_planning/">Results →</a> <a href="project-rewarding.html">Deep dive →</a></p>
+        </div>
+      </article>
+      <article class="role" id="alphafold-paper-2026" data-added="2026-12-27">
+        <p class="when">2026</p>
+        <div>
+          <h3>Rebuilding AlphaFold 2 with an LLM Coding Agent</h3>
+          <p class="where">Paper draft · verification without training, and a shape-dependent stall in clamped FAPE</p>
+          <p class="links"><a href="papers/alphafold-from-scratch.pdf" type="application/pdf">Paper draft (PDF, 177 KB) →</a> <a href="project-alphafold.html">Deep dive →</a></p>
+        </div>
+      </article>
+      <article class="role" id="replicate-sota-writeup-2026" data-added="2026-12-17">
+        <p class="when">2026</p>
+        <div>
+          <h3>Replicate SOTA</h3>
+          <p class="where">Independent write-up · Qwen3.5-0.8B rebuilt from scratch</p>
+          <p class="links"><a href="https://github.com/amalmehta/ReplicateSOTA#readme">Write-up on GitHub →</a> <a href="project-replicate-sota.html">Deep dive →</a></p>
+        </div>
+      </article>
+      <article class="role" id="drone-paper-2026" data-added="2026-12-14">
+        <p class="when">2026</p>
+        <div>
+          <h3>Where Does Meta-Learning Help a Quadrotor?</h3>
+          <p class="where">Paper draft · a simulation study of seven meta-learning algorithms with classical control and planning</p>
+          <p class="links"><a href="papers/drone-meta-learning-quadrotor.pdf" type="application/pdf">Paper draft (PDF, 162 KB) →</a> <a href="project-drone.html">Deep dive →</a></p>
+        </div>
+      </article> -->
+```
+
+### Near #neuro-falcon (was line 543)
+
+After: “…day’s signals, no labels needed, beats fine-tuning it on up to 20 seconds of labeled data.”
+
+```html
+<!-- Saved for later, the card before 2026-12-31: On the FALCON M2 benchmark, rescaling a decoder’s inputs to a few seconds of a new day’s unlabeled spikes beats fine-tuning it on up to 20 s of labeled data. -->
+```
+
+### Near #post-training-lab (was line 566)
+
+After: “…strations and solves 70% of levels it hasn’t seen. GRPO lifts that to 80%, and DPO to 81%.”
+
+```html
+<!-- Saved for later, the card before 2026-12-31: A 59k-parameter transformer learns a maze by copying demonstrations (SFT), then GRPO and DPO lift held-out success from 70% to 80% and 81% over 3 seeds. -->
+```

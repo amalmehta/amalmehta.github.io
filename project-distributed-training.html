@@ -100,12 +100,6 @@
     </section>
 
     <section class="case-part">
-      <h2 class="section-title">Setup</h2>
-      <p>A small transformer, 817,984 parameters (4 blocks, width 128, 4 heads), trained for 150 steps on sequences of 64 tokens, 32 per step, with the same seed and data in every run. The strategy is one flag, <code>--strategy</code> single, ddp, fsdp, pipeline, tensor or tensor_ddp, launched with torchrun on 1, 2 or 4 processes. A second flag, <code>--optimizer</code>, picks AdamW or Muon.</p>
-      <p>Every run is compared step by step with the single process. Checkpoints hold the whole model and optimizer state under plain layer names, so a run saved under one strategy can resume under another. Mixed precision (bf16) runs inside autocast, with fp32 weights, gradients and Adam state.</p>
-    </section>
-
-    <section class="case-part">
       <h2 class="section-title">How it works</h2>
       <ol class="flow">
         <li>Same batch and seed on every process</li>
@@ -118,7 +112,7 @@
       <h3 class="walk-title">Step by step</h3>
       <ol class="walk">
         <li><h4>The model</h4><p>I built a small text model with 817,984 numbers to learn. It guesses the next symbol in made-up text where each symbol depends only on the one before. Its error can’t go below 2.36, and pure guessing scores 4.16.</p></li>
-        <li><h4>Same start, same data</h4><p>Up to 4 processes, separate programs running side by side, share the training. They all build the same starting model. Each step’s 32 sequences can be rebuilt anywhere from the step number alone, so no data is sent between them.</p></li>
+        <li><h4>Same start, same data</h4><p>Up to 4 processes, separate programs running side by side, share the training. They all build the same starting model. Each step’s 32 sequences can be rebuilt anywhere from the step number alone, so no data is sent between them. One flag picks the split, and another picks AdamW or Muon.</p></li>
         <li><h4>Full copies</h4><p>In the first split, each process holds a full copy of the model and trains on its share of the sequences. Before updating, they average what each one learned, so every copy makes the same change. <a class="quiet-link walk-math" href="interests.html#math-allreduce">Ring all-reduce →</a></p></li>
         <li><h4>Slices</h4><p>In the second, each process keeps only a slice of every layer. It borrows the rest from the others just before it needs a layer, then lets it go. With 4 processes, each holds 3.3 MB against 13.1 MB for a full copy.</p></li>
         <li><h4>An assembly line</h4><p>In the third, the layers are cut into stages in order, one per process. The sequences go through in 8 small batches, down the line and back. On paper, with 4 stages, 27% of each step is spent waiting while the line fills and empties. <a class="quiet-link walk-math" href="interests.html#math-pipeline">Pipeline bubble →</a></p></li>

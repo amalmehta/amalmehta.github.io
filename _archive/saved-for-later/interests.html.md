@@ -683,3 +683,14 @@ After: “…eko and Whistler , Chamonix in January. Scuba diving Caves and wrec
 ```html
 <!-- Saved for later, cut 2026-12-26, the scuba line: Caves, wrecks and past 130 feet. -->
 ```
+
+## Moved 2026-12-31
+
+### Near #now (was line 76)
+
+After: “…Researching how RL post-training goes wrong when rewards can’t be checked ( the project ).”
+
+```html
+<!-- Saved for later, cut 2026-12-31 (the questions are on Thinking):
+<li>Thinking about <a href="thinking.html#long-horizon-multi-agent-rl">long-horizon multi-agent RL</a>, <a href="thinking.html#revamping-education">revamping the education system</a>, <a href="thinking.html#touch-as-an-interface">haptics, human–computer interaction</a>, <a href="thinking.html#integrative-cancer-research">integrative cancer research</a>, sustainability and clean energy.</li> -->
+```

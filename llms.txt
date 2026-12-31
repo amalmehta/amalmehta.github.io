@@ -16,7 +16,7 @@ In the tables, "Spread" and the number after ± are the standard deviation acros
 
 - [Results](https://amalmehta.com/data/results.json): 11 projects, each with its claim, numbers, limits, settings and code
 - [Predictions](https://amalmehta.com/data/predictions.json): 50 written before running the experiments (21 supported, 13 refuted, 14 mixed, 2 deferred), and 5 about the world
-- [Papers](https://amalmehta.com/data/papers.json): 12 papers, posters, drafts and reports, with links; 2 are published papers, and `kind` and `about` say what each one is
+- [Papers](https://amalmehta.com/data/papers.json): 8 papers, posters, drafts and reports, with links; 2 are published papers, and `kind` and `about` say what each one is
 
 ## Projects
 

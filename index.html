@@ -109,7 +109,7 @@
             "item": {
                 "@type": "SoftwareSourceCode",
                 "name": "BCI Projects",
-                "description": "Four brain–computer interface projects on public neural recordings; with no new labels, the cursor decoder holds R² 0.64 across 19 later days, against 0.35 for the classic linear decoder.",
+                "description": "Four brain–computer interface projects on public neural recordings. With no new labels, the cursor decoder scores 0.64 across 19 later days, against 0.35 for the classic one, where 1 is perfect.",
                 "url": "https://github.com/amalmehta/BCIProjects",
                 "codeRepository": "https://github.com/amalmehta/BCIProjects",
                 "author": {
@@ -276,7 +276,7 @@
         <div class="project-text">
           <p class="card-when">2026 · public recordings; cursor control tested in simulation</p>
           <h3>BCI Projects</h3>
-          <p>Four brain–computer interface projects on public neural recordings; with no new labels, the cursor decoder holds R² 0.64 across 19 later days, against 0.35 for the classic linear decoder.</p>
+          <p>Four brain–computer interface projects on public neural recordings. With no new labels, the cursor decoder scores 0.64 across 19 later days, against 0.35 for the classic one, where 1 is perfect.</p>
           <p class="tags"><span class="chip">PyTorch</span> <span class="chip">Neural decoding</span> <span class="chip">Shared autonomy</span></p>
           <p class="links"><a class="deep" href="project-bci.html">Deep dive →</a> <a href="https://github.com/amalmehta/BCIProjects">Code and write-ups on GitHub →</a></p>
         </div>
@@ -306,8 +306,6 @@
         <p class="when">2025 – now</p>
         <div>
           <h3>Independent ML &amp; Robotics Research</h3>
-          <p><strong>Code agents.</strong> I trained a small network to repair code, one choice per branch, with reinforcement learning (GRPO), rewarding it whenever the tests it could see passed, and it learned to delete the code no test checks.</p>
-          <p><strong>Brain–computer interfaces.</strong> The signals an implant records <a class="quiet-link" href="interests.html#math-walk">drift from day to day</a>, so a decoder slowly stops working unless someone recalibrates it. Mine keeps working with no new labels.</p>
           <p class="tags"><span class="chip">GRPO</span> <span class="chip">Neural decoding</span> <span class="chip">Sim-to-real</span></p>
           <p class="links"><a class="deep" href="project-rewarding.html">Code agents deep dive →</a> <a class="deep" href="project-bci.html">BCI deep dive →</a> <a href="writing-how-i-decide.html">How I decide →</a></p>
         </div>
@@ -368,7 +366,6 @@
           <h3>NLP Research Intern · Edmodo</h3>
           <p class="where">Edmodo, a learning platform for schools · Summer 2019</p>
           <p>Used NLP to pull insights from 100,000 documents.</p>
-          <p>I’ve been interested in education for a long time, and I still think about <a href="thinking.html#revamping-education">how to revamp it</a>.</p>
           <p class="tags"><span class="chip">NLP</span> <span class="chip">Text mining</span></p>
         </div>
       </article>
@@ -426,39 +423,7 @@
       </article>
       </div>
       <details class="pub-group fold">
-      <summary><span class="paper-group" id="pubs-reports-and-drafts">Reports and drafts</span> <span class="fold-line">Four from 2026, and my robot soccer thesis</span></summary>
-      <article class="role" id="rewarding-report-2026" data-added="2026-12-17">
-        <p class="when">2026</p>
-        <div>
-          <h3>Rewarding What You Can’t Verify</h3>
-          <p class="where">Paper draft · auditing the edits that tests don’t see, with 50 pre-registered results</p>
-          <p class="links"><a href="papers/rewarding-what-you-cant-verify.pdf" type="application/pdf">Paper draft (PDF, 140 KB) →</a> <a href="https://amalmehta.com/long_term_horizon_planning/">Results →</a> <a href="project-rewarding.html">Deep dive →</a></p>
-        </div>
-      </article>
-      <article class="role" id="alphafold-paper-2026" data-added="2026-12-27">
-        <p class="when">2026</p>
-        <div>
-          <h3>Rebuilding AlphaFold 2 with an LLM Coding Agent</h3>
-          <p class="where">Paper draft · verification without training, and a shape-dependent stall in clamped FAPE</p>
-          <p class="links"><a href="papers/alphafold-from-scratch.pdf" type="application/pdf">Paper draft (PDF, 177 KB) →</a> <a href="project-alphafold.html">Deep dive →</a></p>
-        </div>
-      </article>
-      <article class="role" id="replicate-sota-writeup-2026" data-added="2026-12-17">
-        <p class="when">2026</p>
-        <div>
-          <h3>Replicate SOTA</h3>
-          <p class="where">Independent write-up · Qwen3.5-0.8B rebuilt from scratch</p>
-          <p class="links"><a href="https://github.com/amalmehta/ReplicateSOTA#readme">Write-up on GitHub →</a> <a href="project-replicate-sota.html">Deep dive →</a></p>
-        </div>
-      </article>
-      <article class="role" id="drone-paper-2026" data-added="2026-12-14">
-        <p class="when">2026</p>
-        <div>
-          <h3>Where Does Meta-Learning Help a Quadrotor?</h3>
-          <p class="where">Paper draft · a simulation study of seven meta-learning algorithms with classical control and planning</p>
-          <p class="links"><a href="papers/drone-meta-learning-quadrotor.pdf" type="application/pdf">Paper draft (PDF, 162 KB) →</a> <a href="project-drone.html">Deep dive →</a></p>
-        </div>
-      </article>
+      <summary><span class="paper-group" id="pubs-reports-and-drafts">Reports</span> <span class="fold-line">My robot soccer thesis</span></summary>
       <article class="role" id="robot-soccer-thesis">
         <p class="when">2024</p>
         <div>
@@ -537,7 +502,7 @@
       <ul class="minis">
         <li class="mini" id="neuro-falcon">
           <h3>Neuro Falcon</h3>
-          <p>On the FALCON M2 benchmark, rescaling a decoder’s inputs to a few seconds of a new day’s unlabeled spikes beats fine-tuning it on up to 20 s of labeled data.</p>
+          <p>A brain decoder gets worse as the days pass. Rescaling its inputs with a few seconds of a new day’s signals, no labels needed, beats fine-tuning it on up to 20 seconds of labeled data.</p>
           <p class="links"><a href="project-neuro-falcon.html">Deep dive →</a> <a href="https://github.com/amalmehta/NeuroFalcon">Code →</a></p>
         </li>
         <!-- Back 2026-11-25, playable in place (gamebox.js); cut 2026-11-16 as a toy project -->
@@ -560,7 +525,7 @@
         <!-- Back 2026-12-20, after being cut 2026-11-16 as a toy project -->
         <li class="mini" id="post-training-lab">
           <h3>Post-Training Lab</h3>
-          <p>A 59k-parameter transformer learns a maze by copying demonstrations (SFT), then GRPO and DPO lift held-out success from 70% to 80% and 81% over 3 seeds.</p>
+          <p>A tiny transformer learns a maze by copying demonstrations and solves 70% of levels it hasn’t seen. GRPO lifts that to 80%, and DPO to 81%.</p>
           <p class="links"><a href="project-post-training.html">Deep dive →</a> <a href="https://amalmehta.com/PostTrainingLab/">Demo →</a> <a href="https://github.com/amalmehta/PostTrainingLab">Code →</a></p>
         </li>
         <li class="mini" id="reward-hack-zoo" data-added="2026-12-28">

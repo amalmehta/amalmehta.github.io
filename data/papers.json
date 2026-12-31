@@ -91,85 +91,9 @@
    "url": "https://amalmehta.com/#informs-2021"
   },
   {
-   "id": "rewarding-report-2026",
-   "title": "Rewarding What You Can’t Verify",
-   "kind": "Reports and drafts",
-   "year": 2026,
-   "about": "Paper draft · auditing the edits that tests don’t see, with 50 pre-registered results",
-   "links": [
-    {
-     "label": "Paper draft (PDF, 140 KB)",
-     "url": "https://amalmehta.com/papers/rewarding-what-you-cant-verify.pdf"
-    },
-    {
-     "label": "Results",
-     "url": "https://amalmehta.com/long_term_horizon_planning/"
-    },
-    {
-     "label": "Deep dive",
-     "url": "https://amalmehta.com/project-rewarding.html"
-    }
-   ],
-   "url": "https://amalmehta.com/#rewarding-report-2026"
-  },
-  {
-   "id": "alphafold-paper-2026",
-   "title": "Rebuilding AlphaFold 2 with an LLM Coding Agent",
-   "kind": "Reports and drafts",
-   "year": 2026,
-   "about": "Paper draft · verification without training, and a shape-dependent stall in clamped FAPE",
-   "links": [
-    {
-     "label": "Paper draft (PDF, 177 KB)",
-     "url": "https://amalmehta.com/papers/alphafold-from-scratch.pdf"
-    },
-    {
-     "label": "Deep dive",
-     "url": "https://amalmehta.com/project-alphafold.html"
-    }
-   ],
-   "url": "https://amalmehta.com/#alphafold-paper-2026"
-  },
-  {
-   "id": "replicate-sota-writeup-2026",
-   "title": "Replicate SOTA",
-   "kind": "Reports and drafts",
-   "year": 2026,
-   "about": "Independent write-up · Qwen3.5-0.8B rebuilt from scratch",
-   "links": [
-    {
-     "label": "Write-up on GitHub",
-     "url": "https://github.com/amalmehta/ReplicateSOTA#readme"
-    },
-    {
-     "label": "Deep dive",
-     "url": "https://amalmehta.com/project-replicate-sota.html"
-    }
-   ],
-   "url": "https://amalmehta.com/#replicate-sota-writeup-2026"
-  },
-  {
-   "id": "drone-paper-2026",
-   "title": "Where Does Meta-Learning Help a Quadrotor?",
-   "kind": "Reports and drafts",
-   "year": 2026,
-   "about": "Paper draft · a simulation study of seven meta-learning algorithms with classical control and planning",
-   "links": [
-    {
-     "label": "Paper draft (PDF, 162 KB)",
-     "url": "https://amalmehta.com/papers/drone-meta-learning-quadrotor.pdf"
-    },
-    {
-     "label": "Deep dive",
-     "url": "https://amalmehta.com/project-drone.html"
-    }
-   ],
-   "url": "https://amalmehta.com/#drone-paper-2026"
-  },
-  {
    "id": "robot-soccer-thesis",
    "title": "Robot Soccer with Deep RL",
-   "kind": "Reports and drafts",
+   "kind": "Reports",
    "year": 2024,
    "about": "Thesis · Hybrid Robotics Lab, UC Berkeley · advised by Prof. Koushil Sreenath",
    "links": [

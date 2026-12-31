@@ -97,12 +97,6 @@
     </section>
 
     <section class="case-part">
-      <h2 class="section-title">Setup</h2>
-      <p>A Unitree Go1, a small four-legged robot, trained with PPO in IsaacGym, a GPU simulator that runs thousands of robots at once. Each episode places a ball and a randomly chosen target. The policy sees the robot’s position, orientation and joint angles, where the ball started, where it is now, and the target.</p>
-      <p>Walking comes from a central pattern generator, which gives each leg a rhythmic path to follow: a trot at 0.5 m/s with diagonal legs in step. To kick, the target speed drops to zero and the legs stop stepping, so the robot stands instead of marching in place. My part was the stage-switching rewards and the gait tracking.</p>
-    </section>
-
-    <section class="case-part">
       <h2 class="section-title">How it works</h2>
       <ol class="flow">
         <li>A status flag reads two distances</li>
@@ -114,7 +108,7 @@
       </ol>
       <h3 class="walk-title">Step by step</h3>
       <ol class="walk">
-        <li><h4>The task</h4><p>A Unitree Go1, a small four-legged robot, has to walk to a ball, kick it at a target and stay balanced. Earlier work in the lab used a separate network for each skill. Here one network does all three.</p></li>
+        <li><h4>The task</h4><p>A Unitree Go1, a small four-legged robot, has to walk to a ball, kick it at a target and stay balanced. Earlier work in the lab used a separate network for each skill. Here one network does all three. It sees the robot’s position and joint angles, the ball and the target. My part was the stage-switching rewards and the gait tracking.</p></li>
         <li><h4>Walking</h4><p>Each leg follows a rhythmic path: a trot at 0.5 m/s, with diagonal legs moving together. I worked on keeping the feet on that path. The robot also earns points for closing in on the ball at the right speed, facing it.</p></li>
         <li><h4>Kicking</h4><p>Near the ball, the target speed drops to zero and the legs stop stepping, so it stands instead of marching in place. Nothing shows it how to kick. It earns points for sending the ball the right way and keeping its posture.</p></li>
         <li><h4>Holding still</h4><p>After the kick, it has to stay steady while the ball rolls. The ball’s direction and how close it ever came to the target count most. A ball that reaches the target earns the top reward.</p></li>

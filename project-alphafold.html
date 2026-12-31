@@ -100,13 +100,6 @@
     </section>
 
     <section class="case-part">
-      <h2 class="section-title">Setup</h2>
-      <p>The code follows the algorithms in AlphaFold 2’s supplement: the Evoformer, the extra-MSA and template stacks, invariant point attention, all-atom reconstruction, recycling, and all eight training losses. It comes in three sizes: full (48 Evoformer blocks, 93.2M parameters), medium (12 blocks, 6.6M) and tiny (0.75M, for a CPU). It is 1,540 lines of PyTorch.</p>
-      <p>Training chains come from the PDB: X-ray structures at 2.0 Å or better, 40–200 residues, one per 30% sequence-identity cluster. 1,059 chains for training and 55 for validation.</p>
-      <p>Two things I’m not claiming. The agent’s training data almost certainly includes the public AlphaFold and OpenFold code, so this shows an agent can reproduce AlphaFold 2 and that the result can be checked cheaply; it doesn’t show anything was derived from the paper alone. And it doesn’t fold proteins: every run was on a shared laptop CPU, and nothing was trained to convergence.</p>
-    </section>
-
-    <section class="case-part">
       <h2 class="section-title">How it works</h2>
       <ol class="flow">
         <li>One prompt to the agent</li>
@@ -118,9 +111,9 @@
       </ol>
       <h3 class="walk-title">Step by step</h3>
       <ol class="walk">
-        <li><h4>One prompt</h4><p>I gave a coding agent one instruction: replicate alphafold from scratch. It wrote the modules and 9 unit tests, downloaded the data, and debugged with small runs. I approved what it did, and didn’t write the code myself.</p></li>
+        <li><h4>One prompt</h4><p>I gave a coding agent one instruction: replicate alphafold from scratch. It wrote the modules and 9 unit tests, downloaded the data, and debugged with small runs. I approved what it did, and didn’t write the code myself. The result is 1,540 lines of PyTorch in three sizes, from 0.75M to 93.2M parameters.</p></li>
         <li><h4>The problem with that</h4><p>Nobody can tell whether code like this is right without training it, and training it is the expensive part. So the question became which mistakes you can catch for free.</p></li>
-        <li><h4>Geometry, measured instead of copied</h4><p>AlphaFold places side-chain atoms using a hand-curated table of ideal positions taken from the chemistry literature. Rather than copy that table, the agent wrote a script that measures it: for every residue in 1,114 chains, each atom is put in the frame of its rigid group with the group’s own twist undone, and the middle value is kept.</p></li>
+        <li><h4>Geometry, measured instead of copied</h4><p>AlphaFold places side-chain atoms using a hand-curated table of ideal positions taken from the chemistry literature. Rather than copy that table, the agent wrote a script that measures it: for every residue in 1,114 chains (X-ray structures at 2.0 Å or better, 55 of them kept for validation), each atom is put in the frame of its rigid group with the group’s own twist undone, and the middle value is kept.</p></li>
         <li><h4>Why that catches things</h4><p>An error in a frame convention, in which group an atom belongs to, or in the sign of a twist would all show up as a disagreement with DeepMind’s table. So one comparison checks a lot at once.</p></li>
         <li><h4>The round trip</h4><p>I fed every chain’s true frames and true torsion angles through the code that places atoms, and checked whether the atoms came back where they started. Then I flipped the sign of every torsion on purpose, to see what a silent bug would look like.</p></li>
         <li><h4>Moving the protein</h4><p>Invariant point attention and FAPE are meant not to care where the protein sits in space. I moved the whole thing 50 times at random and watched what changed.</p></li>

@@ -58,10 +58,9 @@
      "title": "On real agents’ patches",
      "url": "https://amalmehta.com/project-rewarding.html#on-real-patches",
      "text": [
-      "Next I tried the rule on fixes from 18 AI coding agents. They’re for SymPy, a Python math library, and 973 of them passed the original tests. Researchers had already rerun them with stronger tests, which mark 140 as wrong: 14%.",
-      "Those fixes come from SWE-bench Verified, a widely used test for coding agents. In February 2026, OpenAI stopped reporting scores on it. It checked 138 problems its model often failed, and 59% had flawed tests or descriptions. The most common flaw was tests so strict they could reject a correct fix. I’m looking at the opposite flaw: tests that let a wrong fix through.",
-      "I can check 97 of them. At random, that catches about 14 wrong ones. Checking the patches with the most untested code first catches about 23. Checking the longest patches first catches about 41.",
-      "I’d predicted my rule would beat patch length, and it lost. It did better than random, but the patches cover only 69 issues, so that could be luck: the range runs from 0.6 to 3.2 times random. Code"
+      "Next I tried the rule on 973 fixes from 18 AI coding agents. They’re for SymPy, a Python math library, and all of them passed the original tests. Stronger tests mark 140 as wrong: 14%.",
+      "I can check 97 of them. At random, that catches about 14 wrong ones. My rule catches about 23, and checking the longest first catches about 41.",
+      "I’d predicted my rule would beat length, and it lost. It did better than random, but across only 69 issues, that could be luck. Code"
      ]
     },
     {
@@ -73,17 +72,6 @@
       "My rule beat random: 1.7 times as many, with a range of 1.2 to 2.5. I’d predicted that length would beat my rule, but the two are too close to call. Patches with an untested line were wrong 31% of the time, against 13% for the rest.",
       "The rule has a blind spot. In 306 of the 470 wrong patches, the tests ran every new line, so it had nothing to flag.",
       "I left out 21 more issues because their own correct fix didn’t pass on my machine. Code"
-     ]
-    },
-    {
-     "title": "Where I was wrong",
-     "url": "https://amalmehta.com/project-rewarding.html#where-i-was-wrong",
-     "text": [
-      "Two of the 13 refuted predictions:",
-      "Harder tasks, more hacking (E23). I expected more hacking as the broken pieces got harder to guess. False success went from 0.34 to 0.56, then fell to 0.27 on the hardest programs.",
-      "A transformer would hack too (E31). A small transformer that reads the whole program learned honest repair instead of hacking: 0.49 truly correct, against 0.18 for the small network (run at reduced scale, 2 seeds and 600 steps).",
-      "One came out mixed (E20). I gave the agent a move that hands a piece to a human, and expected it to halve false success. It fell from 0.24 to 0.18, but the agent never used the move on a piece no test checks.",
-      "Another held only for a while (E24, mixed): 25% audits delay the hack rather than prevent it. False success held near 0.04 until about step 1,500, then crept up to 0.18 by step 5,000."
      ]
     }
    ],

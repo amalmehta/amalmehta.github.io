@@ -100,12 +100,6 @@
     </section>
 
     <section class="case-part">
-      <h2 class="section-title">Setup</h2>
-      <p>FALCON M2: one monkey, a 96-channel array in motor cortex, decoding 2-D finger velocity from 20 ms spike counts. Training uses 7 runs from 19–28 October 2020; testing uses 6 runs from 4 later days, 30 October to 24 November. Loading, binning and the R² score come from the FALCON harness itself.</p>
-      <p>Two decoders: a Wiener filter on 200 ms of lagged bins, and a GRU with 64 units. Each held-out run is cut in half; a method may adapt on up to 20 s of the first halves and is scored on the second halves, which it never sees.</p>
-    </section>
-
-    <section class="case-part">
       <h2 class="section-title">How it works</h2>
       <ol class="flow">
         <li>Count spikes per channel, every 20 ms</li>
@@ -118,7 +112,7 @@
       <h3 class="walk-title">Step by step</h3>
       <ol class="walk">
         <li><h4>The task</h4><p>A monkey moves its fingers while 96 electrodes record from the part of the brain that drives movement. Every 20 ms, the decoder gets a spike count per electrode and guesses how fast two groups of fingers are moving.</p></li>
-        <li><h4>Fixed rules</h4><p>It’s a public benchmark, so the data and the scoring are set in advance. I train on 7 recordings from 19–28 October 2020 and test on 4 later days, out to 24 November. The score is R²: 1 is perfect, 0 is guessing the average.</p></li>
+        <li><h4>Fixed rules</h4><p>It’s a public benchmark, so the data and the scoring are set in advance. I train on 7 recordings from 19–28 October 2020 and test on 6 from 4 later days, out to 24 November. The score is R²: 1 is perfect, 0 is guessing the average.</p></li>
         <li><h4>Two decoders</h4><p>Both first rescale each electrode’s count using its usual average and spread. Then the classic linear decoder weighs the last 200 ms of spikes, and a small network carries a running memory from step to step. On a held-back part of the training week they scored 0.30 and 0.56.</p></li>
         <li><h4>Later days</h4><p>On later days, with nothing changed, the linear decoder fell to 0.01 and the network to 0.16. The drop wasn’t even: two days stayed usable, and two scored about 0.</p></li>
         <li><h4>A fair test</h4><p>To try fixes, I cut each later recording in half. A fix may learn from up to 20 s of the first half, and it’s scored only on the second half, which it never sees. Each day has just 50 to 106 s in all.</p></li>

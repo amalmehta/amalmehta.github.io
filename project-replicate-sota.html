@@ -100,12 +100,6 @@
     </section>
 
     <section class="case-part">
-      <h2 class="section-title">Setup</h2>
-      <p>The rebuild is plain PyTorch, written from scratch and loaded with the official weights. It is checked against the official transformers model on 8 prompts, from a single token to 4,534 tokens, in English, code, Chinese, emoji and repeated text. A match means every next-token score at every position is within 10⁻⁴ of the official one, a threshold fixed at 10⁻³ before the first run and tightened after.</p>
-      <p>The recall test is multi-query associative recall (MQAR, from Zoology): two-layer models of 0.17M parameters, width 64, 1,500 training steps on a CPU and 3 seeds per cell. The hypothesis, fixed before running: Gated DeltaNet beats plain linear attention at every length by more than the seed spread. Softmax attention is the upper baseline.</p>
-    </section>
-
-    <section class="case-part">
       <h2 class="section-title">How it works</h2>
       <ol class="flow">
         <li>Read the paper and config</li>
@@ -120,7 +114,7 @@
         <li><h4>The model</h4><p>I picked Qwen3.5-0.8B, a small open model from February 2026. Only 6 of its 24 layers use ordinary attention, which looks back at every earlier word piece. The other 18 keep a fixed-size memory instead, a design called Gated DeltaNet. <a class="quiet-link walk-math" href="interests.html#math-attention">Softmax attention →</a></p></li>
         <li><h4>The new idea</h4><p>Gated DeltaNet’s memory corrects itself. When something new comes in, it first checks what the memory already says about it, then writes only the difference. The plain version just adds every new value on top. <a class="quiet-link walk-math" href="interests.html#math-delta">The delta rule →</a></p></li>
         <li><h4>Rebuilding it</h4><p>I wrote every layer myself from the paper and the model’s settings, without using the official code. Then I loaded the official trained weights into it. I also checked that a fast version of the memory gives the same answers as the slow, readable one.</p></li>
-        <li><h4>The test</h4><p>At each position in a prompt, a model scores every possible next word piece. I ran mine and the official model on 8 prompts, from 1 to 4,534 word pieces, in English, code, Chinese, emoji and repeated text. A match means every score is within 0.0001.</p></li>
+        <li><h4>The test</h4><p>At each position in a prompt, a model scores every possible next word piece. I ran mine and the official model on 8 prompts, from 1 to 4,534 word pieces, in English, code, Chinese, emoji and repeated text. A match means every score is within 0.0001. I’d set 0.001 before the first run, then made it stricter.</p></li>
         <li><h4>The match</h4><p>All 8 prompts matched. The largest gap in any score was 0.000038, on the longest prompt. Both models picked the same top word piece at every position, and when each wrote 32 more, the text came out the same.</p></li>
         <li><h4>The recall test</h4><p>Then I tested the idea alone. Each sequence lists key–value pairs, then asks for the keys again later. I trained tiny two-layer models with each kind of layer, 3 runs each. I wrote down first that the correcting memory would win at every length.</p></li>
         <li><h4>What happened</h4><p>At 64 word pieces it was a tie: 97.8% for Gated DeltaNet, 97.9% for the plain version and 100% for ordinary attention. At 128, even ordinary attention, which can solve the task, learned it in only 1 of 3 runs, so that length is inconclusive.</p></li>
