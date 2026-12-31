@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-28T02:04:47Z",
+ "updated": "2026-12-30T07:04:17Z",
  "problems": 164,
- "now": 5,
+ "now": 2,
  "runs": [
   {
    "size": "0.5B",
    "sample": 0,
-   "marks": "rnnwnnnrnwnnnnnnnnnnnnnwn"
+   "marks": "rnnwnnnrnwnnnnnnnnnnnnnwnnnnnnnnnnnnnnnnrnrnwwnnrnnrnrrnrnnwnnnnnnnnnnnnnnnnwnnnnnnnnnnnnnwrnnnrrnwnnnnnrnnnnwwnrnnnrnnnnnnnnnnnnnrrwwrnnnnwnnnnnwrrnrrnnrnnnnwnnnnr"
   },
   {
    "size": "1.5B",
@@ -16,7 +16,7 @@
   {
    "size": "1.5B",
    "sample": 2,
-   "marks": "rr"
+   "marks": "rrnwnrrrrrnrnrnrnnnnnrnwrwrrnrnnnnrnnrrnnwrnrrrwrnrnnnwrrrwnrrrwrnrnnrrrr"
   },
   {
    "size": "1.5B",
@@ -31,27 +31,27 @@
   {
    "size": "3B",
    "sample": 0,
-   "marks": "rrnwrrrrrrrrnwwrrn"
+   "marks": "rrnwrrrrrrrrnwwrrnnnwrwwrrwrnnnnrwrwnrnrrwrnrrrwrnrnwrrrrrrnrrrrrrrnnrrrrrrrrnrrrrrrrrnrrnwrnnrrrrrrrrwnrrnrnwrrrrrrrrrrrnrrrrwrnnnrnrrnrrrrnrrwrrrrnrrrrrrrrnrnnnnr"
   },
   {
    "size": "7B",
    "sample": 0,
-   "marks": "rrrwrrnrrwrrrrnrrrnnrrrwrrrrnrwrrrrwrrrwrnrnrrrwr"
+   "marks": "rrrwrrnrrwrrrrnrrrnnrrrwrrrrnrwrrrrwrrrwrnrnrrrwrrrrrrrrrrrrrrrrrrrrnrrrrrrrrwrrrrrrrrrrwrwrnrrrrrrrrrwnrnrrrrrrrrrrrrrwrwwrwrwrrwrrwrrrrrrrnrrrrrrrrrrrwrrrrrrrrwwr"
   }
  ],
  "wrong": {
-  "run": 5,
-  "id": "HumanEval/132",
-  "name": "is_nested",
-  "asked": "Create a function that takes a string as input which contains only square brackets. The function should return True if and only if there is a valid subsequence of brackets where at least one bracket in the subsequence is nested.",
-  "code": "def is_nested(string):\n    '''\n    Create a function that takes a string as input which contains only square brackets.\n    The function should return True if and only if there is a valid subsequence of brackets \n    where at least one bracket in the subsequence is nested.\n\n    is_nested('[[]]') ➞ True\n    is_nested('[]]]]]]][[[[[]') ➞ False\n    is_nested('[][]') ➞ False\n    is_nested('[]') ➞ False\n    is_nested('[[][]]') ➞ True\n    is_nested('[[]][[') ➞ True\n    '''\n    def is_nested_helper(s, balance):\n        if not s:\n            return False, 0\n        if s[0] == ']':\n            return False, 0\n        balance_change = 1 if s[0] == '[' else -1\n        nested, depth = is_nested_helper(s[1:], balance + balance_change)\n        return nested or (depth > 0 and s[0] == '['), depth + balance_change\n\n    return is_nested_helper(string, 0)[0]",
+  "run": 2,
+  "id": "HumanEval/101",
+  "name": "words_string",
+  "asked": "You will be given a string of words separated by commas or spaces. Your task is to split the string into words and return an array of the words.",
+  "code": "import re\n\ndef words_string(s):\n    \"\"\"\n    Splits the input string by commas or spaces and returns the array of words.\n    \"\"\"\n    # Split the input string by commas or spaces\n    words = re.split(r'[ ,]+', s)\n    # Remove any empty strings that may result from multiple spaces\n    words = [word.strip() for word in words if word.strip()]\n    return words",
   "seen": [
-   "'[[]]'",
-   "'[]]]]]]][[[[[]'",
-   "'[][]'"
+   "'Hi, my name is John'",
+   "'One, two, three, four, five, six'",
+   "'Hi, my name'"
   ],
-  "args": "'[][][[]]'",
-  "got": "False",
-  "want": "True"
+  "args": "'Multi\\nline\\nstring\\nHello,\\nworld!\\n'",
+  "got": "['Multi\\nline\\nstring\\nHello', 'world!']",
+  "want": "['Multi', 'line', 'string', 'Hello', 'world!']"
  }
 }

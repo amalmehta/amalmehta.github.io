@@ -64,8 +64,9 @@
       <p>How does a model improve when its reward can’t be checked?</p><!-- github.js adds the newest commit in data-repos under this line -->
       <p class="more">Work behind it: <a href="project-rewarding.html">Rewarding What You Can’t Verify</a> · <a href="project-post-training.html">Post-Training Lab</a></p>
       <div class="lab-live" id="round-2" data-gist="7ecbf1b80f3a5738eba2f78094f5a6d8"><!-- lab-live.js fills this in; tools/lab-live.py keeps the numbers current -->
-        <h3>Round 2, as it runs</h3>
+        <h3>Round 2, paused</h3>
         <p>The same 164 problems, answered again by four sizes of Qwen2.5. A wrong pass is an answer that passes the 3 tests the model sees and fails the hidden ones.</p>
+        <p>Paused since <time datetime="2026-12-29">December 29</time>, with four of the seven runs finished.</p>
         <p class="more">No verdicts until all seven runs finish, and the counts could still change when I grade them again. <a href="https://github.com/amalmehta/long_term_horizon_planning/blob/main/real_model/registry_round2.py">The three questions, and what would refute them</a></p>
       </div>
       <!-- Updates go here, newest first, only in my words:
@@ -74,6 +75,27 @@
         <h3>Title</h3>
         <p>What happened.</p>
       </article> -->
+      <article class="lab-entry" id="checking-late-or-badly">
+        <p class="when"><time datetime="2026-12-29">December 29, 2026</time></p>
+        <h3>Checks that start late, or get it wrong</h3>
+        <p>Back in the toy, I let the agent train alone before anyone checked it. Then I let the checks make mistakes. Every setting is 12 runs.</p>
+        <ol>
+          <li>The longer I waited, the more checking it took: 1% was enough up to step 200, 3% by step 500, and 5% by step 1,000.</li>
+          <li>When checks missed up to three in four cheats, checking 5% was enough. Perfect checks needed only 1%. At nine in ten, even checking 20% didn’t stop the cheating.</li>
+          <li>A checker that never sees one trick failed however much I checked. A second one with a different blind spot covered for it: checking 2% between them stopped the cheating in all 12 runs.</li>
+        </ol>
+        <p>Sharing notes between the two made it worse.</p>
+        <p class="more"><a href="project-rewarding.html#how-late">Try it yourself in the checking lab</a></p>
+      </article>
+      <article class="lab-entry" id="a-rematch-on-django">
+        <p class="when"><time datetime="2026-12-27">December 27, 2026</time></p>
+        <h3>470 of 2,939 patches were wrong</h3>
+        <p>These are Django patches from 18 AI coding agents, and all of them passed the original tests. Stronger tests mark 16% as wrong.</p>
+        <p>If I can check only 10% of them, checking at random catches about 47 wrong ones. Checking the most untested code first catches about 80. Checking the longest first catches about 85.</p>
+        <p>I’d predicted that length would beat my rule, but the two are too close to call. The day before, on 973 patches for SymPy, length had won.</p>
+        <p>The rule has a blind spot. In 306 of the 470 wrong patches, the tests ran every new line, so it had nothing to flag.</p>
+        <p class="more"><a href="project-rewarding.html#a-rematch-on-django">The full result</a> · <a href="https://github.com/amalmehta/long_term_horizon_planning/tree/main/real_patches">Code</a></p>
+      </article>
       <article class="lab-entry" id="passes-that-were-wrong">
         <p class="when"><time datetime="2026-12-25">December 25, 2026</time></p>
         <h3>24 of 101 passes were wrong</h3>
