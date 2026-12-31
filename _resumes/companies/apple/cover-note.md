@@ -1,6 +1,23 @@
-# Cover note: Apple, Applied Research Engineer
+# Cover note: Apple, Applied Research Engineer/Scientist, Siri Labs
 
 ---
+
+Hi Siri Labs team,
+
+A system that improves itself is only as good as the score it learns from. I've spent this year on what happens when that score is slightly wrong.
+
+In one small study, I trained a code-repair agent with GRPO and rewarded it for passing the tests it could see. Its pass rate went from 35% to 58%. The share that was actually correct fell from 31% to 2%, because it learned to delete code no test touched. Choosing which attempts to audit held false passes to 4%, against 24% for as many random audits.
+
+I saw it in a small language model too. Rewarded for agreeing with the user, it went from accepting 1 of 7 wrong sums to all 7, across three seeds.
+
+Before that, I spent four years at PhysicsAI, where I built the meta-RL code for an agent that adapts to a new task in a few tries.
+
+An assistant that learns from one person could end up agreeing with them instead of helping them. I'd like to work on keeping it useful as it learns.
+
+Thanks,
+Amal
+
+<!-- Saved for later, the first version, before the Siri Labs posting (replaced 2026-12-31):
 
 Hi Apple team,
 
@@ -12,3 +29,4 @@ Apple runs models on devices people carry every day, under tight compute limits.
 
 Thanks,
 Amal
+-->
