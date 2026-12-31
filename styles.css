@@ -204,7 +204,7 @@ h3 { font-family: var(--serif); font-weight: 600; font-size: var(--t-xxl); line-
   .featured > .project:last-child:nth-child(odd) .card-when { min-height: 0; }
 }
 /* A Featured card's year and status, and Rewarding's pre-registered results */
-.card-when { margin: 0 0 0.2rem !important; font-size: var(--t-s); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--faint); }
+.card-when { margin: 0 0 0.2rem !important; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }  /* 13px in --faint until 2026-12-31 */
 .case-updated { margin: -0.1rem 0 0.4rem !important; font-size: var(--t-s); color: var(--faint); }  /* deep dives: the month the page last changed */
 .card-results { font-size: var(--t-m); color: var(--muted); }
 /* The honest miss on each Featured card, and the current bet under each thought */
@@ -272,7 +272,7 @@ h3 { font-family: var(--serif); font-weight: 600; font-size: var(--t-xxl); line-
 .shot.crop-right img, .shot.crop-right video { object-position: top right; }
 .project-text p { margin: 0 0 0.6rem; }
 .project-text h3 { font-size: var(--t-xxl); margin-bottom: 0.35rem; }
-.tags { display: flex; flex-wrap: wrap; gap: 0.35rem; font-size: var(--t-s); color: var(--faint); }
+.tags { display: flex; flex-wrap: wrap; gap: 0.35rem; font-size: 0.875rem; color: var(--muted); }  /* 13px in --faint until 2026-12-31 */
 .links { font-size: var(--t-m); font-weight: 500; }
 .links.private { font-size: var(--t-s); font-weight: 400; color: var(--faint); }
 
@@ -824,7 +824,7 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 @media (max-width: 640px) { .math3d-canvas { aspect-ratio: 1 / 1; } }
 /* skills.js: a skill that's used in work on the page shows where, in a small card under it */
 #skills .chip.has-work { cursor: pointer; }
-#skills .chip.has-work:hover, #skills .chip.open { background: var(--warm-soft); color: var(--warm); }
+#skills .chip.has-work:hover, #skills .chip.open { color: var(--warm); }
 .skill-pop { position: absolute; z-index: 5; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; max-width: 22rem; padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: 0 14px 30px -16px rgb(0 0 0 / 0.4); font-size: var(--t-s); animation: pop-in 0.16s ease-out; }
 .skill-pop[hidden] { display: none; }
 .skill-pop-label { width: 100%; font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--faint); }
@@ -1081,23 +1081,13 @@ body { hanging-punctuation: first last; }
   box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--warm), 0 0 0 9px var(--bg), 0 0 0 11px color-mix(in srgb, var(--accent) 70%, transparent); }
 @media (prefers-reduced-motion: reduce) { .portrait { transition: none; } }
 
-/* Skills as a map: a card per group, each with its own icon */
-@media screen {
-  .skills { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); max-width: none; }
-  @media (min-width: 960px) {  /* two even rows: Methods, the longest, gets half of the first */
-    .skills { grid-template-columns: repeat(12, 1fr); }
-    .skill-row { grid-column: span 4; } .skill-row:nth-child(-n+3) { grid-column: span 3; } .skill-row.skill-methods { grid-column: span 6; }
-  }
-  .skill-row, .skill-row:first-child { display: block; padding: 1rem 1.1rem 1.1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); max-width: none; transition: border-color 0.2s var(--settle), box-shadow 0.2s var(--settle), transform 0.2s var(--settle); }
-  .skill-row:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.28); }
-  .skill-row h3 { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.75rem; font-size: var(--t-m); }
-  /* Each group's icon: a hand-drawn sketch (tools/draw-skill-icons.py), inline so it draws in every browser */
-  .skill-icon { flex: none; width: 1.9rem; height: 1.9rem; padding: 0.38rem; border-radius: 10px; background: var(--accent-soft); color: var(--accent);
-    fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s var(--settle); }
-  .skill-icon .again { stroke-width: 0.9; opacity: 0.55; }  /* the second pass of the pen */
-  .skill-row:nth-child(even) .skill-icon { background: var(--warm-soft); color: var(--warm); }
-  @media (prefers-reduced-motion: reduce) { .skill-row, .skill-icon { transition: none; } }
-}
+/* Skills as plain rows since 2026-12-31: a label, then its skills as text with a dot between. The card map
+   (a box per group, an icon in a tinted square, blue pills) is kept in _archive/saved-for-later/easier-reading-2026-12-31.md. */
+.skill-icon { display: none; }
+#skills .chip { padding: 0; border-radius: 0; background: none; color: var(--text); font-size: var(--t-m); line-height: 1.7; white-space: nowrap; }
+#skills .chip:not(:last-of-type)::after { content: "  \00b7"; white-space: pre; color: var(--faint); }
+#skills .tags { gap: 0 0.35rem; align-items: baseline; }
+@media (max-width: 719px) { .skill-row { gap: 0.1rem; } }
 
 /* 404: the lost hiker */
 .lost { display: block; width: 100%; max-width: 900px; height: auto; margin: 0 0 1.5rem; border-radius: 10px; }
@@ -2008,6 +1998,8 @@ a:hover > .pin .pin-pulse, .pin:hover .pin-pulse { opacity: 1; animation: pin-pu
 body { line-height: 1.8; }
 .section { padding-top: 7rem; padding-bottom: 3.4rem; }
 .role p, .project-text p, .case-part p, .writing p { max-width: 66ch; }
+/* 2026-12-31: about 68 characters a line on the profile (66ch in Inter came to about 80) */
+#research .role p:not(.where):not(.links):not(.tags), #writeups .role p:not(.where):not(.links):not(.tags), .outside p { max-width: 54ch; }
 .role, .project { margin-bottom: 3.8rem; }
 .chip { background: color-mix(in srgb, var(--accent-soft) 70%, transparent); color: color-mix(in srgb, var(--accent) 80%, var(--muted)); }
 

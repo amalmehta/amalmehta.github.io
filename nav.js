@@ -48,11 +48,16 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
     document.querySelector(".skip")?.focus({ preventScroll: true });
   });
   let queued = false;
+  // On a phone the button sits over the text, so it shows only while you scroll back up.
+  const small = matchMedia("(max-width: 639px)");
+  let lastY = scrollY, up = false;
   const update = () => {
     queued = false;
     const end = document.documentElement.scrollHeight - innerHeight;
     const long = end > innerHeight * 1.5;
-    btn.classList.toggle("shown", long && scrollY > innerHeight * 1.2);
+    const dy = scrollY - lastY;
+    if (Math.abs(dy) > 4) { up = dy < 0; lastY = scrollY; }
+    btn.classList.toggle("shown", long && scrollY > innerHeight * 1.2 && (!small.matches || up));
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   addEventListener("scroll", queue, { passive: true });
