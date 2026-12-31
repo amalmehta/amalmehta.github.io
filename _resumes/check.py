@@ -123,6 +123,10 @@ def check_resume(folder):
                     continue
                 problems.append(f"skill not on the site's Skills (or facts.json extra_skills): {item}")
 
+    # The master's is on the website only, never on a resume (2026-12-31)
+    if any("robotic control and autonomy" in line.lower() for line in lines):
+        problems.append("lists the master's: that's for the website only")
+
     # The melanoma paper is cited as published (doi.org/10.1117/12.2654672)
     for line in lines:
         if line.startswith(r"\item Shah, A.") and ("McCalmont, T., Zakhor" in line or "Segmentation of Invasive" not in line):
