@@ -1,4 +1,4 @@
-// Eight kindnesses, loaded by nav.js on every page:
+// Seven kindnesses, loaded by nav.js on every page:
 //  1. Back to where you were: when a link jumps within the page, a small "↩ Back" pill shows for a while and
 //     returns the reader to the spot they left. It goes once they're back, press Esc, or after ten seconds.
 //  2. Read offline: registers sw.js, which keeps a copy of each page opened here, and keeps whatever is on the Read
@@ -7,13 +7,11 @@
 //     opens the phone's own share sheet with the page's title and address. Desktops keep "Link to this".
 //  4. Printed from: a printed deep dive, piece or trip post ends with where it came from and the day it was printed,
 //     so a paper copy can find its way back. Only on paper.
-//  5. Where to watch: on Interests, each film and show gets a quiet "Where to watch →" that looks it up on JustWatch
-//     for the reader's own country (from the browser's language, e.g. en-GB → gb). Yes Theory, on YouTube, is left out.
-//  6. Reading time: each piece and trip post says how long it takes to read ("6 min read", at 230 words a minute)
+//  5. Reading time: each piece and trip post says how long it takes to read ("6 min read", at 230 words a minute)
 //     on its Posted line, and Writings says the same for each piece in its list (read from the piece's own page).
-//  7. Mac only: on a phone, tablet or a Windows or Linux computer, the Mac apps' download buttons say "Mac only:
+//  6. Mac only: on a phone, tablet or a Windows or Linux computer, the Mac apps' download buttons say "Mac only:
 //     open this page on a Mac to download" instead of fetching a file that won't run there.
-//  8. Reply to a question: on Thinking, each question ends with a quiet "Reply →" that opens an email with the
+//  7. Reply to a question: on Thinking, each question ends with a quiet "Reply →" that opens an email with the
 //     subject filled in ("Re: How do we revamp the education system?"), as the pieces and deep dives end.
 (() => {
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -80,23 +78,7 @@
     addEventListener("beforeprint", stamp);
   }
 
-  // 5. Where to watch
-  const shows = document.querySelectorAll("#media .tile, #films-watched .tile, #shows .tile, #shows-now .tile");
-  if (shows.length) {
-    const PLACES = "us ca gb ie au nz in de at ch fr it es pt nl be se no dk fi pl br mx ar co cl pe jp kr sg my ph th id za ae sa tr il hk tw".split(" ");
-    let cc = "us";
-    try { const r = new Intl.Locale(navigator.language).maximize().region; if (r && PLACES.includes(r.toLowerCase())) cc = r.toLowerCase(); } catch (e) { /* us */ }
-    for (const tile of shows) {
-      const h3 = tile.querySelector("h3"), title = h3 && h3.textContent.trim();
-      if (!title || /^yes theory$/i.test(title) || tile.querySelector(".tile-watch")) continue;
-      const a = Object.assign(document.createElement("a"), { className: "tile-watch quiet-link", textContent: "Where to watch →",
-        href: `https://www.justwatch.com/${cc}/search?q=${encodeURIComponent(title)}` });
-      a.setAttribute("aria-label", `Where to watch ${title}`);
-      tile.append(a);
-    }
-  }
-
-  // 6. Reading time
+  // 5. Reading time
   const minutes = (root) => {
     const copy = root.cloneNode(true);
     copy.querySelectorAll(".when, .more, .reply, figcaption, script, style, [aria-hidden='true']").forEach(n => n.remove());
@@ -119,7 +101,7 @@
       }).catch(() => {});
   }
 
-  // 7. Mac only
+  // 6. Mac only
   const downloads = document.querySelectorAll("a.download");
   if (downloads.length) {
     const ua = navigator.userAgent, plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
@@ -131,7 +113,7 @@
     }
   }
 
-  // 8. Reply to a question
+  // 7. Reply to a question
   const mail = document.querySelector(".footer a.email[data-u][data-d]");
   if (mail) for (const q of document.querySelectorAll("ol.thoughts > li.thought")) {
     const h = q.querySelector("h2")?.cloneNode(true);

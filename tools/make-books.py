@@ -80,9 +80,6 @@ def card(book, kind, date_field, text_field, shelf_label=None):
         lines.append(f'    <p class="stars" data-stars="{n}" role="img" aria-label="{n} out of 5 stars">★★★★★</p>')
     if book.get(text_field):
         lines.append(f'    <p class="book-review">{e(book[text_field])}</p>')
-    # For anyone who'd rather borrow than buy: WorldCat finds the libraries near them that have it
-    find = "https://search.worldcat.org/search?q=" + urllib.parse.quote_plus(f"{title} {author}")
-    lines.append(f'    <p class="book-borrow"><a class="quiet-link" href="{e(find)}">Find it at a library →</a></p>')
     lines += ["  </div>", "</article>"]
     return lines
 

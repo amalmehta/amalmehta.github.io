@@ -694,3 +694,118 @@ After: “…Researching how RL post-training goes wrong when rewards can’t be
 <!-- Saved for later, cut 2026-12-31 (the questions are on Thinking):
 <li>Thinking about <a href="thinking.html#long-horizon-multi-agent-rl">long-horizon multi-agent RL</a>, <a href="thinking.html#revamping-education">revamping the education system</a>, <a href="thinking.html#touch-as-an-interface">haptics, human–computer interaction</a>, <a href="thinking.html#integrative-cancer-research">integrative cancer research</a>, sustainability and clean energy.</li> -->
 ```
+
+## Cut 2026-12-31: the twelve section links
+
+```html
+<nav class="page-jump" aria-label="On this page">
+      <a href="#now">Now</a><a href="#hobbies">Hobbies</a><a href="#sports">Sports</a><a href="#books">Books</a><a href="#path">Path</a><a href="#papers">Papers</a><a href="#math">Math</a><a href="#media">Films</a><a href="#shows">Shows</a><a href="#artists">Artists</a><a href="#sites">Sites</a><a href="#joys">Little joys</a>
+    </nav>
+```
+
+## Cut 2026-12-31: A path into RL and BCI as its own section (now folded inside Papers that shaped me)
+
+```html
+    <section class="path" id="path">
+      <h2 class="section-title">A path into RL and BCI</h2>
+      <!-- Each step: a paper below, then the deep dive that puts it to work. -->
+      <h3 class="paper-group">RL</h3>
+      <ol class="path-steps">
+        <li><a href="#paper-ppo">Proximal Policy Optimization</a></li>
+        <li><a href="#paper-walk-in-minutes">Learning to Walk in Minutes</a>, then <a class="quiet-link paper-work" href="project-robot-soccer.html">Robot Soccer →</a></li>
+        <li><a href="#paper-alphago-zero">Mastering Go without human knowledge</a>, then <a class="quiet-link paper-work" href="project-alphago.html">AlphaGo Lite →</a></li>
+        <li><a href="#paper-deepseekmath">DeepSeekMath, which introduced GRPO</a>, then <a class="quiet-link paper-work" href="project-post-training.html">Post-Training Lab →</a></li>
+        <li><a href="#paper-reward-hacking">Defining and Characterizing Reward Hacking</a>, then <a class="quiet-link paper-work" href="project-rewarding.html">Rewarding What You Can’t Verify →</a></li>
+      </ol>
+      <h3 class="paper-group">BCI</h3>
+      <ol class="path-steps">
+        <li><a href="#paper-kalman">Kalman’s filter, 1960</a></li>
+        <li><a href="#paper-gallego">Stable cortical dynamics</a>, then <a class="quiet-link paper-work" href="project-bci.html">BCI Projects →</a></li>
+        <li><a href="#paper-falcon">The FALCON benchmark</a>, then <a class="quiet-link paper-work" href="project-neuro-falcon.html">Neuro Falcon →</a></li>
+      </ol>
+    </section>
+```
+
+## Cut 2026-12-31: Films I love, Films I’ve watched and Shows I’ve loved as separate sections
+
+```html
+    <section class="media" id="media">
+      <h2 class="section-title">Films I love</h2>
+      <ul class="tiles">
+        <!-- New films go here as tiles, favourites first, like the hobbies above:
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true">…</svg><h3>The title</h3><p>One line on why you love it.</p></li> -->
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><path class="fill" d="M7 13.5a3.6 3.6 0 01-.4-7.1 4.2 4.2 0 017.6-1.4 3.7 3.7 0 013.2 8.5z"/><path d="M7 13.5a3.6 3.6 0 01-.4-7.1 4.2 4.2 0 017.6-1.4 3.7 3.7 0 013.2 8.5"/><path d="M7 13.5h10.4V19H7z"/><path d="M10 13.5V11M14 13.5V11"/></g></svg><h3>Ratatouille</h3><p>A film about cooking that’s really about craft.</p></li>
+        <li class="tile"><span class="dragon-plain"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><ellipse class="fill" cx="11" cy="14" rx="7" ry="5.5"/><ellipse cx="11" cy="14" rx="7" ry="5.5"/><ellipse cx="11" cy="14" rx="4.3" ry="3.1"/></g><path class="solid play" d="M18.5 3.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z"/></svg></span><button type="button" class="dragon-egg" data-script="dragon.js" aria-label="The ring (opens a dragon breathing fire)" hidden><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><ellipse class="fill" cx="11" cy="14" rx="7" ry="5.5"/><ellipse cx="11" cy="14" rx="7" ry="5.5"/><ellipse cx="11" cy="14" rx="4.3" ry="3.1"/></g><path class="solid play" d="M18.5 3.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z"/></svg></button><h3>The Lord of the Rings</h3><p>A tale of two friends.</p></li>
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><path class="fill" d="M12 21 6 11a6 2.5 0 0 1 12 0z"/><path d="M12 21 6 11a6 2.5 0 0 1 12 0z"/><path d="M12 8.5V4"/></g></svg><h3>Inception</h3><p>A dream within a dream within a dream.</p></li>
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><circle class="fill" cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10.5" ry="3.2" transform="rotate(-18 12 12)"/></g></svg><h3>Interstellar</h3></li>
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><g transform="rotate(-35 12 12)"><rect class="fill" x="4" y="9" width="16" height="6" rx="3"/><rect x="4" y="9" width="16" height="6" rx="3"/><path d="M12 9v6"/></g></g></svg><h3>The Matrix</h3><p>Red or blue.</p></li>
+      </ul>
+    </section>
+
+    <section class="media" id="films-watched">
+      <h2 class="section-title">Films I’ve watched</h2>
+      <ul class="tiles">
+        <!-- New films go here as tiles, latest first:
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true">…</svg><h3>The title</h3></li> -->
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><circle class="fill" cx="16" cy="7" r="2.5"/><circle cx="16" cy="7" r="2.5"/></g><path class="fill" d="M2 19c3-5 7-6 11-3 3-2 6-2 9 0v3H2z"/><path d="M2 19c3-5 7-6 11-3 3-2 6-2 9 0M2 19h20"/></svg><h3>Dune: Part Three</h3></li>
+      </ul>
+    </section>
+
+    <section class="media" id="shows">
+      <h2 class="section-title">Shows I’ve loved</h2>
+      <ul class="tiles">
+        <!-- New shows go here as tiles, favourites first:
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true">…</svg><h3>The title</h3></li> -->
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><circle class="fill" cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="8"/><path d="M12 4v7M9.3 8.5 12 11.2l2.7-2.7"/></g></svg><h3>Avatar: The Last Airbender</h3></li>
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><rect class="fill" x="5" y="3.5" width="14" height="17" rx="2"/><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8 8.5l1.2 1.2L11.5 7.5M8 13.5l1.2 1.2 2.3-2.2M13.5 8.5H16M13.5 13.5H16"/></g></svg><h3>The Buried Life</h3></li>
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><circle class="fill" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2 13 13l-3.8 1.8L11 11z"/></g></svg><h3>Yes Theory</h3></li>
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><path class="fill" d="M3 10.5 12 5l9 5.5z"/><path d="M3 10.5 12 5l9 5.5zM4.5 19.5h15M6.5 11v8M10 11v8M14 11v8M17.5 11v8"/></g></svg><h3>Community</h3></li>
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><ellipse class="fill" cx="12" cy="15" rx="5" ry="6"/><ellipse cx="12" cy="15" rx="5" ry="6"/><path d="M8.5 12.5l7 5M15.5 12.5l-7 5M12 9V3.5M12 9 9 4.5M12 9l3-4.5"/></g></svg><h3>Psych</h3></li>
+      </ul>
+    </section>
+
+    <section class="media" id="shows-now" hidden>
+      <h2 class="section-title">Shows I’m watching now</h2>
+      <ul class="tiles">
+        <!-- Shows go here as tiles:
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true">…</svg><h3>The title</h3></li> -->
+      </ul>
+    </section>
+```
+
+## Cut 2026-12-31: Artists as boxed tiles with icons
+
+```html
+    <section class="media" id="artists">
+      <h2 class="section-title">Favorite artists</h2>
+      <ul class="tiles">
+        <!-- New artists go here as tiles, musicians or visual artists, favourites first:
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true">…</svg><h3>The artist</h3></li> -->
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><circle class="fill" cx="13.5" cy="4.5" r="2"/><circle cx="13.5" cy="4.5" r="2"/><path d="M13 7.5 11.5 13.5M5.5 9.5l3 .5 4.5-1.5 4-3.5 2-.5M11.5 13.5 7.5 16.5 6 20.5M11.5 13.5l4 2.5 1 4.5"/></g></svg><h3>Quick Style</h3></li>
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><circle class="fill" cx="7" cy="18" r="2.5"/><circle cx="7" cy="18" r="2.5"/><circle class="fill" cx="17" cy="16" r="2.5"/><circle cx="17" cy="16" r="2.5"/><path d="M9.5 18V6l10-2v12"/></g></svg><h3>Faouzia</h3></li>
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><circle class="fill" cx="7" cy="18" r="2.5"/><circle cx="7" cy="18" r="2.5"/><circle class="fill" cx="17" cy="16" r="2.5"/><circle cx="17" cy="16" r="2.5"/><path d="M9.5 18V6l10-2v12"/></g></svg><h3>Hans Zimmer</h3><p>The scores behind Interstellar and Inception.</p></li>
+      </ul>
+    </section>
+```
+
+## Cut 2026-12-31: Sites as boxed tiles with icons
+
+```html
+    <section class="media" id="sites">
+      <h2 class="section-title">Sites I read</h2>
+      <ul class="tiles">
+        <!-- New sites go here as tiles, a person or project and a line on what you read them for:
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true">…</svg><h3><a href="https://…">The name</a></h3><p>One line.</p></li> -->
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><rect class="fill" x="5" y="3.5" width="14" height="17" rx="2"/><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/></g></svg><h3><a href="https://karpathy.ai/">Andrej Karpathy</a></h3><p>His blog, nanoGPT and nanochat.</p></li>
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><rect class="fill" x="5" y="3.5" width="14" height="17" rx="2"/><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/></g></svg><h3><a href="https://david-abel.github.io/">David Abel</a></h3><p>RL, and what it means for an agent to have a goal.</p></li>
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><rect class="fill" x="5" y="3.5" width="14" height="17" rx="2"/><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/></g></svg><h3><a href="https://www.3blue1brown.com/">3Blue1Brown</a></h3><p>Math made visual.</p></li>
+        <li class="tile"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="bounce"><rect class="fill" x="5" y="3.5" width="14" height="17" rx="2"/><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/></g></svg><h3><a href="https://blog.comma.ai/">comma.ai blog</a></h3><p>openpilot, and building robots in the open.</p></li>
+      </ul>
+    </section>
+```
+
+## Cut 2026-12-31: the line under Little joys
+
+```html
+      <p class="joys-intro">It’s in the little things.</p>
+```

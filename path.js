@@ -2,7 +2,7 @@
 //  1. The first time each list scrolls into view, a thin line runs down beside it and each step lights up in turn.
 //     Without JS, or with reduced motion, the steps are simply shown.
 //  2. A small tick after each paper marks it read. This browser remembers the ticks (localStorage "path-read",
-//     nothing sent anywhere), and a line under the heading counts them: "3 of 8 read".
+//     nothing sent anywhere), and a line at the top of the fold counts them: "3 of 8 read".
 (() => {
   const section = document.getElementById("path");
   if (!section) return;
@@ -28,7 +28,7 @@
   const count = document.createElement("p");
   count.className = "path-count";
   count.setAttribute("aria-live", "polite");
-  section.querySelector(".section-title").after(count);
+  section.querySelector("summary").after(count);
   const tally = () => {
     const n = papers.filter(a => read.has(a.hash.slice(1))).length;
     count.textContent = n ? `${n} of ${papers.length} read` : "Tick each one you’ve read.";
