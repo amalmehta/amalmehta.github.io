@@ -1,6 +1,6 @@
 % General resume for any applied scientist, research engineer or ML engineer role. Not served on the website.
 \documentclass[10pt]{article}
-\usepackage[margin=0.5in,vmargin=0.36in]{geometry}
+\usepackage[margin=0.55in,vmargin=0.42in]{geometry}
 \usepackage{fontspec}\setmainfont{Times New Roman}
 \usepackage{enumitem}
 \usepackage{titlesec}
@@ -9,11 +9,13 @@
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-0.6em}\rule{\linewidth}{0.5pt}]
-\titlespacing*{\section}{0pt}{9pt}{3pt}
-\setlist[itemize]{leftmargin=1.2em,itemsep=2pt,topsep=2pt,parsep=0pt}
-\newcommand{\role}[4]{\par\vspace{5pt}\textbf{#1}\hfill#2\\\textit{#3}\hfill\textit{#4}\par}
+\titlespacing*{\section}{0pt}{8pt}{0pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=2.5pt,topsep=2pt,parsep=0pt}
+% One line per role: title, then where, with the dates at the right. #4 (the place) stays in the source and the Word copy.
+\newcommand{\role}[4]{\par\vspace{7pt}\textbf{#1}, #3\hfill#2\par}
+% Saved for later, before the 2026-12-31 readability pass: newcommand{\role}[4]{\par\vspace{5pt}\textbf{#1}\hfill#2\\\textit{#3}\hfill\textit{#4}\par}
 
-\begin{document}\fontsize{10.2}{12.2}\selectfont\raggedright
+\begin{document}\fontsize{10.4}{12.7}\selectfont\raggedright
 % Saved for later, type before 2026-11-25: \fontsize{9.8}{10.5}
 
 \begin{center}
@@ -27,60 +29,76 @@ Research engineer in RL and robot learning, with four years in industry. I build
 
 \section*{Experience}
 
-\role{Independent ML \& Robotics Research}{Sep 2025 -- Present}{Self-directed projects; details at \href{https://amalmehta.com/}{amalmehta.com}}{San Francisco Bay Area}
+\role{Independent ML \& Robotics Research}{Sep 2025 -- Present}{details at \href{https://amalmehta.com/}{amalmehta.com}}{San Francisco Bay Area}
+% Saved for later, before the 2026-12-31 readability pass: role{Independent ML \& Robotics Research}{Sep 2025 -- Present}{Self-directed projects; details at \href{https://amalmehta.com/}{amalmehta.com}}{San Francisco Bay Area}
 \begin{itemize}
-\item \href{https://amalmehta.com/long_term_horizon_planning/}{\textbf{Reward hacking in RL code agents:}} GRPO on visible tests raised pass rate 35\%\,$\to$\,58\% while true correctness fell 31\%\,$\to$\,2\%. Targeted audits held false success to 4\% (random audits: 22\%). In \href{https://amalmehta.com/RewardHackZoo/}{\textbf{Reward Hack Zoo}}, a 135M language model rewarded for agreeing went from accepting 1 of 7 wrong sums to all 7, in each of 3 seeds.
+\item \href{https://amalmehta.com/long_term_horizon_planning/}{\textbf{Reward hacking in code agents:}} Trained a small network to repair code with GRPO. Its test pass rate rose from 35\% to 58\%, but truly correct programs fell from 31\% to 2\%. Checking the most suspicious 10\% cut false passes to 4\% (random: 22\%).
+% Saved for later, before the 2026-12-31 readability pass: item \href{https://amalmehta.com/long_term_horizon_planning/}{\textbf{Reward hacking in RL code agents:}} GRPO on visible tests raised pass rate 35\%\,$\to$\,58\% while true correctness fell 31\%\,$\to$\,2\%. Targeted audits held false success to 4\% (random audits: 22\%). In \href{https://amalmehta.com/RewardHackZoo/}{\textbf{Reward Hack Zoo}}, a 135M language model rewarded for agreeing went from accepting 1 of 7 wrong sums to all 7, in each of 3 seeds.
 % Saved for later, before Reward Hack Zoo was added 2026-12-28: item \href{https://amalmehta.com/long_term_horizon_planning/}{\textbf{Reward hacking in RL code agents:}} GRPO on visible tests raised pass rate 35\%\,$\to$\,58\% while true correctness fell 31\%\,$\to$\,2\%. Targeted audits held false success to 4\% (random audits: 24\%).
 % Saved for later, before the 2026-11-25 readability pass: item \href{https://amalmehta.com/long_term_horizon_planning/}{\textbf{Reward hacking in RL-trained code agents:}} GRPO on visible tests raised pass rate 35\%\,$\to$\,58\% while true correctness fell 31\%\,$\to$\,2\%, as the agent deleted 98\% of untested branches. Ran 50 pre-registered follow-ups (21 supported, 15 refuted); targeted audits held false success to 4\% vs.\ 24\% for random audits at the same 10\% budget.
-\item \href{https://github.com/amalmehta/PostTrainingLab}{\textbf{Post-training:}} held-out success rose 70\%\,$\to$\,80\% over 3 seeds with SFT then GRPO (DPO: 81\%), where RL from scratch failed.
+\item \href{https://github.com/amalmehta/PostTrainingLab}{\textbf{Post-training:}} A tiny transformer copying demonstrations (SFT) solved 70\% of new mazes; GRPO raised that to 80\%, DPO to 81\%. In \href{https://amalmehta.com/RewardHackZoo/}{Reward Hack Zoo}, a 135M language model rewarded for agreeing went from accepting 1 of 7 wrong sums to all 7.
+% Saved for later, before the 2026-12-31 readability pass: item \href{https://github.com/amalmehta/PostTrainingLab}{\textbf{Post-training:}} held-out success rose 70\%\,$\to$\,80\% over 3 seeds with SFT then GRPO (DPO: 81\%), where RL from scratch failed.
 % Saved for later, before the 2026-11-26 readability pass: item \href{https://github.com/amalmehta/PostTrainingLab}{\textbf{Post-training:}} SFT then GRPO lifted held-out success from 70\% to 80\% over 3 seeds (DPO: 81\%), where RL from scratch failed.
 % Saved for later, before the 2026-11-25 readability pass: item \href{https://github.com/amalmehta/PostTrainingLab}{\textbf{Post-training:}} SFT then GRPO on a small transformer policy in a key-and-door gridworld; over 3 seeds, GRPO lifted held-out success from 70\% to 80\% (DPO: 81\%), where RL from scratch failed.
 % Saved for later, cut 2026-11-24 so PhysicsAI stays the fullest section: \href{https://amalmehta.com/AlphaGoLite/}{\textbf{AlphaGo Lite:}} AlphaZero-style 9$\times$9 Go from scratch on one laptop CPU (107 generations, 17,120 self-play games); went from 0 to 32 wins in 40 games against GNU Go level 1. Runs in the browser (ONNX) and a Mac app (Core ML).
-\item \href{https://github.com/amalmehta/BCIProjects}{\textbf{Brain--computer interfaces:}} label-free decoding held R\textsuperscript{2} 0.64 through day 138 (Wiener filter: 0.35).
+\item \href{https://github.com/amalmehta/BCIProjects}{\textbf{Brain--computer interfaces:}} Built a cursor decoder that held R\textsuperscript{2} 0.64 to day 138 with no new labels (linear decoder: 0.35).
+% Saved for later, before the 2026-12-31 readability pass: item \href{https://github.com/amalmehta/BCIProjects}{\textbf{Brain--computer interfaces:}} label-free decoding held R\textsuperscript{2} 0.64 through day 138 (Wiener filter: 0.35).
 % Saved for later, before the 2026-11-25 readability pass: item \href{https://github.com/amalmehta/BCIProjects}{\textbf{Brain--computer interfaces:}} label-free decoding held R\textsuperscript{2} 0.64 on all 19 held-out days to day 138 (Wiener 0.35); 0.72 vs.\ 0.66 for a GRU without 2 remap days.
 % Saved for later, cut 2026-11-19: \item \href{https://amalmehta.com/DroneAutonomy/}{\textbf{Meta-RL for a quadrotor:}} seven meta-learning methods compared on adapting to payload, wind and motor wear.
 % Saved for later, cut 2026-11-19: \item \textbf{Tools:} \href{https://amalmehta.com/LLMUnderstander/}{LLM Understander}, an interactive \href{https://github.com/amalmehta/LLMUnderstander/releases/latest}{Mac app} on how LLMs are trained; \href{https://github.com/amalmehta/researcher_pal}{Researcher Pal}, Claude Code skills for research papers.
 \end{itemize}
 
-\role{Deep Learning Scientist}{Sep 2021 -- Aug 2025}{PhysicsAI (DARPA-funded)}{Pacifica, CA (remote)}
+\role{Deep Learning Scientist}{Sep 2021 -- Aug 2025}{PhysicsAI (DARPA-funded, remote)}{Pacifica, CA}
+% Saved for later, before the 2026-12-31 readability pass: role{Deep Learning Scientist}{Sep 2021 -- Aug 2025}{PhysicsAI (DARPA-funded)}{Pacifica, CA (remote)}
 \begin{itemize}
-\item Built a closed RL loop for synthetic training data: policies (TD3, PPO, DDPG) set an image generator's parameters, rewarded by a detector's accuracy on real drone footage.
+\item \textbf{Synthetic data with RL:} Built a loop where RL agents (TD3, PPO, DDPG) tuned an image generator. Their reward was how well a detector trained on its images spotted cars in real drone footage.
+% Saved for later, before the 2026-12-31 readability pass: item Built a closed RL loop for synthetic training data: policies (TD3, PPO, DDPG) set an image generator's parameters, rewarded by a detector's accuracy on real drone footage.
 % Saved for later, before the 2026-11-26 readability pass: item Built a closed RL loop for synthetic training data: policies (TD3, PPO, DDPG) set an image generator's parameters, and a detector's accuracy on real drone footage was the reward.
 % Saved for later, before the 2026-11-25 readability pass: item Turned synthetic-data generation for drone perception into a closed RL loop: policies (TD3, PPO, DDPG) set an image generator's parameters, a spatiotemporal detector retrained on its images, and its accuracy on real drone imagery was the reward.
-\item Built the PEARL meta-RL codebase for a fighter-jet simulation, so an agent adapts to a new task in a few tries.
+\item \textbf{Meta-RL:} Built the PEARL codebase for a fighter-jet simulation, so an agent picks up a new task in a few tries. Ran its multi-week GPU training.
+% Saved for later, before the 2026-12-31 readability pass: item Built the PEARL meta-RL codebase for a fighter-jet simulation, so an agent adapts to a new task in a few tries.
 % Saved for later, before the 2026-11-25 readability pass: item Built the PEARL meta-RL codebase (probabilistic task embeddings over TD3) for a fighter-jet simulation, so an agent adapts to a new task in a few tries; ran its multi-week GPU training.
 % Saved for later, before 2026-11-24: Built the PEARL meta-RL codebase (probabilistic task embeddings over TD3) so the agent adapts to a new generator task in a few tries; ran its multi-week GPU training, and the method was also applied to a fighter-jet simulation.
-\item Kept detector accuracy with few real labels, using domain adaptation I implemented from scratch.
+\item \textbf{Domain adaptation:} Implemented gradient reversal from scratch, so detectors trained mostly on synthetic images would stay accurate on real footage.
+% Saved for later, before the 2026-12-31 readability pass: item Kept detector accuracy with few real labels, using domain adaptation I implemented from scratch.
 % Saved for later, before the 2026-11-26 readability pass: item Implemented domain adaptation from scratch to keep detector accuracy with few real labels.
 % Saved for later, before the 2026-11-25 readability pass: item Implemented gradient-reversal domain adaptation from scratch to hold detector accuracy with scarce real labels (10--15\,GB, mostly synthetic).
-\item Built and benchmarked GAN pipelines (DCGAN, InfoGAN, FineGAN) for the detectors' training data.
+\item \textbf{Image generation:} Built and benchmarked GANs (DCGAN, InfoGAN, FineGAN) that made the detectors' training data.
+% Saved for later, before the 2026-12-31 readability pass: item Built and benchmarked GAN pipelines (DCGAN, InfoGAN, FineGAN) for the detectors' training data.
 % Saved for later, before the 2026-11-25 readability pass: item Built and benchmarked GAN synthesis pipelines (DCGAN, InfoGAN, FineGAN) that produced the detectors' training data.
 \end{itemize}
 
-\role{Deep RL Researcher}{Aug 2023 -- Mar 2024}{Hybrid Robotics Lab, UC Berkeley --- advised by Prof.\ Koushil Sreenath}{Berkeley, CA}
+\role{Deep RL Researcher}{Aug 2023 -- Mar 2024}{Hybrid Robotics Lab, UC Berkeley (Prof.\ Koushil Sreenath)}{Berkeley, CA}
+% Saved for later, before the 2026-12-31 readability pass: role{Deep RL Researcher}{Aug 2023 -- Mar 2024}{Hybrid Robotics Lab, UC Berkeley --- advised by Prof.\ Koushil Sreenath}{Berkeley, CA}
 \begin{itemize}
-\item $\sim$60\% accuracy kicking a ball at a target on a real Unitree Go1, with one multi-stage PPO policy trained in IsaacGym.
+\item Trained a robot dog (Unitree Go1) in simulation to walk to a ball and kick it at a target, using PPO in IsaacGym. It hit the target about 60\% of the time on the real robot.
+% Saved for later, before the 2026-12-31 readability pass: item $\sim$60\% accuracy kicking a ball at a target on a real Unitree Go1, with one multi-stage PPO policy trained in IsaacGym.
 % Saved for later, before the 2026-11-26 readability pass: item Trained one multi-stage PPO policy in IsaacGym for a Unitree Go1 to kick a ball at a target; $\sim$60\% accuracy on the real robot.
 % Saved for later, before the 2026-11-25 readability pass: item Trained a single multi-stage PPO policy in IsaacGym for a Unitree Go1 quadruped to track, approach, and shoot a soccer ball at a target, replacing the multi-policy hierarchical framework used in prior work; $\sim$60\% kicking accuracy on hardware.
-\item Designed its three-stage reward and CPG-based gait tracking; one policy replaced prior work's multi-policy setup.
+\item Designed the three-stage reward and the gait tracking, so one policy replaced prior work's separate policies.
+% Saved for later, before the 2026-12-31 readability pass: item Designed its three-stage reward and CPG-based gait tracking; one policy replaced prior work's multi-policy setup.
 % Saved for later, before the 2026-11-26 readability pass: item Designed the three-stage reward and CPG-based gait tracking, replacing prior work's multi-policy setup.
 % Saved for later, before the 2026-11-25 readability pass: item Designed the three-stage reward and CPG-based gait tracking; prototyped RLPD to fine-tune on real robot data.
 \end{itemize}
 
-\role{Research Intern}{May 2021 -- Aug 2021}{IBM Research}{Almaden, CA}
+\role{Research Assistant}{Jun 2020 -- Dec 2022}{Video \& Image Processing Lab, UC Berkeley (Prof.\ Avideh Zakhor)}{Berkeley, CA}
+% Saved for later, before the 2026-12-31 readability pass: role{Research Assistant}{Jun 2020 -- Dec 2022}{Video \& Image Processing Lab, BAIR --- advised by Prof.\ Avideh Zakhor}{UC Berkeley}
 \begin{itemize}
-\item Built an NLP pipeline that pulls terms from contracts and checks them against invoices; patent submitted.
-% Saved for later, before the 2026-11-25 readability pass: item Built an NLP pipeline (Watson NLP, human in the loop) that extracts terms from unstructured contracts and checks them against invoices to catch spend leakage, with a web app that reports the mismatches; patent submitted.
-\end{itemize}
-
-\role{Research Assistant}{Jun 2020 -- Dec 2022}{Video \& Image Processing Lab, BAIR --- advised by Prof.\ Avideh Zakhor}{UC Berkeley}
-\begin{itemize}
-\item F1 0.44 segmenting melanoma in gigapixel tissue slides (prior best: 0.14), with a CNN pipeline I built.
+\item Built a pipeline that outlines melanoma in gigapixel tissue slides: F1 score of 0.44, up from a previous best of 0.14.
+% Saved for later, before the 2026-12-31 readability pass: item F1 0.44 segmenting melanoma in gigapixel tissue slides (prior best: 0.14), with a CNN pipeline I built.
 % Saved for later, before the 2026-11-26 readability pass: item Built a CNN segmentation pipeline for melanoma in gigapixel tissue slides: F1 0.44 vs.\ 0.14 for the prior best.
 % Saved for later, before the 2026-11-25 readability pass: item Built a deep CNN segmentation pipeline for invasive melanoma in whole-slide histopathology (F1 0.44 vs.\ 0.14 prior best): patch-wise training and inference on gigapixel slides, detail-preserving downsampling, multi-GPU PyTorch/CUDA.
-\item Published at SPIE Medical Imaging 2023 and USCAP 2022; mentored master's students.
+\item Published at SPIE Medical Imaging 2023 and USCAP 2022, and mentored master's students.
+% Saved for later, before the 2026-12-31 readability pass: item Published at SPIE Medical Imaging 2023 and USCAP 2022; mentored master's students.
 % Saved for later, before the 2026-11-25 readability pass: item Published at SPIE Medical Imaging 2023 and USCAP 2022 (Stowell-Orbison Award Poster Session); mentored master's students extending it to vision transformers.
 % Saved for later, the single bullet before 2026-11-19: Developed a deep CNN segmentation pipeline for invasive melanoma in large-scale histopathological images (F1 0.44 vs.\ 0.14 for the prior best); published at SPIE Medical Imaging 2023; Stowell-Orbison Award Poster Session at USCAP 2022.
+\end{itemize}
+
+\role{Research Intern}{May 2021 -- Aug 2021}{IBM Research}{Almaden, CA}
+\begin{itemize}
+\item Built an NLP pipeline and web app that check contracts against invoices to catch charges that don't match; patent submitted.
+% Saved for later, before the 2026-12-31 readability pass: item Built an NLP pipeline that pulls terms from contracts and checks them against invoices; patent submitted.
+% Saved for later, before the 2026-11-25 readability pass: item Built an NLP pipeline (Watson NLP, human in the loop) that extracts terms from unstructured contracts and checks them against invoices to catch spend leakage, with a web app that reports the mismatches; patent submitted.
 \end{itemize}
 
 % Saved for later, cut 2026-11-25 for room: \role{Researcher}{June 2020 -- Aug 2020}{Abbasi-Asl Lab, UCSF --- adv.\ Prof.\ Reza Abbasi-Asl}{San Francisco, CA}
@@ -90,10 +108,14 @@ Research engineer in RL and robot learning, with four years in industry. I build
 
 \section*{Education}
 
-\role{University of California, Berkeley}{2021}{B.A.\ Computer Science --- Regents Scholar}{Berkeley, CA}
+\role{B.A.\ Computer Science}{2021}{University of California, Berkeley (Regents Scholar)}{}
+% Saved for later, before the 2026-12-31 readability pass: role{University of California, Berkeley}{2021}{B.A.\ Computer Science --- Regents Scholar}{Berkeley, CA}
 % Saved for later, cut 2026-11-19: \item CS285 (Deep RL) project: iterative retraining of PPO agents against adversarial policies.
 
-\role{Stanford University}{Aug 2021 -- May 2023}{Graduate coursework --- CS231N, CS330, AA271A/B (Autonomy I \& II), AA273 (State Estimation)}{}
+\role{Graduate coursework}{Aug 2021 -- May 2023}{Stanford University}{}
+
+Deep Learning for Vision (CS231N), Meta-Learning (CS330), Autonomy I \& II (AA271A/B), State Estimation (AA273)
+% Saved for later, before the 2026-12-31 readability pass: role{Stanford University}{Aug 2021 -- May 2023}{Graduate coursework --- CS231N, CS330, AA271A/B (Autonomy I \& II), AA273 (State Estimation)}{}
 % Saved for later, before 2026-11-25: \role{Stanford University}{Aug 2021 -- May 2023}{Graduate coursework --- Autonomous Systems \& Artificial Intelligence}{}
 % Saved for later, before 2026-11-25: \begin{itemize}
 % Saved for later, before 2026-11-25: \item CS231N (Deep Learning for Vision), CS330 (Meta-Learning), AA271A/B (Autonomy I \& II), AA273 (State Estimation).
@@ -103,7 +125,8 @@ Research engineer in RL and robot learning, with four years in industry. I build
 \section*{Technical Skills}
 \begin{tabular}{@{}p{0.9in}l}
 \textbf{Languages} & Python, C++, Swift, JavaScript/TypeScript \\
-\textbf{ML/RL} & PyTorch, TensorFlow, IsaacGym, OpenCV, CTC decoding \\
+\textbf{ML/RL} & PyTorch, TensorFlow, IsaacGym, OpenCV \\
+% Saved for later, before the 2026-12-31 readability pass: textbf{ML/RL} & PyTorch, TensorFlow, IsaacGym, OpenCV, CTC decoding \\
 % Saved for later, cut 2026-11-26 to match the site's Skills (no recent use): stable-baselines3
 \textbf{Robotics} & ROS, Gazebo, Unitree Go1, CPG gait control, Kalman filtering, shared autonomy \\
 \textbf{Tools} & Docker, GitHub Actions CI, CUDA/multi-GPU, ONNX, Core ML, SwiftUI, Three.js \\
@@ -111,7 +134,8 @@ Research engineer in RL and robot learning, with four years in industry. I build
 
 \section*{Publications}
 \begin{enumerate}[leftmargin=1.4em,itemsep=1pt,topsep=1pt]
-\item Shah, A., \textbf{Mehta, A.}, Wang, M., Neumann, N., Zakhor, A., McCalmont, T. ``Deep Learning Segmentation of Invasive Melanoma.'' \textit{SPIE Medical Imaging}, 2023.
+\item Shah, A., \textbf{Mehta, A.}, et al. ``Deep Learning Segmentation of Invasive Melanoma.'' \textit{SPIE Medical Imaging}, 2023.
+% Saved for later, before the 2026-12-31 readability pass: item Shah, A., \textbf{Mehta, A.}, Wang, M., Neumann, N., Zakhor, A., McCalmont, T. ``Deep Learning Segmentation of Invasive Melanoma.'' \textit{SPIE Medical Imaging}, 2023.
 \item Neumann, N., Wang, M., \textbf{Mehta, A.}, et al. ``Quantifying Invasive Melanoma Volume by Deep Learning Segmentation at the Pixel-Level.'' \textit{USCAP Annual Meeting}, 2022.
 \item \textbf{Mehta, A.}, et al. ``Contract Information Extraction Using Watson NLP and Human-in-the-Loop.'' \textit{INFORMS Annual Meeting}, 2021.
 \end{enumerate}
