@@ -50,6 +50,7 @@ The living rulebook for every resume and cover note in `_resumes/` and `resume/`
 
 Newest first. Each run that teaches something adds a line here.
 
+- 2026-12-31 · Site resume: random audits went from 24% (3 seeds) to the corrected 22% (12 seeds). When a study is corrected, search the resumes for its old number as well as the site and paper. `general/` and the older company resumes still say 24%.
 - 2026-12-31 · Site resume: the master's (Robotic Control and Autonomy, UC Berkeley School of Engineering, 2024) joined Education. As a full role it spilled to page two; one bold line for each Berkeley degree fit without cutting anything. `general/` and the company resumes still list only the B.A.; ask before adding it there.
 - 2026-12-29 · 1X (Researcher, Applied AI): the robot arm project has a simulator, 50 demonstrations and an evaluation script but no trained policy, so the bullet says fine-tuning is the next step. When a project is set up but not run, say so on the page. RLPD on the Go1 was a prototype outside the reported result; say that too.
 - 2026-12-29 · Apptronik (Senior Perception Learning Engineer): the best match, the MPC Lab lidar work, was in the site resume and `_archive/saved-for-later` but not in `general/`. Search the archive for the posting's own words (lidar, YOLO, RealSense) before tailoring. Say "in simulation" on every simulated perception project, and "helped" where the work was a grad student's.
