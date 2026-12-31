@@ -1,11 +1,10 @@
-// Every page with the menu, five switches in the footer behind "Reading settings", for reading the site the way that suits you:
+// Every page with the menu, four switches in the footer behind "Reading settings", for reading the site the way that suits you:
 //  1. "Still the page" stops every animation on the site, for anyone who finds motion too much. Pressed, the page
 //     reloads where you are, so whatever was moving starts again still (paper.js puts it on before the first paint).
 //  2. "Larger text" makes the words bigger across the site, at once.
 //  3. "Easier reading" adds more space between lines, words and letters, which helps readers with dyslexia.
 //  4. "Stronger contrast" deepens the greys and colours, as the site already does when a device asks for more contrast.
-//  5. "Describe buttons" keeps the Describe button under every picture showing (describe.js), not only when you point at it.
-// All five are kept in this browser (localStorage "still", "text", "reading", "contrast" and "describe"); nothing is sent anywhere.
+// All four are kept in this browser (localStorage "still", "text", "reading" and "contrast"); nothing is sent anywhere.
 // On phones the Dark or Light button (theme.js) sits with them. The button says how many are on. Loaded by nav.js.
 (() => {
   const pages = document.querySelector(".footer .footer-pages") || document.querySelector(".footer p");
@@ -46,15 +45,9 @@
     b.setAttribute("aria-pressed", String(on));
     on ? root.setAttribute("data-contrast", "more") : root.removeAttribute("data-contrast");
   });
-  const describe = make("Describe buttons", root.hasAttribute("data-describe"), b => {
-    const on = b.getAttribute("aria-pressed") !== "true";
-    keep("describe", on ? "on" : null);
-    b.setAttribute("aria-pressed", String(on));
-    on ? root.setAttribute("data-describe", "") : root.removeAttribute("data-describe");
-  });
   const p = document.createElement("p");
   p.className = "footer-ease";
-  p.append(still, larger, easier, stronger, describe);
+  p.append(still, larger, easier, stronger);
   if (root.hasAttribute("data-saver")) still.remove();  // saving data keeps the page still anyway
   const box = document.createElement("details");
   box.className = "footer-settings";

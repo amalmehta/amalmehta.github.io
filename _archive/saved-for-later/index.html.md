@@ -1803,3 +1803,9 @@ After: “…strations and solves 70% of levels it hasn’t seen. GRPO lifts tha
 ```html
 <!-- Saved for later, the card before 2026-12-31: A 59k-parameter transformer learns a maze by copying demonstrations (SFT), then GRPO and DPO lift held-out success from 70% to 80% and 81% over 3 seeds. -->
 ```
+
+## Cut 2026-12-31: two links on Independent research
+
+```html
+<a class="deep" href="project-rewarding.html">Code agents deep dive →</a> <a class="deep" href="project-bci.html">BCI deep dive →</a> <a href="writing-how-i-decide.html">
+```

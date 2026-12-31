@@ -358,7 +358,7 @@
 
     <!-- trip-posts:start (built by tools/make-trip-posts.py; don't edit by hand) -->
     <section class="trip-posts" id="trip-posts">
-      <h2 class="section-title">Trip posts</h2>
+      <h2 class="section-title">Trips</h2>
       <div class="trip-list">
         <article class="trip-entry">
           <img class="trip-draw" src="images/places/death-valley.svg" alt="Drawing: Death Valley at sunset, with golden badlands and Manly Beacon’s peak, the white hexagon-cracked salt flat of Badwater, and sand dunes in front under the purple Panamint Range" width="1200" height="800">
@@ -381,33 +381,8 @@
     </section>
     <!-- trip-posts:end -->
 
-    <section class="wishlist expeditions">
-      <h2 class="section-title">Expeditions</h2>
-      <div class="photos">
-        <!-- Big objectives, one card each, with a pin on the map (tools/make-map.py, kind "expedition").
-             Drawings come from tools/draw-places.py.
-        <figure class="photo" id="place-name">
-          <img src="images/places/name.svg" alt="Drawing: what it shows" loading="lazy" width="1200" height="800">
-          <figcaption><strong>Objective, place</strong> What it is.</figcaption>
-        </figure>
-        -->
-        <figure class="photo" id="place-cerro-torre">
-          <img src="images/places/cerro-torre.svg" alt="Drawing: Cerro Torre’s sheer granite needle capped with a rime-ice mushroom, Torre Egger and Standhardt beside it, a lone climber in red on its face, above a glacier and Laguna Torre’s icebergs" fetchpriority="high" loading="lazy" width="1200" height="800">
-          <figcaption><strong>Cerro Torre, Patagonia</strong> Climbing it, someday.</figcaption>
-        </figure>
-        <figure class="photo" id="place-cotopaxi">
-          <img src="images/places/cotopaxi.svg" alt="Drawing: Cotopaxi’s snow-capped cone at first light, the bare black wall of Yanasacha under its crater, three roped climbers with headlamps on the ice, a lit refuge below and the mountain mirrored in Limpiopungo lagoon" fetchpriority="high" loading="lazy" width="1200" height="800">
-          <figcaption><strong>Cotopaxi, Ecuador</strong> Climbing it, someday.</figcaption>
-        </figure>
-        <figure class="photo" id="place-aconcagua">
-          <img src="images/places/aconcagua.svg" alt="Drawing: Aconcagua’s wide south face, banded in ochre and rust and hung with glaciers, a cap cloud over its summit, with two climbers and three loaded mules walking in past Laguna de Horcones" loading="lazy" width="1200" height="800">
-          <figcaption><strong>Aconcagua, Argentina</strong> Climbing it, someday.</figcaption>
-        </figure>
-      </div>
-    </section>
-
     <section class="wishlist going">
-      <h2 class="section-title">Trip timeline</h2>
+      <h3 class="sub-title">Timeline</h3>
       <div class="photos reel" tabindex="0" role="group" aria-label="Trip timeline, scrolling sideways">
         <!-- Trips past and upcoming, in date order; past ones stay as a record, and reel.js marks them "past" once their
              last day has gone by. Drawings come from tools/draw-places.py.
@@ -439,8 +414,34 @@
       </div>
     </section>
 
-    <section class="wishlist">
+    <section class="wishlist expeditions">
       <h2 class="section-title">Places I’d like to go</h2>
+      <h3 class="sub-title">Expeditions</h3>
+      <div class="photos">
+        <!-- Big objectives, one card each, with a pin on the map (tools/make-map.py, kind "expedition").
+             Drawings come from tools/draw-places.py.
+        <figure class="photo" id="place-name">
+          <img src="images/places/name.svg" alt="Drawing: what it shows" loading="lazy" width="1200" height="800">
+          <figcaption><strong>Objective, place</strong> What it is.</figcaption>
+        </figure>
+        -->
+        <figure class="photo" id="place-cerro-torre">
+          <img src="images/places/cerro-torre.svg" alt="Drawing: Cerro Torre’s sheer granite needle capped with a rime-ice mushroom, Torre Egger and Standhardt beside it, a lone climber in red on its face, above a glacier and Laguna Torre’s icebergs" fetchpriority="high" loading="lazy" width="1200" height="800">
+          <figcaption><strong>Cerro Torre, Patagonia</strong> Climbing it, someday.</figcaption>
+        </figure>
+        <figure class="photo" id="place-cotopaxi">
+          <img src="images/places/cotopaxi.svg" alt="Drawing: Cotopaxi’s snow-capped cone at first light, the bare black wall of Yanasacha under its crater, three roped climbers with headlamps on the ice, a lit refuge below and the mountain mirrored in Limpiopungo lagoon" fetchpriority="high" loading="lazy" width="1200" height="800">
+          <figcaption><strong>Cotopaxi, Ecuador</strong> Climbing it, someday.</figcaption>
+        </figure>
+        <figure class="photo" id="place-aconcagua">
+          <img src="images/places/aconcagua.svg" alt="Drawing: Aconcagua’s wide south face, banded in ochre and rust and hung with glaciers, a cap cloud over its summit, with two climbers and three loaded mules walking in past Laguna de Horcones" loading="lazy" width="1200" height="800">
+          <figcaption><strong>Aconcagua, Argentina</strong> Climbing it, someday.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wishlist">
+      <h3 class="sub-title">Places</h3>
       <p class="wishlist-note">Drawings, not photos: one spot from each.</p>
       <div class="photos">
       <figure class="photo" id="place-glacier-national-park">
@@ -571,22 +572,6 @@
         <img src="images/places/whistler.svg" alt="Drawing: Whistler and Blackcomb, two snowy peaks with ski runs cut through the pines, the red Peak 2 Peak gondola between them and lit chalets in the village below" loading="lazy" width="1200" height="800">
         <figcaption><strong>Whistler, British Columbia</strong> Skiing Whistler and Blackcomb.</figcaption>
       </figure>
-      </div>
-    </section>
-
-    <!-- Photos: hidden until the first one is in. Add it below, delete "Photos coming soon.", then delete "hidden"
-         and put "and photos from where I’ve been" back in the intro. -->
-    <section class="photo-log" hidden>
-      <h2 class="section-title">Photos</h2>
-      <div class="photos">
-        <!-- New photos go here, newest first. Put the file in images/photos/
-             (see docs/INSTRUCTIONS.md for resizing and stripping location data):
-        <figure class="photo">
-          <img src="images/photos/place-year.webp" alt="What the photo shows" loading="lazy" width="1600" height="1067">
-          <figcaption><strong>Place, year</strong> One line about the moment.</figcaption>
-        </figure>
-        Delete the "coming soon" line below once the first photo is in. -->
-        <p class="photos-empty">Photos coming soon.</p>
       </div>
     </section>
 

@@ -12,13 +12,12 @@ window.arrivals = false;
   const root = document.documentElement;
   const h = new Date().getHours();
   if (h >= 17 || h < 6) root.setAttribute("data-evening", "");
-  // The footer's "Still the page", "Larger text", "Easier reading", "Stronger contrast" and "Describe buttons" switches (ease.js), kept in this browser.
+  // The footer's "Still the page", "Larger text", "Easier reading" and "Stronger contrast" switches (ease.js), kept in this browser.
   // Still asks every script for reduced motion, as if the system had asked, and styles.css stops what CSS moves.
   // One-key shortcuts turned off in the ? panel (craft.js): data-keys="off", and the single-key handlers stand down.
-  let still = null, large = null, easy = null, keys = null, contrast = null, describe = null;
-  try { still = localStorage.getItem("still"); large = localStorage.getItem("text"); easy = localStorage.getItem("reading"); keys = localStorage.getItem("keys"); contrast = localStorage.getItem("contrast"); describe = localStorage.getItem("describe"); } catch (e) { /* private mode */ }
+  let still = null, large = null, easy = null, keys = null, contrast = null;
+  try { still = localStorage.getItem("still"); large = localStorage.getItem("text"); easy = localStorage.getItem("reading"); keys = localStorage.getItem("keys"); contrast = localStorage.getItem("contrast"); } catch (e) { /* private mode */ }
   if (keys === "off") root.setAttribute("data-keys", "off");
-  if (describe === "on") root.setAttribute("data-describe", "");
   if (large === "large") root.setAttribute("data-text", "large");
   if (contrast === "more") root.setAttribute("data-contrast", "more");
   if (easy === "easy") root.setAttribute("data-reading", "easy");

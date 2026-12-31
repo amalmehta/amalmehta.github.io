@@ -712,3 +712,63 @@ After: “…hrinks with preparation. Carlos Alcaraz Joy on court. Kobe Bryant C
 ```html
 <!-- Saved for later: Stay hungry, stay foolish. -->
 ```
+
+## Cut 2026-12-31: the Let go tab
+
+```html
+        <button type="button" role="tab" id="tab-outdated" aria-controls="beliefs-outdated" aria-selected="false" tabindex="-1" hidden>Let go</button>
+```
+
+## Cut 2026-12-31: Let go (empty)
+
+```html
+      <div class="belief-panel" id="beliefs-outdated" role="tabpanel" aria-labelledby="tab-outdated" hidden>
+        <h3 class="belief-heading">Let go</h3>
+        <ul class="inspo">
+          <!-- Beliefs you've let go of, most recent first:
+          <li class="inspo-item"><strong>The old belief</strong> <span class="changed">What changed my mind: …</span></li>
+          -->
+          <li class="inspo-empty">Coming soon.</li>
+        </ul>
+      </div>
+```
+
+## Cut 2026-12-31: How I lead (empty)
+
+```html
+    <!-- Hidden until the first entry is in: add it below, delete "Coming soon.", then delete "hidden". -->
+    <section class="inspo-group" id="how-i-lead" hidden>
+      <h2 class="section-title">How I lead</h2>
+      <ul class="inspo">
+        <!-- New lines go here, one per line:
+        <li class="inspo-item"><strong>The way I lead</strong> One line on what it looks like in practice.</li>
+        Saved for later, not shown yet (move a line above this comment to show it):
+        <li class="inspo-item"><strong>Lead from the front while leaving no one behind.</strong></li>
+        -->
+        <li class="inspo-empty">Coming soon.</li>
+      </ul>
+    </section>
+```
+
+## Cut 2026-12-31: Products that inspire me (empty)
+
+```html
+    <!-- Hidden for now: to show it again, move a card out of its comment, delete "Coming soon.", then delete "hidden". -->
+    <section class="inspo-group" hidden>
+      <h2 class="section-title">Products that inspire me</h2>
+      <ul class="inspo">
+        <li class="inspo-empty">Coming soon.</li>
+        <!-- The iPhone card once read: <strong>The original iPhone</strong> A computer in a pocket, 2007. -->
+        <!-- New entries go here, as cards with a drawing (drawn by tools/draw-inspiration.py into images/inspiration/),
+             the same way as Inspiration above.
+        Saved for later, not shown yet (move a card above this comment to show it):
+        <li class="inspo-card">
+          <figure class="photo">
+            <img src="images/inspiration/coding-agent.svg" alt="Drawing: a laptop open on a desk at night, a terminal on its screen with a request typed at the prompt and lines of code filling in below it, a mug beside it" loading="lazy" width="1200" height="800">
+            <figcaption><strong>Claude Code</strong> Allows you to dream, and lean into your true creativity.</figcaption>
+          </figure>
+        </li>
+        -->
+      </ul>
+    </section>
+```

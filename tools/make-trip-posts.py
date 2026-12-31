@@ -204,7 +204,7 @@ def main():
         (ROOT / f"trip-{post['id']}.html").write_text(page(post), encoding="utf-8")
         print(f"wrote trip-{post['id']}.html")
     src = TRAVEL.read_text(encoding="utf-8")
-    section = (f'    {START}\n    <section class="trip-posts" id="trip-posts">\n      <h2 class="section-title">Trip posts</h2>\n'
+    section = (f'    {START}\n    <section class="trip-posts" id="trip-posts">\n      <h2 class="section-title">Trips</h2>\n'
                f'      <div class="trip-list">\n' + "\n".join(entry(p, ' loading="lazy"' if i > 1 else "") for i, p in enumerate(posts)) + f"\n      </div>\n    </section>\n    {END}")
     if START in src:
         src = re.sub(re.escape(START) + r"[\s\S]*?" + re.escape(END), lambda m: section.strip(), src)

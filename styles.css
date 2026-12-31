@@ -16,7 +16,7 @@
   --bg: #f8f3ea;
   --surface: #fffcf6;
   --text: #29241f;
-  --muted: #615950;
+  --muted: #554d45;
   --faint: #706e69;
   --line: #e9e0d1;
   --accent: #2f5d8a;
@@ -28,11 +28,11 @@
   --page-line: #ddd5c4;
   --redline: #c8372d;  /* Redline mode (redline.js) */
   /* Text sizes: six steps, and the large titles above them. Everything set in type uses one of these. */
-  --t-xs: 0.75rem;    /* 12: labels, tags in capitals */
-  --t-s: 0.8125rem;   /* 13: notes, chips, dates */
-  --t-m: 0.9375rem;   /* 15: links, captions, second text */
-  --t-l: 1.0625rem;   /* 17: reading text */
-  --t-xl: 1.25rem;    /* 20: small titles, serif lines */
+  --t-xs: 0.8125rem;  /* 13: labels, tags in capitals */
+  --t-s: 0.875rem;    /* 14: notes, chips, dates */
+  --t-m: 1rem;        /* 16: links, captions, second text */
+  --t-l: 1.125rem;    /* 18: reading text */
+  --t-xl: 1.3125rem;  /* 21: small titles, serif lines */
   --t-xxl: 1.5rem;    /* 24: titles in a page, the intro */
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -44,7 +44,7 @@
     --bg: #161412;
     --surface: #1e1b18;
     --text: #ece6dc;
-    --muted: #aca294;
+    --muted: #bbb1a3;
     --faint: #8d8b85;
     --line: #2f2a25;
     --accent: #8db6dd;
@@ -61,7 +61,7 @@
     --bg: #161412;
     --surface: #1e1b18;
     --text: #ece6dc;
-    --muted: #aca294;
+    --muted: #bbb1a3;
     --faint: #8d8b85;
     --line: #2f2a25;
     --accent: #8db6dd;
@@ -219,7 +219,7 @@ h3 { font-family: var(--serif); font-weight: 600; font-size: var(--t-xxl); line-
 @media (min-width: 720px) { .minis { grid-template-columns: 1fr 1fr; } }
 .mini { padding: 0.9rem 0 1rem; border-top: 1px solid var(--line); }
 .mini h3 { font-size: var(--t-xl); margin: 0 0 0.2rem; }
-.mini p { margin: 0; font-size: var(--t-m); line-height: 1.55; color: var(--muted); }
+.mini p { margin: 0; font-size: var(--t-m); line-height: 1.55; color: var(--text); }
 .mini .links { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: 0.35rem; font-size: var(--t-m); }
 .mini .links.private { display: block; font-size: var(--t-s); color: var(--faint); }
 /* Apps you can use: an icon, a line, and a Buy button that goes to the Lemon Squeezy checkout */
@@ -500,7 +500,6 @@ picture { display: contents; }
 .photo figcaption { margin-top: 0.55rem; font-size: var(--t-m); color: var(--muted); line-height: 1.45; }
 .photo figcaption strong { display: block; color: var(--text); font-weight: 600; }
 .photos-empty { grid-column: 1 / -1; margin: 0; padding: 1rem 0; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); color: var(--muted); font-style: italic; }
-.photo-log { margin-top: 3.5rem; }
 /* Travel's color script: one small frame of colour per trip, in date order, above the reel */
 .wishlist-note { margin: -1.25rem 0 1.5rem; color: var(--muted); font-size: var(--t-m); }
 .wishlist + .wishlist { margin-top: 3rem; }
@@ -748,8 +747,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .beliefs.tabbed .belief-panel + .belief-panel { margin-top: 0; }
 .belief-note { margin: 0 0 0.75rem; color: var(--muted); font-size: var(--t-m); }
 /* Outdated: the old belief struck through, and what changed my mind on its own line below */
-#beliefs-outdated .inspo-item strong { display: block; color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent); }
-#beliefs-outdated .changed { display: block; margin-top: 0.35rem; font-size: var(--t-m); }
 #beliefs-predictions .changed { display: block; margin-top: 0.35rem; font-size: var(--t-m); color: var(--muted); }
 /* Predictions: upright serif at a calmer size, so a list of longer claims scans easily */
 #beliefs-predictions .inspo-item strong { font-style: normal; font-weight: 400; font-size: var(--t-l); line-height: 1.5; }
@@ -789,7 +786,7 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .book-body h4 { font-family: var(--serif); font-weight: 600; font-size: var(--t-l); line-height: 1.3; margin: 0.1rem 0 0.1rem; }
 .book-status { margin: 0; font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--faint); }
 .book-by { margin: 0 0 0.35rem; font-size: var(--t-m); color: var(--muted); }
-.book-review { margin: 0.35rem 0 0; font-size: var(--t-m); line-height: 1.5; color: var(--muted); }
+.book-review { margin: 0.35rem 0 0; font-size: var(--t-m); line-height: 1.55; color: var(--text); }
 /* Stars: five glyphs, filled to --stars (0–5, halves allowed) with a gradient clipped to the text */
 .stars { margin: 0; font-size: var(--t-l); letter-spacing: 0.08em; line-height: 1; width: max-content;
   background: linear-gradient(90deg, var(--warm) calc(var(--stars, 0) / 5 * 100%), var(--line) 0); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -887,7 +884,7 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .tile:has(.tile-link) h3::after { content: " →"; color: var(--accent); transition: margin 0.2s var(--settle); }
 .tile-link:focus-visible { outline: none; }
 .tile:has(.tile-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
-.tile p { margin: 0; font-size: var(--t-m); line-height: 1.5; color: var(--muted); }
+.tile p { margin: 0; font-size: var(--t-m); line-height: 1.55; color: var(--text); }
 
 .page-link { margin: 0; }
 .page-link + .section-title, .art + .section-title { margin-top: 3rem; }
@@ -1996,7 +1993,7 @@ a:hover > .pin .pin-pulse, .pin:hover .pin-pulse { opacity: 1; animation: pin-pu
 
 /* Calm (2026-11-30): more room to breathe. More space between sections and lines, prose kept to a comfortable
    measure, and quieter tag chips, so each screen holds less at once. */
-body { line-height: 1.8; }
+body { line-height: 1.7; }
 .section { padding-top: 7rem; padding-bottom: 3.4rem; }
 .role p, .project-text p, .case-part p, .writing p { max-width: 66ch; }
 /* 2026-12-31: about 68 characters a line on the profile (66ch in Inter came to about 80) */
@@ -2027,10 +2024,10 @@ html.paper-live body { transition: background-color 4s var(--settle); }  /* only
 .project:hover .shot, .featured .project:hover .shot { box-shadow: 0 2px 4px rgb(60 40 20 / 0.06), 0 14px 28px -14px rgb(60 40 20 / 0.24); }
 .portrait { filter: drop-shadow(0 8px 14px rgb(60 40 20 / 0.12)); }
 @media (prefers-color-scheme: light) {
-  :root:where(:not([data-theme="dark"])) { --muted: #5a524a; }
+  :root:where(:not([data-theme="dark"])) { --muted: #4f4840; }
   :where(:root:not([data-theme="dark"])) .hero h1, :where(:root:not([data-theme="dark"])) .project-text h3, :where(:root:not([data-theme="dark"])) .role h3 { color: #231f1b; }
 }
-:root:where([data-theme="light"]) { --muted: #5a524a; }
+:root:where([data-theme="light"]) { --muted: #4f4840; }
   :where(:root[data-theme="light"]) .hero h1, :where(:root[data-theme="light"]) .project-text h3, :where(:root[data-theme="light"]) .role h3 { color: #231f1b; }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) { --lift: 0 0 0 1px rgb(255 255 255 / 0.04), 0 10px 24px -14px rgb(0 0 0 / 0.6); }
@@ -2099,7 +2096,7 @@ polyline.laps-run-0, polyline.laps-run-1 { fill: none; }
 .plain-list li { display: grid; gap: 0.15rem 2rem; padding: 0.9rem 0; border-top: 1px solid var(--line); }
 .plain-list li:first-child { border-top: 0; padding-top: 0.25rem; }
 .plain-list h3 { margin: 0; font: 600 var(--t-l)/1.4 var(--serif); }
-.plain-list p { margin: 0; font-size: var(--t-m); line-height: 1.6; color: var(--muted); }
+.plain-list p { margin: 0; font-size: var(--t-m); line-height: 1.6; color: var(--text); }
 @media (min-width: 640px) { .plain-list li { grid-template-columns: 14rem 1fr; align-items: baseline; } }
 :is(#media, #books) .book-group:not(:first-of-type) { margin-top: 2.6rem; }
 /* More air between the sections here */
@@ -2792,7 +2789,6 @@ html[data-reading="easy"] p, html[data-reading="easy"] li { text-align: left; hy
 @media print { .listen { display: none; } }
 
 /* Deep dives (kind.js): where to start if the field is new, and an ending like a piece's */
-.case .case-start { margin: 0 0 0.9rem; font-size: var(--t-m); color: var(--muted); }
 main.case .reply { margin: 2.2rem 0 1.6rem; font-size: var(--t-m); }
 main.case .reply a { color: var(--accent); }
 
@@ -2838,13 +2834,6 @@ html:where([data-theme="dark"])[data-contrast="more"], html:where([data-theme="d
 :where(main) :where(p:not(.links, .tags), li, dd, figcaption, td, blockquote) a:where(:not(:has(img, svg, picture, canvas), .quiet-link, .trip-read, .inspo-link, .deep, .download, .links a, .tags a)) { text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 32%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 :where(main) :where(p:not(.links, .tags), li, dd, figcaption, td, blockquote) a:where(:not(:has(img, svg, picture, canvas), .quiet-link, .trip-read, .inspo-link, .deep, .download, .links a, .tags a)):hover { text-decoration-color: currentColor; }
 
-/* Describe (describe.js): a picture's written description, under it on request */
-.describe { display: inline-block; margin: 0.35rem 0.6rem 0 0; padding: 0.15rem 0.55rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); font: 500 var(--t-xs)/1.4 var(--sans); cursor: pointer; }
-.describe:hover { color: var(--text); border-color: var(--muted); }
-.describe[aria-expanded="true"] { border-color: var(--warm); color: var(--text); }
-.describe-text { display: block; margin-top: 0.4rem; font-size: var(--t-m); line-height: 1.5; color: var(--text); }
-.describe-text[hidden] { display: none; }
-@media print { .describe { display: none; } }
 
 /* Deep dives (kind.js): "On this page", a small list of the page's parts under the title, closed until opened */
 
@@ -2925,9 +2914,9 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 /* Easier taps on phones: the small links and buttons reach a little above and below their words, so a fingertip
    finds them. The padding is taken back by an equal negative margin, so nothing moves or looks different. */
 @media (pointer: coarse) {
-  .footer a:not([class]), .footer button, .footer summary, .read-later, .listen, .share-this, .cite-btn, .describe, .anchor,
+  .footer a:not([class]), .footer button, .footer summary, .read-later, .listen, .share-this, .cite-btn, .anchor,
   .copy-email, .later-remove, .links a:not([class]), main p a:not([class]), main li a:not([class]) { padding-block: 0.45em; margin-block: -0.45em; }
-  .read-later, .listen, .share-this, .cite-btn, .describe, .copy-email, .later-remove { touch-action: manipulation; }
+  .read-later, .listen, .share-this, .cite-btn, .copy-email, .later-remove { touch-action: manipulation; }
 }
 
 /* Your phone's text size (paper.js): on iPhone and iPad, the site's text scales with the reader's Text Size setting */
@@ -3300,7 +3289,6 @@ html.weather body > * { --bg: var(--page-bg); }
 @media (prefers-reduced-motion: reduce) { .tongue { animation: none; } }
 @media (max-width: 640px) { .hand-lines button { min-height: 44px; padding: 0 0.4rem; } }
 @media print { .tongue, .hand-lines { display: none; } }
-.case-figure .describe { display: block; width: fit-content; margin-top: 0.5rem; }
 @media (pointer: coarse) { .footer .footer-ease button { margin-block: 0; } }
 
 /* Profile, Open to (2026-12-24): a plain list */
@@ -3356,7 +3344,7 @@ details.pub-group + details.pub-group { margin-top: 0; }
 .fiction-list { list-style: none; margin: 0; padding: 0; }
 .fiction-list li { display: grid; gap: 0.35rem 2rem; padding: 1rem 0; border-top: 1px solid var(--line); }
 .fiction-list li:first-child { border-top: 0; padding-top: 0.25rem; }
-.fiction-list p { margin: 0; color: var(--muted); font-size: var(--t-m); line-height: 1.5; }
+.fiction-list p { margin: 0; color: var(--text); font-size: var(--t-m); line-height: 1.55; }
 .fiction-list strong { display: block; color: var(--text); font: 600 var(--t-l)/1.4 var(--serif); }
 .fiction-list p:first-child strong { font-style: italic; }
 @media (min-width: 640px) { .fiction-list li { grid-template-columns: 1fr 1fr; } }
@@ -3411,6 +3399,13 @@ details.pub-group + details.pub-group { margin-top: 0; }
 
 /* "Describe" waits until its picture is pointed at, tapped or tabbed to. Reading settings, or asking for more
    contrast, keeps it showing. */
-html:not([data-describe], [data-contrast="more"]) .describe[aria-expanded="false"] { opacity: 0; transition: opacity 0.25s var(--settle); }
-html:not([data-describe], [data-contrast="more"]) figure:is(:hover, :focus-within, .touched) .describe[aria-expanded="false"] { opacity: 1; }
-@media (prefers-contrast: more), (forced-colors: active) { html:not([data-describe], [data-contrast="more"]) .describe[aria-expanded="false"] { opacity: 1; } }
+
+/* Easier to read (2026-12-31): one step larger everywhere (the --t- sizes), darker second text, descriptions in full
+   ink, lines of about 70 characters, and short neighbours under one heading, the second as a small title. */
+.case-part p, .page p, .thought > p, .mini p { max-width: 58ch; }
+.sub-title { margin: 0 0 1rem; font: italic 500 var(--t-xl)/1.4 var(--serif); color: var(--muted); }
+main section:has(> .sub-title:first-child), main .page-jump ~ section[class]:has(> .sub-title:first-child) { margin-top: 2.6rem; }
+.sub-title + .wishlist-note { margin-top: -0.6rem; }
+@media (min-width: 640px) { .values { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; } }
+.case-nav[hidden] { display: none; }
+@media (min-width: 601px) { .lab-tabs { gap: 0 1.1rem; } .lab-tabs button { font-size: 0.9375rem; } }

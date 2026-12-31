@@ -28,6 +28,8 @@
   aside.querySelector("strong").textContent = title;
   aside.querySelector(".next-line").textContent = line;
   main.appendChild(aside);
+  // The card is the way on, so the previous · back · next row steps aside; keys.js still follows its links
+  nextLink?.closest(".case-nav").setAttribute("hidden", "");
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) { aside.classList.add("risen"); return; }
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); aside.classList.add("risen"); } }, { threshold: 0.35 });
   io.observe(aside);

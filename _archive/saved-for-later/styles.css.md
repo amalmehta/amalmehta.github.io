@@ -28,3 +28,26 @@
 .books + .fiction, .fiction + .path { margin-top: 3rem; }
 .books + .path, .path + .papers { margin-top: 3rem; }
 ```
+
+## Cut 2026-12-31: Describe buttons, Hear it learn to cheat, Let go, Photos and New to RL?
+
+```css
+.photo-log { margin-top: 3.5rem; }
+#beliefs-outdated .inspo-item strong { display: block; color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent); }
+#beliefs-outdated .changed { display: block; margin-top: 0.35rem; font-size: var(--t-m); }
+.case .case-start { margin: 0 0 0.9rem; font-size: var(--t-m); color: var(--muted); }
+/* Describe (describe.js): a picture's written description, under it on request */
+.describe { display: inline-block; margin: 0.35rem 0.6rem 0 0; padding: 0.15rem 0.55rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); font: 500 var(--t-xs)/1.4 var(--sans); cursor: pointer; }
+.describe:hover { color: var(--text); border-color: var(--muted); }
+.describe[aria-expanded="true"] { border-color: var(--warm); color: var(--text); }
+.describe-text { display: block; margin-top: 0.4rem; font-size: var(--t-m); line-height: 1.5; color: var(--text); }
+.describe-text[hidden] { display: none; }
+@media print { .describe { display: none; } }
+.hear { margin: 0.4rem 0 0; }
+.hear .hear-head line { stroke: var(--line); stroke-width: 1.5; }
+.hear g[hidden] { display: none; }
+.case-figure .describe { display: block; width: fit-content; margin-top: 0.5rem; }
+html:not([data-describe], [data-contrast="more"]) .describe[aria-expanded="false"] { opacity: 0; transition: opacity 0.25s var(--settle); }
+html:not([data-describe], [data-contrast="more"]) figure:is(:hover, :focus-within, .touched) .describe[aria-expanded="false"] { opacity: 1; }
+@media (prefers-contrast: more), (forced-colors: active) { html:not([data-describe], [data-contrast="more"]) .describe[aria-expanded="false"] { opacity: 1; } }
+```

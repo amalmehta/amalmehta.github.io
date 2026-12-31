@@ -62,7 +62,7 @@
 // What's next: the first time its last line comes into view, a dotted ink arrow trails off the end of it, pointing
 // onward, and stays. With reduced motion it's simply there. Decoration only.
 (() => {
-  const part = [...document.querySelectorAll("main.case .case-part")].find(s => s.querySelector("h2")?.textContent.trim().startsWith("What’s next"));
+  const part = document.querySelector("main.case .case-next");
   const last = part && [...part.querySelectorAll(":scope > p, :scope > ul > li:last-child, :scope > ol > li:last-child")].pop();
   if (!last) return;
   const NS = "http://www.w3.org/2000/svg";

@@ -868,7 +868,7 @@ def page(p, i):
                  + '    </section>\n')
     next_part = ""
     if p.get("next"):
-        next_part = ('    <section class="case-part">\n      <h2 class="section-title">What’s next</h2>\n' + paras(p["next"]) + '\n    </section>\n')
+        next_part = ('    <section class="case-part case-next">\n      <h3 class="sub-title">What’s next</h3>\n' + paras(p["next"]) + '\n    </section>\n')
     built_on = ""
     if p.get("built_on"):  # the papers the project rests on, for deep dives without a Related work section
         built_on = ('\n    <section class="case-part" id="built-on">\n      <h2 class="section-title">Built on</h2>\n      <ol class="refs">\n'

@@ -356,7 +356,7 @@ class ForEveryoneTest(unittest.TestCase):
                 img = re.search(r"<img [^>]*>", fig)
                 if not img:
                     continue
-                words = re.search(r'data-words="([^"]+)"', img[0]) or re.search(r'alt="([^"]+)"', img[0])
+                words = re.search(r'alt="([^"]+)"', img[0])
                 self.assertGreater(len(words[1]), 90, f"{page.name}: a figure has no real description: {img[0][:120]}")
 
     def test_every_footer_switch_is_put_on_before_the_page_shows(self):
@@ -585,7 +585,7 @@ class PartsToTryTest(unittest.TestCase):
     def test_the_checking_lab_has_a_tab_for_every_experiment(self):
         page = (ROOT / "project-rewarding.html").read_text(encoding="utf-8")
         tabs = re.findall(r'role="tab" id="tab-([\w-]+)" aria-controls="([\w-]+)"', page)
-        want = ["how-much-checking", "train-it", "cheater-and-checker", "how-late", "wrong-checks", "two-checkers"]  # links people may have kept
+        want = ["how-much-checking", "train-it", "cheater-and-checker", "how-late", "wrong-checks", "two-checkers", "your-turn"]  # links people may have kept
         self.assertEqual(tabs, [(i, i) for i in want])
         self.assertEqual(re.findall(r'role="tabpanel" id="([\w-]+)" aria-labelledby="tab-', page), want)
         self.assertLess(page.index("lab-tabs.js"), page.index("dial.js"))
@@ -1058,13 +1058,6 @@ class SubpagesTest(unittest.TestCase):
         starts = [re.findall(r'<time datetime="(\d{4}-\d{2}-\d{2})">', fig)[0] for fig in figures]
         self.assertEqual(starts, sorted(starts))
 
-    def test_photos_hidden_until_first_photo(self):
-        html = re.sub(r"<!--.*?-->", "", (ROOT / "photos.html").read_text(encoding="utf-8"), flags=re.S)
-        m = re.search(r'<section class="photo-log"([^>]*)>(.*?)</section>', html, flags=re.S)
-        has_photos = 'images/photos/' in m.group(2)
-        self.assertEqual("hidden" in m.group(1), not has_photos)
-        self.assertEqual("Photos coming soon." in m.group(2), not has_photos)
-
     def test_photos_have_alt_and_size(self):
         # Each photo needs alt text and its real width/height, so the grid
         # doesn't jump as photos load. The first two are on screen when the
@@ -1478,10 +1471,10 @@ class ValuesPageTest(unittest.TestCase):
                 self.assertRegex(value.strip(), r"^<h3>")
 
     def test_beliefs_tabs_are_wired(self):
-        # Three tabs, each pointing at its own panel; beliefs.js is loaded to switch them.
+        # Two tabs, each pointing at its own panel; beliefs.js is loaded to switch them.
         html = re.sub(r"<!--.*?-->", "", (ROOT / "values.html").read_text(encoding="utf-8"), flags=re.S)
         tabs = re.findall(r'<button type="button" role="tab" id="([^"]+)" aria-controls="([^"]+)"[^>]*>([^<]+)</button>', html)
-        self.assertEqual([t[2] for t in tabs], ["What I believe currently", "My predictions", "Let go"])
+        self.assertEqual([t[2] for t in tabs], ["What I believe currently", "My predictions"])
         for tab_id, panel_id, _ in tabs:
             with self.subTest(tab=tab_id):
                 self.assertRegex(html, rf'<div class="belief-panel" id="{panel_id}" role="tabpanel" aria-labelledby="{tab_id}"( hidden)?>')
@@ -1501,13 +1494,13 @@ class ValuesPageTest(unittest.TestCase):
                 self.assertEqual("Coming soon." in panel, 'class="inspo-item"' not in panel)
 
     def test_empty_sections_say_coming_soon(self):
-        # Ways I want to lead my life, How I lead, Inspiration, Products that inspire me, Someday
-        # and Grateful for show "Coming soon." exactly while they're empty.
+        # Ways I want to lead my life, Inspiration, Someday and
+        # Grateful for show "Coming soon." exactly while they're empty.
         html = re.sub(r"<!--.*?-->", "", (ROOT / "values.html").read_text(encoding="utf-8"), flags=re.S)
         groups = re.findall(r'<section class="inspo-group"([^>]*)>(.*?)</section>', html, flags=re.S)
-        self.assertEqual(len(groups), 6)
+        self.assertEqual(len(groups), 4)
         for attrs, body in groups:
-            with self.subTest(section=re.search(r"<h2[^>]*>(.*?)</h2>", body).group(1)):
+            with self.subTest(section=re.search(r"<h[23][^>]*>(.*?)</h[23]>", body).group(1)):
                 empty = re.search(r'class="inspo-(?:item|card)"', body) is None
                 self.assertEqual("Coming soon." in body, empty)
                 self.assertEqual("hidden" in attrs, empty, "hidden exactly while empty")

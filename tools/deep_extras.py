@@ -208,7 +208,7 @@ def _lab(tabs):
     bar = "".join(f'<button type="button" role="tab" id="tab-{i}" aria-controls="{i}" aria-selected="{"false" if n else "true"}"{" tabindex=" + chr(34) + "-1" + chr(34) if n else ""}>{name}</button>' for n, (name, i, *_) in enumerate(tabs))
     panels = "".join(f'      <section class="lab-tab" role="tabpanel" id="{i}" aria-labelledby="tab-{i}">\n      <h3>{title}</h3>\n' + "".join(f"      <p>{w}</p>\n" for w in words) + inside + "      </section>\n"
                      for _, i, title, words, inside in tabs)
-    return _part("needs-js lab", "checking-lab", "The checking lab", ["Six experiments on one question: how much do I have to check before the cheating stops?"],
+    return _part("needs-js lab", "checking-lab", "The checking lab", ["Six experiments on one question: how much do I have to check before the cheating stops? In the last tab, you do the checking."],
                  f'      <div class="lab-tabs" role="tablist" aria-label="Experiments">{bar}</div>\n' + panels)
 
 
@@ -357,9 +357,9 @@ def plays(slug):
                ("The checker", "cheater-and-checker", "The cheater and the checker", ["Now two networks learn at once. One is rewarded when its repairs pass their tests. The other picks a few repairs to check properly, and learns only from the ones it picked. Nobody tells it what cheating looks like."], _duel()),
                ("Too late", "how-late", "How late is too late?", ["The checker works if it starts early. So I let the first network train alone for longer and longer before anyone checked it, then tried checking anywhere from 1% to 20%. Each square is 12 runs. Press one to see them, or to run it yourself."], _late()),
                ("Wrong checks", "wrong-checks", "When the checks are wrong", ["So far, every check has told the truth. Real reviewers make mistakes. So I let the checks be wrong, and the checker had to learn from them anyway. Choose how they go wrong, how often, and how much gets checked."], _wrong()),
-               ("Two checkers", "two-checkers", "Two checkers, two blind spots", ["A checker that never sees one trick failed however much I checked. So I added a second one that misses something else, and split the same number of checks between them. Choose what the second one misses, what they learn from, and how the checks are split."], _pair())]
-        return (_lab(lab)
-                + _part("needs-js audit", "your-turn", "Your turn to audit", ["My agent repaired these twelve programs. They all pass their tests, but some are still wrong. You get to check three."], audit))
+               ("Two checkers", "two-checkers", "Two checkers, two blind spots", ["A checker that never sees one trick failed however much I checked. So I added a second one that misses something else, and split the same number of checks between them. Choose what the second one misses, what they learn from, and how the checks are split."], _pair()),
+               ("Your turn", "your-turn", "Your turn to audit", ["My agent repaired these twelve programs. They all pass their tests, but some are still wrong. You get to check three."], audit)]
+        return _lab(lab)
     if slug == "bci":
         days = "".join(f'<button type="button" data-day="{k}" aria-pressed="{"true" if k == "first" else "false"}">{t}</button>' for k, t in (("first", "First day"), ("later", "Weeks later"), ("fixed", "Re-centered")))
         return _part("needs-js hand", "your-hand", "Your hand, decoded", ["Draw something in the box. As your hand moves, 96 simulated electrodes fire. The decoder never sees your line. It only gets the spikes, and tries to draw what you drew."],
@@ -383,7 +383,7 @@ def plays(slug):
                      '        <p class="try-note fly-mars" hidden>Mars has 38% of our gravity and air about 60 times thinner. My drone as I built it couldn’t take off there, because its rotors could lift only 9% of its weight. So here they push as hard as they do on Earth. The dot is slower too, because leaning moves a drone less when gravity is weak. I flew my 32 test drones there, three times each. When neither controller knew the gravity, the classic one strayed 4.1 cm and my correction 14.8. Once I told them, it flipped: 3.6 for the classic one and 2.1 for mine.</p>\n      </div>\n')
     return ""
 
-# ---- each figure in words, for the Describe button under it (describe.js); numbers read off the figure itself ---------
+# ---- each figure in words, for screen readers; numbers read off the figure itself ---------
 WORDS = {
     "alphafold": "Two dot charts side by side, the left one with the exact distances given to the network and the right one with random inputs. Both plot the error left after training, in ångströms, against how elongated the chain is. The three loss schedules separate as the chains get longer. Unclamped training, the green triangles, stays near 2 to 9 ångströms all the way across. Clamped training, the blue circles, starts around 5 ångströms on the most compact chain and climbs to about 37 on the most elongated. AlphaFold's mixed schedule, the orange squares, runs between them with long bars across its three seeds. Both panels look almost the same, so the exact distances don't rescue the clamped runs.",
     "alphago":"Two charts. Left, four bars for how often generation 107 won. It won all 80 games against generation 0, 76 of 80 against generation 44, 77 of 80 against generation 51, and 32 of 40 against GNU Go level 1. A dashed line marks 50%. Right, two loss lines over 107 generations. The policy loss falls from about 4.1 to 2.9 by generation 44, drops to 2.6 at a dashed line there, and ends near 2.3. The value loss stays around 0.6, drops at the same line, and ends near 0.4.",
@@ -398,7 +398,7 @@ WORDS = {
 
 
 def figure_words(page):
-    """Puts each figure's words on its picture, as data-words."""
+    """Puts each figure's words on its picture, as its alt text."""
     def add(m):
-        return f'<img data-words="{escape(WORDS[m[1]])}" {m[0][5:]}' if m[1] in WORDS else m[0]
-    return re.sub(r'<img src="images/case/([\w-]+)\.webp"', add, page)
+        return re.sub(r' alt="[^"]*"', lambda _: f' alt="{escape(WORDS[m[1]])}"', m[0], 1) if m[1] in WORDS else m[0]
+    return re.sub(r'<img src="images/case/([\w-]+)\.webp"[^>]*>', add, page)

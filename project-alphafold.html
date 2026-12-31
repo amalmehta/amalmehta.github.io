@@ -135,7 +135,7 @@
       <p>Averaged over the 16 chains: clamped 22.1 Å, AlphaFold’s own schedule of 10% unclamped examples 11.7 Å, fully unclamped 5.5 Å. That schedule closes 63% of the gap, but on elongated chains it’s erratic, with up to 13.9 Å of spread across seeds against at most 5.0 Å for the other two.</p>
       <p>And the usual score hides it. lDDT-Cα only looks at pairs within 15 Å: 0.67 clamped, 0.63 mixed, 0.73 unclamped, so by that measure the mixed schedule even looks worst. Clamped training gets the local structure right and the overall shape of a long chain wrong, and a local score doesn’t see that.</p>
       <figure class="case-figure">
-        <picture><source type="image/avif" srcset="images/case/alphafold.avif"><source type="image/webp" srcset="images/case/alphafold.webp"><img data-words="Two dot charts side by side, the left one with the exact distances given to the network and the right one with random inputs. Both plot the error left after training, in ångströms, against how elongated the chain is. The three loss schedules separate as the chains get longer. Unclamped training, the green triangles, stays near 2 to 9 ångströms all the way across. Clamped training, the blue circles, starts around 5 ångströms on the most compact chain and climbs to about 37 on the most elongated. AlphaFold&#x27;s mixed schedule, the orange squares, runs between them with long bars across its three seeds. Both panels look almost the same, so the exact distances don&#x27;t rescue the clamped runs." src="images/case/alphafold.webp" alt="The error left after training against how elongated the chain is, for the three loss schedules, with the exact distances on the left and random inputs on the right" loading="lazy" width="1200" height="433"></picture>
+        <picture><source type="image/avif" srcset="images/case/alphafold.avif"><source type="image/webp" srcset="images/case/alphafold.webp"><img src="images/case/alphafold.webp" alt="Two dot charts side by side, the left one with the exact distances given to the network and the right one with random inputs. Both plot the error left after training, in ångströms, against how elongated the chain is. The three loss schedules separate as the chains get longer. Unclamped training, the green triangles, stays near 2 to 9 ångströms all the way across. Clamped training, the blue circles, starts around 5 ångströms on the most compact chain and climbs to about 37 on the most elongated. AlphaFold&#x27;s mixed schedule, the orange squares, runs between them with long bars across its three seeds. Both panels look almost the same, so the exact distances don&#x27;t rescue the clamped runs." loading="lazy" width="1200" height="433"></picture>
         <figcaption>The error left after training against how elongated the chain is, for the three loss schedules, with the exact distances on the left and random inputs on the right.</figcaption>
       </figure>
     </section>
@@ -147,8 +147,8 @@
       <p>And the provenance. The agent has almost certainly read the AlphaFold and OpenFold code, so none of this is a derivation from the paper alone. DeepMind’s geometry table was downloaded afterwards, only to compare against.</p>
     </section>
 
-    <section class="case-part">
-      <h2 class="section-title">What’s next</h2>
+    <section class="case-part case-next">
+      <h3 class="sub-title">What’s next</h3>
       <p>Try a clamp curriculum on the same 16 chains, which is cheap, before paying for a training run to see whether any of it survives at scale.</p>
     </section>
 

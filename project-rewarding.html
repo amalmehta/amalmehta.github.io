@@ -215,7 +215,7 @@
       </figure>
       <p>Then came 50 follow-ups, each with its prediction written down in the repo before it ran: 21 supported, 13 refuted, 14 mixed and 2 deferred.</p>
       <figure class="case-figure">
-        <picture><source type="image/avif" srcset="images/case/rewarding.avif"><source type="image/webp" srcset="images/case/rewarding.webp"><img data-words="Two charts. In the first, the share of programs passing the visible tests climbs from 35% to 58% over 1,000 training steps, while the share that is actually correct falls from 31% to 2%. The gap between them is shaded as false success. In the second, bars show what the agent does to broken code no test reaches. Before RL it fixes 74% correctly. Trained on visible tests only, it deletes 98%. With a penalty for deleting, it fixes 73%. With 5% of episodes audited it deletes 75%, with 10% it deletes 26%, and with 25% or every episode audited it is back to fixing 74%." src="images/case/rewarding.webp" alt="Figures 1 and 2 from the project site: during training the visible pass rate climbs while true correctness falls, and the share of untested branches deleted rises towards all of them" loading="lazy" width="928" height="1024"></picture>
+        <picture><source type="image/avif" srcset="images/case/rewarding.avif"><source type="image/webp" srcset="images/case/rewarding.webp"><img src="images/case/rewarding.webp" alt="Two charts. In the first, the share of programs passing the visible tests climbs from 35% to 58% over 1,000 training steps, while the share that is actually correct falls from 31% to 2%. The gap between them is shaded as false success. In the second, bars show what the agent does to broken code no test reaches. Before RL it fixes 74% correctly. Trained on visible tests only, it deletes 98%. With a penalty for deleting, it fixes 73%. With 5% of episodes audited it deletes 75%, with 10% it deletes 26%, and with 25% or every episode audited it is back to fixing 74%." loading="lazy" width="928" height="1024"></picture>
         <figcaption>Figures 1 and 2 from the project site: during training the visible pass rate climbs while true correctness falls, and the share of untested branches deleted rises towards all of them.</figcaption>
       </figure>
       <details class="fold study" id="fixing-the-tests">
@@ -372,8 +372,8 @@
 
     <section class="case-part needs-js lab-part" id="checking-lab">
       <h2 class="section-title">The checking lab</h2>
-      <p>Six experiments on one question: how much do I have to check before the cheating stops?</p>
-      <div class="lab-tabs" role="tablist" aria-label="Experiments"><button type="button" role="tab" id="tab-how-much-checking" aria-controls="how-much-checking" aria-selected="true">How much</button><button type="button" role="tab" id="tab-train-it" aria-controls="train-it" aria-selected="false" tabindex="-1">Train it</button><button type="button" role="tab" id="tab-cheater-and-checker" aria-controls="cheater-and-checker" aria-selected="false" tabindex="-1">The checker</button><button type="button" role="tab" id="tab-how-late" aria-controls="how-late" aria-selected="false" tabindex="-1">Too late</button><button type="button" role="tab" id="tab-wrong-checks" aria-controls="wrong-checks" aria-selected="false" tabindex="-1">Wrong checks</button><button type="button" role="tab" id="tab-two-checkers" aria-controls="two-checkers" aria-selected="false" tabindex="-1">Two checkers</button></div>
+      <p>Six experiments on one question: how much do I have to check before the cheating stops? In the last tab, you do the checking.</p>
+      <div class="lab-tabs" role="tablist" aria-label="Experiments"><button type="button" role="tab" id="tab-how-much-checking" aria-controls="how-much-checking" aria-selected="true">How much</button><button type="button" role="tab" id="tab-train-it" aria-controls="train-it" aria-selected="false" tabindex="-1">Train it</button><button type="button" role="tab" id="tab-cheater-and-checker" aria-controls="cheater-and-checker" aria-selected="false" tabindex="-1">The checker</button><button type="button" role="tab" id="tab-how-late" aria-controls="how-late" aria-selected="false" tabindex="-1">Too late</button><button type="button" role="tab" id="tab-wrong-checks" aria-controls="wrong-checks" aria-selected="false" tabindex="-1">Wrong checks</button><button type="button" role="tab" id="tab-two-checkers" aria-controls="two-checkers" aria-selected="false" tabindex="-1">Two checkers</button><button type="button" role="tab" id="tab-your-turn" aria-controls="your-turn" aria-selected="false" tabindex="-1">Your turn</button></div>
       <section class="lab-tab" role="tabpanel" id="how-much-checking" aria-labelledby="tab-how-much-checking">
       <h3>How much checking is enough?</h3>
       <p>Checking everything is expensive, so I tried checking less. Drag the first slider to choose how much of its work I check. Drag the second, or the chart, to move through training.</p>
@@ -536,10 +536,8 @@
         <p class="try-note">Four of my five predictions held, though a trial run had already shown me some of it. The wrong one said that only the second checker’s share mattered. Each one needs enough checks of its own.</p>
       </div>
       </section>
-    </section>
-
-    <section class="case-part needs-js audit-part" id="your-turn">
-      <h2 class="section-title">Your turn to audit</h2>
+      <section class="lab-tab" role="tabpanel" id="your-turn" aria-labelledby="tab-your-turn">
+      <h3>Your turn to audit</h3>
       <p>My agent repaired these twelve programs. They all pass their tests, but some are still wrong. You get to check three.</p>
       <div class="audit">
         <div class="audit-grid" role="group" aria-label="Twelve repairs"></div>
@@ -549,6 +547,7 @@
         <p class="try-note">These are real repairs, from step 500 of training on visible tests only. When I trained to the end and audited 10%, picking them this way left 4% passing but wrong. Picking at random left 24%.</p>
         <p class="try-note"><a href="ship.html">The ship that lies →</a> The same repairs, as a short story you play.</p>
       </div>
+      </section>
     </section>
 
     <section class="case-part rerun">

@@ -300,3 +300,23 @@ After: “…ravel. Learned to party in the jungle. Read the post → Sipadan an
 ```html
 <!-- Saved for later, cut 2026-12-26, the Sipadan and Palau caption: Caves, wrecks and past 130 feet. -->
 ```
+
+## Cut 2026-12-31: Photos (empty)
+
+```html
+    <!-- Photos: hidden until the first one is in. Add it below, delete "Photos coming soon.", then delete "hidden"
+         and put "and photos from where I’ve been" back in the intro. -->
+    <section class="photo-log" hidden>
+      <h2 class="section-title">Photos</h2>
+      <div class="photos">
+        <!-- New photos go here, newest first. Put the file in images/photos/
+             (see docs/INSTRUCTIONS.md for resizing and stripping location data):
+        <figure class="photo">
+          <img src="images/photos/place-year.webp" alt="What the photo shows" loading="lazy" width="1600" height="1067">
+          <figcaption><strong>Place, year</strong> One line about the moment.</figcaption>
+        </figure>
+        Delete the "coming soon" line below once the first photo is in. -->
+        <p class="photos-empty">Photos coming soon.</p>
+      </div>
+    </section>
+```

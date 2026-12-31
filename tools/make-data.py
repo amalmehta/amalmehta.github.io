@@ -121,7 +121,7 @@ def results():
 
 def predictions():
     page = re.sub(r"<!--.*?-->", "", (ROOT / "values.html").read_text(encoding="utf-8"), flags=re.S)
-    panel = re.search(r'id="beliefs-predictions".*?(?=<div class="belief-panel")', page, re.S)[0]
+    panel = re.search(r'id="beliefs-predictions".*?(?=<div class="belief-panel"|</section>)', page, re.S)[0]
     world, note = [], {}
     for tag in re.finditer(r'<p class="belief-note"([^>]*)>(.*?)</p>|<li class="inspo-item"([^>]*)>(.*?)</li>', panel, re.S):
         if tag[2]:
