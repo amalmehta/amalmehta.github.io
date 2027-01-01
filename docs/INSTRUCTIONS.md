@@ -105,7 +105,7 @@ A question in the search box (⌘K) gets an **Ask the site** row, which shows th
 - **Footer switches** (`ease.js`, put on early by `paper.js`): Still the page, Larger text, Easier reading, Stronger contrast.
 - **Listen** (`listen.js`): deep dives, writings, trip posts, Thinking and Values. It uses the best voice kept on the visitor's device.
 - **Read in your language** (`tongue.js`): offered only where the browser has its own translator (Chrome on a computer) and isn't set to English. The page is translated on the visitor's device. To see it, set Chrome's first language to another one.
-- **Touch** (`swipe.js`, `give.js`): swipe trip photos, pull the photo viewer or search down to close; buttons give a little under a press.
+- **Touch** (`swipe.js`): swipe trip photos, pull the photo viewer or search down to close.
 
 ## The ridge in the intro
 

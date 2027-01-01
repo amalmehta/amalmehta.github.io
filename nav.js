@@ -19,7 +19,6 @@ if (document.querySelector("article.writing.piece, main.case, ol.thoughts, ol.va
 if (document.querySelector("main.case")) { const s = document.createElement("script"); s.src = navScriptAt("line-link.js"); s.defer = true; document.head.append(s); }  // Link to this and Ask about this, on a selected passage
 if (document.querySelector("main.case")) { const s = document.createElement("script"); s.src = navScriptAt("kind.js"); s.defer = true; document.head.append(s); }  // On this page, the list of parts under the title
 if (/\b\d[\d,]* (feet|miles)\b/.test(document.querySelector("main")?.textContent || "")) { const s = document.createElement("script"); s.src = navScriptAt("units.js"); s.defer = true; document.head.append(s); }  // metres and kilometres beside feet and miles, outside the US
-{ const s = document.createElement("script"); s.src = navScriptAt("give.js"); s.defer = true; document.head.append(s); }  // buttons and cards give a little under a press
 if (matchMedia("(any-pointer: coarse)").matches) { const s = document.createElement("script"); s.src = navScriptAt("swipe.js"); s.defer = true; document.head.append(s); }  // swipe between trip photos; pull the photo viewer or search down to close
 if (document.querySelector("article.writing.piece")) { const s = document.createElement("script"); s.src = navScriptAt("initial.js"); s.defer = true; document.head.append(s); }  // the ink initial that opens a piece
 
