@@ -140,6 +140,8 @@ def check_resume(folder):
         for line in lines:
             if line.startswith(r"\role") and "B.A." in line and "Graduate TA, Digital Image Processing" not in line:
                 problems.append("Berkeley entry is missing “Graduate TA, Digital Image Processing”")
+            if line.startswith(r"\role") and "B.A." in line and "Mathematics and Computer Science" not in line:
+                problems.append("the degree is “B.A. Mathematics and Computer Science”")
 
     # The melanoma paper is cited as published (doi.org/10.1117/12.2654672)
     for line in lines:
