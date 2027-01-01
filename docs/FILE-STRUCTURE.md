@@ -8,7 +8,7 @@ thinking.html                 "Things I'm thinking about": linked from Live inte
 photos.html                   Travel: places I'm going, places I'd like to go, then photos; linked from Live interests and every footer
 writings.html                 Writings: the list of pieces, newest first
 writing-<id>.html             One page per piece (built by write/pieces.js)
-uses.html                     Uses: what I work with (machine, code, notes); linked from Colophon
+uses.html                     forwards to Uses, a section of colophon.html
 colophon.html                 Colophon: the type, the colours (live, colophon.js), the small moving things and how it's built; linked from every footer
 colophon.js                   Colophon: the type specimens' weight slider, and each swatch's value and contrast in the theme you're looking at
 ship.html                     The ship that lies: a short story you play, with real repairs from the Rewarding study (ship.js, ship-data.json)

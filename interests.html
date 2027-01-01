@@ -289,8 +289,15 @@
       <!-- Drawn by math3d.js: one 3D scene, a tab per idea; the list below is what shows without JS,
            and gives each tab its caption (data-scene matches a scene in math3d.js, data-alt describes it). -->
       <div class="math3d" hidden>
-        <div class="math3d-tabs" role="tablist" aria-label="Math I love">
-          <div class="math3d-group" role="presentation"><span class="math3d-group-label" aria-hidden="true">Learning</span>
+        <div class="math3d-tabs">
+          <!-- One group of ideas shows at a time; pressing another opens it (math3d.js) -->
+          <div class="math3d-groups">
+            <button type="button" aria-expanded="true" aria-controls="math-group-learning">Learning</button>
+            <button type="button" aria-expanded="false" aria-controls="math-group-probability">Probability</button>
+            <button type="button" aria-expanded="false" aria-controls="math-group-control">Control</button>
+            <button type="button" aria-expanded="false" aria-controls="math-group-beauty">Beauty and physics</button>
+          </div>
+          <div class="math3d-group" id="math-group-learning" role="tablist" aria-label="Learning">
             <button type="button" role="tab" data-scene="descent" aria-selected="true">Gradient descent</button>
             <button type="button" role="tab" data-scene="pg" aria-selected="false" tabindex="-1">Policy gradient</button>
             <button type="button" role="tab" data-scene="mcts" aria-selected="false" tabindex="-1">Tree search</button>
@@ -301,19 +308,19 @@
             <button type="button" role="tab" data-scene="rescale" aria-selected="false" tabindex="-1">Rescaling</button>
             <button type="button" role="tab" data-scene="diffusion" aria-selected="false" tabindex="-1">Diffusion</button>
           </div>
-          <div class="math3d-group" role="presentation"><span class="math3d-group-label" aria-hidden="true">Probability</span>
+          <div class="math3d-group" id="math-group-probability" role="tablist" aria-label="Probability" hidden>
             <button type="button" role="tab" data-scene="clt" aria-selected="false" tabindex="-1">Central limit theorem</button>
             <button type="button" role="tab" data-scene="bayes" aria-selected="false" tabindex="-1">Bayesian updating</button>
             <button type="button" role="tab" data-scene="kl" aria-selected="false" tabindex="-1">KL divergence</button>
             <button type="button" role="tab" data-scene="walk" aria-selected="false" tabindex="-1">Random walks</button>
             <button type="button" role="tab" data-scene="markov" aria-selected="false" tabindex="-1">Markov chains</button>
           </div>
-          <div class="math3d-group" role="presentation"><span class="math3d-group-label" aria-hidden="true">Control</span>
+          <div class="math3d-group" id="math-group-control" role="tablist" aria-label="Control" hidden>
             <button type="button" role="tab" data-scene="lagrange" aria-selected="false" tabindex="-1">Lagrange multipliers</button>
             <button type="button" role="tab" data-scene="kalman" aria-selected="false" tabindex="-1">Kalman filter</button>
             <button type="button" role="tab" data-scene="cbf" aria-selected="false" tabindex="-1">Control barrier functions</button>
           </div>
-          <div class="math3d-group" role="presentation"><span class="math3d-group-label" aria-hidden="true">Beauty and physics</span>
+          <div class="math3d-group" id="math-group-beauty" role="tablist" aria-label="Beauty and physics" hidden>
             <button type="button" role="tab" data-scene="fourier" aria-selected="false" tabindex="-1">Fourier transform</button>
             <button type="button" role="tab" data-scene="mandel" aria-selected="false" tabindex="-1">Mandelbrot set</button>
             <button type="button" role="tab" data-scene="navier" aria-selected="false" tabindex="-1">Navier–Stokes</button>

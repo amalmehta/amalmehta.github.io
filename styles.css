@@ -2108,9 +2108,12 @@ main .page-jump + section[class] { margin-top: 0; }
 .paper-gist { display: block; color: var(--text); opacity: 0.85; line-height: 1.5; }
 /* Math I love: tabs in labelled rows; under the scene, its formula, where I use it, and (on phones) the legend */
 .math3d-tabs { flex-direction: column; flex-wrap: nowrap; gap: 0.9rem; margin-bottom: 1.4rem; }
-.math3d-group { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 1.4rem; padding-left: 8.5rem; }
-.math3d-group-label { position: absolute; left: 0; top: 0.55rem; width: 8rem; font: 600 var(--t-xs)/1.2 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
-@media (max-width: 640px) { .math3d-group { padding-left: 0; } .math3d-group-label { position: static; flex-basis: 100%; width: auto; margin-top: 0.3rem; } }
+.math3d-tabs { flex-direction: column; }
+.math3d-groups, .math3d-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 1.4rem; }
+.math3d-group[hidden] { display: none; }
+.math3d-tabs .math3d-groups button { font: 600 var(--t-s)/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; color: var(--accent); }
+.math3d-tabs .math3d-groups button:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.math3d-tabs .math3d-groups button[aria-expanded="true"] { color: var(--text); text-decoration: none; cursor: default; }
 .math-eq { display: block; margin: 0.35rem 0 0; font-family: var(--serif); font-style: italic; font-size: var(--t-l); color: var(--text); }
 .math-uses { display: block; margin: 0.25rem 0 0; font-size: var(--t-s); }
 .math-uses a + a { margin-left: 0.8rem; }
@@ -2234,10 +2237,8 @@ main .page-jump + section[class] { margin-top: 0; }
 @keyframes start-in { from { opacity: 0; translate: 0 4px; } }
 @media (prefers-reduced-motion: reduce) { .search ul.search-starts li { animation: none; } }
 
-/* Uses (uses.js): a small ink sketch of each thing draws at the end of its row as you point at it; the change count */
+/* Uses (uses.js): a small ink sketch of each thing draws at the end of its row as you point at it */
 .uses .inspo-item { position: relative; padding-right: 2.4rem; }
-.built-count { white-space: nowrap; }
-.built-count .built-n { font-variant-numeric: tabular-nums; }
 /* What changed (changes.js): each change since your last visit turns its dot warm, once, and the count above */
 .change-day li.is-new::before { transition: background-color 0.8s var(--settle), box-shadow 0.8s var(--settle); }
 .since-shown .change-day li.is-new::before { background: var(--warm); box-shadow: 0 0 0 3px color-mix(in srgb, var(--warm) 22%, transparent); }

@@ -92,7 +92,7 @@
     ["t", "photos.html", "Travel"],
     ["v", "values.html", "What I live by"],
     ["n", "changes.html", "What changed"],
-    ["u", "uses.html", "Uses"],
+    ["u", "colophon.html#uses", "Uses"],
     ["c", "colophon.html", "Colophon"],
   ];
   const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);

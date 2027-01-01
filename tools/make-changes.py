@@ -180,17 +180,6 @@ for path in sorted(ROOT.glob("*.html")):
         print(f"updated the month labels in {path.name}")
 
 
-# Uses: "Everything on this site was built on it: <N> changes so far", where N is every commit to the site
-# (uses.js counts up to it). Kept true here, since this runs after every commit.
-built = int(git("rev-list", "--count", "HEAD").strip())
-uses = ROOT / "uses.html"
-text = uses.read_text(encoding="utf-8")
-new = re.sub(r'(<span class="built-count" data-n=")\d+(">)<span class="built-n">[\d,]+</span>',
-             lambda m: f'{m.group(1)}{built}{m.group(2)}<span class="built-n">{built:,}</span>', text)
-if new != text:
-    uses.write_text(new, encoding="utf-8")
-    print(f"updated the change count in uses.html to {built:,}")
-
 # Rewind, at the top of the page: the beliefs, predictions and projects on each day they changed
 subprocess.run(["python3", str(ROOT / "tools" / "make-rewind.py")], cwd=ROOT, check=True)
 
