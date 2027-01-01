@@ -82,6 +82,10 @@ PINS = [
     ("been", "Baghdad, Iraq", 33.31, 44.37, "place-iraq"),
     ("been", "Basra, Iraq", 30.51, 47.78, None),
     ("been", "Erbil, Iraq", 36.19, 44.01, None),
+    ("been", "Casablanca, Morocco", 33.57, -7.59, "place-morocco"),  # these four: one road trip, 2019
+    ("been", "Fes, Morocco", 34.03, -5.00, "place-morocco"),
+    ("been", "Sahara, Morocco", 31.10, -4.01, "place-morocco"),  # pinned at Merzouga, on the edge of the dunes
+    ("been", "Marrakech, Morocco", 31.63, -7.98, "place-morocco"),
     ("been", "Machu Picchu, Peru", -13.16, -72.55, "place-machu-picchu"),
     ("been", "Patagonia, Chile", -50.94, -73.41, "place-patagonia"),  # moved from want 2026-12-28
     ("been", "Kilimanjaro, Tanzania", -3.08, 37.35, "place-kilimanjaro"),
@@ -95,7 +99,7 @@ PINS = [
 ]
 # Countries tinted as visited (names as in the data)
 SHORT = {"United States of America": "United States", "Myanmar": "Burma"}  # how a country's name shows on the map
-BEEN_COUNTRIES = {"United Kingdom", "Italy", "United States of America", "India", "Japan", "Thailand", "Pakistan", "Peru", "Chile", "Tanzania", "Kenya", "Malaysia", "Canada", "Iraq", "Myanmar", "Costa Rica", "Hungary", "Philippines"}
+BEEN_COUNTRIES = {"United Kingdom", "Italy", "United States of America", "India", "Japan", "Thailand", "Pakistan", "Peru", "Chile", "Tanzania", "Kenya", "Malaysia", "Canada", "Iraq", "Myanmar", "Costa Rica", "Hungary", "Philippines", "Morocco"}
 def region(lat, lon):
     """Which part of the world a place is in, for grouping the Been list."""
     if lon < -30:
@@ -126,6 +130,8 @@ ROUTES = [
      [(24.86, 67.01), (31.55, 74.34), (33.68, 73.05), (36.32, 74.66)]),
     ("road", "Road trip across Iraq, Baghdad to Basra to Erbil", "Road trip across Iraq",
      [(33.31, 44.37), (30.51, 47.78), (36.19, 44.01)]),
+    ("road", "Road trip across Morocco, Casablanca to Fes to the Sahara to Marrakech", "Road trip across Morocco",
+     [(33.57, -7.59), (34.03, -5.00), (31.10, -4.01), (31.63, -7.98)]),
     ("road", "Road trip up the coast, San Jose to Seattle", "Road trip from San Jose to Seattle",  # Eureka, Grants Pass, Portland
      [(37.32, -121.93), (40.80, -124.16), (42.44, -123.33), (45.52, -122.68), (47.61, -122.33)]),
 ]
