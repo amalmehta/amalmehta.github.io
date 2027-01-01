@@ -623,7 +623,7 @@ PAGES = [
             "uv venv -p 3.11 .venv && uv pip install -p .venv/bin/python torch \"numpy<2\" pytest",
             ".venv/bin/torchrun --nproc-per-node 4 -m disttrain.train --strategy fsdp",
             ".venv/bin/python -m pytest",
-        ], "Trains the transformer under FSDP on 4 processes, then the tests launch real torchrun jobs and check that every split reproduces the single-process loss at every step. <code>scripts/benchmark.py</code> reruns every run on this page. From <a href=\"https://github.com/amalmehta/DistributedTraining/blob/HEAD/docs/INSTRUCTIONS.md\">docs/INSTRUCTIONS.md</a>."),
+        ], "Trains the transformer under FSDP on 4 processes, then the tests launch real torchrun jobs and check that every split reproduces the single-process loss at every step. <code>scripts/benchmark.py</code> reruns every run on this page. On my laptop the tests take about 5 minutes and the benchmark about 10. From <a href=\"https://github.com/amalmehta/DistributedTraining/blob/HEAD/docs/INSTRUCTIONS.md\">docs/INSTRUCTIONS.md</a>."),
         "links": [
             ("Live demo: watch each strategy split the work", "https://amalmehta.com/DistributedTraining/"),
             ("Code on GitHub", "https://github.com/amalmehta/DistributedTraining"),

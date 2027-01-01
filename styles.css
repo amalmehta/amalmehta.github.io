@@ -1756,6 +1756,11 @@ img.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 .photos-page .photos:not(.reel) { row-gap: 2.5rem; }
 .photos-page .photos:not(.reel) > .photo { padding: 0.55rem 0.55rem 0.8rem; border-radius: 14px; background: color-mix(in srgb, var(--surface) 75%, transparent); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
 .photos-page .photos:not(.reel) > .photo figcaption { padding: 0 0.2rem; }
+@media (max-width: 639px) {  /* phones: Places and Places I've been, two to a row; an odd last one takes the row */
+  .photos-page .wishlist:not(.going, .expeditions) > .photos { grid-template-columns: 1fr 1fr; gap: 1.1rem 0.9rem; }
+  .photos-page .wishlist:not(.going, .expeditions) > .photos > .photo { min-width: 0; }
+  .photos-page .wishlist:not(.going, .expeditions) > .photos > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 
 /* Deep dives: the Thinking question each one feeds, under the hook */
 .case .page-head .case-real { margin: -0.35rem 0 0.9rem; max-width: 62ch; color: var(--text); }
@@ -2375,14 +2380,6 @@ html.redline .rl-badge { display: flex; }
 /* labnew.js: The lab has an update since your last visit */
 .read-time { color: var(--faint); }
 .lab-dot { display: inline-block; width: 6px; height: 6px; margin-left: 0.3em; border-radius: 50%; background: var(--warm); vertical-align: 0.45em; box-shadow: 0 0 0 3px color-mix(in srgb, var(--warm) 20%, transparent); }
-/* Uses: What each project cost */
-.cost-scroll { overflow-x: auto; margin: 0 0 0.6rem; }
-.cost-table { width: 100%; min-width: 34rem; border-collapse: collapse; font: var(--t-m)/1.45 var(--sans); }
-.cost-table th, .cost-table td { padding: 0.55rem 0.8rem 0.55rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; color: var(--muted); }
-.cost-table thead th { font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
-.cost-table tbody th { font-weight: 600; }
-.cost-table tbody th a { color: var(--text); }
-.cost-table td.none { color: var(--faint); }
 
 /* Pieces and trip posts, "Thanks for reading." at the end */
 .reply .thanks { display: inline-block; margin-bottom: 0.35rem; font-family: var(--serif); font-style: italic; color: var(--muted); }
@@ -2433,14 +2430,6 @@ html.redline .rl-badge { display: flex; }
 .someday.to-draw.drawn .peak { stroke-dashoffset: 0; transition: stroke-dashoffset 1.2s ease-in-out; }
 .someday.to-draw.drawn .step, .someday.to-draw.drawn .here { opacity: 1; transition: opacity 0.3s var(--settle); transition-delay: calc(1.2s + var(--i, 0) * 0.22s); }
 
-/* Footer, "Somewhere new →": pointing at it shows where it'll take you, in a small card above it (somewhere.js) */
-.somewhere-wrap { position: relative; display: inline-block; }
-.somewhere-card { position: absolute; left: 50%; bottom: calc(100% + 0.45rem); z-index: 5; width: max-content; max-width: min(16rem, 70vw); padding: 0.4rem 0.65rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); box-shadow: 0 10px 24px -16px rgb(0 0 0 / 0.4); text-align: left; font-size: var(--t-s); line-height: 1.35; color: var(--text); opacity: 0; translate: -50% 4px; pointer-events: none; transition: opacity 0.25s var(--settle), translate 0.25s var(--settle); }
-.somewhere-card strong { display: block; font-family: var(--serif); font-size: var(--t-m); font-weight: 600; }
-.somewhere-kind { display: block; color: var(--muted); font-size: var(--t-xs); }
-.somewhere-wrap.open .somewhere-card { opacity: 1; translate: -50% 0; }
-@media (prefers-reduced-motion: reduce) { .somewhere-card { transition: none; translate: -50% 0; } }
-
 /* Thinking, the question map: its lines draw out from each question the first time it's seen (qmap.js) */
 .qmap.qdraw-ready .qe { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
 .qmap.qdraw-ready .qe.qe-in { stroke-dashoffset: -1; }
@@ -2452,11 +2441,6 @@ html.redline .rl-badge { display: flex; }
 .run-day-wait { opacity: 0; }
 .run-day-n.run-day-roll { animation: run-day-roll 0.32s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
 @keyframes run-day-roll { from { opacity: 0; translate: 0 0.6em; } to { opacity: 1; translate: 0 0; } }
-
-/* Uses, What each project cost: the Paid column writes itself in, row by row (uses.js) */
-.paid-ink { display: inline-block; }
-.paid-wait .paid-ink { clip-path: inset(0 100% 0 0); }
-.paid-wait.paid-write .paid-ink { clip-path: inset(0 0 0 0); transition: clip-path 0.7s cubic-bezier(0.4, 0, 0.3, 1) var(--d, 0s); }
 
 /* Colophon, Tested: a tick draws after each thing checked, one after another (colophon.js) */
 .test-tick { display: inline-block; width: 0.72em; height: 0.72em; margin-left: 0.18em; vertical-align: -0.02em; overflow: visible; }
@@ -2779,16 +2763,6 @@ img.img-in { animation: img-in 0.8s ease-out; }
 .case-parts a { color: var(--muted); white-space: nowrap; }
 @media (min-width: 641px) { .page-head:has(.sprig) .case-parts { padding-right: 96px; } }  /* clear of the season's sprig */
 @media print { .case-parts { display: none; } }
-
-/* Uses, What each project cost: on a phone each project is a short stacked card instead of a wide table */
-@media (max-width: 600px) {
-  .cost-table { min-width: 0; }
-  .cost-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .cost-table tr { display: block; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
-  .cost-table th, .cost-table td { display: block; padding: 0.1rem 0; border: 0; }
-  .cost-table tbody th { margin-bottom: 0.2rem; }
-  .cost-table td::before { content: attr(data-label) ": "; color: var(--faint); }
-}
 
 /* A hard day: the paper follows the ride's weather as you scroll (ride.js sets --storm and --sun, 0 to 1). The header
    and footer share the paper; small text is a shade darker on this page so it stays readable on the grey. */

@@ -241,7 +241,7 @@ self.optimizer = self.make_optimizer(self.model.parameters())</code></pre>
 uv venv -p 3.11 .venv &amp;&amp; uv pip install -p .venv/bin/python torch &quot;numpy&lt;2&quot; pytest
 .venv/bin/torchrun --nproc-per-node 4 -m disttrain.train --strategy fsdp
 .venv/bin/python -m pytest</code></pre>
-      <p class="rerun-note">Trains the transformer under FSDP on 4 processes, then the tests launch real torchrun jobs and check that every split reproduces the single-process loss at every step. <code>scripts/benchmark.py</code> reruns every run on this page. From <a href="https://github.com/amalmehta/DistributedTraining/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.</p>
+      <p class="rerun-note">Trains the transformer under FSDP on 4 processes, then the tests launch real torchrun jobs and check that every split reproduces the single-process loss at every step. <code>scripts/benchmark.py</code> reruns every run on this page. On my laptop the tests take about 5 minutes and the benchmark about 10. From <a href="https://github.com/amalmehta/DistributedTraining/blob/HEAD/docs/INSTRUCTIONS.md">docs/INSTRUCTIONS.md</a>.</p>
     </section>
 
     <section class="case-part">
