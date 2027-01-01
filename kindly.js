@@ -1,8 +1,7 @@
 // Six kindnesses, loaded by nav.js on every page:
 //  1. Back to where you were: when a link jumps within the page, a small "↩ Back" pill shows for a while and
 //     returns the reader to the spot they left. It goes once they're back, press Esc, or after ten seconds.
-//  2. Read offline: registers sw.js, which keeps a copy of each page opened here, and keeps whatever is on the Read
-//     later list, so those still open with no signal.
+//  2. Read offline: registers sw.js, which keeps a copy of each page opened here, so it still opens with no signal.
 //  3. Share: on phones, deep dives, pieces and trip posts get a quiet "Share" on the line under the title, which
 //     opens the phone's own share sheet with the page's title and address. Desktops keep "Link to this".
 //  4. Printed from: a printed deep dive, piece or trip post ends with where it came from and the day it was printed,
@@ -57,9 +56,7 @@
     const tools = document.querySelector("main.case .case-tools");  // a deep dive keeps it behind "On this page"
     if (tools) tools.append(...(tools.childNodes.length ? [" · "] : []), btn);
     else {
-      const read = line.querySelector(".read-later"), at0 = read ? read.previousSibling : null;  // before " · Read later"
-      line.insertBefore(document.createTextNode(" · "), at0);
-      line.insertBefore(btn, at0);
+      line.append(" · ", btn);
     }
   }
 
@@ -115,16 +112,8 @@
   if ("serviceWorker" in navigator && isSecureContext) {
     const sheet = document.querySelector('link[rel="stylesheet"]');
     const root = new URL(".", sheet ? sheet.href : location.href);
-    const keep = () => {
-      let list = [];
-      try { list = JSON.parse(localStorage.getItem("read-later") || "[]").map(x => x && x.u).filter(Boolean); } catch (e) { /* storage off */ }
-      navigator.serviceWorker.ready.then(reg => reg.active && reg.active.postMessage({ keep: list.map(u => new URL(u, root).href) }));
-    };
     addEventListener("load", () => {
-      navigator.serviceWorker.register(new URL("sw.js", root)).then(keep).catch(() => {});
+      navigator.serviceWorker.register(new URL("sw.js", root)).catch(() => {});
     });
-    document.addEventListener("read-later-change", keep);
-    navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.kept) document.dispatchEvent(new CustomEvent("offline-kept")); });
-    addEventListener("storage", e => { if (e.key === "read-later") keep(); });
   }
 })();

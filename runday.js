@@ -36,3 +36,16 @@
   }, { threshold: 0.8 });
   io.observe(title);
 })();
+
+// The lab's older entries fold to their title and date. A link to one opens it, and printing opens them all.
+(() => {
+  const open = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const fold = id && document.getElementById(id)?.querySelector(":scope > .fold");
+    if (fold) { fold.open = true; fold.parentElement.scrollIntoView({ behavior: "instant" }); }
+  };
+  addEventListener("hashchange", open);
+  open();
+  if (!scrollY) addEventListener("load", open, { once: true });
+  addEventListener("beforeprint", () => document.querySelectorAll(".lab-entry > .fold").forEach(d => { d.open = true; }));
+})();

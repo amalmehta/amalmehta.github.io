@@ -13,7 +13,6 @@ if (document.querySelector(".col-more")) { const s = document.createElement("scr
 { const s = document.createElement("script"); s.src = navScriptAt("help.js"); s.defer = true; document.head.append(s); }  // RSS explained, pictures that don't load, skipping big widgets, Esc puts away hover cards
 { const s = document.createElement("script"); s.src = navScriptAt("gentle.js"); s.defer = true; document.head.append(s); }  // a sprig for the season, stars over the footer
 { const s = document.createElement("script"); s.src = navScriptAt("kindly.js"); s.defer = true; document.head.append(s); }  // back to where you were, reading offline
-{ const s = document.createElement("script"); s.src = navScriptAt("readlater.js"); s.defer = true; document.head.append(s); }  // Read later, and the footer list of what's saved
 { const s = document.createElement("script"); s.src = navScriptAt("dates.js"); s.defer = true; document.head.append(s); }  // dates written day first where the visitor writes them that way
 if (document.querySelector("article.writing.piece, main.case")) { const s = document.createElement("script"); s.src = navScriptAt("resume.js"); s.defer = true; document.head.append(s); }  // pick up where you left off
 if (document.querySelector("main.case, #research .role, ol.thoughts")) { const s = document.createElement("script"); s.src = navScriptAt("plain.js"); s.defer = true; document.head.append(s); }  // plain words for technical terms in the deep dives, the Profile's work and Thinking
@@ -23,7 +22,6 @@ if (document.querySelector("main.case")) { const s = document.createElement("scr
 if (/\b\d[\d,]* (feet|miles)\b/.test(document.querySelector("main")?.textContent || "")) { const s = document.createElement("script"); s.src = navScriptAt("units.js"); s.defer = true; document.head.append(s); }  // metres and kilometres beside feet and miles, outside the US
 { const s = document.createElement("script"); s.src = navScriptAt("give.js"); s.defer = true; document.head.append(s); }  // buttons and cards give a little under a press
 if (matchMedia("(any-pointer: coarse)").matches) { const s = document.createElement("script"); s.src = navScriptAt("swipe.js"); s.defer = true; document.head.append(s); }  // swipe between trip photos; pull the photo viewer or search down to close
-if ("Translator" in self && !/^en\b/i.test(navigator.language || "en")) { const s = document.createElement("script"); s.src = navScriptAt("tongue.js"); s.defer = true; document.head.append(s); }  // read the page in your own language, translated on your device
 if (document.querySelector("article.writing.piece")) { const s = document.createElement("script"); s.src = navScriptAt("initial.js"); s.defer = true; document.head.append(s); }  // the ink initial that opens a piece
 
 // Long pages: once you're well down, a small round button shows in the corner. A tap takes you back to the top
