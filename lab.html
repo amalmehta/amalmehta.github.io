@@ -128,6 +128,24 @@
         <h3>Opening the lab</h3>
       </article>
     </section>
+
+    <section class="lab-run" id="brain-decoding" data-since="2026-12-31">
+      <h2 class="section-title">Brain decoding</h2>
+      <p>How does a brain decoder keep working as the days pass?</p>
+      <p class="more">Work behind it: <a href="project-neuro-falcon.html">Neuro Falcon</a> · <a href="project-bci.html">BCI Projects</a></p>
+      <article class="lab-entry" id="rescaling-all-through-the-day">
+        <p class="when"><time datetime="2026-12-31">December 31, 2026</time></p>
+        <h3>Rescaling all through the day</h3>
+        <p>My decoder rescales each channel once, on the first 20 seconds of a new day. I tested rescaling all through the day instead, still with no labels. I wrote four predictions first.</p>
+        <ol>
+          <li>It helped a little: R² went from 0.409 to 0.426 over four days, and all five networks improved.</li>
+          <li>It didn’t close the gap between the early and late days: 0.177 before, 0.186 after.</li>
+          <li>Most of the gain came from seeing more seconds. Holding the scale still while scoring gave 0.419.</li>
+          <li>Forgetting older seconds added 0.003, under my bar of 0.01. I expected it to lose.</li>
+        </ol>
+        <p>The late days are still hard.</p>
+      </article>
+    </section>
   </main>
 
   <footer class="wrap footer">

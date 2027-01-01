@@ -132,5 +132,12 @@
       <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
       <description>From the lab: Opening the lab</description>
     </item>
+    <item>
+      <title>From the lab: Rescaling all through the day</title>
+      <link>https://amalmehta.com/lab.html#rescaling-all-through-the-day</link>
+      <guid>https://amalmehta.com/lab.html#rescaling-all-through-the-day</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 +0000</pubDate>
+      <description>My decoder rescales each channel once, on the first 20 seconds of a new day. I tested rescaling all through the day instead, still with no labels. I wrote four predictions first.</description>
+    </item>
   </channel>
 </rss>

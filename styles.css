@@ -2477,6 +2477,7 @@ html.redline .rl-badge { display: flex; }
 .lab-entry { margin: 1.6rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--line); }
 .lab-entry .when { margin: 0; font-size: var(--t-s); }
 .lab-entry h3 { margin: 0.25rem 0 0.4rem; }
+.lab-run + .lab-run { margin-top: 3.4rem; }  /* a second line of work starts clear of the first one's oldest entry */
 /* The lab's first result: a dot for each pass, the wrong ones filled in */
 .lab-dots { margin: 1.1rem 0 1.4rem; }
 .lab-dots svg { display: block; width: 100%; max-width: 29rem; height: auto; }
