@@ -63,6 +63,7 @@ PINS = [
     ("been", "Death Valley, California", 36.61, -117.11, "place-death-valley"),  # Mesquite Flat dunes, November 2026
     ("been", "Philadelphia, Pennsylvania", 39.97, -75.19, "place-philadelphia"),  # Boathouse Row, Thanksgiving 2026
     ("been", "Yosemite", 37.75, -119.53, "place-yosemite"),
+    ("been", "Zion, Utah", 37.27, -112.95, "place-zion"),  # Angels Landing and the Narrows, 2023, added 2027-01-01
     ("been", "Mount Shasta, California", 41.41, -122.19, "place-shasta"),  # summited June 2022, added 2026-12-28
     ("been", "Mount Rainier, Washington", 46.85, -121.76, "place-rainier"),  # summited May 2017, added 2026-12-28
     ("been", "Seattle, Washington", 47.61, -122.33, "place-san-jose-to-seattle"),  # the drive up from San Jose, December 2026
@@ -265,6 +266,7 @@ COAST_NAMES = {
     "Seattle, Washington": ("Seattle", "left", 0), "Mount Rainier, Washington": ("Mount Rainier", "right", 2),
     "Mount Shasta, California": ("Mount Shasta", "right", 0), "Lake Tahoe": ("Lake Tahoe", "right", 0),
     "Yosemite": ("Yosemite", "right", 0), "Death Valley, California": ("Death Valley", "right", 0),
+    "Zion, Utah": ("Zion", "left", -3),
     "Santa Barbara, California": ("Santa Barbara", "left", -4), "Channel Islands": ("Channel Islands", "left", 7),
     "Los Angeles, California": ("Los Angeles", "right", 0), "San Diego, California": ("San Diego", "left", 0),
 }

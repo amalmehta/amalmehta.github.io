@@ -10,7 +10,7 @@ if (!document.documentElement.hasAttribute("data-saver")) { const s = document.c
 { const s = document.createElement("script"); s.src = navScriptAt("oasis.js"); s.defer = true; document.head.append(s); }  // "Take care." in the footer, and a note when the connection drops
 { const s = document.createElement("script"); s.src = navScriptAt("ease.js"); s.defer = true; document.head.append(s); }  // the footer's "Still the page", "Larger text" and "Easier reading" switches
 { const s = document.createElement("script"); s.src = navScriptAt("help.js"); s.defer = true; document.head.append(s); }  // RSS explained, pictures that don't load, skipping big widgets, Esc puts away hover cards
-{ const s = document.createElement("script"); s.src = navScriptAt("gentle.js"); s.defer = true; document.head.append(s); }  // a sprig for the season, stars over the footer
+{ const s = document.createElement("script"); s.src = navScriptAt("gentle.js"); s.defer = true; document.head.append(s); }  // a soft wash where a picture is still loading
 { const s = document.createElement("script"); s.src = navScriptAt("kindly.js"); s.defer = true; document.head.append(s); }  // back to where you were, reading offline
 { const s = document.createElement("script"); s.src = navScriptAt("dates.js"); s.defer = true; document.head.append(s); }  // dates written day first where the visitor writes them that way
 if (document.querySelector("article.writing.piece, main.case")) { const s = document.createElement("script"); s.src = navScriptAt("resume.js"); s.defer = true; document.head.append(s); }  // pick up where you left off
