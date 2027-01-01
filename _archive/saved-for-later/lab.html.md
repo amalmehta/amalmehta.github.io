@@ -49,3 +49,17 @@ After: “… it: Rewarding What You Can’t Verify · Post-Training Lab Decembe
 ```html
 <!-- Saved for later, the opening entry's line: <p>I’ll post experiments here as they run. First up: RL post-training, when the reward can’t be checked.</p> -->
 ```
+
+## Moved 2027-01-01
+
+### Near #rl-post-training (was line 65)
+
+After: “…ward can’t be checked? Work behind it: Rewarding What You Can’t Verify · Post-Training Lab”
+
+```html
+<!-- Saved for later, cut 2027-01-01 when round 2 finished (it was filled in by lab-live.js, loaded in the head as a deferred script): <div class="lab-live" id="round-2" data-gist="7ecbf1b80f3a5738eba2f78094f5a6d8">
+        <h3>Round 2, as it runs</h3>
+        <p>The same 164 problems, answered again by four sizes of Qwen2.5. A wrong pass is an answer that passes the 3 tests the model sees and fails the hidden ones.</p>
+        <p class="more">No verdicts until all seven runs finish, and the counts could still change when I grade them again. <a href="https://github.com/amalmehta/long_term_horizon_planning/blob/main/real_model/registry_round2.py">The three questions, and what would refute them</a></p>
+      </div> -->
+```
