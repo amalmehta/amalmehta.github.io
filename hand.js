@@ -191,7 +191,7 @@
     replay(done);
   };
   box.querySelectorAll("[data-line]").forEach(b => b.addEventListener("click", () => pick(b.dataset.line)));
-  new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (!hand) pick("loop", !window.arrivals); } }, { rootMargin: "0px 0px -15% 0px" }).observe(pad);
+  new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (!hand) pick("loop", true); } }, { rootMargin: "0px 0px -15% 0px" }).observe(pad);
   addEventListener("resize", () => { if (hand && !drawing) paint(); });
   new MutationObserver(() => hand && paint()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => hand && paint());

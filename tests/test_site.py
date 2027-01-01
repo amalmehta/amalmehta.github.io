@@ -366,8 +366,9 @@ class ForEveryoneTest(unittest.TestCase):
 
 
 class CalmArrivalTest(unittest.TestCase):
-    def test_every_page_decides_about_arrivals_before_its_scripts_run(self):
-        self.assertRegex((ROOT / "paper.js").read_text(encoding="utf-8"), r"(?m)^window\.arrivals = (true|false);")
+    def test_every_page_sets_its_paper_before_its_scripts_run(self):
+        for script in sorted(ROOT.glob("*.js")):  # arrival animations were retired 2027-01-01
+            self.assertNotIn("window.arrivals", script.read_text(encoding="utf-8"), script.name)
         for page in sorted(ROOT.glob("*.html")):
             if 'http-equiv="refresh"' in page.read_text(encoding="utf-8"):  # only forwards
                 continue
