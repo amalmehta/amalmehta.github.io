@@ -916,14 +916,11 @@ def page(p, i):
   <script src="email.js" defer></script>
   <script src="nav.js" defer></script>
 {extra_scripts}  <script src="case.js" defer></script>
-  <script src="spine.js" defer></script>
-  <script src="countup.js" defer></script>
   <script src="rerun.js" defer></script>
   <script src="nextcase.js" defer></script>
   <script src="keys.js" defer></script>
   <script src="zoom.js" defer></script>
   <script src="anchors.js" defer></script>
-  <script src="steps.js" defer></script>
   <script src="related.js" defer></script>
 </head>
 <body>

@@ -234,3 +234,61 @@ The buttons also shared the `.try-buttons` rules.
 .side-bet { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; font-size: var(--t-m); color: var(--muted); }
 .side-foot { min-height: 1.7em; margin: 1rem 0 0; font-size: var(--t-m); color: var(--muted); }
 ```
+
+## Cut 2026-12-31: styles only the eleven arrival scripts used
+
+```css
+@media (max-width: 600px) { .thoughts.threaded::before, .thoughts.threaded::after { left: -0.7rem; } }
+/* thread.js: a line down the left that draws as you read, lighting each question's number as you reach it */
+.thoughts.threaded { position: relative; }
+.thoughts.threaded::before, .thoughts.threaded::after { content: ""; position: absolute; left: -1.1rem;  /* beside the numbers, not through them */ top: var(--thread-top, 0); width: 2px; border-radius: 1px; }
+.thoughts.threaded::before { height: var(--thread-full, 0); background: var(--line); }
+.thoughts.threaded::after { height: var(--thread-len, 0); background: var(--warm); }
+.thoughts.threaded > .thought::before { color: var(--faint); transition: color 0.4s var(--settle), transform 0.4s var(--settle); transform-origin: left center; }
+.thoughts.threaded > .thought.reached::before { color: var(--warm); transform: scale(1.12); }
+.trip-timeline.animated::before { transform: scaleY(0); }
+.trip-timeline.animated li { opacity: 0; transform: translateX(-6px); }
+.trip-timeline.animated li::before { transform: scale(0); }
+.trip-timeline.play::before { transform: scaleY(1); transition: transform 1.6s cubic-bezier(0.4, 0, 0.2, 1); }
+.trip-timeline.play li { opacity: 1; transform: none; transition: opacity 0.5s var(--settle), transform 0.5s var(--settle); transition-delay: calc(var(--i) * 0.32s + 0.1s); }
+.trip-timeline.play li::before { transform: scale(1); transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); transition-delay: calc(var(--i) * 0.32s); }
+@media print { .trip-timeline.animated::before, .trip-timeline.animated li, .trip-timeline.animated li::before { opacity: 1; transform: none; } }
+/* develop.js: Travel's drawings start as a pale grey sketch and develop into colour as they come into view */
+.photo.developing img, .writing-photo.developing img { filter: grayscale(1) sepia(0.3) contrast(0.55) brightness(1.12); opacity: 0.55; }
+.photo.develop img, .writing-photo.develop img { transition: filter 1.8s ease-out, opacity 1.2s ease-out; }
+/* rail.js: the rails of Research & work and Publications fill in warm ink as you scroll, and each entry's dot and
+   years light up when reached */
+@media (min-width: 720px) {
+  .railed .role::before { background: linear-gradient(var(--warm) calc(var(--fill, 0) * 100%), var(--line) 0); }
+  .railed .role::after { transition: background 0.4s var(--settle), border-color 0.4s var(--settle), transform 0.4s var(--settle); }
+  .railed .role.reached::after { background: var(--warm); border-color: var(--warm); transform: scale(1.15); }
+}
+.railed .role .when { transition: color 0.4s var(--settle); }
+.railed .role.reached .when { color: var(--warm); }
+/* sketch.js: the topic icons on Things I'm thinking about trace their own lines in, one after another */
+.skill-icon.sketching :is(path, circle, ellipse, line, polyline, rect) { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.skill-icon.sketching.sketched :is(path, circle, ellipse, line, polyline, rect) { stroke-dashoffset: 0; transition: stroke-dashoffset 0.9s ease-in-out var(--d, 0s); }
+/* spine.js: The story on case studies is told one line at a time */
+.spine.telling::before { transform-origin: top; transform: scaleY(0); }
+.spine.telling > li { opacity: 0; transform: translateY(0.4rem); }
+.spine.telling.told::before { transform: none; transition: transform 2.8s ease-in-out 0.1s; }
+.spine.telling.told > li { opacity: 1; transform: none; transition: opacity 0.6s ease-out var(--d, 0s), transform 0.6s ease-out var(--d, 0s); }
+/* Case studies, How it works (steps.js): the numbered steps light up in turn, each joined to the next by a short line */
+.flow.steps-ready li { transition: border-color 0.4s var(--settle), box-shadow 0.4s var(--settle); }
+.flow.steps-ready li::before { transition: background-color 0.4s var(--settle), color 0.4s var(--settle); }
+.flow li.step-on { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow: 0 6px 18px -14px var(--accent); }
+.flow li.step-on::before { background: var(--accent); color: var(--surface); }
+.flow.steps-ready li:not(.row-end)::after { content: ""; position: absolute; top: 50%; right: calc(-0.6rem - 1px); width: calc(0.6rem + 2px); height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left center; transition: transform 0.3s var(--settle); }
+.flow li.link-on:not(.row-end)::after { transform: scaleX(1); }
+.trip-route.will-draw .trip-route-stop { opacity: 0; }
+.trip-route.will-draw.drawn .trip-route-line { stroke-dashoffset: 0 !important; transition: stroke-dashoffset var(--dur) ease-in-out; }
+.trip-route.will-draw.drawn .trip-route-stop { opacity: 1; transition: opacity 0.5s var(--settle) var(--delay, 0s); }
+.laps.will-draw .laps-dot, .laps.will-draw .laps-best, .laps.will-draw .laps-label { opacity: 0; }
+.laps.will-draw.drawn .laps-run { stroke-dashoffset: 0 !important; transition: stroke-dashoffset var(--dur) linear; }
+.laps.will-draw.drawn .laps-dot, .laps.will-draw.drawn .laps-best, .laps.will-draw.drawn .laps-label { opacity: 1; transition: opacity 0.5s var(--settle) var(--delay, 0s); }  /* over 0.4 s, so nav.js slows it with the line */
+/* Interests, Little joys (joys.js): each drawing sweeps in as a pale sketch, corner to corner, then colours in */
+.joy-sketch img { -webkit-mask: linear-gradient(120deg, #000 42%, transparent 58%) 100% 0 / 300% 100% no-repeat; mask: linear-gradient(120deg, #000 42%, transparent 58%) 100% 0 / 300% 100% no-repeat; filter: grayscale(1) sepia(0.25) contrast(0.6) brightness(1.12); opacity: 0.7; }
+.joy-sketch.joy-drawn img { -webkit-mask-position: 0 0; mask-position: 0 0; transition: -webkit-mask-position 1.3s ease-in-out, mask-position 1.3s ease-in-out; }
+.joy-sketch.joy-coloured img { filter: none; opacity: 1; transition: -webkit-mask-position 1.3s ease-in-out, mask-position 1.3s ease-in-out, filter 1.6s ease-out, opacity 1.2s ease-out; }
+.photos-page figure.photo[id^="place-"].develop img { transition: transform 0.25s ease-out, filter 1.8s ease-out, opacity 1.2s ease-out; }  /* develop.js keeps its slow colour */
+```
