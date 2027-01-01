@@ -67,3 +67,7 @@ Also moved 2026-12-31:
 - `rewind.js`, `rewind.json`, `make-rewind.py`: Rewind, the slider over past beliefs, predictions and projects (changes.html)
 - `sidebets.js`: Agree and Disagree beside each of My predictions (values.html; listen.js skipped `.side-bet`)
 - `countup.js`, `develop.js`, `fadein.js`, `joys.js`, `rail.js`, `sketch.js`, `spine.js`, `steps.js`, `thread.js`, `timeline.js`, `trip.js`: arrival animations, off since 2026-12-24 (`window.arrivals` in paper.js). Their styles are in `_archive/saved-for-later/styles.css.md`. To bring one back, load it again and set `window.arrivals` to true.
+
+Also moved 2027-01-01:
+- `readlater.js`: Read later, saving a page to a list in the footer. Saved pages were also kept whole for offline reading by `kindly.js` and `sw.js`; that part is in the git history before this date.
+- `tongue.js`: Read in your language, translating a page in place where the browser has a translator

@@ -1,6 +1,6 @@
 // Deep dives, parts of the page: under the title, a folded "On this page" with the page's parts (In 90 seconds ·
-// The question · … · Results), so someone short on time can go straight to the part they want. Listen, Read later and
-// Share sit in it too (listen.js, readlater.js, kindly.js). (From 2026-12-22 to 2026-12-30 the parts were an open line.)
+// The question · … · Results), so someone short on time can go straight to the part they want. Listen and
+// Share sit in it too (listen.js, kindly.js). (From 2026-12-22 to 2026-12-30 the parts were an open line.)
 // Without JavaScript it stays hidden. Loaded by nav.js.
 (() => {
   const main = document.querySelector("main.case");

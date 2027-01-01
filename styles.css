@@ -2273,6 +2273,13 @@ html.redline .rl-badge { display: flex; }
 .lab-entry { margin: 1.6rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--line); }
 .lab-entry .when { margin: 0; font-size: var(--t-s); }
 .lab-entry h3 { margin: 0.25rem 0 0.4rem; }
+.lab-entry:has(> .fold) { margin: 1.2rem 0 0; padding-top: 0; }  /* an older entry, folded to its title and date */
+.lab-entry:has(> .fold) + .lab-entry:has(> .fold) { margin-top: 0; }
+.lab-entry > .fold { border: 0; }
+.lab-entry .fold > summary { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.6rem; }  /* the date above the title, like the open entries */
+.lab-entry .fold > summary .fold-line { grid-area: 1 / 1 / 2 / 3; padding: 0; font-size: var(--t-s); font-weight: 500; color: var(--accent); }
+.lab-entry .fold > summary h3 { margin: 0; color: var(--text); }
+.lab-entry:has(> .fold) + .lab-entry:not(:has(> .fold)) { margin-top: 0; }
 .lab-run + .lab-run { margin-top: 3.4rem; }  /* a second line of work starts clear of the first one's oldest entry */
 /* The lab's first result: a dot for each pass, the wrong ones filled in */
 .lab-dots { margin: 1.1rem 0 1.4rem; }
@@ -2647,18 +2654,6 @@ html:where([data-theme="dark"])[data-contrast="more"], html:where([data-theme="d
 .keys-switch:hover { border-color: var(--muted); }
 .keys-switch[aria-pressed="true"] { background: var(--surface); }
 
-/* Read later (readlater.js): a quiet mark beside the date under the title, and the footer list of what's saved */
-.read-later { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 0.2em; }
-.read-later:hover { text-decoration-color: currentColor; }
-.read-later[aria-pressed="true"] { color: var(--warm); }
-.footer-later { margin: 0.7rem auto 0; max-width: 32rem; font-size: var(--t-s); color: var(--muted); text-align: center; }
-.footer-later summary { cursor: pointer; display: inline-block; }
-.footer-later ul { list-style: none; margin: 0.5rem 0 0; padding: 0; }
-.footer-later li { margin: 0.25rem 0; }
-.later-remove { margin-left: 0.4rem; padding: 0.1rem 0.5rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); font: 500 var(--t-xs)/1.2 var(--sans); cursor: pointer; }
-.later-remove:hover { color: var(--text); border-color: var(--muted); }
-@media print { .read-later, .footer-later { display: none; } }
-
 /* A sprig for the season (gentle.js): a small ink branch in the corner of each page's title, drawn once */
 .sprig { position: absolute; right: 0.2rem; bottom: 0.6rem; width: 84px; height: 84px; overflow: visible; pointer-events: none; }
 .sprig .sp-branch { fill: none; stroke: color-mix(in srgb, var(--text) 70%, transparent); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(0.4, 0, 0.2, 1); }
@@ -2695,22 +2690,22 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   .sprig path, .sprig circle { stroke: CanvasText; fill: none; }
   .sprig .sp-flake { fill: CanvasText; }
   .chip, .back-pill, .welcome-back, .line-link > *, .to-top { border: 1px solid CanvasText; }
-  .read-later, .listen { text-decoration-color: currentColor; }
+  .listen { text-decoration-color: currentColor; }
   .travel-map a:focus-visible, .tile-link:focus-visible, .sim-canvas:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
   :focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
   body::before, .hero::after { display: none; }
 }
 
-/* Share (kindly.js), on phones: beside Read later, the same quiet underlined word */
+/* Share (kindly.js), on phones: a quiet underlined word */
 .share-this { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 0.2em; }
 @media print { .share-this { display: none; } }
 
 /* Easier taps on phones: the small links and buttons reach a little above and below their words, so a fingertip
    finds them. The padding is taken back by an equal negative margin, so nothing moves or looks different. */
 @media (pointer: coarse) {
-  .footer a:not([class]), .footer button, .footer summary, .read-later, .listen, .share-this, .cite-btn, .anchor,
-  .copy-email, .later-remove, .links a:not([class]), main p a:not([class]), main li a:not([class]) { padding-block: 0.45em; margin-block: -0.45em; }
-  .read-later, .listen, .share-this, .cite-btn, .copy-email, .later-remove { touch-action: manipulation; }
+  .footer a:not([class]), .footer button, .footer summary, .listen, .share-this, .cite-btn, .anchor,
+  .copy-email, .links a:not([class]), main p a:not([class]), main li a:not([class]) { padding-block: 0.45em; margin-block: -0.45em; }
+  .listen, .share-this, .cite-btn, .copy-email { touch-action: manipulation; }
 }
 
 /* Your phone's text size (paper.js): on iPhone and iPad, the site's text scales with the reader's Text Size setting */
@@ -2726,9 +2721,6 @@ html[data-os-text][data-text="large"] body { font-size: max(19px, calc(17px * va
 
 /* Writings (writings.js): with every piece read, a quiet thank-you under the list */
 .read-all { margin: 1.4rem 0 0; font-family: var(--serif); font-style: italic; color: var(--muted); }
-
-/* Saved to read (readlater.js): "ready offline" once a saved page's copy is kept */
-.later-ready { font-style: italic; color: var(--warm); }
 
 /* Books (tools/make-books.py): a quiet way to borrow it instead */
 
@@ -3066,15 +3058,8 @@ html.weather body > * { --bg: var(--page-bg); }
 .hand-lines button { padding: 0.3rem 0.15rem; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 0.2em; }
 .hand-lines button:hover { text-decoration-color: currentColor; }
 .listen-line { min-height: 1.7em; }
-/* Read in your language (tongue.js) */
-.tongue { position: fixed; left: 50%; bottom: 1.2rem; z-index: 9; translate: -50% 0; display: flex; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); box-shadow: var(--lift); font: 600 var(--t-m)/1 var(--sans); animation: tongue-in 0.5s var(--settle) both; }
-.tongue button { min-height: 44px; padding: 0 0.4rem 0 1.2rem; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; }
-.tongue .tongue-shut { padding: 0 1rem 0 0.6rem; color: var(--muted); }
-.tongue button:hover { color: var(--text); }
-@keyframes tongue-in { from { opacity: 0; translate: -50% 12px; } }
-@media (prefers-reduced-motion: reduce) { .tongue { animation: none; } }
 @media (max-width: 640px) { .hand-lines button { min-height: 44px; padding: 0 0.4rem; } }
-@media print { .tongue, .hand-lines { display: none; } }
+@media print { .hand-lines { display: none; } }
 @media (pointer: coarse) { .footer .footer-ease button { margin-block: 0; } }
 
 /* Profile, Open to (2026-12-24): a plain list */
@@ -3162,8 +3147,8 @@ details.pub-group + details.pub-group { margin-top: 0; }
 @media screen { :is(.project, .role) .chip:not(:last-child)::after { content: "·"; display: inline-block; margin: 0 0.5rem; color: var(--faint); } }
 :is(.project, .role) .chip.tag-hit { background: none; color: var(--warm); }
 
-/* Calm (2026-12-30): a deep dive opens with its title, summary and main links. The parts of the page, Listen and
-   Read later fold behind "On this page"; the question behind it and where to start wait at the end. */
+/* Calm (2026-12-30): a deep dive opens with its title, summary and main links. The parts of the page and
+   Listen fold behind "On this page"; the question behind it and where to start wait at the end. */
 .case-parts > summary { display: inline-flex; align-items: center; min-height: 2rem; color: var(--muted); cursor: pointer; list-style: none; }
 .case-parts > summary::-webkit-details-marker { display: none; }
 .case-parts > summary::before { content: ""; width: 0.36rem; height: 0.36rem; margin-right: 0.55rem; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(-45deg); }

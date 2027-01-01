@@ -292,3 +292,28 @@ The buttons also shared the `.try-buttons` rules.
 .joy-sketch.joy-coloured img { filter: none; opacity: 1; transition: -webkit-mask-position 1.3s ease-in-out, mask-position 1.3s ease-in-out, filter 1.6s ease-out, opacity 1.2s ease-out; }
 .photos-page figure.photo[id^="place-"].develop img { transition: transform 0.25s ease-out, filter 1.8s ease-out, opacity 1.2s ease-out; }  /* develop.js keeps its slow colour */
 ```
+
+## Cut 2027-01-01: Read later and Read in your language
+
+```css
+/* Read later (readlater.js): a quiet mark beside the date under the title, and the footer list of what's saved */
+.read-later { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 0.2em; }
+.read-later:hover { text-decoration-color: currentColor; }
+.read-later[aria-pressed="true"] { color: var(--warm); }
+.footer-later { margin: 0.7rem auto 0; max-width: 32rem; font-size: var(--t-s); color: var(--muted); text-align: center; }
+.footer-later summary { cursor: pointer; display: inline-block; }
+.footer-later ul { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.footer-later li { margin: 0.25rem 0; }
+.later-remove { margin-left: 0.4rem; padding: 0.1rem 0.5rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); font: 500 var(--t-xs)/1.2 var(--sans); cursor: pointer; }
+.later-remove:hover { color: var(--text); border-color: var(--muted); }
+@media print { .read-later, .footer-later { display: none; } }
+/* Saved to read (readlater.js): "ready offline" once a saved page's copy is kept */
+.later-ready { font-style: italic; color: var(--warm); }
+/* Read in your language (tongue.js) */
+.tongue { position: fixed; left: 50%; bottom: 1.2rem; z-index: 9; translate: -50% 0; display: flex; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); box-shadow: var(--lift); font: 600 var(--t-m)/1 var(--sans); animation: tongue-in 0.5s var(--settle) both; }
+.tongue button { min-height: 44px; padding: 0 0.4rem 0 1.2rem; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; }
+.tongue .tongue-shut { padding: 0 1rem 0 0.6rem; color: var(--muted); }
+.tongue button:hover { color: var(--text); }
+@keyframes tongue-in { from { opacity: 0; translate: -50% 12px; } }
+@media (prefers-reduced-motion: reduce) { .tongue { animation: none; } }
+```
