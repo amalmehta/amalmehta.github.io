@@ -62,3 +62,7 @@ class ArtSectionTest(unittest.TestCase):
         for line in lines:
             self.assertIn(line, unescape(values))
 ```
+
+Also moved 2026-12-31:
+- `rewind.js`, `rewind.json`, `make-rewind.py`: Rewind, the slider over past beliefs, predictions and projects (changes.html)
+- `sidebets.js`: Agree and Disagree beside each of My predictions (values.html; listen.js skipped `.side-bet`)

@@ -186,8 +186,5 @@ for path in sorted(ROOT.glob("*.html")):
         print(f"updated the month labels in {path.name}")
 
 
-# Rewind, at the top of the page: the beliefs, predictions and projects on each day they changed
-subprocess.run(["python3", str(ROOT / "tools" / "make-rewind.py")], cwd=ROOT, check=True)
-
 # The site search reads the pages' text, the count above included, so rebuild it to match
 subprocess.run(["python3", str(ROOT / "tools" / "make-search.py")], cwd=ROOT, check=True)

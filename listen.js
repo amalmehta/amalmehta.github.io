@@ -11,7 +11,7 @@
   const piece = document.querySelector("article.writing.piece");
   const list = !main && !piece && document.querySelector("ol.thoughts, ol.values") && document.querySelector("main");
   if (!main && !piece && !list) return;
-  const SKIP = "figure, details, table, nav, aside, .stat, .links, .case-behind, .reply, .when, .refs, .qmap-figure, .feel, .side-bet, .page-updated, [hidden], [aria-hidden='true']";
+  const SKIP = "figure, details, table, nav, aside, .stat, .links, .case-behind, .reply, .when, .refs, .qmap-figure, .feel, .page-updated, [hidden], [aria-hidden='true']";
   const sel = main
     ? ".page-head h1, .page-head .case-hook, .case-part h2, .case-part p, .case-part li"
     : list ? ".page-head h1, h2, h3, .thought > p:not(.thought-work, .open-for, .thought-reply), .value p, section li, section p"

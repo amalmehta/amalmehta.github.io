@@ -391,7 +391,9 @@ picture { display: contents; }
   .nav-links a[href="#top"], .nav-links a[aria-current]:not([href$="#featured"]) { display: none; }
   .nav-links:not(:has(a[href="#top"], a[aria-current]:not([href$="#featured"], [href$="lab.html"]))) a[href$="interests.html"] { display: none; }
 }
-@media (max-width: 360px) { .nav-name { font-size: var(--t-l); } }
+/* Narrower phones: the name and the links close up a little so they never touch */
+@media (max-width: 400px) { .nav-name { font-size: var(--t-l); } }
+@media (max-width: 380px) { .nav-name::before { margin-right: 0.35rem; } .nav-links { gap: 0.4rem; } .nav-links a { font-size: var(--t-xs); } }
 /* Phones: the intro leaves out its closing sentence on connecting fields and the Bay Area line (since 2026-12-14) */
 @media (max-width: 600px) { .wide-only { display: none; } }
 /* Phones: under the intro, a row that jumps to the profile's main sections (the phone menu has no Projects link) */
@@ -621,6 +623,7 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .inspo-group { margin-top: 3rem; }
 /* Inspiration: a card per person or thing, with a drawing, in a grid like the photos */
 .inspo:has(.inspo-card) { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+@media (max-width: 600px) { #inspiration .inspo { grid-template-columns: 1fr 1fr; gap: 1.2rem 0.9rem; } }  /* phones: two people to a row */
 /* Collaborators share a row on the same columns as the other cards, a small handshake over the gap between their drawings */
 .inspo-link { display: block; margin-top: 0.3rem; font-weight: 500; }
 .media, .tools { margin-top: 3rem; }
@@ -1763,24 +1766,6 @@ img.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 @keyframes rw-drop { from { opacity: 0; translate: 0 -18px; } to { opacity: 1; translate: 0 0; } }
 @media print { .rw-line { display: none; } }
 
-/* What changed, Rewind (rewind.js): a slider over the days the beliefs, predictions and projects changed */
-.rewind { margin: 0 0 3rem; padding-bottom: 2.4rem; border-bottom: 1px solid var(--line); }
-.rewind h2 { margin: 0 0 0.3rem; font-family: var(--serif); font-size: var(--t-xxl); }
-.rewind > p { margin: 0; color: var(--muted); }
-.rewind label { display: block; margin-top: 1.2rem; }
-.rewind output { display: block; font-family: var(--serif); font-size: var(--t-xl); font-weight: 600; }
-.rewind input { display: block; width: 100%; height: 2.2rem; margin: 0.2rem 0 0; accent-color: var(--warm); cursor: ew-resize; touch-action: pan-y; }
-.rewind .rewind-ends { display: flex; justify-content: space-between; font-size: var(--t-s); }
-.rewind-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 2.4rem; align-items: start; margin-top: 1.2rem; }
-.rewind-lists h3 { margin: 0 0 0.4rem; font-size: var(--t-m); }
-.rewind-lists ul { margin: 0; padding: 0; list-style: none; }
-.rewind-lists li { position: relative; padding: 0.28rem 0 0.28rem 1rem; font-size: var(--t-m); line-height: 1.5; }
-.rewind-lists li::before { content: ""; position: absolute; left: 0; top: 0.85em; width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
-.rewind-lists li.is-fresh::before { background: var(--warm); }
-.rewind-lists .is-gone, .rewind-tag, .rewind-none { color: var(--muted); }
-.rewind-tag { font-size: var(--t-xs); font-style: italic; white-space: nowrap; }
-.rewind-none { margin: 0; font-size: var(--t-m); }
-@media (max-width: 640px) { .rewind-lists { grid-template-columns: 1fr; } }
 /* What changed (changes.html, built by tools/make-changes.py): each day's changes under its date */
 .changes { list-style: none; padding: 0; margin: 0 0 2rem; }
 .change-day { margin: 0 0 1.6rem; }
@@ -2972,9 +2957,9 @@ html.weather body > * { --bg: var(--page-bg); }
 .lab-tab[hidden], .lab-part:not(.ready) .lab-tab ~ .lab-tab, .lab-tabs button[hidden] { display: none; }
 @media (max-width: 600px) { .lab-tabs { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; border: 0; } .lab-tabs button { margin: 0; text-align: left; } .lab-tabs button[aria-selected="true"] { border-color: transparent; text-decoration: underline 2px; text-underline-offset: 0.4em; } }
 .try-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.9rem 0 0; }
-.try-buttons button, .side-bet button { min-height: 38px; padding: 0.35rem 1rem; font: 600 var(--t-s)/1.4 var(--sans); color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
-:is(.try-buttons, .side-bet) button:hover:not(:disabled) { border-color: var(--accent); }
-:is(.try-buttons, .side-bet) button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.try-buttons button { min-height: 38px; padding: 0.35rem 1rem; font: 600 var(--t-s)/1.4 var(--sans); color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.try-buttons button:hover:not(:disabled) { border-color: var(--accent); }
+.try-buttons button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
 .try-buttons button:disabled { color: var(--muted); cursor: default; }
 .try-buttons button[hidden] { display: none; }
 .case-part .try-note { margin: 1.1rem 0 0; font-size: var(--t-m); color: var(--muted); }
@@ -3131,12 +3116,10 @@ html.weather body > * { --bg: var(--page-bg); }
 .feel { margin: 1.2rem 0 1rem; }
 .feel canvas { display: block; width: 100%; height: 128px; border: 1px solid var(--line); border-radius: 12px; cursor: none; touch-action: pan-y; }
 .feel-say { margin: 0.5rem 0 0; font-size: var(--t-m); color: var(--muted); }
-.side-bet { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; font-size: var(--t-m); color: var(--muted); }
-.side-foot { min-height: 1.7em; margin: 1rem 0 0; font-size: var(--t-m); color: var(--muted); }
 @media (max-width: 640px) {
   .audit-grid { grid-template-columns: 1fr; }
   .audit { min-height: 87rem; }
-  .try-buttons button, .side-bet button { min-height: 44px; }
+  .try-buttons button { min-height: 44px; }
   :is(.dial, .train) text { font-size: 19px; }
   .hand-pad { height: 240px; }
   .fly-view { height: 250px; }
@@ -3146,7 +3129,7 @@ html.weather body > * { --bg: var(--page-bg); }
   .train-cards { grid-template-columns: 1fr; }
   .train-cards .audit-row { grid-template-columns: repeat(12, 1fr); }
 }
-@media print { .needs-js, .side-bet, .side-foot, .try-buttons { display: none; } }
+@media print { .needs-js, .try-buttons { display: none; } }
 :where(a, button, summary, li, figure, article, .project, .role, .app, .tile, .card, [tabindex]):is(:hover, :focus-visible) { --pace: 1; }
 .case-part .hand-lines { margin: 0.8rem 0 0; font-size: var(--t-m); color: var(--muted); }
 .hand-lines button { padding: 0.3rem 0.15rem; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 0.2em; }
