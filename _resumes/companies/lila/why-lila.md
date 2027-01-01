@@ -6,6 +6,6 @@ I trained a small code agent. Its pass rate went up while its real correctness f
 
 That's why this role. An environment is only as good as its check, and in science the check is an experiment. I want to build those.
 
-Why Lila: I think the best research comes from connecting ideas across fields. In October I visited MIT's Koch Institute, where engineers and cancer biologists work under one roof. I want to work in a place like that.
+Why Lila: I think the best research comes from connecting ideas across fields. In November I visited MIT's Koch Institute, where engineers and cancer biologists work under one roof. I want to work in a place like that.
 
 Why now: I've had a year of picking my own problems. I want to work on bigger ones, with a team.
