@@ -1,9 +1,7 @@
-// Things I'm thinking about: each "Where I'd bet right now" line gets a hand-drawn ink underline that
-// draws itself in the first time the line scrolls into view, like marking the bet in pen.
-// Added only with JavaScript; with reduced motion the underline is simply there, already drawn.
+// Things I'm thinking about: each "Where I'd bet right now" line gets a hand-drawn ink underline, like marking the
+// bet in pen. Added only with JavaScript.
 (() => {
   const NS = "http://www.w3.org/2000/svg";
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const bets = document.querySelectorAll(".bet");
   bets.forEach((bet, i) => {
     const svg = document.createElementNS(NS, "svg");
@@ -18,11 +16,6 @@
     path.setAttribute("pathLength", "1");
     svg.appendChild(path);
     bet.appendChild(svg);
-    bet.classList.add("inked");
-    if (reduce || !window.arrivals) { bet.classList.add("drawn"); return; }
-    const io = new IntersectionObserver((es) => {
-      if (es.some((e) => e.isIntersecting)) { io.disconnect(); bet.classList.add("drawn"); }
-    }, { threshold: 1, rootMargin: "0px 0px -15% 0px" });
-    io.observe(bet);
+    bet.classList.add("inked", "drawn");
   });
 })();

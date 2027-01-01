@@ -1,0 +1,1463 @@
+diff --git a/activity.js b/activity.js
+index ee40fe0..dfe9817 100644
+--- a/activity.js
++++ b/activity.js
+@@ -1,21 +1,6 @@
+-// What changed: the strip of the last eight weeks fills in left to right the first time it comes into view, each
+-// day's dot growing to its size (bigger for days with more changes). Pointing at a dot shows that day's count
+-// (its <title>), and clicking one goes to that day's changes. Without JavaScript, or with reduced motion, the strip is simply shown.
+-// The list and the strip point at each other: pointing at a day in the list lights its dot, and pointing at a dot
+-// underlines its day's date in the list. Mouse only.
+-(() => {
+-  const strip = document.querySelector(".activity svg");
+-  if (!strip || matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) return;
+-  [...strip.querySelectorAll("circle")].forEach((c, i) => c.style.setProperty("--i", i));
+-  strip.classList.add("a-wait");
+-  const io = new IntersectionObserver(es => {
+-    if (!es.some(e => e.isIntersecting)) return;
+-    io.disconnect();
+-    strip.classList.replace("a-wait", "a-play");
+-  }, { threshold: 0.5 });
+-  io.observe(strip);
+-})();
+-// A day's dot links to that day's changes; arriving there, the day lights up for a moment
++// What changed: the strip of the last eight weeks. Pointing at a dot shows that day's count (its <title>), and clicking
++// one goes to that day's changes. The list and the strip point at each other: pointing at a day in the list lights its
++// dot, and pointing at a dot underlines its day's date in the list. Mouse only.
+ document.querySelectorAll('.activity a[href^="#day-"]').forEach(a => a.addEventListener("click", () => {
+   const day = document.getElementById(a.getAttribute("href").slice(1));
+   if (day) { day.classList.remove("flash"); void day.offsetWidth; day.classList.add("flash"); }
+diff --git a/bets.js b/bets.js
+index 2f5a835..f0bdc7d 100644
+--- a/bets.js
++++ b/bets.js
+@@ -1,9 +1,7 @@
+-// Things I'm thinking about: each "Where I'd bet right now" line gets a hand-drawn ink underline that
+-// draws itself in the first time the line scrolls into view, like marking the bet in pen.
+-// Added only with JavaScript; with reduced motion the underline is simply there, already drawn.
++// Things I'm thinking about: each "Where I'd bet right now" line gets a hand-drawn ink underline, like marking the
++// bet in pen. Added only with JavaScript.
+ (() => {
+   const NS = "http://www.w3.org/2000/svg";
+-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+   const bets = document.querySelectorAll(".bet");
+   bets.forEach((bet, i) => {
+     const svg = document.createElementNS(NS, "svg");
+@@ -18,11 +16,6 @@
+     path.setAttribute("pathLength", "1");
+     svg.appendChild(path);
+     bet.appendChild(svg);
+-    bet.classList.add("inked");
+-    if (reduce || !window.arrivals) { bet.classList.add("drawn"); return; }
+-    const io = new IntersectionObserver((es) => {
+-      if (es.some((e) => e.isIntersecting)) { io.disconnect(); bet.classList.add("drawn"); }
+-    }, { threshold: 1, rootMargin: "0px 0px -15% 0px" });
+-    io.observe(bet);
++    bet.classList.add("inked", "drawn");
+   });
+ })();
+diff --git a/case.js b/case.js
+index 19acc90..7b89468 100644
+--- a/case.js
++++ b/case.js
+@@ -13,8 +13,7 @@
+ })();
+ 
+ // The question: in each deep dive's opening part, its central question ("The question is…", else the first
+-// sentence there that asks one, else the part's last line, which says what the work sets out to do) gets an ink underline that draws itself along the words, line by line, the first
+-// time it comes into view. With reduced motion it's simply there. Decoration only.
++// sentence there that asks one, else the part's last line, which says what the work sets out to do) gets an ink underline. Decoration only.
+ (() => {
+   const parts = [...document.querySelectorAll("main.case .case-part")];
+   const part = parts.find(s => s.querySelector("h2")?.textContent.trim() === "The question") || parts[0];
+@@ -50,17 +49,10 @@
+   span.className = "case-q";
+   tail.replaceWith(span);
+   span.append(tail);
+-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) { span.classList.add("drawn"); return; }
+-  const io = new IntersectionObserver(([e]) => {
+-    if (!e.isIntersecting) return;
+-    io.disconnect();
+-    span.classList.add("drawn");
+-  }, { threshold: 1, rootMargin: "0px 0px -15% 0px" });
+-  io.observe(span);
++  span.classList.add("drawn");
+ })();
+ 
+-// What's next: the first time its last line comes into view, a dotted ink arrow trails off the end of it, pointing
+-// onward, and stays. With reduced motion it's simply there. Decoration only.
++// What's next: a dotted ink arrow trails off the end of its last line, pointing onward. Decoration only.
+ (() => {
+   const part = document.querySelector("main.case .case-next");
+   const last = part && [...part.querySelectorAll(":scope > p, :scope > ul > li:last-child, :scope > ol > li:last-child")].pop();
+@@ -72,32 +64,7 @@
+   s.setAttribute("aria-hidden", "true");
+   s.innerHTML = '<path class="na-trail" d="M2 7.5C12 9 22 3.5 34 6" pathLength="1"/><path class="na-head" d="M30 2.2 36.5 6.2 30.5 9.8"/>';
+   last.append(s);
+-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) { s.classList.add("drawn"); return; }
+-  const io = new IntersectionObserver(([e]) => {
+-    if (!e.isIntersecting) return;
+-    io.disconnect();
+-    s.classList.add("drawn");
+-  }, { threshold: 1, rootMargin: "0px 0px -15% 0px" });
+-  io.observe(s);
+-})();
+-
+-// Rewarding What You Can't Verify: the first time the 12-branch table comes into view, its rows come in one after
+-// another (Reference, Visible test, After SFT, After RL), so the hack plays out in order, and the RL row's two
+-// "deleted" branches are struck through last. Plays once; with reduced motion, or without JS, the table is just there.
+-(() => {
+-  const t = document.querySelector(".hack-table");
+-  if (!t || matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) return;
+-  const rows = [...t.tBodies[0].rows];
+-  rows.forEach((r, i) => r.style.setProperty("--d", `${(i * 0.55).toFixed(2)}s`));
+-  t.style.setProperty("--s", `${(rows.length * 0.55 + 0.2).toFixed(2)}s`);
+-  t.classList.add("hack-wait");
+-  const io = new IntersectionObserver(([e]) => {
+-    if (!e.isIntersecting) return;
+-    io.disconnect();
+-    t.classList.add("hack-play");
+-    setTimeout(() => t.classList.remove("hack-wait", "hack-play"), (rows.length * 0.55 + 1) * 1000);
+-  }, { threshold: 0.3 });
+-  io.observe(t);
++  s.classList.add("drawn");
+ })();
+ 
+ // Deep dives with a video: while it plays with "Read the narration" open, the paragraph being spoken stays full ink
+diff --git a/colophon.js b/colophon.js
+index 7aa6424..dceb247 100644
+--- a/colophon.js
++++ b/colophon.js
+@@ -21,32 +21,6 @@
+     slider.closest("[hidden]")?.removeAttribute("hidden");
+     slider.addEventListener("input", set);
+     set();
+-    // The specimens breathe once
+-    const box = document.querySelector(".specimens");
+-    if (box && window.arrivals && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+-      let touched = false;
+-      slider.addEventListener("pointerdown", () => { touched = true; });
+-      slider.addEventListener("keydown", () => { touched = true; });
+-      const io = new IntersectionObserver(([e]) => {
+-        if (!e.isIntersecting) return;
+-        io.disconnect();
+-        const start = +slider.value, lo = +slider.min || 400, hi = +slider.max || 600, DUR = 2600;
+-        const at = k => k < 0.3 ? start + (hi - start) * Math.sin(k / 0.3 * Math.PI / 2)  // up to the top
+-          : k < 0.7 ? hi - (hi - lo) * (1 - Math.cos((k - 0.3) / 0.4 * Math.PI)) / 2     // down to the bottom
+-          : lo + (start - lo) * (1 - Math.cos((k - 0.7) / 0.3 * Math.PI)) / 2;           // back to where it was
+-        let t0 = 0;
+-        const step = now => {
+-          if (touched) return;
+-          t0 ||= now;
+-          const k = Math.min(1, (now - t0) / DUR);
+-          slider.value = Math.round(at(k));
+-          set();
+-          if (k < 1) requestAnimationFrame(step);
+-        };
+-        setTimeout(() => requestAnimationFrame(step), 400);
+-      }, { threshold: 0.6 });
+-      io.observe(box);
+-    }
+   }
+   document.querySelector(".col-d")?.removeAttribute("hidden");
+ 
+@@ -135,37 +109,6 @@
+     .catch(() => {});
+ })();
+ 
+-// 3b. Tested: a tick draws after each thing checked, one after another
+-(() => {
+-  const li = [...document.querySelectorAll("main .inspo-item")].find(l => l.querySelector("strong")?.textContent.trim() === "Tested");
+-  const text = li?.querySelector("strong")?.nextSibling;
+-  if (!text || text.nodeType !== 3 || !window.arrivals || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+-  const m = text.data.match(/^(\s*[^:]+:\s*)(.+?)( and more\.\s*)$/);
+-  if (!m) return;
+-  const items = m[2].split(", ");
+-  const frag = document.createDocumentFragment();
+-  frag.append(m[1]);
+-  items.forEach((item, i) => {
+-    frag.append(item);
+-    const tick = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+-    tick.setAttribute("class", "test-tick");
+-    tick.setAttribute("viewBox", "0 0 12 12");
+-    tick.setAttribute("aria-hidden", "true");
+-    tick.innerHTML = '<path d="M2 6.6 4.8 9.4 10.4 2.8" pathLength="1"/>';
+-    tick.style.setProperty("--d", `${(0.2 + i * 0.35).toFixed(2)}s`);
+-    frag.append(tick);
+-    if (i < items.length - 1) frag.append(", ");
+-  });
+-  frag.append(m[3]);
+-  text.replaceWith(frag);
+-  const io = new IntersectionObserver(([e]) => {
+-    if (!e.isIntersecting) return;
+-    io.disconnect();
+-    li.classList.add("ticked");
+-  }, { threshold: 0.8 });
+-  io.observe(li);
+-})();
+-
+ // 4. Thanks to: what each one is doing right now
+ (() => {
+   const dd = [...document.querySelectorAll(".footer .credits div")].find(d => d.querySelector("dt")?.textContent.trim() === "Thanks to")?.querySelector("dd");
+diff --git a/events.js b/events.js
+index 8f5eccc..c78e9a3 100644
+--- a/events.js
++++ b/events.js
+@@ -1,9 +1,7 @@
+ // Interests: each upcoming event says how far off it is, like the next trip on Travel:
+ // "In 136 days", "Tomorrow", or "Tonight" on the day. Worked out from today's date in the visitor's browser.
+-// A count still days off flips down to its number like a departure board, the first time it scrolls into view.
+ // A film's release date (.release) says "Out now" from that day on, until the tile moves to Films I love.
+ (() => {
+-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+   const today = Date.parse(new Date().toLocaleDateString("en-CA"));
+   for (const time of document.querySelectorAll(".events time[datetime]")) {
+     const day = time.getAttribute("datetime");
+@@ -12,33 +10,8 @@
+     if (days < 0) continue;
+     const tag = document.createElement("span");
+     tag.className = "trip-countdown";
+-    const text = days === 0 ? "Tonight" : days === 1 ? "Tomorrow" : `In ${days} days`;
++    tag.textContent = days === 0 ? "Tonight" : days === 1 ? "Tomorrow" : `In ${days} days`;
+     time.before(tag);
+-    if (days < 2 || reduce || !window.arrivals) { tag.textContent = text; continue; }
+-    // Far off: the number flips down like a departure board to the real count when it comes into view
+-    tag.setAttribute("aria-label", text);
+-    const num = document.createElement("span");
+-    num.className = "flip-num";
+-    num.setAttribute("aria-hidden", "true");
+-    const from = days + Math.min(90, Math.max(20, Math.round(days * 0.6)));
+-    num.textContent = from;
+-    tag.append("In ", num, " days");
+-    const io = new IntersectionObserver(es => {
+-      if (!es.some(e => e.isIntersecting)) return;
+-      io.disconnect();
+-      const start = performance.now(), dur = 1500;
+-      let shown = from;
+-      const tick = now => {
+-        const t = Math.min((now - start) / dur, 1), n = Math.round(from - (from - days) * (1 - (1 - t) ** 3));
+-        if (n !== shown) {
+-          shown = n; num.textContent = n;
+-          num.animate([{ transform: "rotateX(-70deg)", opacity: 0.35 }, { transform: "none", opacity: 1 }], { duration: 110, easing: "ease-out" });
+-        }
+-        if (t < 1) requestAnimationFrame(tick);
+-      };
+-      requestAnimationFrame(tick);
+-    }, { threshold: 1 });
+-    io.observe(tag);
+   }
+   for (const time of document.querySelectorAll(".release time[datetime]")) {
+     const day = time.getAttribute("datetime");
+diff --git a/gentle.js b/gentle.js
+index e621d7d..3e27f15 100644
+--- a/gentle.js
++++ b/gentle.js
+@@ -1,18 +1,14 @@
+-// Every page with the menu, four gentle touches. Loaded by nav.js. Each is simply there; with arrivals on
+-// (paper.js) and no reduced motion, each is drawn once, then rests.
++// Every page with the menu, three gentle touches. Loaded by nav.js. Each is simply there.
+ //  1. A sprig for the season: a small ink branch in the corner of each page's title, following the Bay Area's
+ //     season: a bare twig with a little snow in winter, blossom in spring, full leaves in summer, and in autumn a
+ //     few turned leaves, one drifting down. Not on phones, where the title needs the room.
+ //  2. Stars over the ridge: after sunset by the visitor's clock (html[data-evening], paper.js), reaching the footer,
+-//     the season's constellation comes out star by star, brightest first, in the sky above the five-pass ridge
++//     the season's constellation comes out in the sky above the five-pass ridge
+ //     (Orion in winter, Leo in spring, Cygnus in summer, Cassiopeia in autumn), then holds still.
+-//  3. First light: in the morning (5 to 10 by the visitor's clock), a faint shaft of warm light falls across the
+-//     page's title once as it opens, then fades.
+-//  4. Pictures develop in: while a drawing or screenshot is still loading, its space shows a soft warm wash, and
+-//     the picture clears in from a blur as it arrives. (Travel, the photos in a piece and the portrait are left alone.)
++//  3. Pictures: while a drawing or screenshot is still loading, its space shows a soft warm wash.
++//     (Travel, the photos in a piece and the portrait are left alone.)
+ (() => {
+   const NS = "http://www.w3.org/2000/svg";
+-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+   const svg = (cls, box, inner) => {
+     const s = document.createElementNS(NS, "svg");
+     s.setAttribute("class", cls);
+@@ -39,10 +35,8 @@
+       autumn: [leaf(22, 47, -80, "sp-leaf sp-turned"), leaf(36, 28, -75, "sp-leaf sp-turned"), leaf(44, 48, 10, "sp-leaf sp-turned"), leaf(52, 15, -40, "sp-leaf sp-turned")].join("")
+         + `<g class="sp-falling">${leaf(40, 52, 30, "sp-leaf sp-turned")}</g>`,
+     };
+-    const sprig = svg(`sprig sprig-${season}`, "0 0 64 64", branch + parts[season]);
+-    if (still || !window.arrivals) sprig.classList.add("drawn");
++    const sprig = svg(`sprig sprig-${season} drawn`, "0 0 64 64", branch + parts[season]);
+     head.append(sprig);
+-    if (!still && window.arrivals) requestAnimationFrame(() => requestAnimationFrame(() => sprig.classList.add("drawn")));
+   }
+ 
+   // 2. Stars over the ridge
+@@ -75,7 +69,7 @@
+     const io = new IntersectionObserver(es => {
+       if (!es.some(e => e.isIntersecting) || !document.documentElement.hasAttribute("data-evening")) return;
+       io.disconnect();
+-      STARS.forEach(([x, up, size, glow], i) => {
++      STARS.forEach(([x, up, size, glow]) => {
+         const star = size > 4
+           ? svg("ridge-star", "0 0 10 10", '<path d="M5 0L5.9 4.1L10 5L5.9 5.9L5 10L4.1 5.9L0 5L4.1 4.1Z"/>')
+           : svg("ridge-star dot", "0 0 10 10", '<circle cx="5" cy="5" r="5"/>');
+@@ -83,7 +77,6 @@
+         star.style.top = `${(-up - size / 2).toFixed(1)}px`;
+         star.style.width = star.style.height = `${size.toFixed(1)}px`;
+         star.style.setProperty("--glow", glow.toFixed(2));
+-        if (!still && window.arrivals) star.style.transitionDelay = `${(0.4 + i * 0.75 + (i % 3) * 0.2).toFixed(2)}s`;
+         footer.append(star);
+       });
+       requestAnimationFrame(() => requestAnimationFrame(() => footer.querySelectorAll(".ridge-star").forEach(s => s.classList.add("out"))));
+@@ -91,35 +84,11 @@
+     io.observe(footer);
+   }
+ 
+-  // 3. First light
+-  const h = new Date().getHours(), title = document.querySelector("main .page-head h1, main .hero h1");
+-  if (title && h >= 5 && h < 10 && !still && window.arrivals) {
+-    const words = document.createRange();
+-    words.selectNodeContents(title);  // the title's words, not the full width of its line
+-    const box = title.parentElement, a = box.getBoundingClientRect(), b = words.getBoundingClientRect();
+-    const light = document.createElement("span");
+-    light.className = "first-light";
+-    light.setAttribute("aria-hidden", "true");
+-    const pad = Math.min(b.height * 0.6, 40);
+-    light.style.left = `${b.left - a.left - pad}px`;
+-    light.style.top = `${b.top - a.top - pad}px`;
+-    light.style.width = `${Math.min(b.width, box.clientWidth) + pad * 2}px`;
+-    light.style.height = `${b.height + pad * 2}px`;
+-    light.addEventListener("animationend", () => light.remove());
+-    box.append(light);
+-  }
+-
+-  // 4. Pictures develop in
++  // 3. Pictures
+   for (const img of document.querySelectorAll("main img")) {
+     if (img.complete || img.closest(".photos-page .photo, .writing-photo, .portrait") || img.width < 120) continue;
+     img.classList.add("img-wait");
+-    const done = () => {
+-      img.classList.remove("img-wait");
+-      if (!still && window.arrivals && img.naturalWidth) {
+-        img.classList.add("img-in");
+-        img.addEventListener("animationend", () => img.classList.remove("img-in"), { once: true });
+-      }
+-    };
++    const done = () => img.classList.remove("img-wait");
+     img.addEventListener("load", done, { once: true });
+     img.addEventListener("error", done, { once: true });
+   }
+diff --git a/hand.js b/hand.js
+index f7295fe..13f65c1 100644
+--- a/hand.js
++++ b/hand.js
+@@ -191,7 +191,7 @@
+     replay(done);
+   };
+   box.querySelectorAll("[data-line]").forEach(b => b.addEventListener("click", () => pick(b.dataset.line)));
+-  new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (!hand) pick("loop", !window.arrivals); } }, { rootMargin: "0px 0px -15% 0px" }).observe(pad);
++  new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (!hand) pick("loop", true); } }, { rootMargin: "0px 0px -15% 0px" }).observe(pad);
+   addEventListener("resize", () => { if (hand && !drawing) paint(); });
+   new MutationObserver(() => hand && paint()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => hand && paint());
+diff --git a/haven.js b/haven.js
+index 0458d03..caab08f 100644
+--- a/haven.js
++++ b/haven.js
+@@ -1,8 +1,7 @@
+ // Grateful for's lantern garden at dusk.
+ //   Dusk falls as you scroll toward it: the page's own background warms toward sunset (--dusk), so the page
+ //     and the garden's sky are one sky, and a moon rises over the garden (--rise).
+-//   A festoon string runs between the trees, and each lantern hangs from it; a row's string draws itself in
+-//     as its lanterns light, one by one, as they scroll into view (never two at once: they light in turn).
++//   A festoon string runs between the trees, and each lantern hangs from it, lit.
+ //   Stars above and fireflies low in the garden, all still (until 2026-12-30 they moved while you pointed at it).
+ // Without JS the lanterns are simply lit, with no moon, string or fireflies; with reduced motion everything is
+ // there but still.
+@@ -61,9 +60,8 @@
+   svg.setAttribute("class", "festoon");
+   svg.setAttribute("aria-hidden", "true");
+   section.insertBefore(svg, sky.nextSibling);
+-  const rowOf = new Map();  // lantern → its row's string
+   const string = () => {
+-    svg.replaceChildren(); rowOf.clear();
++    svg.replaceChildren();
+     if (innerWidth < 720) return;  // one column: each lantern just hangs on its cord
+     const box = section.getBoundingClientRect(), W = box.width;
+     const rem = parseFloat(getComputedStyle(root).fontSize) || 16;
+@@ -80,9 +78,8 @@
+       const path = document.createElementNS(NS, "path");
+       path.setAttribute("d", d);
+       path.setAttribute("pathLength", "1");
+-      if (reduce || row.some(it => it.classList.contains("lit") || !it.classList.contains("unlit"))) path.classList.add("strung");
++      path.classList.add("strung");
+       svg.appendChild(path);
+-      row.forEach(it => rowOf.set(it, path));
+     }
+   };
+   string();
+@@ -90,27 +87,4 @@
+   addEventListener("resize", () => { if (innerWidth !== strungAt) { strungAt = innerWidth; string(); } });
+   if (document.fonts) document.fonts.ready.then(string);
+ 
+-  // ------------------------------------------------ each lantern lights in turn as it scrolls into view
+-  if (!window.arrivals || reduce) return;
+-  // Lanterns that come into view together still light one after another, in page order, about 0.7 s apart
+-  const waiting = [];
+-  let lightingNow = false;
+-  const next = () => {
+-    const lantern = waiting.shift();
+-    if (!lantern) { lightingNow = false; return; }
+-    lightingNow = true;
+-    lantern.classList.add("lit");
+-    rowOf.get(lantern)?.classList.add("strung");
+-    setTimeout(next, 700);
+-  };
+-  const io = new IntersectionObserver((entries) => {
+-    for (const e of entries) if (e.isIntersecting) { waiting.push(e.target); io.unobserve(e.target); }
+-    waiting.sort((x, y) => items.indexOf(x) - items.indexOf(y));
+-    if (!lightingNow) next();
+-  }, { rootMargin: "0px 0px -12% 0px" });
+-  for (const lantern of items) {
+-    lantern.classList.add("unlit");
+-    io.observe(lantern);
+-  }
+-  string();  // again, now the strings know which lanterns are still dark
+ })();
+diff --git a/initial.js b/initial.js
+index 1c1f88c..686c479 100644
+--- a/initial.js
++++ b/initial.js
+@@ -1,6 +1,5 @@
+ // Writings pieces and trip posts: the piece's first letter is a large ink initial, like the one that opens Outside
+-// work on the profile, and it writes itself in once as the page opens (a soft sweep, top-left to bottom-right),
+-// then rests. Screen readers and copying still see the plain word. Loaded by nav.js.
++// work on the profile. Screen readers and copying still see the plain word. Loaded by nav.js.
+ (() => {
+   const first = document.querySelector("article.writing.piece > p:not(.when):not(.more)");
+   if (!first || first.querySelector(".ink-initial")) return;
+@@ -10,15 +9,11 @@
+   if (!node || node.parentElement !== first) return;  // starts inside a link or tag: leave it as written
+   const at = node.data.search(/\S/);
+   if (!/[A-Za-z]/.test(node.data[at])) return;
+-  const rest = node.splitText(at + 1);
++  node.splitText(at + 1);
+   const letter = node.splitText(at);
+   const span = document.createElement("span");
+-  span.className = "ink-initial gilt";  // laid in gold leaf (styles.css), with one slow glint as it's written
++  span.className = "ink-initial gilt";  // laid in gold leaf (styles.css)
+   letter.replaceWith(span);
+   span.append(letter);
+   first.classList.add("has-initial");
+-  if (!window.arrivals || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+-  span.classList.add("to-write");
+-  requestAnimationFrame(() => requestAnimationFrame(() => span.classList.add("written")));
+-  void rest;
+ })();
+diff --git a/ink.js b/ink.js
+index 68b0425..ccfbc27 100644
+--- a/ink.js
++++ b/ink.js
+@@ -1,10 +1,8 @@
+ // Ink thread, on the profile: one pen line runs down the page's left margin, looping past each section title. Wide
+-// screens only, and added only with JavaScript so the plain page stays as written. With arrivals on (paper.js) and no
+-// reduced motion it draws itself as you scroll; otherwise it's simply there. (Until 2026-12-30 this file also circled
++// screens only, and added only with JavaScript so the plain page stays as written. (Until 2026-12-30 this file also circled
+ // a number on the Featured cards and drew a small second chart under each; those are in _archive/saved-for-later.)
+ (() => {
+   const NS = "http://www.w3.org/2000/svg";
+-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+   const svg = (name, attrs = {}, parent) => {
+     const e = document.createElementNS(NS, name);
+     for (const k in attrs) e.setAttribute(k, attrs[k]);
+@@ -25,6 +23,7 @@
+   if (!main) return;
+   const layer = svg("svg", { class: "ink-thread", "aria-hidden": "true" });
+   const path = svg("path", { pathLength: "1" }, layer);
++  path.style.strokeDashoffset = "0";
+   document.body.appendChild(layer);
+   let top = 0, height = 1;
+   const build = () => {
+@@ -50,15 +49,7 @@
+     layer.setAttribute("width", innerWidth);
+     layer.setAttribute("height", height);
+     path.setAttribute("d", smooth(pts));
+-    draw();
+   };
+-  const draw = () => {
+-    if (reduce || !window.arrivals) { path.style.strokeDashoffset = "0"; return; }
+-    const k = Math.min(1, Math.max(0, (scrollY + innerHeight * 0.7 - top) / height));
+-    path.style.strokeDashoffset = String(1 - k);
+-  };
+-  let pending = 0;
+-  addEventListener("scroll", () => { if (!pending) pending = requestAnimationFrame(() => { pending = 0; draw(); }); }, { passive: true });
+   let builtAt = innerWidth;  // only a new width reshapes the thread (iPhone Safari fires resize as its address bar shrinks)
+   addEventListener("resize", () => { if (innerWidth === builtAt) return; builtAt = innerWidth; clearTimeout(build.t); build.t = setTimeout(build, 150); });
+   addEventListener("load", build);
+diff --git a/letterboxd.js b/letterboxd.js
+index 80efe6b..4200cca 100644
+--- a/letterboxd.js
++++ b/letterboxd.js
+@@ -1,7 +1,6 @@
+ // Interests → Films I love: a "Recently watched" row with my last few Letterboxd diary entries and their stars,
+ // each linking to its entry, plus a link to all my reviews. The entries come from data/letterboxd.json, which the
+ // Letterboxd workflow refreshes daily (tools/fetch-letterboxd.py). With no username or no entries, nothing shows.
+-// The first time the row comes into view, the stars fill in one by one, film after film (not with reduced motion).
+ (() => {
+   const section = document.getElementById("media");
+   if (!section || !window.fetch) return;
+@@ -33,15 +32,5 @@
+     all.textContent = "All my reviews on Letterboxd →";
+     box.append(title, list, all);
+     section.append(box);
+-    // The stars fill in one by one, the first time the row comes into view
+-    if (!window.arrivals || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+-    box.querySelectorAll(".watched-stars .star").forEach((st, i) => st.style.setProperty("--i", i));
+-    box.classList.add("stars-ready");
+-    const io = new IntersectionObserver(([e]) => {
+-      if (!e.isIntersecting) return;
+-      io.disconnect();
+-      box.classList.add("stars-in");
+-    }, { threshold: 0.6 });
+-    io.observe(box);
+   }).catch(() => {});
+ })();
+diff --git a/map.js b/map.js
+index 729f463..cecd73a 100644
+--- a/map.js
++++ b/map.js
+@@ -1,32 +1,3 @@
+-// Travel: the first time the map scrolls into view, its pins drop in from west to east while the legend
+-// counts climb from 0, then the routes draw themselves. Without JS, or with reduced motion, the map is simply shown.
+-(() => {
+-  const map = document.querySelector(".travel-map");
+-  if (!map || !window.arrivals || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+-  const pins = [...map.querySelectorAll(".pin")];
+-  const xs = pins.map(p => +p.querySelector(".pin-dot").getAttribute("cx"));
+-  const lo = Math.min(...xs), hi = Math.max(...xs), SWEEP = 1100;  // milliseconds from the first pin to the last
+-  pins.forEach((p, i) => { p.style.animationDelay = `${Math.round((xs[i] - lo) / (hi - lo || 1) * SWEEP)}ms`; });
+-  for (const r of map.querySelectorAll(".map-route-reveal")) r.style.animationDelay = `${SWEEP + 300}ms`;
+-  const counts = [...map.querySelectorAll(".key-count")].map(el => [el, +el.textContent]);
+-  for (const [el] of counts) el.textContent = "0";
+-  map.classList.add("pins-wait");
+-  const io = new IntersectionObserver(([e]) => {
+-    if (!e.isIntersecting) return;
+-    io.disconnect();
+-    map.classList.replace("pins-wait", "pins-in");
+-    // the legend counts climb from 0 as the pins land
+-    const t0 = performance.now();
+-    const tick = now => {
+-      const f = Math.min(1, (now - t0) / SWEEP), ease = 1 - (1 - f) ** 3;
+-      for (const [el, n] of counts) el.textContent = Math.round(n * ease);
+-      if (f < 1) requestAnimationFrame(tick);
+-    };
+-    requestAnimationFrame(tick);
+-  }, { threshold: 0.3 });
+-  io.observe(map);
+-})();
+-
+ // Travel map: pointing at a pin (or focusing it) floats a small card above it with that place's drawing and
+ // name, so you can see where it goes before clicking. Mouse, pen and keyboard; touch just follows the link.
+ (() => {
+diff --git a/nav.js b/nav.js
+index 36a36ea..dd6b671 100644
+--- a/nav.js
++++ b/nav.js
+@@ -151,21 +151,6 @@ if (document.querySelector("article.writing.piece")) { const s = document.create
+     .catch(() => {});
+ })();
+ 
+-// Section titles: the brush stroke under each paints itself in as it scrolls into view. styles.css does this
+-// with scroll-driven animation where browsers support it; elsewhere (Safari, Firefox) this does the same.
+-(() => {
+-  if (!window.arrivals || CSS.supports("animation-timeline: view()") || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+-  const io = new IntersectionObserver(es => {
+-    for (const e of es) if (e.isIntersecting) { e.target.classList.add("brushed"); io.unobserve(e.target); }
+-  }, { rootMargin: "0px 0px -15% 0px" });
+-  for (const t of document.querySelectorAll(".section-title")) {
+-    const r = t.getBoundingClientRect();
+-    if (r.top < innerHeight * 0.85 && r.bottom > 0) continue;  // already on screen: leave it painted
+-    t.classList.add("brush-wait");
+-    io.observe(t);
+-  }
+-})();
+-
+ // Header: once you scroll past the top it settles, a little more solid with a soft shadow,
+ // and relaxes back when you return to the top. Nothing moves on the page; only the bar changes.
+ (() => {
+diff --git a/nextcase.js b/nextcase.js
+index c6586f6..3c30dc7 100644
+--- a/nextcase.js
++++ b/nextcase.js
+@@ -1,5 +1,4 @@
+-// Case studies: at the end of each deep dive, the next one's card rises into view, its picture drifting slowly,
+-// so the pages lead into each other. It follows the page's own "next →" link.
++// Case studies: at the end of each deep dive, the next one's card, so the pages lead into each other. It follows the page's own "next →" link.
+ (() => {
+   const main = document.querySelector("main.case");
+   if (!main) return;
+@@ -22,7 +21,7 @@
+   if (!pick) return;
+   const [href, title, line, img] = pick;
+   const aside = document.createElement("aside");
+-  aside.className = "next-case";
++  aside.className = "next-case risen";
+   aside.setAttribute("aria-label", "Next project");
+   aside.innerHTML = `<p class="next-kicker">Next project</p><a class="next-card" href="${href}"><span class="next-thumb"><img src="${img}" alt="" loading="lazy" width="1200" height="750"></span><span class="next-text"><strong></strong><span class="next-line"></span></span><span class="next-arrow" aria-hidden="true">→</span></a>`;
+   aside.querySelector("strong").textContent = title;
+@@ -30,7 +29,4 @@
+   main.appendChild(aside);
+   // The card is the way on, so the previous · back · next row steps aside; keys.js still follows its links
+   nextLink?.closest(".case-nav").setAttribute("hidden", "");
+-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) { aside.classList.add("risen"); return; }
+-  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); aside.classList.add("risen"); } }, { threshold: 0.35 });
+-  io.observe(aside);
+ })();
+diff --git a/oasis.js b/oasis.js
+index 8fefefe..4298d47 100644
+--- a/oasis.js
++++ b/oasis.js
+@@ -1,27 +1,5 @@
+-// Every page with the menu, two gentle touches. Loaded by nav.js.
+-//  1. With arrivals on (paper.js), "Take care." writes itself in, left to right like a pen, the first time you
+-//     reach the footer. Otherwise it's simply there.
+-//  2. Offline: if the connection drops, a small note under the header says "You're offline. This page will keep working."
+-//     It goes by itself, and nothing is said when the connection returns.
+-(() => {
+-  const care = document.querySelector(".footer .take-care");
+-  // 1. Take care writes itself in (the words go in an inner span, so the line itself stays visible to watch for)
+-  if (care && window.arrivals && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+-    const ink = document.createElement("span");
+-    ink.className = "ink";
+-    ink.textContent = care.textContent;
+-    care.replaceChildren(ink);
+-    care.classList.add("ink-ready");
+-    const io = new IntersectionObserver(([e]) => {
+-      if (!e.isIntersecting) return;
+-      io.disconnect();
+-      care.classList.add("inked");
+-    }, { threshold: 1, rootMargin: "0px 0px -6% 0px" });
+-    io.observe(care);
+-  }
+-})();
+-
+-// 2. Offline
++// Every page with the menu: if the connection drops, a small note under the header says "You're offline. This page
++// will keep working." It goes by itself, and nothing is said when the connection returns. Loaded by nav.js.
+ (() => {
+   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+   let note = null, gone = 0;
+diff --git a/paper.js b/paper.js
+index 48f7b40..5a82d20 100644
+--- a/paper.js
++++ b/paper.js
+@@ -3,11 +3,6 @@
+ // in <head> without defer so the paper is right from the start; nav.js keeps it in step if the page stays open.
+ // A light or dark theme picked with the header's switch (theme.js, kept in this browser) is put on here too,
+ // so a chosen theme is there from the first paint.
+-//
+-// Arrivals (2026-12-24): one switch for everything that used to draw, write or count itself in the first time you
+-// scrolled to it. Off, every page shows its drawings, lines and numbers finished, and they move only when someone
+-// points at or presses them. Set it to true and the arrivals come back; each script asks for it by name (eleven rest in _archive/scripts/).
+-window.arrivals = false;
+ (() => {
+   const root = document.documentElement;
+   const h = new Date().getHours();
+diff --git a/papers.js b/papers.js
+index a3c38ee..c6232f2 100644
+--- a/papers.js
++++ b/papers.js
+@@ -1,6 +1,5 @@
+ // Interests, Papers that shaped me: a thin line of years above the lists (all groups together), first year to last, with a dot for each
+-// paper on its year (papers from the same year stack). The dots drop onto the line, one after another, the
+-// first time it scrolls into view; pointing at a paper lights its dot, and pointing at a dot lights its paper,
++// paper on its year (papers from the same year stack). Pointing at a paper lights its dot, and pointing at a dot lights its paper,
+ // or its group's name while the group is folded. Pressing a dot opens the group and goes to the paper.
+ // Added only with JavaScript, from the years already in the list; without it the list reads the same.
+ (() => {
+@@ -43,13 +42,12 @@
+     line.appendChild(mark);
+   }
+   const stacks = {};
+-  [...papers].sort((a, b) => a.year - b.year).forEach((p, k) => {
++  [...papers].sort((a, b) => a.year - b.year).forEach(p => {
+     const dot = document.createElement("span");
+     dot.className = "paper-dot";
+     dot.title = `${p.title}, ${p.year}`;
+     dot.style.setProperty("--x", x(p.year));
+     dot.style.setProperty("--stack", stacks[p.year] = (stacks[p.year] ?? -1) + 1);
+-    dot.style.setProperty("--d", `${(k * 0.09).toFixed(2)}s`);
+     line.appendChild(dot);
+     const group = p.li.closest("details");
+     const on = () => { dot.classList.add("lit"); p.li.classList.add("paper-lit"); if (group && !group.open) group.classList.add("paper-lit"); };
+@@ -62,8 +60,5 @@
+     p.li.addEventListener("focusin", on); p.li.addEventListener("focusout", off);
+   });
+   (list.closest("details") || list).before(line);
+-  const drop = () => line.classList.add("dropped");
+-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) { line.classList.add("still"); return; }
+-  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); drop(); } }, { threshold: 1 });
+-  io.observe(line);
++  line.classList.add("still");
+ })();
+diff --git a/path.js b/path.js
+index 35afc08..018e33b 100644
+--- a/path.js
++++ b/path.js
+@@ -1,26 +1,8 @@
+-// Interests, A path into RL and BCI, two touches:
+-//  1. The first time each list scrolls into view, a thin line runs down beside it and each step lights up in turn.
+-//     Without JS, or with reduced motion, the steps are simply shown.
+-//  2. A small tick after each paper marks it read. This browser remembers the ticks (localStorage "path-read",
+-//     nothing sent anywhere), and a line at the top of the fold counts them: "3 of 8 read".
++// Interests, A path into RL and BCI: a small tick after each paper marks it read. This browser remembers the ticks
++// (localStorage "path-read", nothing sent anywhere), and a line at the top of the fold counts them: "3 of 8 read".
+ (() => {
+   const section = document.getElementById("path");
+   if (!section) return;
+-  const lists = section.querySelectorAll(".path-steps");
+-
+-  if (window.arrivals && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+-    const io = new IntersectionObserver(es => {
+-      for (const e of es) if (e.isIntersecting) { e.target.classList.add("play"); io.unobserve(e.target); }
+-    }, { rootMargin: "0px 0px -15% 0px" });
+-    for (const ol of lists) {
+-      const items = ol.querySelectorAll(":scope > li");
+-      items.forEach((li, i) => li.style.setProperty("--i", i));
+-      ol.style.setProperty("--n", items.length);
+-      ol.classList.add("animated");
+-      io.observe(ol);
+-    }
+-  }
+-
+   let read = new Set();
+   try { read = new Set(JSON.parse(localStorage.getItem("path-read") || "[]")); } catch (e) { return; }  // nowhere to remember: no ticks
+   const papers = [...section.querySelectorAll('.path-steps > li > a[href^="#paper-"]:first-child')];
+diff --git a/predclock.js b/predclock.js
+index ade776f..0948f17 100644
+--- a/predclock.js
++++ b/predclock.js
+@@ -1,7 +1,6 @@
+ // What I live by, My predictions: under "I'll mark each one right or wrong in October 2027", a thin line
+-// shows how far through that year it is ("2 of 12 months"). It fills once, the first time it's seen, then rests;
+-// coming back later finds it a little further along. Worked out from today's date in the visitor's browser.
+-// Without JavaScript the sentence says it all; with reduced motion the line is simply at its place.
++// shows how far through that year it is ("2 of 12 months"). Worked out from today's date in the visitor's browser.
++// Without JavaScript the sentence says it all.
+ (() => {
+   const note = document.querySelector(".belief-note[data-from][data-check]");
+   if (!note) return;
+@@ -23,13 +22,5 @@
+   label.textContent = frac >= 1 ? "Time to check" : `${months} of 12 months`;
+   clock.append(track, label);
+   note.after(clock);
+-  const set = () => fill.style.setProperty("--frac", frac.toFixed(3));
+-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) { set(); return; }
+-  // The predictions sit in a tab, so this waits until that tab is open and the line is on screen
+-  const io = new IntersectionObserver(es => {
+-    if (!es.some(e => e.isIntersecting)) return;
+-    io.disconnect();
+-    requestAnimationFrame(() => requestAnimationFrame(set));
+-  }, { threshold: 1 });
+-  io.observe(track);
++  fill.style.setProperty("--frac", frac.toFixed(3));
+ })();
+diff --git a/qmap.js b/qmap.js
+index e8e3ed8..09f167b 100644
+--- a/qmap.js
++++ b/qmap.js
+@@ -2,8 +2,6 @@
+ // and the nodes at their other ends, and fades the rest. A question lights its work and reading; a piece of work
+ // or reading lights the questions it serves. Pointing at a question's own heading further down lights it in the
+ // map the same way (mouse only).
+-// The first time the map comes into view, its lines draw out from each question, top to bottom, to its work on
+-// the left and its reading on the right, then rest (not with reduced motion).
+ (() => {
+   const map = document.querySelector(".qmap");
+   if (!map) return;
+@@ -24,23 +22,6 @@
+       nodes.get(e.dataset.a === key ? e.dataset.b : e.dataset.a)?.classList.add("on");
+     }
+   };
+-  // The lines draw out from the questions, once
+-  if (window.arrivals && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+-    for (const e of edges) {
+-      const q = [e.dataset.a, e.dataset.b].find(k => /^q\d+$/.test(k));
+-      e.setAttribute("pathLength", "1");
+-      e.style.setProperty("--d", `${(+(q || "q0").slice(1) * 0.14).toFixed(2)}s`);
+-      if ([e.dataset.a, e.dataset.b].some(k => /^w/.test(k))) e.classList.add("qe-in");  // work lines end at the question: draw them from that end
+-    }
+-    map.classList.add("qdraw-ready");
+-    const io = new IntersectionObserver(([en]) => {
+-      if (!en.isIntersecting) return;
+-      io.disconnect();
+-      map.classList.add("qdrawn");
+-      setTimeout(() => map.classList.remove("qdraw-ready", "qdrawn"), 2400);  // back to plain lines
+-    }, { threshold: 0.35 });
+-    io.observe(map);
+-  }
+   for (const [key, node] of nodes) {
+     node.addEventListener("pointerenter", () => light(key));
+     node.addEventListener("focus", () => light(key));
+diff --git a/reel.js b/reel.js
+index 47f856b..2fc0883 100644
+--- a/reel.js
++++ b/reel.js
+@@ -1,8 +1,5 @@
+-// Travel: the Trip timeline marks trips whose last day has passed as past and opens resting on the next trip; you scroll
+-// it yourself. With arrivals on (paper.js), it rests there for a moment when it comes into view, then rolls past on its own,
+-// looping, and rests there again each time round. It holds while a cursor or keyboard is on it, for a
+-// few seconds after anything else moves it (a drag, a swipe, a map pin's link), and when Pause is pressed.
+-// Without JS, or with reduced motion, it's a row you scroll by hand.
++// Travel: the Trip timeline marks trips whose last day has passed as past, says how far off the next one is, and opens
++// resting on it; you scroll it yourself. Without JS, or with reduced motion, it's a row that starts at the first trip.
+ (() => {
+   const reel = document.querySelector(".reel");
+   if (!reel) return;
+@@ -22,75 +19,5 @@
+   }
+   if (reel.children.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+   if (getComputedStyle(reel).display !== "flex") return;  // an older cached stylesheet: leave the plain grid alone
+-  if (!window.arrivals) {  // it rests on the next trip, and moves only when you scroll it
+-    if (upcoming && !location.hash) reel.scrollLeft = Math.max(0, upcoming.offsetLeft - reel.firstElementChild.offsetLeft);
+-    return;
+-  }
+-  const SPEED = 28, HOLD = 6000, REST = 2500, EDGE = 24;  // pixels a second; milliseconds; milliseconds; the edge fade's width
+-  const cards = [...reel.children];
+-  reel.classList.add("rolling");
+-
+-  const addClones = () => {
+-    for (const card of cards) {
+-      const clone = card.cloneNode(true);
+-      clone.removeAttribute("id");
+-      clone.setAttribute("aria-hidden", "true");
+-      clone.classList.add("reel-clone");
+-      for (const img of clone.querySelectorAll("img")) { img.removeAttribute("fetchpriority"); img.loading = "lazy"; }
+-      for (const list of clone.querySelectorAll(".trip-timeline")) list.classList.remove("animated");
+-      reel.append(clone);
+-    }
+-  };
+-  const period = () => reel.children[cards.length].offsetLeft - cards[0].offsetLeft;  // one full set of cards
+-  // Enough copies that the row never runs out before it wraps, however wide the window. Capped, since a row
+-  // with no layout yet (a hidden frame) measures zero whatever is added; the observer tops it up once it has one.
+-  addClones();
+-  const topUp = () => {
+-    while (reel.children.length < cards.length * 6 && reel.clientWidth && reel.scrollWidth < period() + reel.clientWidth + 1) addClones();
+-  };
+-  topUp();
+-  new ResizeObserver(topUp).observe(reel);
+-
+-  // The next trip: the first card whose last day hasn't passed. Stop just short of it, so the edge fade misses it.
+-  const next = cards.find(card => lastDay(card) >= today) || cards[0];
+-  const stop = () => (next.offsetLeft - EDGE + period()) % period();
+-  if (!location.hash && reel.clientWidth) reel.scrollLeft = stop();  // a map pin's link keeps its own card in view
+-
+-  let pos = reel.scrollLeft, last = 0, heldUntil = 0, hovered = false, focused = false, paused = false, onScreen = false, seen = false;
+-  const tick = now => {
+-    const dt = Math.min(now - last, 100) / 1000;
+-    last = now;
+-    if (Math.abs(reel.scrollLeft - pos) > 2) { heldUntil = now + HOLD; pos = reel.scrollLeft; }  // moved by something else
+-    if (onScreen && !hovered && !focused && !paused && now >= heldUntil) {
+-      const before = pos, rest = stop();
+-      pos += SPEED * dt;
+-      if (before < rest && pos >= rest) { pos = rest; heldUntil = now + REST; }
+-      if (pos >= period()) pos -= period();
+-      reel.scrollLeft = pos;
+-    } else pos = reel.scrollLeft;
+-    requestAnimationFrame(tick);
+-  };
+-
+-  reel.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") hovered = true; });
+-  reel.addEventListener("pointerleave", () => { hovered = false; });
+-  reel.addEventListener("pointerdown", () => { heldUntil = performance.now() + HOLD; });
+-  reel.addEventListener("focusin", () => { focused = reel.matches(":focus-visible") || !!reel.querySelector(":focus-visible"); });
+-  reel.addEventListener("focusout", () => { focused = false; });
+-  new IntersectionObserver(([e]) => {
+-    onScreen = e.isIntersecting;
+-    if (onScreen && !seen) { seen = true; heldUntil = performance.now() + REST; }  // first look: rest on the next trip
+-  }, { threshold: 0.25 }).observe(reel);
+-
+-  const toggle = document.createElement("button");
+-  toggle.type = "button";
+-  toggle.className = "reel-toggle";
+-  toggle.textContent = "Pause";
+-  toggle.addEventListener("click", () => {
+-    paused = !paused;
+-    toggle.textContent = paused ? "Play" : "Pause";
+-    heldUntil = 0;
+-  });
+-  reel.after(toggle);
+-
+-  requestAnimationFrame(now => { last = now; tick(now); });
++  if (upcoming && !location.hash) reel.scrollLeft = Math.max(0, upcoming.offsetLeft - reel.firstElementChild.offsetLeft);
+ })();
+diff --git a/rerun.js b/rerun.js
+index d4b974a..512edd0 100644
+--- a/rerun.js
++++ b/rerun.js
+@@ -1,7 +1,6 @@
+-// Case studies, Rerun it: the first time the box comes into view, its commands type themselves in line by line
+-// behind a caret, then rest. A small "Copy" in its corner copies them all and says "Copied" for a moment, with a
+-// small ink tick that draws itself (the same tick as the email's Copy).
+-// Without JavaScript the commands are simply there; with reduced motion they're there and Copy still works.
++// Case studies, Rerun it: a small "Copy" in the corner of the box copies its commands and says "Copied" for a moment,
++// with a small ink tick that draws itself (the same tick as the email's Copy). Without JavaScript the commands are
++// simply there.
+ (() => {
+   const pre = document.querySelector(".rerun pre");
+   const code = pre && pre.querySelector("code");
+@@ -31,34 +30,4 @@
+     reset = setTimeout(() => { copy.textContent = "Copy"; }, 1800);
+   });
+ 
+-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) return;
+-  const lines = text.split("\n");
+-  pre.setAttribute("aria-label", text);  // screen readers get the whole thing at once
+-  code.textContent = "";
+-  const typed = document.createTextNode("");
+-  const caret = document.createElement("span");
+-  caret.className = "rerun-caret";
+-  caret.setAttribute("aria-hidden", "true");
+-  const rest = document.createElement("span");  // what's still to type holds its place, so the box keeps its size
+-  rest.className = "rerun-rest";
+-  rest.setAttribute("aria-hidden", "true");
+-  rest.textContent = text;
+-  code.append(typed, caret, rest);
+-  const io = new IntersectionObserver(es => {
+-    if (!es.some(e => e.isIntersecting)) return;
+-    io.disconnect();
+-    const PER_LINE = 380, PAUSE = 140;  // ms to type a line, and the rest before the next
+-    let t0 = 0;
+-    const frame = now => {
+-      t0 ||= now;
+-      const el = now - t0, i = Math.min(lines.length - 1, Math.floor(el / (PER_LINE + PAUSE)));
+-      const k = Math.min(1, (el - i * (PER_LINE + PAUSE)) / PER_LINE);
+-      typed.data = lines.slice(0, i).map(l => l + "\n").join("") + lines[i].slice(0, Math.ceil(lines[i].length * k));
+-      rest.textContent = text.slice(typed.data.length);
+-      if (i === lines.length - 1 && k === 1) { typed.data = text; rest.remove(); caret.classList.add("rest"); return; }
+-      requestAnimationFrame(frame);
+-    };
+-    requestAnimationFrame(frame);
+-  }, { threshold: 0.6 });
+-  io.observe(pre);
+ })();
+diff --git a/runday.js b/runday.js
+index 6c5d843..7eb26f7 100644
+--- a/runday.js
++++ b/runday.js
+@@ -1,7 +1,5 @@
+ // The lab: beside "Now running", which day of the run it is ("day 1"), counted in Bay Area days from the run's
+-// start (the section's data-since). The first time the title comes into view the number rolls up into place,
+-// counting up through the days when there are a few; after that it rests. Without JavaScript, or without a
+-// start date, there's no count; with reduced motion it's simply there.
++// start (the section's data-since). Without JavaScript, or without a start date, there's no count.
+ (() => {
+   const run = document.querySelector(".lab-run[data-since]");
+   const title = run?.querySelector(".section-title");
+@@ -17,24 +15,6 @@
+   num.textContent = n;
+   day.title = `Day ${n} since the run started`;
+   title.append(day);
+-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) return;
+-  day.classList.add("run-day-wait");
+-  const io = new IntersectionObserver(([e]) => {
+-    if (!e.isIntersecting) return;
+-    io.disconnect();
+-    const steps = Math.min(n, 12), from = n - steps + 1;  // at most a dozen turns, ending on today
+-    let k = 0;
+-    const turn = () => {
+-      num.textContent = from + k;
+-      num.classList.remove("run-day-roll");
+-      void num.offsetWidth;
+-      num.classList.add("run-day-roll");
+-      if (++k < steps) setTimeout(turn, 90 + k * 12);
+-    };
+-    day.classList.remove("run-day-wait");
+-    turn();
+-  }, { threshold: 0.8 });
+-  io.observe(title);
+ })();
+ 
+ // The lab's older entries fold to their title and date. A link to one opens it, and printing opens them all.
+diff --git a/styles.css b/styles.css
+index f162563..643dfad 100644
+--- a/styles.css
++++ b/styles.css
+@@ -192,7 +192,7 @@ h3 { font-family: var(--serif); font-weight: 600; font-size: var(--t-xxl); line-
+ .case-updated { margin: -0.1rem 0 0.4rem !important; font-size: var(--t-s); color: var(--faint); }  /* deep dives: the month the page last changed */
+ /* The honest miss on each Featured card, and the current bet under each thought */
+ .bet { font-size: var(--t-m); color: var(--muted); }
+-:is(.card-miss, .bet) > span:first-child { display: block; font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--warm); }
++.bet > span:first-child { display: block; font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--warm); }
+ /* The image opens the live demo too; the text link is the one for keyboards and screen readers. */
+ .shot-link { display: contents; }
+ /* "Try it live" on cards whose demo runs in the browser */
+@@ -232,13 +232,6 @@ h3 { font-family: var(--serif); font-weight: 600; font-size: var(--t-xxl); line-
+ .apps-note { margin: 0.9rem 0 0; font-size: var(--t-s); color: var(--faint); }
+ @media (max-width: 480px) { .app { grid-template-columns: 48px 1fr; gap: 0.8rem; padding: 1rem 0.9rem; } .app-icon { width: 48px; height: 48px; } }
+ /* Built for fun: the rest of More projects, closed until clicked (anchors.js opens it for a link to one of them) */
+-.fun { margin-top: 1.25rem; }
+-.fun > summary { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.5rem 0; border-top: 1px solid var(--line); cursor: pointer; list-style: none;
+-  font: 600 var(--t-s)/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+-.fun > summary::-webkit-details-marker { display: none; }
+-.fun > summary::before { content: ""; width: 0.4rem; height: 0.4rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform 0.2s var(--settle); }
+-.fun[open] > summary::before { transform: rotate(45deg); }
+-.fun > summary:hover { color: var(--text); }
+ .shot { margin: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); aspect-ratio: 16 / 10; transition: border-color 0.2s var(--settle), transform 0.2s var(--settle), box-shadow 0.2s var(--settle); }
+ /* The card's <picture> (AVIF with a WebP fallback) lays out as if it were just the image. */
+ .shot picture { display: contents; }
+@@ -439,13 +432,10 @@ picture { display: contents; }
+ .photo { margin: 0; }
+ /* Places I'm going: a sideways row that reel.js rolls past on its own */
+ .photos.reel { position: relative; display: flex; align-items: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 2px 0; }
+-.photos.reel.rolling { -webkit-mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent); mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent); }
+ .photos.reel::-webkit-scrollbar { display: none; }
+ .photos.reel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ .photos.reel > .photo { flex: 0 0 min(78vw, 22rem); }
+-.reel-toggle { margin-top: 0.75rem; padding: 0.2rem 0.75rem; font: inherit; font-size: var(--t-s); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+-.reel-toggle:hover { color: var(--text); }
+-@media print { .photos.reel { display: block; overflow: visible; -webkit-mask-image: none; mask-image: none; } .reel-clone, .reel-toggle { display: none; } }
++@media print { .photos.reel { display: block; overflow: visible; -webkit-mask-image: none; mask-image: none; } }
+ .inspo-card .photo img { transition: box-shadow 0.25s var(--settle); }
+ .inspo-card .photo:hover img { box-shadow: 0 18px 36px -20px rgb(0 0 0 / 0.45); }
+ @media (prefers-reduced-motion: reduce) { .inspo-card .photo img { transition: none; } }
+@@ -561,14 +551,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
+ .writing .when.posted { color: var(--accent); }
+ .writing-list { margin: 0 0 0.6rem; padding-left: 1.2rem; }
+ .writing-list li { margin: 0 0 0.25rem; }
+-.fork { display: inline-block; width: 3.6em; height: 1.8em; margin-left: 0.5em; vertical-align: -0.45em; overflow: visible; }
+-.fork path { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.6s cubic-bezier(0.45, 0, 0.25, 1); }
+-.fork .fork-trunk, .fork .fork-hard { stroke: var(--text); }
+-.fork .fork-easy { stroke: var(--faint); opacity: 0.55; transition-delay: 0.55s; }
+-.fork .fork-hard { stroke-width: 1.8; transition-duration: 0.8s; transition-delay: 0.7s; }
+-.fork .fork-top { fill: var(--warm); opacity: 0; transition: opacity 0.4s var(--settle) 1.45s; }
+-.fork.drawn path { stroke-dashoffset: 0; }
+-.fork.drawn .fork-top { opacity: 1; }
+ .writing-photo { margin: 1rem 0 0.4rem; }
+ /* ride.js: the Seattle-to-DC line that stays in view while you read A hard day, with a bike that rides along it */
+ .ride-bar { position: sticky; top: 3.55rem; z-index: 2; display: flex; align-items: center; gap: 0.6rem; margin: 0.9rem 0 1.1rem; padding: 0.45rem 0.2rem; font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.03em; color: var(--muted); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); }
+@@ -614,7 +596,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
+ /* Collaborators share a row on the same columns as the other cards, a small handshake over the gap between their drawings */
+ .inspo-link { display: block; margin-top: 0.3rem; font-weight: 500; }
+ .media, .tools { margin-top: 3rem; }
+-.media-kind { display: inline-block; margin-right: 0.4rem; padding: 0 0.5rem; font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.03em; border-radius: 8px; background: var(--warm-soft); color: var(--warm); vertical-align: 0.1em; }
+ /* Beliefs: tabs (beliefs.js), What I believe currently, My predictions and Outdated */
+ .beliefs { margin-top: 3rem; }
+ .belief-tabs { display: inline-flex; gap: 0.25rem; padding: 0.25rem; margin: 0 0 1.25rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+@@ -630,7 +611,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
+ .belief-panel.fade-in { -webkit-mask: linear-gradient(100deg, #000 42%, transparent 58%) 100% 0 / 260% 100% no-repeat; mask: linear-gradient(100deg, #000 42%, transparent 58%) 100% 0 / 260% 100% no-repeat; animation: panel-wipe 0.6s cubic-bezier(0.35, 0.6, 0.3, 1) both; }  /* the new list wipes in like an ink stroke */
+ /* Saved for later, the fade before 2026-11-25: .belief-panel.fade-in { animation: panel-in 0.32s ease-out; } */
+ @keyframes panel-wipe { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+-@keyframes panel-in { from { opacity: 0; transform: translateY(6px); } }
+ @media (prefers-reduced-motion: reduce) { .tab-marker { transition: none; } .belief-panel.fade-in { animation: none; } }
+ /* Small phones: the three tabs share the full width, sized to their labels; on the narrowest
+    screens a long label wraps onto two lines rather than running off the edge. */
+@@ -779,7 +759,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
+   .tiles.pair > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+ }
+ .tile-icon .think { transform-origin: 12px 12px; }
+-.tile-icon .antenna { transform-origin: 12px 6.5px; }
+ .tile-icon .eyes { transform-origin: 12px 11.5px; }
+ .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem 1.1rem; transition: border-color 0.2s var(--settle), transform 0.2s var(--settle), box-shadow 0.2s var(--settle); }
+ .tile:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.28); }
+@@ -916,8 +895,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
+ .footer .credits dd { margin: 0; font-family: var(--serif); font-style: italic; font-size: var(--t-l); color: var(--text); }
+ @media (max-width: 480px) { .footer .credits { grid-template-columns: 1fr; row-gap: 0; } .footer .credits dt, .footer .credits dd { text-align: center; } .footer .credits dd + dt { margin-top: 0.4rem; } }
+ 
+-.footer .secrets { display: block; margin-top: 0.2rem; font-family: var(--sans); font-style: normal; font-size: var(--t-xs); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+-
+ /* ---- Finishing touches ---- */
+ 
+ /* Page transitions: pages cross-fade into each other and the header stays put (browsers that support it) */
+@@ -1040,7 +1017,6 @@ body { hanging-punctuation: first last; }
+ .flow li { counter-increment: flow; position: relative; padding: 0.8rem 0.9rem 0.85rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: var(--t-m); line-height: 1.45; }
+ .flow li::before { content: counter(flow); display: grid; place-items: center; width: 1.5rem; height: 1.5rem; margin-bottom: 0.45rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: var(--t-s); font-weight: 600; }
+ .flow li:nth-child(even)::before { background: var(--warm-soft); color: var(--warm); }
+-.flow-note { font-size: var(--t-m); color: var(--muted); }
+ .case-math { margin-top: 0.6rem; font-size: var(--t-m); color: var(--muted); }
+ /* How it works, step by step: numbered like the flow above it, then a few plain sentences each */
+ .walk-title { margin: 1.8rem 0 0.8rem; font-family: var(--serif); font-size: var(--t-xl); font-weight: 500; }
+@@ -1059,9 +1035,6 @@ body { hanging-punctuation: first last; }
+ @media (hover: hover) { .stat:hover strong { background-size: 100% 2px; } }
+ @media (prefers-reduced-motion: reduce) { .stat strong { transition: none; } }
+ .stat span { display: block; margin-top: 0.3rem; font-size: var(--t-s); line-height: 1.4; color: var(--muted); }
+-.case-notes { margin: 0 0 1.2rem; padding-left: 1.1rem; max-width: 68ch; }
+-.case-notes li { margin-bottom: 0.5rem; color: var(--muted); }
+-.case-notes strong { color: var(--text); }
+ .case-figure { margin: 1.5rem 0 0; }
+ .case-figure + p { margin-top: 1.5rem; } /* a figure inside Results: the text after it gets the same room as before it */
+ .case-figure img { display: block; width: 100%; height: auto; max-height: 720px; object-fit: contain; border-radius: 10px; border: 1px solid var(--line); background: #fcfcfa; }
+@@ -1149,13 +1122,11 @@ html:has(.case-figure.wide), body:has(.case-figure.wide) { overflow-x: clip; }
+ .trip-countdown { display: inline-block; margin-right: 0.45rem; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: var(--t-s); font-weight: 600; color: var(--warm); background: var(--warm-soft); animation: countdown-glow 2.4s ease-in-out infinite; }  /* the next trip, counting down */
+ @keyframes countdown-glow { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--warm) 18%, transparent); } }
+ @media (prefers-reduced-motion: reduce) { .trip-countdown { animation: none; } }
+-.trip-stops > summary { margin-top: 0.8rem; font-size: var(--t-m); color: var(--accent); cursor: pointer; width: fit-content; }
+-.trip-stops > summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+-.trip-stops > summary, .narration > summary, .fold > summary { list-style: none; display: flex; align-items: center; gap: 0.45rem; }
+-:is(.trip-stops, .narration, .fold) > summary::-webkit-details-marker { display: none; }
+-:is(.trip-stops, .narration, .fold) > summary::before { content: ""; flex: none; width: 0.36rem; height: 0.36rem; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(-45deg); transition: transform calc(0.25s * var(--pace)) var(--settle); }
+-:is(.trip-stops, .narration, .fold)[open] > summary::before { transform: rotate(45deg) translate(-1px, -1px); }
+-@media (prefers-reduced-motion: reduce) { :is(.trip-stops, .narration, .fold) > summary::before { transition: none; } }
++.narration > summary, .fold > summary { list-style: none; display: flex; align-items: center; gap: 0.45rem; }
++:is(.narration, .fold) > summary::-webkit-details-marker { display: none; }
++:is(.narration, .fold) > summary::before { content: ""; flex: none; width: 0.36rem; height: 0.36rem; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(-45deg); transition: transform calc(0.25s * var(--pace)) var(--settle); }
++:is(.narration, .fold)[open] > summary::before { transform: rotate(45deg) translate(-1px, -1px); }
++@media (prefers-reduced-motion: reduce) { :is(.narration, .fold) > summary::before { transition: none; } }
+ /* Deep dives: a video's script, closed until asked for */
+ .narration { margin-top: 0.6rem; }
+ .narration > summary { font-size: var(--t-m); color: var(--accent); cursor: pointer; width: fit-content; padding-block: 0.6rem; }
+@@ -1175,14 +1146,6 @@ html:has(.case-figure.wide), body:has(.case-figure.wide) { overflow-x: clip; }
+ .more-detail[open] > summary { margin-bottom: 0.4rem; }
+ @media (prefers-reduced-motion: reduce) { .more-detail > summary::after { transition: none; } }
+ */
+-.trip-timeline { --dot: 0.7rem; position: relative; list-style: none; margin: 1rem 0 0; padding: 0 0 0 1.6rem; font-size: var(--t-m); line-height: 1.45; color: var(--muted); }
+-.trip-timeline::before { content: ""; position: absolute; left: calc(var(--dot) / 2 - 1px); top: 0.45rem; bottom: 0.6rem; width: 2px; border-radius: 2px;
+-  background: linear-gradient(var(--warm), color-mix(in srgb, var(--accent) 70%, var(--warm))); transform-origin: top; }
+-.trip-timeline li { position: relative; padding: 0 0 0.85rem; }
+-.trip-timeline li:last-child { padding-bottom: 0; }
+-.trip-timeline li::before { content: ""; position: absolute; left: -1.6rem; top: 0.35rem; width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--surface); border: 2px solid var(--warm); box-sizing: border-box; }
+-.trip-timeline li:last-child::before { background: var(--accent); border-color: var(--accent); }  /* the stars */
+-.trip-timeline strong { display: block; color: var(--text); font-weight: 600; }
+ 
+ /* A little mischief: "Question herd mentality." leans away from the rest of the list (the other half is in mischief.js). */
+ 
+@@ -1211,7 +1174,7 @@ body:has(#grateful-for) .footer .credits dd { color: #f6ecd4; }
+ @media (max-width: 720px) { #grateful-for .g-moon { width: 2.4rem; height: 2.4rem; box-shadow: inset -0.65rem 0.4rem 0 0 #f4e6bd, 0 0 30px 4px rgb(244 230 189 / 0.12); } }
+ #grateful-for .g-star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fbf3dd; box-shadow: 0 0 6px 1px rgb(251 243 221 / 0.7); }
+ #grateful-for .g-fly { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff2b8; box-shadow: 0 0 8px 3px rgb(255 214 120 / 0.75), 0 0 26px 10px rgb(255 200 100 / 0.25); }
+-/* The festoon: a string between the trees that each lantern hangs from, drawn in as it comes into view */
++/* The festoon: a string between the trees that each lantern hangs from */
+ /* The ground fades into the footer instead of stopping at an edge */
+ #grateful-for::after { content: ""; position: absolute; inset: auto 0 0; height: 5rem; background: linear-gradient(transparent, #181a30); pointer-events: none; }
+ #grateful-for svg.festoon { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+@@ -1226,13 +1189,11 @@ body:has(#grateful-for) .footer .credits dd { color: #f6ecd4; }
+ /* The lantern: a cord, a small glowing body and its light on the dark */
+ #grateful-for .inspo-item::before { content: ""; flex: none; width: 1.05rem; height: 1.45rem; margin: 0.15rem 0 0 0.3rem; border-radius: 45% 45% 40% 40% / 30% 30% 50% 50%; background: radial-gradient(circle at 50% 55%, #fff4c8 0, #ffcf70 45%, #e58b3a 100%); box-shadow: 0 -0.32rem 0 -0.42rem #000, 0 0 16px 5px rgb(255 190 95 / 0.65), 0 0 46px 16px rgb(255 170 80 / 0.24); transition: box-shadow 1.4s var(--settle), filter 1.4s var(--settle); }
+ #grateful-for .inspo-item::after { content: ""; position: absolute; left: 0.8rem; top: -2.1rem; width: 1px; height: 2.25rem; background: rgb(246 231 192 / 0.5); }
+-#grateful-for .inspo-item.unlit:not(.lit) { opacity: 0.35; }
+-#grateful-for .inspo-item.unlit:not(.lit)::before { box-shadow: none; filter: brightness(0.45) saturate(0.6); }
+ @media (min-width: 720px) {
+   #grateful-for .inspo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+   #grateful-for .inspo-item:nth-child(even) { transform: translateY(1.6rem); }
+ }
+-@media print { #grateful-for { margin: 1rem 0; padding: 0; background: none; } #grateful-for .section-title, #grateful-for .inspo-item strong { color: #000; text-shadow: none; } #grateful-for .inspo-item::before, #grateful-for .inspo-item::after { display: none; } #grateful-for .inspo-item.unlit { opacity: 1; } }
++@media print { #grateful-for { margin: 1rem 0; padding: 0; background: none; } #grateful-for .section-title, #grateful-for .inspo-item strong { color: #000; text-shadow: none; } #grateful-for .inspo-item::before, #grateful-for .inspo-item::after { display: none; } }
+ 
+ /* Ink (ink.js): a pen line down the margin */
+ .featured .project-text { position: relative; }
+@@ -1274,11 +1235,6 @@ body:has(#grateful-for) .footer .credits dd { color: #f6ecd4; }
+ @media print { .to-top { display: none; } }
+ 
+ /* Featured cards: the green dot in each "Try it live" badge breathes, like the Now dot */
+-@keyframes live-breathe { 0%, 100% { box-shadow: 0 0 0 3px rgb(155 227 168 / 0.3); } 50% { box-shadow: 0 0 0 6px rgb(155 227 168 / 0); } }
+-
+-/* Interests, Reading now: a ribbon bookmark slides down from each cover's top edge as it comes into view */
+-.reading-now .book-cover > span::after { content: ""; position: absolute; top: -2px; right: 18%; width: 9px; height: 34%; background: var(--warm); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); box-shadow: 0 2px 3px rgb(0 0 0 / 0.2); }
+-.reading-now .book-cover > span { position: static; }
+ 
+ /* map.js: a small card with the place's drawing floats above the pin you point at */
+ .pin-preview { position: absolute; z-index: 3; width: 160px; padding: 5px 5px 6px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.4); pointer-events: none; opacity: 0; transform: translate(-50%, calc(-100% - 14px)) scale(0.94); transform-origin: 50% 100%; transition: opacity 0.18s ease-out, transform 0.18s ease-out; }
+@@ -1299,10 +1255,6 @@ body:has(#grateful-for) .footer .credits dd { color: #f6ecd4; }
+ .footer-bike { position: absolute; left: 0; top: 0; width: 28px; height: 17px; color: color-mix(in srgb, var(--warm) 80%, var(--text)); transform-origin: 14px 17px; pointer-events: none; opacity: 0; }
+ @media print { .footer-bike { display: none; } }
+ 
+-/* Where scroll-driven animation isn't supported (Safari, Firefox), nav.js paints the brush strokes in instead */
+-.section-title.brush-wait::after { clip-path: inset(0 100% 0 0); }
+-.section-title.brush-wait.brushed::after { clip-path: inset(0 0 0 0); transition: clip-path 0.9s cubic-bezier(0.3, 0.7, 0.3, 1); }
+-
+ /* Interests, Papers that shaped me (papers.js): a line of years with a dot per paper, dropped in as it scrolls into view */
+ .paper-line { position: relative; height: 4.2rem; margin: 0.4rem 0.6rem 2.4rem; border-bottom: 1px solid var(--line); }
+ .paper-year { position: absolute; bottom: -1.35rem; left: calc(var(--x) * 100%); translate: -50% 0; font-size: var(--t-xs); color: var(--faint); font-variant-numeric: tabular-nums; }
+@@ -1313,7 +1265,6 @@ body:has(#grateful-for) .footer .credits dd { color: #f6ecd4; }
+ .paper-break::before { left: 0.25rem; } .paper-break::after { right: 0.25rem; }
+ .paper-dot { position: absolute; left: calc(var(--x) * 100%); bottom: calc(0.45rem + var(--stack) * 0.85rem); width: 0.6rem; height: 0.6rem; margin-left: -0.3rem; border-radius: 50%; background: var(--warm); cursor: default; opacity: 0; translate: 0 -1.4rem; }
+ .paper-line.still .paper-dot { opacity: 0.75; translate: 0 0; }
+-.paper-line.dropped .paper-dot { opacity: 0.75; translate: 0 0; transition: translate 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d, 0s), opacity 0.3s var(--settle) var(--d, 0s), scale 0.2s var(--settle), box-shadow 0.2s var(--settle); }
+ .paper-dot.lit { opacity: 1; scale: 1.5; box-shadow: 0 0 0 4px color-mix(in srgb, var(--warm) 22%, transparent); }
+ #papers .inspo-item { transition: color 0.2s var(--settle); }
+ #papers .inspo-item.paper-lit strong a { color: var(--warm); }
+@@ -1329,9 +1280,6 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
+ 
+ @media print { .paper-line { display: none; } }
+ 
+-/* Interests, Events (events.js): the far-off count flips down like a departure board */
+-.flip-num { display: inline-block; min-width: 1.6em; margin: 0 0.15em; padding: 0 0.25em; border-radius: 4px; text-align: center; font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--warm) 16%, transparent); box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--warm) 30%, transparent); background-image: linear-gradient(transparent calc(50% - 0.5px), color-mix(in srgb, var(--warm) 30%, transparent) 50%, transparent calc(50% + 0.5px)); }
+-
+ /* Profile sketches (sketches.js): the melanoma mask tracing itself, and the drone flying its planned route */
+ .sketch.still *, svg[class*="spark"].still * { animation: none !important; transition: none !important; }  /* finished at rest; plays when pointed at */
+ .sketch { float: right; margin: 0.2rem 0 0.5rem 1.2rem; overflow: visible; }
+@@ -1611,9 +1559,6 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
+ /* Thinking: how long each question has been open (ticking.js) */
+ .open-for { display: flex; align-items: center; gap: 0.45rem; margin: -0.2rem 0 0.6rem; font: 500 var(--t-s)/1.2 var(--sans); color: var(--faint); font-variant-numeric: tabular-nums; }
+ .open-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--warm); opacity: 0.8; }
+-.open-for.ticking .open-dot { animation: open-pulse 1.4s ease-out 2; }
+-@keyframes open-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--warm) 55%, transparent); } 100% { box-shadow: 0 0 0 7px transparent; } }
+-@media (prefers-reduced-motion: reduce) { .open-for.ticking .open-dot { animation: none; } }
+ 
+ /* Case studies: the next project's card rises in at the end (nextcase.js) */
+ .next-case { margin: 3.5rem 0 1rem; opacity: 0; translate: 0 28px; transition: opacity 0.7s var(--settle), translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@@ -1623,7 +1568,6 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
+ .next-card:hover { text-decoration: none; border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.35); }
+ .next-thumb { display: block; aspect-ratio: 16 / 10; border-radius: 9px; overflow: hidden; background: #fcfcfa; }
+ .next-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; scale: 1.06; }
+-@keyframes next-drift { from { scale: 1.06; translate: -2% 0; } to { scale: 1.14; translate: 2% -2%; } }
+ .next-text { display: grid; gap: 0.25rem; }
+ .next-text strong { font: 600 var(--t-xl)/1.25 var(--serif, Georgia, serif); }
+ .next-line { font-size: var(--t-m); line-height: 1.45; color: var(--muted); }
+@@ -1691,27 +1635,6 @@ img.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
+ .bci-demo input[type="range"] { flex: 1 1 8rem; accent-color: #7aa2ff; }
+ .bd-note { flex: 1 1 100%; font-size: var(--t-xs); color: #9aa6b8; }
+ 
+-/* Case studies, Related work (related.js): a line of years, a dot per cited paper, and this work last */
+-.rw-line { display: block; width: 100%; height: auto; margin: 0 0 1rem; overflow: visible; }
+-.rw-axis { stroke: var(--line); stroke-width: 1.5; }
+-.rw-tick { stroke: var(--line); stroke-width: 1.2; }
+-.rw-year { font: 500 10px/1 var(--sans); fill: var(--faint); font-variant-numeric: tabular-nums; }
+-.rw-dot circle { fill: var(--muted); }
+-.rw-name { font: 500 10px/1 var(--sans); fill: var(--muted); }
+-.rw-me circle { fill: var(--accent); stroke: color-mix(in srgb, var(--accent) 35%, transparent); stroke-width: 5; }
+-.rw-me .rw-name { fill: var(--accent); font-weight: 600; }
+-.rw-dot circle, .rw-dot .rw-name { transition: transform 0.3s cubic-bezier(.3,1.4,.5,1), fill 0.2s var(--settle), opacity 0.2s var(--settle); }
+-.rw-dot circle { transform-box: fill-box; transform-origin: center; }
+-.rw-focus .rw-dot:not(.rw-hit) :is(circle, .rw-name) { opacity: 0.35; }
+-.rw-hit circle { fill: var(--warm); transform: translateY(-4px) scale(1.4); }
+-.rw-hit .rw-name { fill: var(--text); }
+-@media (prefers-reduced-motion: reduce) { .rw-dot circle, .rw-dot .rw-name { transition: none; } .rw-hit circle { transform: scale(1.4); } }
+-.rw-line:not(.rw-shown):not(.rw-play) .rw-dot { opacity: 0; }
+-.rw-play .rw-dot { animation: rw-drop 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) calc(0.1s + var(--k) * 0.16s) both; }
+-.rw-play .rw-me { animation-duration: 0.7s; animation-delay: calc(0.4s + var(--k) * 0.16s); }
+-@keyframes rw-drop { from { opacity: 0; translate: 0 -18px; } to { opacity: 1; translate: 0 0; } }
+-@media print { .rw-line { display: none; } }
+-
+ /* What changed (changes.html, built by tools/make-changes.py): each day's changes under its date */
+ .changes { list-style: none; padding: 0; margin: 0 0 2rem; }
+ .change-day { margin: 0 0 1.6rem; }
+@@ -1728,9 +1651,6 @@ img.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
+ .activity .a-none { fill: var(--line); }
+ .activity .a-label { font: 500 9px/1 var(--sans); fill: var(--faint); }
+ .activity circle { transform-box: fill-box; transform-origin: center; }
+-.activity .a-wait circle { scale: 0; }
+-.activity .a-play circle { animation: a-grow 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--i) * 22ms) both; }
+-@keyframes a-grow { from { scale: 0; } to { scale: 1; } }
+ .activity circle:hover { fill: var(--warm); }
+ 
+ /* Footer (nav.js): the credits rise into place like a film's end credits */
+@@ -1870,16 +1790,13 @@ html.paper-live body { transition: background-color 4s var(--settle); }  /* only
+ .rerun-box { position: relative; }
+ .rerun-copy { position: absolute; bottom: 100%; right: 0; margin-bottom: 0.1rem; padding: 0.15rem 0.6rem; font: 600 var(--t-xs)/1.5 var(--sans); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; transition: color 0.2s var(--settle), border-color 0.2s var(--settle); }
+ .rerun-copy:hover, .rerun-copy:focus-visible { color: var(--accent); border-color: var(--accent); }
+-.rerun-caret { display: inline-block; width: 0.5ch; height: 1.05em; margin-left: 1px; vertical-align: -0.15em; background: var(--accent); }
+-.rerun-rest { visibility: hidden; }
+-.rerun-caret.rest { opacity: 0; transition: opacity 0.6s var(--settle) 0.8s; }
+ 
+ /* What I live by: how far through the year until the predictions are checked (predclock.js) */
+ .pred-clock { display: flex; align-items: center; gap: 0.7rem; max-width: 22rem; margin: -0.2rem 0 1rem; }
+ .pred-track { flex: 1; height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
+ .pred-fill { display: block; height: 100%; background: var(--warm); transform-origin: left; transform: scaleX(var(--frac, 0)); transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1); }
+ .pred-label { font: 500 var(--t-xs)/1 var(--sans); color: var(--faint); white-space: nowrap; }
+-@media (prefers-reduced-motion: reduce) { .pred-fill, .rerun-caret.rest, .fork path, .fork .fork-top { transition: none; } }
++@media (prefers-reduced-motion: reduce) { .pred-fill { transition: none; } }
+ 
+ /* Travel posts (tools/make-trip-posts.py): the list under the map, and each post's page */
+ .trip-posts { margin: 2.5rem 0 3rem; }
+@@ -2019,12 +1936,6 @@ main .page-jump + section[class] { margin-top: 0; }
+ .hack-table td.untested { color: var(--faint); }
+ .hack-table td.deleted { color: var(--warm); }
+ .hack-table td.deleted span { font-size: var(--t-xs); text-decoration: line-through; }
+-.hack-wait tbody tr { opacity: 0; }
+-.hack-play tbody tr { animation: hack-row 0.5s ease var(--d, 0s) both; }
+-.hack-wait td.deleted span { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 55% / 0 1px no-repeat; }
+-.hack-play td.deleted span { animation: hack-strike 0.5s ease var(--s, 2.4s) forwards; }
+-@keyframes hack-row { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+-@keyframes hack-strike { to { background-size: 100% 1px; } }
+ 
+ /* Trip posts: the way there across the top drawing, and the lap chart */
+ .trip-post .trip-hero { position: relative; }
+@@ -2112,7 +2023,6 @@ time.has-ago.ago-shown::after { opacity: 1; translate: -50% 0; }
+ 
+ /* Every page (gentle.js): a picture still loading stays hidden until it arrives */
+ img.img-wait { opacity: 0; }
+-img.img-in { transition: opacity 0.6s var(--settle); }
+ 
+ /* Profile, Apps you can use: an app's icon lifts and grows a touch while you point at its card, like the Dock's
+    magnify, and hops twice when you press Download (apps-live.js) */
+@@ -2147,14 +2057,6 @@ img.img-in { transition: opacity 0.6s var(--settle); }
+ @keyframes picked-up { 0%, 30% { background: color-mix(in srgb, var(--warm) 18%, transparent); } 100% { background: transparent; } }
+ @media (prefers-reduced-motion: reduce) { .pick-up { transition: none; } .picked-up { animation: none; } }
+ 
+-/* Someday (care.js): a horizon draws across, then the lines rise above it, once */
+-#someday .inspo.to-rise { position: relative; overflow: hidden; padding-bottom: 0.6rem; }
+-#someday .inspo.to-rise::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--warm) 70%, transparent) 20%, color-mix(in srgb, var(--warm) 70%, transparent) 80%, transparent); transform: scaleX(0); transform-origin: left; transition: transform 1.1s ease-out; }
+-#someday .inspo.to-rise .inspo-item { opacity: 0; translate: 0 1.4rem; transition: opacity 1.1s ease-out, translate 1.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+-#someday .inspo.risen::after { transform: scaleX(1); }
+-#someday .inspo.risen .inspo-item { opacity: 1; translate: 0 0; transition-delay: 0.7s; }
+-#someday .inspo.risen .inspo-item + .inspo-item { transition-delay: 1.3s; }
+-
+ /* Reduce motion, for everything: whatever moves (on load, on scroll, on hover, or added later) jumps to where it ends.
+    Each effect also has its own rule; this one catches any that are missed. Canvas worlds and games start only on a click and have Pause. */
+ @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; } }
+@@ -2244,10 +2146,8 @@ html.ink-focus .search input:focus-visible, html.ink-focus input:focus-visible,
+ .touches .inspo-item a { white-space: nowrap; }
+ @media (prefers-reduced-motion: reduce) { .sw-chip { transition: none; } }
+ 
+-/* Writings pieces and trip posts (initial.js): the first letter as a large ink initial that writes itself in once */
++/* Writings pieces and trip posts (initial.js): the first letter as a large ink initial */
+ .ink-initial { float: left; font-family: var(--serif); font-weight: 600; font-size: 3.4em; line-height: 0.85; margin: 0.06em 0.1em 0 0; color: var(--warm); }
+-.ink-initial.to-write { -webkit-mask-image: linear-gradient(135deg, #000 40%, transparent 60%); mask-image: linear-gradient(135deg, #000 40%, transparent 60%); -webkit-mask-size: 300% 300%; mask-size: 300% 300%; -webkit-mask-position: 100% 100%; mask-position: 100% 100%; transition: -webkit-mask-position 1.4s ease-out 0.3s, mask-position 1.4s ease-out 0.3s; }
+-.ink-initial.to-write.written { -webkit-mask-position: 0 0; mask-position: 0 0; }
+ 
+ /* The lab: dated updates under the run they belong to, newest first */
+ .lab-entry { margin: 1.6rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+@@ -2339,10 +2239,6 @@ html.ink-focus .search input:focus-visible, html.ink-focus input:focus-visible,
+ .path-steps .paper-work { display: inline; }
+ /* path.js: the line runs down each list and the steps light up in turn; a tick marks a paper read */
+ .path-steps { position: relative; }
+-.path-steps.animated::before { content: ""; position: absolute; left: -0.3rem; top: 0.7rem; bottom: 0.7rem; width: 1.5px; border-radius: 2px; background: var(--warm); opacity: 0.6; transform: scaleY(0); transform-origin: top; }
+-.path-steps.animated.play::before { transform: scaleY(1); transition: transform calc(var(--n) * 0.28s + 0.3s) cubic-bezier(0.4, 0, 0.3, 1); }
+-.path-steps.animated > li { opacity: 0.3; }
+-.path-steps.animated.play > li { opacity: 1; transition: opacity 0.5s var(--settle) calc(var(--i) * 0.28s + 0.15s); }
+ .path-count { margin: -0.2rem 0 0; font-size: var(--t-s); color: var(--faint); }
+ .path-tick { display: inline-grid; place-items: center; width: 1.1rem; height: 1.25rem; margin: 0 -0.05rem 0 0; padding: 0; border: 0; background: none; color: var(--faint); cursor: pointer; vertical-align: -0.2rem; }
+ .path-tick svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+@@ -2366,9 +2262,6 @@ html.ink-focus .search input:focus-visible, html.ink-focus input:focus-visible,
+ .welcome-back { position: fixed; left: 50%; z-index: 60; translate: -50% -6px; padding: 0.35rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); box-shadow: 0 8px 24px -14px rgb(0 0 0 / 0.35); font-family: var(--serif); font-style: italic; font-size: var(--t-l); color: var(--text); opacity: 0; pointer-events: none; transition: opacity 0.8s var(--settle), translate 0.8s var(--settle); }
+ .welcome-back.in { opacity: 1; translate: -50% 0; }
+ @media (prefers-reduced-motion: reduce) { .welcome-back { transition: none; translate: -50% 0; } }
+-.footer .take-care .ink { display: inline-block; }
+-.footer .take-care.ink-ready .ink { clip-path: inset(0 100% 0 0); }
+-.footer .take-care.inked .ink { animation: brush 1.2s cubic-bezier(0.55, 0.1, 0.35, 1) forwards; }
+ 
+ /* Colophon, Thanks to: each name opens a small card saying what it's doing for the site right now (colophon.js) */
+ .footer .credits .thank { position: relative; text-decoration: underline dotted color-mix(in srgb, var(--muted) 60%, transparent); text-underline-offset: 0.2em; cursor: default; }
+@@ -2377,50 +2270,17 @@ html.ink-focus .search input:focus-visible, html.ink-focus input:focus-visible,
+ .thank.open .thank-card { opacity: 1; translate: 0 0; }
+ @media (prefers-reduced-motion: reduce) { .thank-card { transition: none; translate: 0 0; } }
+ 
+-/* Values, "Lead with love.": an ink heart draws itself once beside it (care.js) */
+-.love-heart { display: inline-block; width: 1em; height: 0.9em; margin-left: 0.45em; vertical-align: -0.08em; overflow: visible; }
+-.love-heart path { fill: var(--warm); fill-opacity: 0.25; stroke: var(--warm); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+-.love-heart.to-draw path { stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0; }
+-.love-heart.to-draw.drawn path { stroke-dashoffset: 0; fill-opacity: 0.25; transition: stroke-dashoffset 1.3s ease-in-out, fill-opacity 0.8s var(--settle) 1.1s; }
+-
+ /* Profile, Copy beside the email: "Copied" with a small ink tick that draws itself (email.js) */
+ .copy-tick { display: inline-block; width: 0.75em; height: 0.65em; margin-right: 0.3em; vertical-align: -0.02em; overflow: visible; }
+ .copy-tick path { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: tick-draw 0.45s ease-out 0.05s forwards; }
+ @keyframes tick-draw { to { stroke-dashoffset: 0; } }
+ @media (prefers-reduced-motion: reduce) { .copy-tick path { animation: none; stroke-dashoffset: 0; } }
+ 
+-/* Interests, Recently watched: the stars fill in one by one the first time the row is seen (letterboxd.js) */
+-.watched.stars-ready .watched-stars .star { opacity: 0.18; transition: opacity 0.35s var(--settle), color 0.35s var(--settle); transition-delay: calc(var(--i, 0) * 0.11s); }
+-.watched.stars-in .watched-stars .star { opacity: 1; }
+-
+ #ideas .inspo-item { position: relative; }
+ 
+-/* Travel, Expeditions: a small ink Cerro Torre whose dotted route climbs partway and stops, for someday (someday.js) */
+-.someday { display: inline-block; width: 2.3em; height: 1.6em; margin-left: 0.4em; vertical-align: -0.35em; overflow: visible; }
+-.someday .peak { fill: none; stroke: var(--text); stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; opacity: 0.75; }
+-.someday .step { fill: var(--muted); }
+-.someday .here { fill: var(--accent); }
+-.someday.to-draw .peak { stroke-dasharray: 1; stroke-dashoffset: 1; }
+-.someday.to-draw .step, .someday.to-draw .here { opacity: 0; }
+-.someday.to-draw.drawn .peak { stroke-dashoffset: 0; transition: stroke-dashoffset 1.2s ease-in-out; }
+-.someday.to-draw.drawn .step, .someday.to-draw.drawn .here { opacity: 1; transition: opacity 0.3s var(--settle); transition-delay: calc(1.2s + var(--i, 0) * 0.22s); }
+-
+-/* Thinking, the question map: its lines draw out from each question the first time it's seen (qmap.js) */
+-.qmap.qdraw-ready .qe { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+-.qmap.qdraw-ready .qe.qe-in { stroke-dashoffset: -1; }
+-.qmap.qdraw-ready.qdrawn .qe { stroke-dashoffset: 0; transition: stroke-dashoffset 0.7s ease-out var(--d, 0s), stroke 0.25s var(--settle), opacity 0.25s var(--settle); }
+-
+ /* The lab: which day of the run it is, beside "Now running" (runday.js) */
+ .run-day { display: inline-block; margin-left: 0.6em; font-family: var(--sans, inherit); font-size: var(--t-xs); font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); vertical-align: 0.2em; transition: opacity 0.4s var(--settle); }
+ .run-day-n { display: inline-block; min-width: 1ch; font-variant-numeric: tabular-nums; color: var(--warm); }
+-.run-day-wait { opacity: 0; }
+-.run-day-n.run-day-roll { animation: run-day-roll 0.32s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+-@keyframes run-day-roll { from { opacity: 0; translate: 0 0.6em; } to { opacity: 1; translate: 0 0; } }
+-
+-/* Colophon, Tested: a tick draws after each thing checked, one after another (colophon.js) */
+-.test-tick { display: inline-block; width: 0.72em; height: 0.72em; margin-left: 0.18em; vertical-align: -0.02em; overflow: visible; }
+-.test-tick path { fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+-.ticked .test-tick path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.45s ease-out var(--d, 0s); }
+ 
+ /* Travel map: a country I've been to warms and names itself when you point at it (map.js) */
+ .travel-map.has-country-tag { position: relative; }
+@@ -2458,7 +2318,6 @@ html.ink-focus .search input:focus-visible, html.ink-focus input:focus-visible,
+ 
+ /* Header: pointing at the name makes its warm dot swell and settle once, like a drop of ink landing */
+ 
+-
+ /* Every page, the header at night: a shooting star once a visit (nav.js) */
+ 
+ /* The theme button: the new icon turns in (theme.js) */
+@@ -2671,20 +2530,12 @@ html[data-os-text][data-text="large"] body { font-size: max(19px, calc(17px * va
+ @media print { .ridge-star { display: none; } }
+ 
+ /* gentle.js: in the morning, a faint shaft of warm light falls across the page's title once */
+-.first-light { position: absolute; z-index: 1; pointer-events: none; filter: blur(8px); opacity: 0;
+-  background: linear-gradient(112deg, transparent 40%, color-mix(in srgb, #ffc57a 28%, transparent) 50%, transparent 60%) 100% 0 / 320% 100% no-repeat;
+-  animation: first-light 4.2s ease-in-out 1s both; }
+-@keyframes first-light { 0% { opacity: 0; background-position: 100% 0; } 30% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; background-position: 0 0; } }
+-@media (prefers-reduced-motion: reduce) { .first-light { display: none; } }
+-@media print { .first-light { display: none; } }
+-
+-/* initial.js: the first letter of a piece or trip post is laid in gold leaf, with one slow glint as it's written */
++
++/* initial.js: the first letter of a piece or trip post is laid in gold leaf */
+ @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+   .ink-initial.gilt { -webkit-text-fill-color: transparent; -webkit-background-clip: text; background-clip: text;
+     background-image: linear-gradient(115deg, #a8741f 0%, #d9b25a 22%, #b07a24 42%, #f6e2a0 50%, #b8862b 58%, #e0bd66 78%, #9a6a1c 100%);
+     background-size: 250% 100%; background-position: 0 0; -webkit-text-stroke: 0.012em color-mix(in srgb, #7a5212 70%, transparent); }
+-  @media (prefers-reduced-motion: no-preference) { .ink-initial.gilt.to-write { background-position: 100% 0; } .ink-initial.gilt.written { animation: gilt-glint 2.6s ease-in-out 1.5s both; } }
+-  @keyframes gilt-glint { from { background-position: 100% 0; } to { background-position: 0 0; } }
+   @media (forced-colors: active) { .ink-initial.gilt { -webkit-text-fill-color: CanvasText; background: none; -webkit-text-stroke: 0; } }
+   @media print { .ink-initial.gilt { -webkit-text-fill-color: #8a5e16; background: none; -webkit-text-stroke: 0; } }
+ }
+@@ -2702,9 +2553,6 @@ html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--warm) 45
+ 
+ /* gentle.js: a picture still loading shows a soft warm wash, then clears in from a blur as it arrives */
+ img.img-wait { background: radial-gradient(ellipse at 35% 40%, color-mix(in srgb, var(--warm) 16%, var(--surface)), color-mix(in srgb, var(--warm) 6%, var(--surface))); }
+-img.img-in { animation: img-in 0.8s ease-out; }
+-@keyframes img-in { from { opacity: 0.35; filter: blur(10px); } to { opacity: 1; filter: blur(0); } }
+-@media (prefers-reduced-motion: reduce) { img.img-in { animation: none; } }
+ 
+ /* kindly.js: reading time on a piece's Posted line; the Mac apps' button on other devices */
+ .read-time { white-space: nowrap; }
+diff --git a/ticking.js b/ticking.js
+index 3164420..fc6dc57 100644
+--- a/ticking.js
++++ b/ticking.js
+@@ -1,13 +1,10 @@
+ // Things I'm thinking about: under each question, how long it's been open ("open 47 days"), counted from the
+-// date it was added. The count runs up from zero as the question scrolls into view, with a faint pulse on its
+-// dot. Without JS the questions read as before; with reduced motion the count just shows.
++// date it was added. Without JS the questions read as before.
+ // A question added since your last visit (kept in this browser, localStorage "thinking-seen") says so beside the
+ // count, in warm ink; nothing is marked on a first visit. A question shown again after being hidden is new from its
+ // data-shown date rather than the date it was first added.
+ (() => {
+-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+   const DAY = 86400000, today = new Date();
+-  const lines = [];
+   const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+   let seen = null;
+   try { seen = localStorage.getItem("thinking-seen"); localStorage.setItem("thinking-seen", ymd(today)); } catch (e) { /* private mode: nothing marked */ }
+@@ -21,8 +18,7 @@
+     p.className = "open-for";
+     p.innerHTML = '<span class="open-dot" aria-hidden="true"></span><span class="open-text"></span>';
+     const text = p.querySelector(".open-text");
+-    const say = n => { text.textContent = days === 0 ? "opened today" : `open ${n} day${n === 1 ? "" : "s"}`; };
+-    say(days);
++    text.textContent = days === 0 ? "opened today" : `open ${days} day${days === 1 ? "" : "s"}`;
+     h.after(p);
+     const shown = li.querySelector("[data-shown]")?.dataset.shown || iso;  // on its "Added" line
+     if (seen && shown > seen) {
+@@ -32,15 +28,5 @@
+       p.append(n);
+       li.classList.add("is-new");
+     }
+-    lines.push({ p, days, say });
+   }
+-  if (!lines.length || reduce || !window.arrivals) return;
+-  const run = ({ p, days, say }) => {
+-    p.classList.add("ticking");
+-    const t0 = performance.now(), dur = 700 + Math.min(days, 120) * 6;
+-    const step = now => { const k = Math.min((now - t0) / dur, 1), e = 1 - (1 - k) ** 3; say(Math.round(days * e)); if (k < 1) requestAnimationFrame(step); };
+-    requestAnimationFrame(step);
+-  };
+-  const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); const l = lines.find(x => x.p === e.target); if (l) run(l); } }, { threshold: 1 });
+-  for (const l of lines) io.observe(l.p);   // the real count shows until its count-up runs
+ })();

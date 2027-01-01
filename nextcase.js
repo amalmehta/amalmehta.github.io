@@ -1,5 +1,4 @@
-// Case studies: at the end of each deep dive, the next one's card rises into view, its picture drifting slowly,
-// so the pages lead into each other. It follows the page's own "next →" link.
+// Case studies: at the end of each deep dive, the next one's card, so the pages lead into each other. It follows the page's own "next →" link.
 (() => {
   const main = document.querySelector("main.case");
   if (!main) return;
@@ -22,7 +21,7 @@
   if (!pick) return;
   const [href, title, line, img] = pick;
   const aside = document.createElement("aside");
-  aside.className = "next-case";
+  aside.className = "next-case risen";
   aside.setAttribute("aria-label", "Next project");
   aside.innerHTML = `<p class="next-kicker">Next project</p><a class="next-card" href="${href}"><span class="next-thumb"><img src="${img}" alt="" loading="lazy" width="1200" height="750"></span><span class="next-text"><strong></strong><span class="next-line"></span></span><span class="next-arrow" aria-hidden="true">→</span></a>`;
   aside.querySelector("strong").textContent = title;
@@ -30,7 +29,4 @@
   main.appendChild(aside);
   // The card is the way on, so the previous · back · next row steps aside; keys.js still follows its links
   nextLink?.closest(".case-nav").setAttribute("hidden", "");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) { aside.classList.add("risen"); return; }
-  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); aside.classList.add("risen"); } }, { threshold: 0.35 });
-  io.observe(aside);
 })();

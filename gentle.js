@@ -1,18 +1,14 @@
-// Every page with the menu, four gentle touches. Loaded by nav.js. Each is simply there; with arrivals on
-// (paper.js) and no reduced motion, each is drawn once, then rests.
+// Every page with the menu, three gentle touches. Loaded by nav.js. Each is simply there.
 //  1. A sprig for the season: a small ink branch in the corner of each page's title, following the Bay Area's
 //     season: a bare twig with a little snow in winter, blossom in spring, full leaves in summer, and in autumn a
 //     few turned leaves, one drifting down. Not on phones, where the title needs the room.
 //  2. Stars over the ridge: after sunset by the visitor's clock (html[data-evening], paper.js), reaching the footer,
-//     the season's constellation comes out star by star, brightest first, in the sky above the five-pass ridge
+//     the season's constellation comes out in the sky above the five-pass ridge
 //     (Orion in winter, Leo in spring, Cygnus in summer, Cassiopeia in autumn), then holds still.
-//  3. First light: in the morning (5 to 10 by the visitor's clock), a faint shaft of warm light falls across the
-//     page's title once as it opens, then fades.
-//  4. Pictures develop in: while a drawing or screenshot is still loading, its space shows a soft warm wash, and
-//     the picture clears in from a blur as it arrives. (Travel, the photos in a piece and the portrait are left alone.)
+//  3. Pictures: while a drawing or screenshot is still loading, its space shows a soft warm wash.
+//     (Travel, the photos in a piece and the portrait are left alone.)
 (() => {
   const NS = "http://www.w3.org/2000/svg";
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const svg = (cls, box, inner) => {
     const s = document.createElementNS(NS, "svg");
     s.setAttribute("class", cls);
@@ -39,10 +35,8 @@
       autumn: [leaf(22, 47, -80, "sp-leaf sp-turned"), leaf(36, 28, -75, "sp-leaf sp-turned"), leaf(44, 48, 10, "sp-leaf sp-turned"), leaf(52, 15, -40, "sp-leaf sp-turned")].join("")
         + `<g class="sp-falling">${leaf(40, 52, 30, "sp-leaf sp-turned")}</g>`,
     };
-    const sprig = svg(`sprig sprig-${season}`, "0 0 64 64", branch + parts[season]);
-    if (still || !window.arrivals) sprig.classList.add("drawn");
+    const sprig = svg(`sprig sprig-${season} drawn`, "0 0 64 64", branch + parts[season]);
     head.append(sprig);
-    if (!still && window.arrivals) requestAnimationFrame(() => requestAnimationFrame(() => sprig.classList.add("drawn")));
   }
 
   // 2. Stars over the ridge
@@ -75,7 +69,7 @@
     const io = new IntersectionObserver(es => {
       if (!es.some(e => e.isIntersecting) || !document.documentElement.hasAttribute("data-evening")) return;
       io.disconnect();
-      STARS.forEach(([x, up, size, glow], i) => {
+      STARS.forEach(([x, up, size, glow]) => {
         const star = size > 4
           ? svg("ridge-star", "0 0 10 10", '<path d="M5 0L5.9 4.1L10 5L5.9 5.9L5 10L4.1 5.9L0 5L4.1 4.1Z"/>')
           : svg("ridge-star dot", "0 0 10 10", '<circle cx="5" cy="5" r="5"/>');
@@ -83,7 +77,6 @@
         star.style.top = `${(-up - size / 2).toFixed(1)}px`;
         star.style.width = star.style.height = `${size.toFixed(1)}px`;
         star.style.setProperty("--glow", glow.toFixed(2));
-        if (!still && window.arrivals) star.style.transitionDelay = `${(0.4 + i * 0.75 + (i % 3) * 0.2).toFixed(2)}s`;
         footer.append(star);
       });
       requestAnimationFrame(() => requestAnimationFrame(() => footer.querySelectorAll(".ridge-star").forEach(s => s.classList.add("out"))));
@@ -91,35 +84,11 @@
     io.observe(footer);
   }
 
-  // 3. First light
-  const h = new Date().getHours(), title = document.querySelector("main .page-head h1, main .hero h1");
-  if (title && h >= 5 && h < 10 && !still && window.arrivals) {
-    const words = document.createRange();
-    words.selectNodeContents(title);  // the title's words, not the full width of its line
-    const box = title.parentElement, a = box.getBoundingClientRect(), b = words.getBoundingClientRect();
-    const light = document.createElement("span");
-    light.className = "first-light";
-    light.setAttribute("aria-hidden", "true");
-    const pad = Math.min(b.height * 0.6, 40);
-    light.style.left = `${b.left - a.left - pad}px`;
-    light.style.top = `${b.top - a.top - pad}px`;
-    light.style.width = `${Math.min(b.width, box.clientWidth) + pad * 2}px`;
-    light.style.height = `${b.height + pad * 2}px`;
-    light.addEventListener("animationend", () => light.remove());
-    box.append(light);
-  }
-
-  // 4. Pictures develop in
+  // 3. Pictures
   for (const img of document.querySelectorAll("main img")) {
     if (img.complete || img.closest(".photos-page .photo, .writing-photo, .portrait") || img.width < 120) continue;
     img.classList.add("img-wait");
-    const done = () => {
-      img.classList.remove("img-wait");
-      if (!still && window.arrivals && img.naturalWidth) {
-        img.classList.add("img-in");
-        img.addEventListener("animationend", () => img.classList.remove("img-in"), { once: true });
-      }
-    };
+    const done = () => img.classList.remove("img-wait");
     img.addEventListener("load", done, { once: true });
     img.addEventListener("error", done, { once: true });
   }

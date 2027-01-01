@@ -21,32 +21,6 @@
     slider.closest("[hidden]")?.removeAttribute("hidden");
     slider.addEventListener("input", set);
     set();
-    // The specimens breathe once
-    const box = document.querySelector(".specimens");
-    if (box && window.arrivals && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      let touched = false;
-      slider.addEventListener("pointerdown", () => { touched = true; });
-      slider.addEventListener("keydown", () => { touched = true; });
-      const io = new IntersectionObserver(([e]) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        const start = +slider.value, lo = +slider.min || 400, hi = +slider.max || 600, DUR = 2600;
-        const at = k => k < 0.3 ? start + (hi - start) * Math.sin(k / 0.3 * Math.PI / 2)  // up to the top
-          : k < 0.7 ? hi - (hi - lo) * (1 - Math.cos((k - 0.3) / 0.4 * Math.PI)) / 2     // down to the bottom
-          : lo + (start - lo) * (1 - Math.cos((k - 0.7) / 0.3 * Math.PI)) / 2;           // back to where it was
-        let t0 = 0;
-        const step = now => {
-          if (touched) return;
-          t0 ||= now;
-          const k = Math.min(1, (now - t0) / DUR);
-          slider.value = Math.round(at(k));
-          set();
-          if (k < 1) requestAnimationFrame(step);
-        };
-        setTimeout(() => requestAnimationFrame(step), 400);
-      }, { threshold: 0.6 });
-      io.observe(box);
-    }
   }
   document.querySelector(".col-d")?.removeAttribute("hidden");
 
@@ -133,37 +107,6 @@
       requestAnimationFrame(() => span.classList.add("shown"));
     })
     .catch(() => {});
-})();
-
-// 3b. Tested: a tick draws after each thing checked, one after another
-(() => {
-  const li = [...document.querySelectorAll("main .inspo-item")].find(l => l.querySelector("strong")?.textContent.trim() === "Tested");
-  const text = li?.querySelector("strong")?.nextSibling;
-  if (!text || text.nodeType !== 3 || !window.arrivals || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const m = text.data.match(/^(\s*[^:]+:\s*)(.+?)( and more\.\s*)$/);
-  if (!m) return;
-  const items = m[2].split(", ");
-  const frag = document.createDocumentFragment();
-  frag.append(m[1]);
-  items.forEach((item, i) => {
-    frag.append(item);
-    const tick = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    tick.setAttribute("class", "test-tick");
-    tick.setAttribute("viewBox", "0 0 12 12");
-    tick.setAttribute("aria-hidden", "true");
-    tick.innerHTML = '<path d="M2 6.6 4.8 9.4 10.4 2.8" pathLength="1"/>';
-    tick.style.setProperty("--d", `${(0.2 + i * 0.35).toFixed(2)}s`);
-    frag.append(tick);
-    if (i < items.length - 1) frag.append(", ");
-  });
-  frag.append(m[3]);
-  text.replaceWith(frag);
-  const io = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    io.disconnect();
-    li.classList.add("ticked");
-  }, { threshold: 0.8 });
-  io.observe(li);
 })();
 
 // 4. Thanks to: what each one is doing right now
