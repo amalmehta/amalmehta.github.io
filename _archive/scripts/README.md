@@ -19,3 +19,5 @@ Everything that used to draw, write or count itself in on arrival is still on th
 `paper.js`: `window.arrivals = false`.
 
 `math.js` (moved the same day): the first Math I love animations, replaced by `math3d.js`; no page loaded it anymore.
+
+`media.js` (moved 2026-12-31): looping clips that loaded only near the screen; no page had loaded it for weeks.

@@ -132,15 +132,10 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 /* Under the portrait, shown only while you point at it (or, on phones, after a tap: portrait.js): INFP */
 .portrait-box { position: relative; width: fit-content; flex-shrink: 0; line-height: 0; }
-.mbti { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 0.95rem); line-height: 1; font-size: var(--t-xs);
-  letter-spacing: 0.22em; color: var(--faint); opacity: 0; transition: opacity 0.5s var(--settle); pointer-events: none; }
-.portrait-box:hover .mbti, .portrait-box.tapped .mbti { opacity: 1; }
-@media (max-width: 819px) { .mbti { transform: translate(-50%, 0.8rem); } .portrait-box { margin-bottom: 0.3rem; } }
+@media (max-width: 819px) { .portrait-box { margin-bottom: 0.3rem; } }
 /* Easier to read since 2026-12-31: a little heavier, more room between lines, longer lines; the second paragraph in full text colour. Before: line-height 1.4, 38ch, weight 400; .hero-sub in var(--muted), 52ch */
 .lede { font-family: var(--serif); font-size: clamp(var(--t-xl), 2.6vw, var(--t-xxl)); font-weight: 450; line-height: 1.5; max-width: 44ch; margin: 0 0 1.25rem; }
 .hero-sub { color: var(--text); line-height: 1.7; max-width: 58ch; margin: 0 0 1.75rem; }
-.hello { margin: 0 0 0.6rem; font-weight: 500; }
-.hello a { white-space: nowrap; }
 .contact { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.5rem; font-size: var(--t-m); }
 .copy-email { margin-left: 0.45rem; padding: 0.1rem 0.55rem; font: 600 var(--t-xs)/1.4 var(--sans); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; vertical-align: 0.1em; }
 /* On touch screens the button keeps its size but gets a fingertip-sized tap area (about 45 px tall). */
@@ -206,9 +201,8 @@ h3 { font-family: var(--serif); font-weight: 600; font-size: var(--t-xxl); line-
 /* A Featured card's year and status, and Rewarding's pre-registered results */
 .card-when { margin: 0 0 0.2rem !important; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }  /* 13px in --faint until 2026-12-31 */
 .case-updated { margin: -0.1rem 0 0.4rem !important; font-size: var(--t-s); color: var(--faint); }  /* deep dives: the month the page last changed */
-.card-results { font-size: var(--t-m); color: var(--muted); }
 /* The honest miss on each Featured card, and the current bet under each thought */
-.card-miss, .bet { font-size: var(--t-m); color: var(--muted); }
+.bet { font-size: var(--t-m); color: var(--muted); }
 :is(.card-miss, .bet) > span:first-child { display: block; font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--warm); }
 /* The image opens the live demo too; the text link is the one for keyboards and screen readers. */
 .shot-link { display: contents; }
@@ -223,7 +217,7 @@ h3 { font-family: var(--serif); font-weight: 600; font-size: var(--t-xxl); line-
 .mini .links { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: 0.35rem; font-size: var(--t-m); }
 .mini .links.private { display: block; font-size: var(--t-s); color: var(--faint); }
 /* Apps you can use: an icon, a line, and a Buy button that goes to the Lemon Squeezy checkout */
-.apps-intro, .joys-intro, .math-intro { color: var(--muted); margin: 0 0 1.25rem; }
+.apps-intro { color: var(--muted); margin: 0 0 1.25rem; }
 .apps-intro a { white-space: nowrap; }  /* "All my apps →" stays one tap target on small phones */
 .apps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
 @media (min-width: 720px) { .apps { grid-template-columns: 1fr 1fr; } }
@@ -237,7 +231,6 @@ h3 { font-family: var(--serif); font-weight: 600; font-size: var(--t-xxl); line-
 .app .app-shot { grid-column: 1 / -1; margin: 0 0 0.2rem; }  /* a screenshot across the top of the card */
 .app h3 { font-size: var(--t-xl); margin: 0.1rem 0 0.25rem; }
 .app p { margin: 0; font-size: var(--t-m); line-height: 1.55; color: var(--muted); }
-.app .app-meta { margin-top: 0.35rem; font-size: var(--t-s); color: var(--faint); }
 .app .links { margin-top: 0.75rem; }
 .soon { display: inline-block; padding: 0.4rem 0.95rem; border-radius: 8px; font-weight: 600; font-size: var(--t-s); color: var(--warm); background: var(--warm-soft); }
 .download { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.42rem 0.95rem; border-radius: 8px; font-weight: 600; font-size: var(--t-m); color: #fff; background: var(--accent); transition: background-color 0.2s var(--settle); }
@@ -248,11 +241,7 @@ h3 { font-family: var(--serif); font-weight: 600; font-size: var(--t-xxl); line-
 .app .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; }
 .app .app-note { margin-top: 0.45rem; font-size: var(--t-s); color: var(--faint); }
 .apps-note { margin: 0.9rem 0 0; font-size: var(--t-s); color: var(--faint); }
-.buy { display: inline-block; padding: 0.4rem 0.95rem; border-radius: 8px; font-weight: 600; font-size: var(--t-m); background: var(--accent-soft); transition: background-color 0.2s var(--settle); }
-.buy:hover { text-decoration: none; background: color-mix(in srgb, var(--accent) 16%, var(--accent-soft)); }
-.buy { white-space: nowrap; }
 @media (max-width: 480px) { .app { grid-template-columns: 48px 1fr; gap: 0.8rem; padding: 1rem 0.9rem; } .app-icon { width: 48px; height: 48px; } }
-@media (pointer: coarse) { .buy { padding-block: 0.65rem; } }
 /* Built for fun: the rest of More projects, closed until clicked (anchors.js opens it for a link to one of them) */
 .fun { margin-top: 1.25rem; }
 .fun > summary { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.5rem 0; border-top: 1px solid var(--line); cursor: pointer; list-style: none;
@@ -261,15 +250,12 @@ h3 { font-family: var(--serif); font-weight: 600; font-size: var(--t-xxl); line-
 .fun > summary::before { content: ""; width: 0.4rem; height: 0.4rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform 0.2s var(--settle); }
 .fun[open] > summary::before { transform: rotate(45deg); }
 .fun > summary:hover { color: var(--text); }
-.fun-count { font-weight: 500; letter-spacing: 0.02em; text-transform: none; color: var(--faint); }
 .shot { margin: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); aspect-ratio: 16 / 10; transition: border-color 0.2s var(--settle), transform 0.2s var(--settle), box-shadow 0.2s var(--settle); }
 /* The card's <picture> (AVIF with a WebP fallback) lays out as if it were just the image. */
 .shot picture { display: contents; }
 .shot img, .shot video { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
 .shot video { cursor: pointer; }
-.shot.contain img, .shot.contain video { object-fit: contain; object-position: center; background: #fcfcfa; }
 /* For a wide screenshot whose useful part is on the right */
-.shot.crop-right img, .shot.crop-right video { object-position: top right; }
 .project-text p { margin: 0 0 0.6rem; }
 .project-text h3 { font-size: var(--t-xxl); margin-bottom: 0.35rem; }
 .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; font-size: 0.875rem; color: var(--muted); }  /* 13px in --faint until 2026-12-31 */
@@ -308,7 +294,7 @@ h3 { font-family: var(--serif); font-weight: 600; font-size: var(--t-xxl); line-
 
 /* Touch screens: links in rows and lines of text get at least a 24 px tall tap area */
 @media (pointer: coarse) {
-  .contact a, .hello a, .links a, .links .link-btn, .footer a, .page-link a, .more a, .outside a { display: inline-block; padding-block: 0.25rem; }
+  .contact a, .links a, .links .link-btn, .footer a, .more a, .outside a { display: inline-block; padding-block: 0.25rem; }
 }
 
 /* Hidden replay: "soccer tournaments" in Outside work opens it (messi.js); it looks like plain text */
@@ -402,17 +388,6 @@ picture { display: contents; }
 .more a, .footer a, .credit a, .outside a, .page-head p a, .role p:not(.links):not(.tags) a, .writing p:not(.when) a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .nav-links .file { font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.04em; color: var(--faint); }
 
-/* Musings: short notes in three groups, side by side on wide screens */
-.musings { display: grid; gap: 1.25rem; }
-@media (min-width: 820px) { .musings { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); } }  /* hidden groups take no column */
-.musing-group { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem 1.25rem 0.4rem; }
-.musing-group h3 { font-size: var(--t-xl); margin: 0 0 0.15rem; }
-.musing-blurb { margin: 0 0 0.9rem; font-size: var(--t-m); color: var(--muted); }
-.musing { border-top: 1px solid var(--line); padding: 0.9rem 0; }
-.musing .when { margin: 0; font-size: var(--t-s); }
-.musing h4 { font-family: var(--serif); font-weight: 600; font-size: var(--t-l); line-height: 1.3; margin: 0.2rem 0 0.35rem; }
-.musing p:last-child { margin: 0; font-size: var(--t-m); }
-.musing-empty { border-top: 1px dashed var(--line); padding: 0.9rem 0; margin: 0; font-size: var(--t-m); font-style: italic; color: var(--muted); }
 .nav-name, .nav-links a { white-space: nowrap; }
 /* Narrow screens: there's room for three links. On the profile, Featured projects start right below
    the intro while Research is screens further down, so Projects gives way; on the other pages Profile
@@ -499,7 +474,6 @@ picture { display: contents; }
 .photo img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
 .photo figcaption { margin-top: 0.55rem; font-size: var(--t-m); color: var(--muted); line-height: 1.45; }
 .photo figcaption strong { display: block; color: var(--text); font-weight: 600; }
-.photos-empty { grid-column: 1 / -1; margin: 0; padding: 1rem 0; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); color: var(--muted); font-style: italic; }
 /* Travel's color script: one small frame of colour per trip, in date order, above the reel */
 .wishlist-note { margin: -1.25rem 0 1.5rem; color: var(--muted); font-size: var(--t-m); }
 .wishlist + .wishlist { margin-top: 3rem; }
@@ -516,8 +490,7 @@ picture { display: contents; }
 .events time { margin-left: auto; font-size: var(--t-m); color: var(--warm); font-variant-numeric: tabular-nums; }
 .events .trip-countdown { margin: 0 0 0 auto; } .events .trip-countdown + time { margin-left: 0; }  /* events.js: the pill sits just before the date */
 /* Profile: a short through-line above the Research & work timeline */
-.section-intro { max-width: 68ch; margin: 0 0 2rem; font-family: var(--sans); font-size: var(--t-l); line-height: 1.75; color: var(--text); }  /* the body sans reads easier than the serif at this length */
-@media (min-width: 720px) { #research .section-intro { margin-left: 11rem; max-width: calc(860px - 11rem); } #writeups .thanks { margin-left: 11rem; max-width: calc(860px - 11rem); } }  /* starts where the role titles do: years column plus gap */
+@media (min-width: 720px) { #writeups .thanks { margin-left: 11rem; max-width: calc(860px - 11rem); } }  /* starts where the role titles do: years column plus gap */
 /* Travel map (built by tools/make-map.py): countries I've been to tinted, a pin per place, coloured by kind */
 .travel-map { margin: 0 0 3rem; }
 .travel-map svg { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.35); }
@@ -637,7 +610,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 @keyframes key-nudge-r { to { left: 5px; } }
 @keyframes key-nudge-l { to { left: -5px; } }
 .writing .more { margin: 0; font-size: var(--t-m); }
-.writings-empty { margin: 0; padding: 0 0 1rem; border-bottom: 1px dashed var(--line); color: var(--muted); font-style: italic; }
 
 /* Values & inspiration: its own page (values.html), linked from the footer */
 .values { list-style: none; padding: 0; margin: 0 0 3rem; counter-reset: value; }
@@ -662,13 +634,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 /* Inspiration: a card per person or thing, with a drawing, in a grid like the photos */
 .inspo:has(.inspo-card) { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 /* Collaborators share a row on the same columns as the other cards, a small handshake over the gap between their drawings */
-.inspo-pair { position: relative; grid-column: 1 / -1; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-.handshake { display: flex; justify-content: center; }
-.handshake svg { box-sizing: border-box; width: 2rem; height: 2rem; padding: 0.38rem; border-radius: 50%; background: var(--warm-soft); color: var(--warm); box-shadow: 0 0 0 3px var(--bg); }
-@media (min-width: 576px) {
-  .handshake { position: absolute; z-index: 1; top: 0; left: 0; width: calc((100% - 1.5rem) / 2); aspect-ratio: 3 / 2; align-items: center; justify-content: flex-end; pointer-events: none; }  /* as tall as the first drawing */
-  .handshake svg { transform: translateX(calc(50% + 0.75rem)); }
-}
 .inspo-link { display: block; margin-top: 0.3rem; font-weight: 500; }
 .media, .watching, .tools { margin-top: 3rem; }
 .media-kind { display: inline-block; margin-right: 0.4rem; padding: 0 0.5rem; font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.03em; border-radius: 8px; background: var(--warm-soft); color: var(--warm); vertical-align: 0.1em; }
@@ -714,8 +679,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .work-stage ol { list-style: none; margin: 0; padding: 0; }
 .work-stage li { padding: 0.55rem 0; border-top: 1px solid var(--line); font-weight: 500; line-height: 1.4; color: var(--text); }
 .work-stage li:first-child { border-top: 0; padding-top: 0; }
-.work-motto { margin: 1.6rem 0 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: var(--t-xl); color: var(--text); }
-.work-motto .sep { margin: 0 0.7rem; color: var(--warm); font-style: normal; }
 /* The dragon and the butterfly, between Beliefs and Ways I want to lead my life (tools/draw-dragon.py). Both still. */
 .dragonfly{display:block;width:100%;height:auto;margin:3.5rem 0 1rem;overflow:visible}
 .dragonfly .paper{fill:var(--page-bg,var(--bg))}
@@ -750,7 +713,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 #beliefs-predictions .changed { display: block; margin-top: 0.35rem; font-size: var(--t-m); color: var(--muted); }
 /* Predictions: upright serif at a calmer size, so a list of longer claims scans easily */
 #beliefs-predictions .inspo-item strong { font-style: normal; font-weight: 400; font-size: var(--t-l); line-height: 1.5; }
-.inspo-empty { padding: 1rem 0; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); color: var(--muted); font-style: italic; }
 .inspo + .section-title, .tiles + .section-title, .books + .section-title { margin-top: 3rem; }
 .tiles + .books, .photos + .books, .learn + .books { margin-top: 3rem; }
 .books + .papers, .papers + .math, .papers + .media { margin-top: 3rem; }
@@ -793,11 +755,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .stars[data-stars="0"] { --stars: 0; } .stars[data-stars="0.5"] { --stars: 0.5; } .stars[data-stars="1"] { --stars: 1; } .stars[data-stars="1.5"] { --stars: 1.5; } .stars[data-stars="2"] { --stars: 2; } .stars[data-stars="2.5"] { --stars: 2.5; } .stars[data-stars="3"] { --stars: 3; } .stars[data-stars="3.5"] { --stars: 3.5; } .stars[data-stars="4"] { --stars: 4; } .stars[data-stars="4.5"] { --stars: 4.5; } .stars[data-stars="5"] { --stars: 5; }
 @media (prefers-reduced-motion: reduce) { .book { transition: none; } }
 /* Live interests: hobbies as tiles */
-/* Math I love: small dark canvases in a 3Blue1Brown-like style; without JS they stay dark panels above their text */
-.math-grid { list-style: none; padding: 0; margin: 0 0 3rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-.math-card canvas { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; background: #15171c; cursor: pointer; box-shadow: 0 10px 26px -16px rgb(0 0 0 / 0.5); }
-.math-card h3 { margin: 0.65rem 0 0.2rem; font-family: var(--serif); font-size: var(--t-l); font-weight: 600; }
-.math-card p { margin: 0; font-size: var(--t-m); color: var(--muted); line-height: 1.5; }
 /* Math I love (math3d.js): one draggable 3D scene with a tab per idea; without JS, a plain list */
 .math3d { margin: 0 0 3rem; }
 .math3d-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.8rem; }
@@ -873,7 +830,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .tile-icon .roll { transform-origin: 12px 12px; }
 .tile-icon .sway { transform-origin: 13px 20.5px; }
 .tile-icon .reach { transform-origin: 7px 13.5px; }
-.tile-icon .twinkle { transform-origin: 19.5px 4px; }
 .tile-icon { transition: transform 0.25s var(--settle); }
 .tile h3 { font-family: var(--serif); font-weight: 600; font-size: var(--t-xl); line-height: 1.3; margin: 0 0 0.3rem; }
 /* A tile with somewhere to go: its title is the link, and the whole tile is clickable */
@@ -886,8 +842,7 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .tile:has(.tile-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 .tile p { margin: 0; font-size: var(--t-m); line-height: 1.55; color: var(--text); }
 
-.page-link { margin: 0; }
-.page-link + .section-title, .art + .section-title { margin-top: 3rem; }
+.art + .section-title { margin-top: 3rem; }
 .inspo + .art { margin-top: 3rem; }
 
 /* Hidden game: a skier on the Hokkaido drawing opens Pong (pong.js) */
@@ -945,7 +900,7 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
   .belief-tabs { display: none !important; }
   .belief-panel[hidden] { display: block !important; }
   .beliefs.tabbed .belief-heading { display: block; }
-  .site-header, .skip, .hero::before, .shot, .portrait, picture, dialog, .pong, .hello, .copy-email, .anchor { display: none !important; }
+  .site-header, .skip, .hero::before, .shot, .portrait, picture, dialog, .pong, .copy-email, .anchor { display: none !important; }
   .wrap { max-width: none; padding: 0; }
   .hero { display: block; padding: 0 0 0.6rem; }
   .hero h1 { font-size: 22pt; margin: 0 0 0.3rem; }
@@ -975,16 +930,14 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
   .wishlist-note { margin: 0 0 0.6rem; }
   .photo { break-inside: avoid; }
   /* Links are dead ends on paper, so print where they go */
-  .links a[href^="http"]::after, .contact a[href^="http"]::after, .page-link a[href^="http"]::after { content: " — " attr(href); }
+  .links a[href^="http"]::after, .contact a[href^="http"]::after { content: " — " attr(href); }
   .links a[href^="papers/"]::after, .contact a[href^="resume/"]::after { content: " — amalmehta.com/" attr(href); }
   .links, .contact { overflow-wrap: anywhere; }
 }
 
 /* Warm notes: chat offer under the hello, a line after More projects, advisor thanks, footer sign-off */
-.hello-more { max-width: 60ch; margin: 0 0 0.9rem; color: var(--muted); font-size: var(--t-m); }
-.minis-note, .thanks, .inspo-note { max-width: 68ch; margin: 1.4rem 0 0; color: var(--muted); }
+.thanks { max-width: 68ch; margin: 1.4rem 0 0; color: var(--muted); }
 .thanks { font-family: var(--serif); font-style: italic; font-size: var(--t-l); }
-.minis-note a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 /* End credits: a short roll under the footer links, role on the left, name in serif italic */
 .footer .credits { margin: 1.6rem 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1.2rem; align-items: baseline; }
 .footer .credits dt { text-align: right; }  /* labels and names meet in the middle */
@@ -994,9 +947,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .footer .credits dd { margin: 0; font-family: var(--serif); font-style: italic; font-size: var(--t-l); color: var(--text); }
 @media (max-width: 480px) { .footer .credits { grid-template-columns: 1fr; row-gap: 0; } .footer .credits dt, .footer .credits dd { text-align: center; } .footer .credits dd + dt { margin-top: 0.4rem; } }
 
-/* A quiet privacy note under the credits */
-.footer .footer-note { margin-top: 0.5rem; font-size: var(--t-s); color: var(--faint); }
-.footer .footer-note + .footer-note { margin-top: 0.15rem; }
 
 .footer .secrets { display: block; margin-top: 0.2rem; font-family: var(--sans); font-style: normal; font-size: var(--t-xs); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
 
@@ -1009,15 +959,15 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 
 /* Card links: the underline grows from the left on hover */
-.links a, .page-link a, .nav-links a { transition: color 0.2s var(--settle); }
-.links a:hover, .page-link a:hover, .nav-links a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.links a, .nav-links a { transition: color 0.2s var(--settle); }
+.links a:hover, .nav-links a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .nav-links a:hover { text-underline-offset: 0.4em; }
-.links a.buy, .links a.download { background-image: none; }
+.links a.download { background-image: none; }
 .links a.download { background-color: var(--accent); }  /* the underline rule above would clear it */
 .links a.download:hover { background-color: color-mix(in srgb, var(--accent) 85%, #000); }
 @media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) .links a.download:hover { background-color: color-mix(in srgb, var(--accent) 85%, #fff); } }
 :where(:root[data-theme="dark"]) .links a.download:hover { background-color: color-mix(in srgb, var(--accent) 85%, #fff); }
-@media (prefers-reduced-motion: reduce) { .links a, .page-link a, .nav-links a { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .links a, .nav-links a { transition: none; } }
 
 /* Featured cards: a soft blue-to-terracotta glow around the image on hover */
 .featured .project:hover .shot { border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
@@ -1227,7 +1177,6 @@ html:has(.case-figure.wide), body:has(.case-figure.wide) { overflow-x: clip; }
 @media (min-width: 601px) { .footer-in-menu { display: none; } }  /* already in the menu above; a phone's menu is shorter, so they stay there */
 
 /* Thinking: other topics on my mind, small cards with an icon each, above the questions */
-.other-thoughts { margin: 0 0 3rem; }
 .topics { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.7rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 720px) { .topics { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .topic { display: flex; align-items: center; gap: 0.7rem; padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
@@ -1452,15 +1401,6 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 
 @media print { .paper-line { display: none; } }
 
-/* Footer end credits (nav.js): the page's section titles roll up through a window and settle on the credit */
-.roll-window { height: var(--win, auto); overflow: hidden; margin: 0.6rem 0 0; -webkit-mask: linear-gradient(transparent, #000 30%, #000 70%, transparent); mask: linear-gradient(transparent, #000 30%, #000 70%, transparent); }
-.roll-window .credits { margin: 0; }
-.roll-track { translate: 0 var(--win, 0); }
-.roll-window.rolled .roll-track { translate: 0 calc(-1 * var(--travel, 0px)); transition: translate var(--roll, 4s) cubic-bezier(0.35, 0.1, 0.25, 1); }
-.roll-line { margin: 0; padding: 0.3rem 0; text-align: center; font-size: var(--t-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-.roll-window.done .roll-line { opacity: 0; transition: opacity 0.8s var(--settle); }
-.roll-line.roll-head { font-family: var(--serif); font-style: italic; text-transform: none; letter-spacing: 0; font-size: var(--t-m); color: var(--faint); }
-@media print { .roll-window { height: auto; -webkit-mask: none; mask: none; } .roll-track { translate: none; } .roll-line { display: none; } }
 
 /* Interests, Events (events.js): the far-off count flips down like a departure board */
 .flip-num { display: inline-block; min-width: 1.6em; margin: 0 0.15em; padding: 0 0.25em; border-radius: 4px; text-align: center; font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--warm) 16%, transparent); box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--warm) 30%, transparent); background-image: linear-gradient(transparent calc(50% - 0.5px), color-mix(in srgb, var(--warm) 30%, transparent) 50%, transparent calc(50% + 0.5px)); }
@@ -1586,7 +1526,6 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 @media (prefers-reduced-motion: reduce) { .game-box { animation: none; } }
 
 /* Research & work, robot soccer: the live 3D world that takes the drawing's place (soccer.js, soccer-world.js) */
-.sim-badge { border: 0; cursor: pointer; z-index: 3; }
 .shot.sim-open { scroll-margin-top: 5rem; }
 .shot.sim-open > img { display: none; }
 .sim-box { border-radius: 12px; overflow: hidden; background: #0d1117; color: #eef1f5; box-shadow: 0 18px 44px -20px rgb(0 0 0 / 0.55); animation: game-open 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; font: var(--t-s)/1.4 var(--sans); }
@@ -1881,13 +1820,6 @@ img.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 .change-day li { position: relative; margin: 0 0 0.55rem; max-width: 70ch; line-height: 1.55; }
 .change-day li::before { content: ""; position: absolute; left: calc(-1.1rem - 3.5px); top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
-/* Apps you can use: iPhone apps on their way to the App Store */
-.iphone-apps { margin-top: 1.6rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
-.iphone-apps h3 { margin: 0 0 0.6rem; font: 600 var(--t-s)/1.3 var(--sans); letter-spacing: 0.04em; text-transform: uppercase; color: var(--warm); }
-.iphone-apps ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
-.iphone-apps li { line-height: 1.55; }
-.iphone-apps strong { margin-right: 0.35rem; }
-.iphone-apps .soon { margin-left: 0.35rem; padding: 0.1rem 0.6rem; font-size: var(--t-xs); vertical-align: 0.08em; }
 
 /* What changed (activity.js): the last eight weeks, a dot per day sized by how much changed */
 .activity { margin: 0 0 2rem; }
@@ -1903,10 +1835,6 @@ img.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 .activity circle:hover { fill: var(--warm); }
 
 /* Footer (nav.js): the credits rise into place like a film's end credits */
-.footer .credits.roll-wait > div { opacity: 0; translate: 0 22px; }
-.footer .credits.roll-play > div > * { animation: credit-rise 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.footer .credits.roll-play > div > dd { animation-delay: 0.45s; }
-@keyframes credit-rise { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: 0 0; } }
 
 /* Travel: a place's drawing gives way to a zoomed-in patch of the map (map.js) */
 .place-frame { position: relative; cursor: zoom-in; }
@@ -2001,8 +1929,6 @@ body { line-height: 1.7; }
 .role, .project { margin-bottom: 3.8rem; }
 .chip { background: color-mix(in srgb, var(--accent-soft) 70%, transparent); color: color-mix(in srgb, var(--accent) 80%, var(--muted)); }
 
-/* Home footer: a handwritten line under the closing ensō */
-.footer .little-things { margin: 0.5rem 0 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: var(--t-xl); color: var(--warm); transform: rotate(-2deg); }
 
 /* Evening paper (nav.js): after sunset by the visitor's clock, the paper warms and dims a shade, like lamplight */
 @media (prefers-color-scheme: light) {
@@ -2434,7 +2360,6 @@ html.redline .rl-badge { display: flex; }
 /* Colophon (colophon.html, colophon.js) */
 .col-part { margin-bottom: 3.6rem; }
 .col-note { max-width: 62ch; color: var(--muted); }
-.col-sub { margin: 2rem 0 0.2rem; font: 600 var(--t-xs)/1.4 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
 .specimens { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.2rem; margin: 1rem 0 0.8rem; }
 .specimen { margin: 0; padding: 1.4rem 1.4rem 1.2rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .specimen.serif { font-family: var(--serif); font-weight: 500; }
@@ -2463,9 +2388,6 @@ html.redline .rl-badge { display: flex; }
 .sw[data-t="been"] .sw-chip { background: var(--been); }
 .sw[data-t="redline"] .sw-chip { background: var(--redline); }
 .touches .inspo-item a { white-space: nowrap; }
-.col-btn { margin-left: 0.3rem; padding: 0.15rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--accent); font: 500 var(--t-s)/1.4 var(--sans); cursor: pointer; }
-.col-btn:hover { border-color: var(--accent); }
-.col-btn[aria-pressed="true"] { border-color: var(--redline); color: var(--redline); }
 @media (prefers-reduced-motion: reduce) { .sw-chip { transition: none; } }
 
 /* Writings pieces and trip posts (initial.js): the first letter as a large ink initial that writes itself in once */
@@ -3411,3 +3333,8 @@ main section:has(> .sub-title:first-child), main .page-jump ~ section[class]:has
 @media (min-width: 640px) { .values { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; } }
 .case-nav[hidden] { display: none; }
 @media (min-width: 601px) { .lab-tabs { gap: 0 1.1rem; } .lab-tabs button { font-size: 0.9375rem; } }
+/* What changed: older days fold to a date and a count (make-changes.py), opened by a link to the day (changes.js) */
+.change-day:has(> .fold) { margin: 0; }
+.change-day .fold > summary h2 { margin: 0; }
+.change-day:last-child .fold { border-bottom: 1px solid var(--line); }
+.change-day:not(:last-child) .fold { border-bottom: 0; }
