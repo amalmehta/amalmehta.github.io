@@ -3010,13 +3010,77 @@ def morocco():
     return svg("morocco", "".join(b), ("#7fb6e6", "#e6f2fb"))
 
 
+# ---------------------------------------------------------------- Zion: Angels Landing above the Virgin River, 2023
+def zion():
+    rng = random.Random(73)
+    b = []
+    red, cream, dusk = "#b95a3c", "#ecd0ae", "#5a2418"
+    b.append(glow(610, 400, 620, 260, "#ffe9cf", 0.65))
+    b.append(clouds(rng, 3, 50, 130, opacity=0.6))
+    # Down the canyon: temples in haze, pale caps over red
+    far = [(330, 620), (352, 338), (398, 304), (468, 298), (502, 336), (544, 352), (578, 300), (642, 284), (694, 302), (724, 352),
+           (772, 362), (802, 312), (862, 300), (902, 342), (924, 620)]
+    b.append(poly(far, "#d6a898"))
+    for cap in ([(352, 338), (398, 304), (468, 298), (502, 336), (500, 362), (351, 364)],
+                [(544, 352), (578, 300), (642, 284), (694, 302), (724, 352), (722, 340), (548, 372)],
+                [(772, 362), (802, 312), (862, 300), (902, 342), (904, 372), (772, 380)]):
+        b.append(poly(cap, "#f0dfd0"))
+    b.append(glow(620, 560, 420, 150, "#fff1e2", 0.7))
+    # The west wall, left: cream Navajo sandstone over red, streaked with desert varnish
+    left = [(0, 660), (0, 118), (72, 94), (150, 104), (202, 140), (236, 150), (262, 212), (300, 238), (332, 332), (374, 424), (422, 524), (476, 660)]
+    b.append(poly(left, red))
+    b.append(poly([(0, 118), (72, 94), (150, 104), (202, 140), (236, 150), (262, 212), (252, 268), (204, 252), (142, 274), (80, 258), (0, 280)], cream))
+    b.append(poly([(236, 150), (262, 212), (300, 238), (332, 332), (374, 424), (422, 524), (476, 660), (352, 660), (302, 424), (252, 268)], dusk, opacity="0.2"))
+    # The east wall, right
+    right = [(1200, 660), (1200, 150), (1130, 128), (1062, 150), (1012, 200), (962, 222), (932, 302), (882, 384), (842, 484), (792, 566), (744, 660)]
+    b.append(poly(right, "#b4573a"))
+    b.append(poly([(1200, 150), (1130, 128), (1062, 150), (1012, 200), (962, 222), (948, 274), (1010, 264), (1080, 286), (1140, 270), (1200, 292)], "#e8caa6"))
+    b.append(poly([(962, 222), (932, 302), (882, 384), (842, 484), (792, 566), (744, 660), (884, 660), (930, 436), (948, 274)], dusk, opacity="0.18"))
+    for x0, x1, top in ((14, 236, 286), (968, 1190, 300)):
+        for _ in range(11):
+            x = rng.uniform(x0, x1)
+            y = top + rng.uniform(0, 50)
+            b.append(f'<path d="M{x:.0f},{y:.0f} C{x + 8:.0f},{y + 110:.0f} {x - 8:.0f},{y + 210:.0f} {x + rng.uniform(-6, 12):.0f},{y + rng.uniform(250, 330):.0f}" '
+                     f'fill="none" stroke="#7c3322" stroke-width="{rng.uniform(3, 7):.1f}" stroke-linecap="round" opacity="0.38"/>')
+        for y in (336, 410, 492, 570):  # bedding planes
+            b.append(f'<path d="M{x0},{y + rng.uniform(-8, 8):.0f} Q{(x0 + x1) / 2:.0f},{y + rng.uniform(-14, 14):.0f} {x1},{y + rng.uniform(-8, 8):.0f}" '
+                     f'fill="none" stroke="#8f3f2a" stroke-width="2" opacity="0.3"/>')
+    # Angels Landing: the fin in the middle of the canyon, its spine climbing from the left
+    fin = [(468, 660), (500, 566), (528, 474), (548, 404), (566, 354), (590, 328), (612, 322), (634, 334), (652, 374), (676, 442), (706, 522), (740, 602), (764, 660)]
+    b.append(poly(fin, "#c8694a"))
+    b.append(poly([(566, 354), (590, 328), (612, 322), (634, 334), (652, 374), (632, 384), (606, 368), (584, 388)], "#ebcda8"))
+    b.append(poly([(612, 322), (634, 334), (652, 374), (676, 442), (706, 522), (740, 602), (764, 660), (644, 660), (624, 470)], dusk, opacity="0.22"))
+    for x, y in ((540, 500), (560, 560), (598, 470), (586, 600)):
+        b.append(f'<path d="M{x},{y} C{x + 6},{y + 40} {x - 4},{y + 70} {x + 6},{y + 100}" fill="none" stroke="#8f3f2a" stroke-width="3" opacity="0.35"/>')
+    # The chain along the spine, and three hikers on it
+    b.append('<path d="M514,520 L528,474 L548,404 L566,354 L590,328" fill="none" stroke="#3b3a37" stroke-width="1.4" stroke-dasharray="3 3"/>')
+    for x, y, c in ((531, 466, "#c8402f"), (545, 414, "#24364d"), (561, 366, "#e0a030")):
+        b.append(f'<path d="M{x},{y} v-7" stroke="{c}" stroke-width="3.8" stroke-linecap="round"/><circle cx="{x}" cy="{y - 11.5:.1f}" r="2.2" fill="{INK}"/>')
+    # The canyon floor: cottonwoods along the Virgin River
+    b.append('<path d="M0,640 C300,612 900,612 1200,640 L1200,800 L0,800 Z" fill="#7d9455"/>')
+    for _ in range(150):
+        y = rng.uniform(626, 760)
+        r = 7 + (y - 620) * 0.16
+        x = rng.uniform(-10, W + 10)
+        b.append(f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{r * rng.uniform(1.0, 1.5):.0f}" ry="{r:.0f}" fill="{rng.choice(("#5f8a44", "#6f9a4c", "#527a3e", "#88a85a"))}"/>')
+    b.append('<path d="M600,622 C650,640 520,656 566,680 C640,716 380,730 430,800 L660,800 C610,744 780,716 660,676 C600,656 690,640 616,622 Z" fill="#7fc3be"/>')
+    b.append('<path d="M592,648 C560,664 600,684 560,704 M620,700 C560,726 520,752 520,790" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.5"/>')
+    # Red ledges in front, with a pinyon on the left one
+    b.append('<path d="M0,704 C130,690 250,728 340,800 L0,800 Z M1200,690 C1080,690 960,736 880,800 L1200,800 Z" fill="#8a3b28"/>')
+    b.append('<path d="M0,704 C130,690 250,728 340,800 L300,800 C230,744 120,716 0,724 Z M1200,690 C1080,690 960,736 880,800 L920,800 C990,748 1090,712 1200,710 Z" fill="#c8694a"/>')
+    b.append('<path d="M150,720 C146,690 158,668 152,640" fill="none" stroke="#3b2a22" stroke-width="7" stroke-linecap="round"/>')
+    for dx, dy, rx, ry in ((-26, -70, 34, 18), (20, -82, 38, 20), (-4, -104, 32, 18), (30, -60, 24, 13)):
+        b.append(f'<ellipse cx="{150 + dx}" cy="{720 + dy}" rx="{rx}" ry="{ry}" fill="{rng.choice(("#2f4a3c", "#294235", "#365443"))}"/>')
+    return svg("zion", "".join(b), ("#6fa3d8", "#f3e3d0"))
+
+
 PLACES = (("cerro-torre", cerro_torre),("hokkaido", hokkaido), ("lofoten", lofoten), ("patagonia", patagonia),
           ("bhutan", bhutan), ("samarkand", samarkand), ("pamir-highway", pamir_highway), ("faroe-islands", faroe),
           ("chamonix", chamonix), ("garibaldi", garibaldi), ("glacier-national-park", glacier), ("moorea", moorea),
           ("mexico-city", mexico_city), ("azores", azores), ("tonga", tonga),
           ("machu-picchu", machu_picchu), ("seattle-to-dc", seattle_to_dc), ("hunza", hunza),
           ("yosemite", yosemite), ("japan", japan), ("florence", florence),
-          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("morocco", morocco), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines), ("shasta", shasta), ("rainier", rainier), ("bagan", bagan), ("san-jose-to-seattle", san_jose_to_seattle), ("cotopaxi", cotopaxi), ("aconcagua", aconcagua), ("namibia", namibia), ("southern-california", southern_california))
+          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("morocco", morocco), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines), ("shasta", shasta), ("rainier", rainier), ("bagan", bagan), ("san-jose-to-seattle", san_jose_to_seattle), ("cotopaxi", cotopaxi), ("aconcagua", aconcagua), ("namibia", namibia), ("southern-california", southern_california), ("zion", zion))
 os.makedirs(OUT, exist_ok=True)
 for name, fn in PLACES:
     with open(os.path.join(OUT, f"{name}.svg"), "w") as f:
