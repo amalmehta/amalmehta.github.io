@@ -801,8 +801,9 @@ class MediaTest(unittest.TestCase):
                 for src in v["sources"]:
                     self.assertTrue(src.endswith(".mp4"), src)
                     self.assertTrue(src.startswith("assets/media/"), src)
-        self.assertTrue((ROOT / "media.js").is_file())
-        # media.js loads only when there's a clip to play.
+        # media.js loads only when there's a clip to play. With none, it rests in _archive/scripts/; bring it back with the first clip.
+        if PAGE.videos:
+            self.assertTrue((ROOT / "media.js").is_file())
         loaded = '<script src="media.js" defer></script>' in INDEX.read_text(encoding="utf-8")
         self.assertEqual(loaded, bool(PAGE.videos))
 
@@ -930,21 +931,6 @@ class ProjectsTest(unittest.TestCase):
     def test_titles_are_unique(self):
         titles = [p["title"].strip() for p in PAGE.projects]
         self.assertEqual(len(titles), len(set(titles)), titles)
-
-
-class MusingsTest(unittest.TestCase):
-    def test_three_groups(self):
-        for group in ("adventure", "life", "discovery"):
-            with self.subTest(group=group):
-                self.assertIn("musings-" + group, PAGE.ids)
-
-    def test_hidden_until_first_note(self):
-        # Shown and linked from the nav once it has a note; hidden and unlinked before.
-        html = re.sub(r"<!--.*?-->", "", INDEX.read_text(encoding="utf-8"), flags=re.S)
-        has_notes = re.search(r'class="musing"', html) is not None
-        hidden = re.search(r'<section id="musings"[^>]*\bhidden\b', html) is not None
-        linked = ("a", "href", "#musings") in PAGE.links
-        self.assertEqual((hidden, linked), (not has_notes, has_notes))
 
 
 class SkillsTest(unittest.TestCase):
@@ -1436,6 +1422,18 @@ class LinkingTest(unittest.TestCase):
         values = values[:values.index("</ul>")]
         for line in lines:
             self.assertIn(line, unescape(values))
+
+    def test_what_changed_folds_all_but_the_newest_day(self):
+        # Each folded day says how many changes it holds, and changes.js opens the one a link points to.
+        html = (ROOT / "changes.html").read_text(encoding="utf-8")
+        days = re.findall(r'<li class="change-day" id="day-[\d-]+">(.*?)\n      </li>', html, flags=re.S)
+        self.assertGreater(len(days), 1)
+        self.assertNotIn("<details", days[0])
+        for day in days[1:]:
+            count = re.search(r'<details class="fold">\s*<summary><h2>.*?</h2> <span class="fold-line">(\d+) changes?</span></summary>', day)
+            self.assertIsNotNone(count, day[:80])
+            self.assertEqual(int(count[1]), day.count("<li data-t="))
+        self.assertIn('querySelector("details:not([open])")', (ROOT / "changes.js").read_text(encoding="utf-8"))
 
     def test_what_changed_is_in_every_footer(self):
         # The header is only the name and the menu; What changed (changes.html) is linked from every other page's footer.

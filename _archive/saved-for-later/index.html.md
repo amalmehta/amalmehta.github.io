@@ -1809,3 +1809,65 @@ After: “…strations and solves 70% of levels it hasn’t seen. GRPO lifts tha
 ```html
 <a class="deep" href="project-rewarding.html">Code agents deep dive →</a> <a class="deep" href="project-bci.html">BCI deep dive →</a> <a href="writing-how-i-decide.html">
 ```
+
+## Cut 2026-12-31: the Musings section, hidden since 2026-12-14
+
+It sat after How I work, last in `<main>`. Its styles are in `styles.css.md` (same date); its two tests were:
+
+```python
+class MusingsTest(unittest.TestCase):
+    def test_three_groups(self):
+        for group in ("adventure", "life", "discovery"):
+            with self.subTest(group=group):
+                self.assertIn("musings-" + group, PAGE.ids)
+
+    def test_hidden_until_first_note(self):
+        # Shown and linked from the nav once it has a note; hidden and unlinked before.
+        html = re.sub(r"<!--.*?-->", "", INDEX.read_text(encoding="utf-8"), flags=re.S)
+        has_notes = re.search(r'class="musing"', html) is not None
+        hidden = re.search(r'<section id="musings"[^>]*\bhidden\b', html) is not None
+        linked = ("a", "href", "#musings") in PAGE.links
+        self.assertEqual((hidden, linked), (not has_notes, has_notes))
+```
+
+```html
+    <!-- Hidden until the first note is in: delete "hidden" and put the Musings links back in the headers. -->
+    <!-- Hidden again 2026-12-14; to show it, delete "hidden", restore the note below and the Musings link in the top menu. -->
+    <section id="musings" class="wrap section" hidden>
+      <h2 class="section-title">Musings</h2>
+      <!-- A group stays hidden until its first note; delete its "hidden" then. -->
+      <div class="musings">
+        <div class="musing-group" id="musings-adventure">
+          <h3>Adventure</h3>
+          <p class="musing-blurb">Mountains, races, the road &amp; a tad of randomness.</p>
+          <!-- New entries go here, newest first:
+          <article class="musing">
+            <p class="when"><time datetime="2026-10-11">October 11, 2026</time></p>
+            <h4>Title</h4>
+            <p>A few sentences.</p>
+          </article> -->
+        </div>
+        <div class="musing-group" id="musings-life" hidden>
+          <h3>Life</h3>
+          <p class="musing-blurb">Notes on living well.</p>
+          <!-- New entries go here, newest first:
+          <article class="musing">
+            <p class="when"><time datetime="2026-10-11">October 11, 2026</time></p>
+            <h4>Title</h4>
+            <p>A few sentences.</p>
+          </article> -->
+        </div>
+        <div class="musing-group" id="musings-discovery" hidden>
+          <h3>Discovery</h3>
+          <p class="musing-blurb">Ideas and things learned along the way.</p>
+          <!-- New entries go here, newest first:
+          <article class="musing">
+            <p class="when"><time datetime="2026-10-11">October 11, 2026</time></p>
+            <h4>Title</h4>
+            <p>A few sentences.</p>
+          </article> -->
+        </div>
+      </div>
+      <p class="more"><a href="thinking.html">Things I’m thinking about →</a> · <a href="photos.html">Travel →</a></p>
+    </section>
+```

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the What changed page (changes.html): the site's latest changes, newest first, grouped by day, written
-straight from the commit messages (they're already plain sentences). "Updated <month>" in every header
+straight from the commit messages (they're already plain sentences). The newest day is open, older days fold. "Updated <month>" in every header
 links here. Above the list, a strip of the last eight weeks: a dot per day, sized by how many changes went live
 (activity.js fills it in, left to right); a day's dot links to that day's changes. A change with several parts
 (joined by semicolons) gets a line for each part. Also writes changes.xml, an RSS feed of the same changes by day.
@@ -93,9 +93,9 @@ for record in log.split("\x1e")[1:]:
         continue
     if not parts(REWORD.get(subject.strip(), subject.strip())):
         continue  # only took things out
-    if len(changes) < SHOW:
+    if len(changes) < SHOW or day == changes[-1][0]:  # the last day listed is listed whole
         changes.append((day, int(stamp), REWORD.get(subject.strip(), subject.strip())))
-    per_day[day] = per_day.get(day, 0) + 1
+    per_day[day] = per_day.get(day, 0) + len(parts(REWORD.get(subject.strip(), subject.strip())))  # counted as the list shows them
 
 # The activity strip: one dot per day, its area growing with the number of changes
 dots = []
@@ -122,11 +122,17 @@ for day, stamp, subject in changes:
     for part in parts(subject):
         rows.setdefault(day, []).append(f'          <li data-t="{stamp}">{html.escape(part, quote=False)}</li>')
         by_day.setdefault(day, []).append(part)
-for day in sorted(rows, reverse=True):
+for i, day in enumerate(sorted(rows, reverse=True)):  # the newest day is open; each older one folds to its date and count
     d = datetime.date.fromisoformat(day)
-    out.append(f'      <li class="change-day" id="day-{day}">\n        <h2><time datetime="{day}">{d.strftime("%B")} {d.day}, {d.year}</time></h2>\n        <ul>')
+    n = len(rows[day])
+    head = f'<h2><time datetime="{day}">{d.strftime("%B")} {d.day}, {d.year}</time></h2>'
+    out.append(f'      <li class="change-day" id="day-{day}">')
+    out.append(f'        {head}' if i == 0 else
+               f'        <details class="fold">\n        <summary>{head} <span class="fold-line">{n} change{"" if n == 1 else "s"}</span></summary>')
+    out.append("        <ul>")
     out += rows[day]
-    out.append("        </ul>\n      </li>")
+    out.append("        </ul>" if i == 0 else "        </ul>\n        </details>")
+    out.append("      </li>")
 by_day = {day: by_day[day] for day in sorted(by_day, reverse=True)}
 
 page = PAGE.read_text(encoding="utf-8")
