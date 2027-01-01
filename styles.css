@@ -397,7 +397,6 @@ picture { display: contents; }
 .page-head { margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
 .page-head h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 0.75rem; }
 .page-head p { color: var(--muted); margin: 0; }
-@media (min-width: 641px) { .page-head > p:last-of-type { padding-right: 96px; } }  /* clear of the season's sprig (gentle.js) */
 .thoughts { list-style: none; padding: 0; margin: 0; counter-reset: thought; }
 .thought { counter-increment: thought; position: relative; padding: 0 0 1.75rem 2.75rem; margin-bottom: 1.75rem; border-bottom: 1px solid var(--line); }
 .thought::before { content: counter(thought, decimal-leading-zero); position: absolute; left: 0; top: 0.2rem; font-family: var(--serif); font-size: var(--t-l); color: var(--warm); }
@@ -1255,20 +1254,6 @@ body:has(#grateful-for) .footer .credits dd { color: #f6ecd4; }
 .footer-bike { position: absolute; left: 0; top: 0; width: 28px; height: 17px; color: color-mix(in srgb, var(--warm) 80%, var(--text)); transform-origin: 14px 17px; pointer-events: none; opacity: 0; }
 @media print { .footer-bike { display: none; } }
 
-/* Interests, Papers that shaped me (papers.js): a line of years with a dot per paper, dropped in as it scrolls into view */
-.paper-line { position: relative; height: 4.2rem; margin: 0.4rem 0.6rem 2.4rem; border-bottom: 1px solid var(--line); }
-.paper-year { position: absolute; bottom: -1.35rem; left: calc(var(--x) * 100%); translate: -50% 0; font-size: var(--t-xs); color: var(--faint); font-variant-numeric: tabular-nums; }
-.paper-year::before { content: ""; position: absolute; left: 50%; top: -0.45rem; width: 1px; height: 0.3rem; background: var(--line); }
-@media (max-width: 520px) { .paper-year.minor { color: transparent; } }
-.paper-break { position: absolute; bottom: -0.5rem; left: calc(var(--x) * 100%); width: 0.9rem; height: 1rem; margin-left: -0.45rem; background: var(--bg); } /* a folded gap: the line breaks */
-.paper-break::before, .paper-break::after { content: ""; position: absolute; top: 0.1rem; width: 1px; height: 0.8rem; background: var(--faint); rotate: 25deg; }
-.paper-break::before { left: 0.25rem; } .paper-break::after { right: 0.25rem; }
-.paper-dot { position: absolute; left: calc(var(--x) * 100%); bottom: calc(0.45rem + var(--stack) * 0.85rem); width: 0.6rem; height: 0.6rem; margin-left: -0.3rem; border-radius: 50%; background: var(--warm); cursor: default; opacity: 0; translate: 0 -1.4rem; }
-.paper-line.still .paper-dot { opacity: 0.75; translate: 0 0; }
-.paper-dot.lit { opacity: 1; scale: 1.5; box-shadow: 0 0 0 4px color-mix(in srgb, var(--warm) 22%, transparent); }
-#papers .inspo-item { transition: color 0.2s var(--settle); }
-#papers .inspo-item.paper-lit strong a { color: var(--warm); }
-
 /* Profile (tags.js): a tag used on more than one entry lights every entry that carries it and dims the rest */
 .chip.linked { cursor: pointer; }
 .chip.linked:hover { color: var(--warm); }
@@ -1277,8 +1262,6 @@ body:has(#grateful-for) .footer .credits dd { color: #f6ecd4; }
 main .project, main .role { transition: opacity 0.35s var(--settle), filter 0.35s var(--settle); }
 main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: saturate(0.4); }
 @media (prefers-reduced-motion: reduce) { main .project, main .role { transition: none; } }
-
-@media print { .paper-line { display: none; } }
 
 /* Profile sketches (sketches.js): the melanoma mask tracing itself, and the drone flying its planned route */
 .sketch.still *, svg[class*="spark"].still * { animation: none !important; transition: none !important; }  /* finished at rest; plays when pointed at */
@@ -1674,10 +1657,10 @@ img.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 .photos-page .photos:not(.reel) { row-gap: 2.5rem; }
 .photos-page .photos:not(.reel) > .photo { padding: 0.55rem 0.55rem 0.8rem; border-radius: 14px; background: color-mix(in srgb, var(--surface) 75%, transparent); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
 .photos-page .photos:not(.reel) > .photo figcaption { padding: 0 0.2rem; }
-@media (max-width: 639px) {  /* phones: Places and Places I've been, two to a row; an odd last one takes the row */
-  .photos-page .wishlist:not(.going, .expeditions) > .photos { grid-template-columns: 1fr 1fr; gap: 1.1rem 0.9rem; }
-  .photos-page .wishlist:not(.going, .expeditions) > .photos > .photo { min-width: 0; }
-  .photos-page .wishlist:not(.going, .expeditions) > .photos > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 639px) {  /* phones: Expeditions, Places and Places I've been, two to a row; an odd last one takes the row */
+  .photos-page .wishlist:not(.going) > .photos { grid-template-columns: 1fr 1fr; gap: 1.1rem 0.9rem; }
+  .photos-page .wishlist:not(.going) > .photos > .photo { min-width: 0; }
+  .photos-page .wishlist:not(.going) > .photos > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 /* Deep dives: the Thinking question each one feeds, under the hook */
@@ -1868,25 +1851,7 @@ main .page-jump + section[class] { margin-top: 0; }
 .math3d-key { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; list-style: none; padding: 0; margin: 0.6rem 0 0; font: italic var(--t-m)/1.3 var(--serif); color: var(--muted); }
 .math3d-key li::before { content: ""; display: inline-block; width: 0.9rem; height: 3px; margin: 0 0.4rem 0.2rem 0; vertical-align: middle; background: var(--key); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25); }
 .math3d-readout { margin: 0.6rem 0 0; font: italic var(--t-m)/1.4 var(--serif); color: var(--text); }
-/* Profile, Research & work: the years strip (years.js), roles as bars in lanes, papers and reports as dots */
-.year-strip { --lane-gap: 0.7rem; --dot-gap: 0.75rem; position: relative; height: calc(1.2rem + var(--lanes, 3) * var(--lane-gap) + 1.2rem); margin: 0.2rem 0 1.9rem; border-bottom: 1px solid var(--line); }
-.year-tick { position: absolute; bottom: -1.35rem; translate: -50% 0; font-size: var(--t-xs); color: var(--faint); font-variant-numeric: tabular-nums; }
-@media (max-width: 640px) { .year-century { font-size: 0; } .year-century::before { content: "’"; font-size: var(--t-xs); } }  /* ’16 on a phone, where whole years run together */
-.year-bar { position: absolute; bottom: calc(0.4rem + var(--lane) * var(--lane-gap)); height: 0.42rem; margin-left: 2px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 55%, var(--surface)); transition: background 0.2s var(--settle), scale 0.2s var(--settle); }
-.year-dot { position: absolute; bottom: calc(1.2rem + var(--lanes, 3) * var(--lane-gap) + var(--stack) * var(--dot-gap) - 0.3rem); width: 0.55rem; height: 0.55rem; margin-left: -0.275rem; border-radius: 50%; background: var(--warm); opacity: 0.8; transition: opacity 0.2s var(--settle), scale 0.2s var(--settle); }
-.year-bar:hover, .year-bar:focus-visible { background: var(--accent); }
-.year-dot:hover, .year-dot:focus-visible { opacity: 1; scale: 1.4; }
-.year-key { margin: 0 0 1.6rem; font-size: var(--t-xs); color: var(--faint); }
-.year-key-bar, .year-key-dot { display: inline-block; vertical-align: middle; margin: 0 0.3rem 0 0; }
-.year-key-bar { width: 1rem; height: 0.42rem; border-radius: 999px; background: color-mix(in srgb, var(--accent) 55%, var(--surface)); }
-.year-key-dot { width: 0.55rem; height: 0.55rem; margin-left: 0.8rem; border-radius: 50%; background: var(--warm); }
-@media print { .year-strip, .year-key { display: none; } }
-/* Touch screens: lanes and stacked dots sit further apart, and each mark answers a finger-sized area around it */
-@media (pointer: coarse) {
-  .year-strip { --lane-gap: 1.4rem; --dot-gap: 1.5rem; margin-top: 2.6rem; }  /* room for stacked dots above */
-  .year-bar::before, .year-dot::before { content: ""; position: absolute; inset: -0.5rem -0.15rem; }
-  .year-dot::before { inset: -0.5rem; border-radius: 50%; }
-}
+
 .skill-pop-math { width: 100%; margin-top: 0.15rem; padding-top: 0.4rem; border-top: 1px solid var(--line); color: var(--muted); }
 /* Site search (search.js): a small button in the top menu and a box in the middle of the page */
 .nav-search { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.45rem; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--muted); font: 500 var(--t-xs)/1 var(--sans); cursor: pointer; }
@@ -2450,24 +2415,6 @@ html:where([data-theme="dark"])[data-contrast="more"], html:where([data-theme="d
 .keys-switch:hover { border-color: var(--muted); }
 .keys-switch[aria-pressed="true"] { background: var(--surface); }
 
-/* A sprig for the season (gentle.js): a small ink branch in the corner of each page's title, drawn once */
-.sprig { position: absolute; right: 0.2rem; bottom: 0.6rem; width: 84px; height: 84px; overflow: visible; pointer-events: none; }
-.sprig .sp-branch { fill: none; stroke: color-mix(in srgb, var(--text) 70%, transparent); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(0.4, 0, 0.2, 1); }
-.sprig .sp-leaf { fill: color-mix(in srgb, #6f8050 55%, var(--bg)); stroke: none; }
-.sprig .sp-turned { fill: color-mix(in srgb, var(--warm) 70%, #c08a3a); }
-.sprig .sp-bloom circle { fill: color-mix(in srgb, #e3a3ad 75%, var(--bg)); }
-.sprig .sp-bloom .sp-heart { fill: color-mix(in srgb, var(--warm) 80%, #d9b25a); }
-.sprig .sp-snow { fill: none; stroke: color-mix(in srgb, #aebccb 75%, var(--surface)); stroke-width: 3; stroke-linecap: round; }
-.sprig .sp-flake { fill: color-mix(in srgb, #aebccb 75%, var(--surface)); }
-.sprig .sp-leaf, .sprig .sp-bloom, .sprig .sp-snow, .sprig .sp-flake { opacity: 0; transition: opacity 0.8s var(--settle) 1.1s; }
-.sprig.drawn .sp-branch { stroke-dashoffset: 0; }
-.sprig.drawn .sp-leaf, .sprig.drawn .sp-bloom, .sprig.drawn .sp-snow, .sprig.drawn .sp-flake { opacity: 1; }
-.sprig .sp-falling { transform: translate(0, -14px) rotate(-12deg); transform-box: fill-box; transition: transform 3.2s cubic-bezier(0.3, 0.1, 0.3, 1) 1.6s; }
-.sprig.drawn .sp-falling { transform: none; }
-@media (max-width: 640px) { .sprig { display: none; } }
-@media (prefers-reduced-motion: reduce) { .sprig *, .sprig .sp-falling { transition: none; } }
-@media print { .sprig { display: none; } }
-
 /* A little tooth to the paper: the grain behind the intro, very faint across the whole page, under the content */
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url("images/grain.svg") repeat; opacity: 0.045; }
 @media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) body::before { opacity: 0.035; } }
@@ -2483,8 +2430,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 
 /* High contrast mode: the system picks the colours, so drawn and tinted things use its ink and borders */
 @media (forced-colors: active) {
-  .sprig path, .sprig circle { stroke: CanvasText; fill: none; }
-  .sprig .sp-flake { fill: CanvasText; }
   .chip, .back-pill, .welcome-back, .line-link > *, .to-top { border: 1px solid CanvasText; }
   .listen { text-decoration-color: currentColor; }
   .travel-map a:focus-visible, .tile-link:focus-visible, .sim-canvas:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
@@ -2520,17 +2465,6 @@ html[data-os-text][data-text="large"] body { font-size: max(19px, calc(17px * va
 
 /* Books (tools/make-books.py): a quiet way to borrow it instead */
 
-/* gentle.js: stars come out over the footer's ridge after sunset, one by one, then hold still */
-.ridge-star { position: absolute; pointer-events: none; overflow: visible; fill: color-mix(in srgb, var(--warm) 60%, var(--muted)); opacity: 0; transition: opacity 2.2s ease-in-out; }
-.ridge-star.out { opacity: calc(var(--glow, 0.6) * 0.8); }
-.ridge-star.dot { fill: color-mix(in srgb, var(--warm) 45%, var(--muted)); }
-@media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) .ridge-star { fill: color-mix(in srgb, var(--text) 75%, var(--warm)); filter: drop-shadow(0 0 2px color-mix(in srgb, var(--text) 40%, transparent)); } }
-:where(:root[data-theme="dark"]) .ridge-star { fill: color-mix(in srgb, var(--text) 75%, var(--warm)); filter: drop-shadow(0 0 2px color-mix(in srgb, var(--text) 40%, transparent)); }
-@media (prefers-reduced-motion: reduce) { .ridge-star { transition: none; } }
-@media print { .ridge-star { display: none; } }
-
-/* gentle.js: in the morning, a faint shaft of warm light falls across the page's title once */
-
 /* initial.js: the first letter of a piece or trip post is laid in gold leaf */
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .ink-initial.gilt { -webkit-text-fill-color: transparent; -webkit-background-clip: text; background-clip: text;
@@ -2551,7 +2485,7 @@ html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--warm) 45
 @media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) .case-figure:not(.native) img { box-sizing: border-box; padding: 0.55rem; background: #ece3d2; border-color: transparent; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 236, 210, 0.08); filter: brightness(0.93); } }
 :where(:root[data-theme="dark"]) .case-figure:not(.native) img { box-sizing: border-box; padding: 0.55rem; background: #ece3d2; border-color: transparent; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 236, 210, 0.08); filter: brightness(0.93); }
 
-/* gentle.js: a picture still loading shows a soft warm wash, then clears in from a blur as it arrives */
+/* gentle.js: a picture still loading shows a soft warm wash */
 img.img-wait { background: radial-gradient(ellipse at 35% 40%, color-mix(in srgb, var(--warm) 16%, var(--surface)), color-mix(in srgb, var(--warm) 6%, var(--surface))); }
 
 /* kindly.js: reading time on a piece's Posted line; the Mac apps' button on other devices */
@@ -2562,7 +2496,6 @@ img.img-wait { background: radial-gradient(ellipse at 35% 40%, color-mix(in srgb
 /* kind.js: a deep dive's parts, in a quiet line under its title */
 .case-parts { margin: 0.2rem 0 0.9rem; font-size: var(--t-s); line-height: 1.7; color: var(--faint); }
 .case-parts a { color: var(--muted); white-space: nowrap; }
-@media (min-width: 641px) { .page-head:has(.sprig) .case-parts { padding-right: 96px; } }  /* clear of the season's sprig */
 @media print { .case-parts { display: none; } }
 
 /* A hard day: the paper follows the ride's weather as you scroll (ride.js sets --storm and --sun, 0 to 1). The header
@@ -2911,12 +2844,9 @@ details.pub-group + details.pub-group { margin-top: 0; }
 
 /* Calm (2026-12-29): Interests' papers fold by group, and tags on the Profile's projects and roles read as one
    quiet line, "GRPO · Neural decoding · Sim-to-real". The Skills section keeps its chips. */
-.paper-line + .paper-fold { margin-top: 1.6rem; }
 .paper-fold > summary { flex-wrap: wrap; gap: 0 0.6rem; min-height: 44px; }
 .paper-fold > summary .paper-group { margin: 0; color: var(--accent); }
 .paper-fold[open] > summary { margin-bottom: 0.6rem; }
-.paper-fold.paper-lit > summary .paper-group { color: var(--warm); }
-.paper-dot { cursor: pointer; }
 :is(.project, .role) .tags:not(.pubs) { gap: 0; }
 :is(.project, .role) .chip { padding: 0.15rem 0; border: 0; border-radius: 2px; background: none; color: var(--muted); }
 @media screen { :is(.project, .role) .chip:not(:last-child)::after { content: "·"; display: inline-block; margin: 0 0.5rem; color: var(--faint); } }
