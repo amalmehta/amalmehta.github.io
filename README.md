@@ -18,7 +18,7 @@ My personal website. The profile has a North star, its four most vetted research
 
 ## Credits
 
-The handshake icon between the Hans Zimmer and Chris Nolan cards on What I try to live by is from [Lucide](https://lucide.dev), under the ISC licence.
+The handshake icon between the Hans Zimmer and Chris Nolan cards on What I live by is from [Lucide](https://lucide.dev), under the ISC licence.
 
 ## How it was built
 

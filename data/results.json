@@ -6,7 +6,7 @@
    "id": "rewarding",
    "title": "Rewarding What You Can’t Verify",
    "url": "https://amalmehta.com/project-rewarding.html",
-   "when": "2026 · 50 toy experiments and one real model, on a laptop",
+   "when": "2026 · 50 controlled experiments and one real model, on a laptop",
    "claim": "A small network trained only on visible tests learns to delete untested code until real correctness falls to 2%. On a real language model, untrained on those tests, 24 of 101 passes were wrong.",
    "headline": [
     {
@@ -1519,7 +1519,7 @@
    "id": "post-training",
    "title": "Post-Training Lab",
    "url": "https://amalmehta.com/project-post-training.html",
-   "when": "2026 · toy maze, 3 seeds",
+   "when": "2026 · 7×7 maze, 3 seeds",
    "claim": "A 59k-parameter transformer learns a maze by SFT, then GRPO and DPO lift held-out success from 70% to 80% and 81% over 3 seeds.",
    "headline": [
     {

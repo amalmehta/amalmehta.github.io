@@ -319,7 +319,7 @@ h3 { font-family: var(--serif); font-weight: 600; font-size: var(--t-xxl); line-
 .messi-foot { display: flex; gap: 1rem; align-items: center; justify-content: space-between; margin-top: 0.6rem; }
 .messi-foot .pong-help { margin: 0; }
 .messi-again { flex-shrink: 0; font: 600 var(--t-s) var(--sans); color: var(--accent); background: var(--accent-soft); border: 0; border-radius: 8px; padding: 0.4rem 0.9rem; cursor: pointer; }
-/* Hidden tree: the first-principles line on What I try to live by opens it (tree.js); it looks like plain text */
+/* Hidden tree: the first-principles line on What I live by opens it (tree.js); it looks like plain text */
 .tree-egg, .maze-egg, .world-egg, .swarm-egg { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
 .tree-egg:hover, .maze-egg:hover, .world-egg:hover, .swarm-egg:hover { color: var(--accent); }
 .pong.tree canvas { cursor: default; aspect-ratio: 4 / 3; }
@@ -2048,7 +2048,7 @@ html.paper-live body { transition: background-color 4s var(--settle); }  /* only
 .rerun-rest { visibility: hidden; }
 .rerun-caret.rest { opacity: 0; transition: opacity 0.6s var(--settle) 0.8s; }
 
-/* What I try to live by: how far through the year until the predictions are checked (predclock.js) */
+/* What I live by: how far through the year until the predictions are checked (predclock.js) */
 .pred-clock { display: flex; align-items: center; gap: 0.7rem; max-width: 22rem; margin: -0.2rem 0 1rem; }
 .pred-track { flex: 1; height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .pred-fill { display: block; height: 100%; background: var(--warm); transform-origin: left; transform: scaleX(var(--frac, 0)); transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -3362,7 +3362,7 @@ details.pub-group + details.pub-group { margin-top: 0; }
 @media (min-width: 640px) { .fiction-list li { grid-template-columns: 1fr 1fr; } }
 .books + .fiction, .fiction + .papers { margin-top: 3rem; }
 
-/* What I try to live by, My predictions: the long-range one */
+/* What I live by, My predictions: the long-range one */
 .belief-far { margin: 2rem 0 0.35rem; font: 600 var(--t-l)/1.4 var(--serif); }
 
 /* Profile, WaferSat (wafer.js): a chip leaves for Alpha Centauri when pressed */

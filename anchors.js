@@ -3,7 +3,7 @@
 // Deep dives: the same "#" beside each part's title (Results, What didn't work…); a part without an id gets
 // one from its title, and a link that arrives with that address scrolls to it.
 // An experiment in The checking lab has one too.
-// Interests, What I try to live by, Travel and Uses: the same "#" beside each section's title.
+// Interests, What I live by, Travel and Uses: the same "#" beside each section's title.
 (() => {
   const slug = t => t.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   for (const h of document.querySelectorAll(".case .case-part > h2.section-title")) {

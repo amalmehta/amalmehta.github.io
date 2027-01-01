@@ -1,4 +1,4 @@
-// Deep dives, writings, trip posts, Things I'm thinking about and What I try to live by, under the title:
+// Deep dives, writings, trip posts, Things I'm thinking about and What I live by, under the title:
 //  1. Deep dives say how long they take to read ("12 min read"), counted from the page's own words at 230 a minute.
 //  2. A "Listen" button reads the page aloud with the browser's own voice, for anyone who'd rather listen. It starts
 //     from where you are on the page, softly marks the paragraph it's reading, and keeps it in view while you

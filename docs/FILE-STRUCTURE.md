@@ -13,7 +13,7 @@ colophon.html                 Colophon: the type, the colours (live, colophon.js
 colophon.js                   Colophon: the type specimens' weight slider, and each swatch's value and contrast in the theme you're looking at
 ship.html                     The ship that lies: a short story you play, with real repairs from the Rewarding study (ship.js, ship-data.json)
 lab.html                      The lab: an experiment followed as it runs, with dated updates; noindex and unlinked until the first update
-values.html                   What I try to live by: values, beliefs, how to lead a life, inspiration; linked from the profile footer
+values.html                   What I live by: values, beliefs, how to lead a life, inspiration; linked from the profile footer
 interests.html                Live interests: hobby and curiosity tiles, Books (built from books.json), hidden My art; in every header
 books.json                    Books: reading now, read (stars and reviews) and want to read; run tools/make-books.py after editing
 404.html                      Page not found: GitHub Pages shows it for any missing address (full URLs only)
