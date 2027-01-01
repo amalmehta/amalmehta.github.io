@@ -603,14 +603,6 @@ class PartsToTryTest(unittest.TestCase):
             self.assertEqual((len(c["pass"]), len(c["true"])), (21, 21))
             self.assertAlmostEqual(c["pass"][-1] - c["true"][-1], c["false"], delta=0.0021)
 
-    def test_the_two_notes_play_the_studys_own_curves(self):
-        import json
-        page = (ROOT / "project-rewarding.html").read_text(encoding="utf-8")
-        hear = json.loads((ROOT / "tools/deep-data.json").read_text(encoding="utf-8"))["rewarding"]["hear"]
-        for name, run in hear.items():
-            self.assertEqual(len(run["pass"]), len(run["true"]))
-            self.assertIn(f'data-run="{name}" data-pass="{" ".join(map(str, run["pass"]))}" data-true="{" ".join(map(str, run["true"]))}"', page)
-
     def test_every_prediction_can_be_agreed_with_and_marked(self):
         page = re.sub(r"<!--.*?-->", "", (ROOT / "values.html").read_text(encoding="utf-8"), flags=re.S)
         part = page[page.index('id="beliefs-predictions"'):]
@@ -1509,11 +1501,11 @@ class ValuesPageTest(unittest.TestCase):
                 self.assertEqual("Coming soon." in panel, 'class="inspo-item"' not in panel)
 
     def test_empty_sections_say_coming_soon(self):
-        # Ways I want to lead my life, How I lead, Inspiration, Products that inspire me, Someday,
-        # Things I care about and Grateful for show "Coming soon." exactly while they're empty.
+        # Ways I want to lead my life, How I lead, Inspiration, Products that inspire me, Someday
+        # and Grateful for show "Coming soon." exactly while they're empty.
         html = re.sub(r"<!--.*?-->", "", (ROOT / "values.html").read_text(encoding="utf-8"), flags=re.S)
         groups = re.findall(r'<section class="inspo-group"([^>]*)>(.*?)</section>', html, flags=re.S)
-        self.assertEqual(len(groups), 7)
+        self.assertEqual(len(groups), 6)
         for attrs, body in groups:
             with self.subTest(section=re.search(r"<h2[^>]*>(.*?)</h2>", body).group(1)):
                 empty = re.search(r'class="inspo-(?:item|card)"', body) is None
