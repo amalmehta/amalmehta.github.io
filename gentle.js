@@ -9,8 +9,7 @@
 //  3. First light: in the morning (5 to 10 by the visitor's clock), a faint shaft of warm light falls across the
 //     page's title once as it opens, then fades.
 //  4. Pictures develop in: while a drawing or screenshot is still loading, its space shows a soft warm wash, and
-//     the picture clears in from a blur as it arrives. (Travel and the photos in a piece develop their own way,
-//     develop.js; the portrait has portrait.js.)
+//     the picture clears in from a blur as it arrives. (Travel, the photos in a piece and the portrait are left alone.)
 (() => {
   const NS = "http://www.w3.org/2000/svg";
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;

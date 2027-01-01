@@ -66,3 +66,4 @@ class ArtSectionTest(unittest.TestCase):
 Also moved 2026-12-31:
 - `rewind.js`, `rewind.json`, `make-rewind.py`: Rewind, the slider over past beliefs, predictions and projects (changes.html)
 - `sidebets.js`: Agree and Disagree beside each of My predictions (values.html; listen.js skipped `.side-bet`)
+- `countup.js`, `develop.js`, `fadein.js`, `joys.js`, `rail.js`, `sketch.js`, `spine.js`, `steps.js`, `thread.js`, `timeline.js`, `trip.js`: arrival animations, off since 2026-12-24 (`window.arrivals` in paper.js). Their styles are in `_archive/saved-for-later/styles.css.md`. To bring one back, load it again and set `window.arrivals` to true.

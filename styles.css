@@ -158,7 +158,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* The brush stroke under each section title is painted from the start (since 2026-12-24; it used to paint itself in) */
 .ridge { display: block; width: 100%; height: 56px; margin: 0 0 1.8rem; overflow: visible; }
 .ridge path { fill: none; stroke: color-mix(in srgb, var(--warm) 55%, var(--line)); stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-@media (max-width: 600px) { .thoughts.threaded::before, .thoughts.threaded::after { left: -0.7rem; } .ridge { height: 36px; margin-bottom: 1.3rem; } }
+@media (max-width: 600px) { .ridge { height: 36px; margin-bottom: 1.3rem; } }
 .outside { position: relative; isolation: isolate; }
 h3 { font-family: var(--serif); font-weight: 600; font-size: var(--t-xxl); line-height: 1.25; margin: 0 0 0.6rem; }
 
@@ -414,13 +414,6 @@ picture { display: contents; }
 .thoughts { list-style: none; padding: 0; margin: 0; counter-reset: thought; }
 .thought { counter-increment: thought; position: relative; padding: 0 0 1.75rem 2.75rem; margin-bottom: 1.75rem; border-bottom: 1px solid var(--line); }
 .thought::before { content: counter(thought, decimal-leading-zero); position: absolute; left: 0; top: 0.2rem; font-family: var(--serif); font-size: var(--t-l); color: var(--warm); }
-/* thread.js: a line down the left that draws as you read, lighting each question's number as you reach it */
-.thoughts.threaded { position: relative; }
-.thoughts.threaded::before, .thoughts.threaded::after { content: ""; position: absolute; left: -1.1rem;  /* beside the numbers, not through them */ top: var(--thread-top, 0); width: 2px; border-radius: 1px; }
-.thoughts.threaded::before { height: var(--thread-full, 0); background: var(--line); }
-.thoughts.threaded::after { height: var(--thread-len, 0); background: var(--warm); }
-.thoughts.threaded > .thought::before { color: var(--faint); transition: color 0.4s var(--settle), transform 0.4s var(--settle); transform-origin: left center; }
-.thoughts.threaded > .thought.reached::before { color: var(--warm); transform: scale(1.12); }
 .thought h2 { font-family: var(--serif); font-weight: 600; font-size: var(--t-xxl); line-height: 1.3; margin: 0 0 0.4rem; }
 .thought p { margin: 0 0 0.5rem; }
 /* A serif drop cap opens Outside work on the profile */
@@ -823,7 +816,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .tile:has(.tile-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 .tile p { margin: 0; font-size: var(--t-m); line-height: 1.55; color: var(--text); }
 
-
 /* Hidden game: a skier on the Hokkaido drawing opens Pong (pong.js) */
 .slope { position: relative; }
 .skier {
@@ -925,7 +917,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .footer .credits dt { white-space: nowrap; font-size: var(--t-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .footer .credits dd { margin: 0; font-family: var(--serif); font-style: italic; font-size: var(--t-l); color: var(--text); }
 @media (max-width: 480px) { .footer .credits { grid-template-columns: 1fr; row-gap: 0; } .footer .credits dt, .footer .credits dd { text-align: center; } .footer .credits dd + dt { margin-top: 0.4rem; } }
-
 
 .footer .secrets { display: block; margin-top: 0.2rem; font-family: var(--sans); font-style: normal; font-size: var(--t-xs); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
 
@@ -1095,7 +1086,6 @@ html:has(.case-figure.wide), body:has(.case-figure.wide) { overflow-x: clip; }
 .links a.deep { font-weight: 600; }
 @media (min-width: 640px) { .flow { grid-template-columns: repeat(6, 1fr); } }  /* six tracks, two per step (see .flow above) */
 
-
 /* Hidden dragon: the ring on The Lord of the Rings tile is a button once eggs.js shows it (dragon.js) */
 .dragon-egg { display: block; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 10px; }
 .dragon-egg .tile-icon { margin-bottom: 0.75rem; transition: transform 0.3s var(--settle); }
@@ -1155,7 +1145,7 @@ html:has(.case-figure.wide), body:has(.case-figure.wide) { overflow-x: clip; }
 .topic strong { font-weight: 600; font-size: var(--t-m); color: var(--text); }
 .topic:nth-child(even) .skill-icon { background: var(--warm-soft); color: var(--warm); }
 
-/* Travel: a trip's stops as a timeline. timeline.js draws the line down and lights each stop in turn. */
+/* Travel: a trip's stops as a timeline. */
 .photo.past img { filter: saturate(0.55); opacity: 0.85; }  /* a trip that's over stays on the timeline, quieter */
 .photo.past .trip-dates::before { content: "Past · "; }
 .trip-countdown { display: inline-block; margin-right: 0.45rem; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: var(--t-s); font-weight: 600; color: var(--warm); background: var(--warm-soft); animation: countdown-glow 2.4s ease-in-out infinite; }  /* the next trip, counting down */
@@ -1195,13 +1185,6 @@ html:has(.case-figure.wide), body:has(.case-figure.wide) { overflow-x: clip; }
 .trip-timeline li::before { content: ""; position: absolute; left: -1.6rem; top: 0.35rem; width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--surface); border: 2px solid var(--warm); box-sizing: border-box; }
 .trip-timeline li:last-child::before { background: var(--accent); border-color: var(--accent); }  /* the stars */
 .trip-timeline strong { display: block; color: var(--text); font-weight: 600; }
-.trip-timeline.animated::before { transform: scaleY(0); }
-.trip-timeline.animated li { opacity: 0; transform: translateX(-6px); }
-.trip-timeline.animated li::before { transform: scale(0); }
-.trip-timeline.play::before { transform: scaleY(1); transition: transform 1.6s cubic-bezier(0.4, 0, 0.2, 1); }
-.trip-timeline.play li { opacity: 1; transform: none; transition: opacity 0.5s var(--settle), transform 0.5s var(--settle); transition-delay: calc(var(--i) * 0.32s + 0.1s); }
-.trip-timeline.play li::before { transform: scale(1); transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); transition-delay: calc(var(--i) * 0.32s); }
-@media print { .trip-timeline.animated::before, .trip-timeline.animated li, .trip-timeline.animated li::before { opacity: 1; transform: none; } }
 
 /* A little mischief: "Question herd mentality." leans away from the rest of the list (the other half is in mischief.js). */
 
@@ -1260,7 +1243,6 @@ body:has(#grateful-for) .footer .credits dd { color: #f6ecd4; }
 .ink-thread path { stroke: var(--warm); stroke-width: 1.6; opacity: 0.38; }
 @media print { .ink-thread { display: none; } }
 
-
 /* bets.js: a pen underline under each "Where I'd bet right now", drawn in as it scrolls into view */
 .bet.inked { position: relative; padding-bottom: 0.55rem; }
 .bet-ink { position: absolute; left: 0; bottom: 0; width: min(100%, 15rem); height: 7px; overflow: visible; }
@@ -1268,34 +1250,10 @@ body:has(#grateful-for) .footer .credits dd { color: #f6ecd4; }
 .bet.drawn .bet-ink path { stroke-dashoffset: 0; }
 @media (prefers-reduced-motion: reduce) { .bet-ink path { transition: none; } }
 
-/* develop.js: Travel's drawings start as a pale grey sketch and develop into colour as they come into view */
-.photo.developing img, .writing-photo.developing img { filter: grayscale(1) sepia(0.3) contrast(0.55) brightness(1.12); opacity: 0.55; }
-.photo.develop img, .writing-photo.develop img { transition: filter 1.8s ease-out, opacity 1.2s ease-out; }
-
-/* rail.js: the rails of Research & work and Publications fill in warm ink as you scroll, and each entry's dot and
-   years light up when reached */
-@media (min-width: 720px) {
-  .railed .role::before { background: linear-gradient(var(--warm) calc(var(--fill, 0) * 100%), var(--line) 0); }
-  .railed .role::after { transition: background 0.4s var(--settle), border-color 0.4s var(--settle), transform 0.4s var(--settle); }
-  .railed .role.reached::after { background: var(--warm); border-color: var(--warm); transform: scale(1.15); }
-}
-.railed .role .when { transition: color 0.4s var(--settle); }
-.railed .role.reached .when { color: var(--warm); }
-
-/* sketch.js: the topic icons on Things I'm thinking about trace their own lines in, one after another */
-.skill-icon.sketching :is(path, circle, ellipse, line, polyline, rect) { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.skill-icon.sketching.sketched :is(path, circle, ellipse, line, polyline, rect) { stroke-dashoffset: 0; transition: stroke-dashoffset 0.9s ease-in-out var(--d, 0s); }
-
-/* spine.js: The story on case studies is told one line at a time */
-.spine.telling::before { transform-origin: top; transform: scaleY(0); }
-.spine.telling > li { opacity: 0; transform: translateY(0.4rem); }
-.spine.telling.told::before { transform: none; transition: transform 2.8s ease-in-out 0.1s; }
-.spine.telling.told > li { opacity: 1; transform: none; transition: opacity 0.6s ease-out var(--d, 0s), transform 0.6s ease-out var(--d, 0s); }
-
 .photos.reel > .photo { transition: transform 0.25s ease-out; }
 @media (prefers-reduced-motion: reduce) { .photos.reel > .photo { transition: none; } }
 
-/* countup.js: case-study result numbers count up; keep their width steady while they do */
+/* Case-study result numbers */
 .stat strong { font-variant-numeric: lining-nums tabular-nums; }
 
 /* nav.js: the warm underline glides to the menu link you point at */
@@ -1372,7 +1330,6 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 @media (prefers-reduced-motion: reduce) { main .project, main .role { transition: none; } }
 
 @media print { .paper-line { display: none; } }
-
 
 /* Interests, Events (events.js): the far-off count flips down like a departure board */
 .flip-num { display: inline-block; min-width: 1.6em; margin: 0 0.15em; padding: 0 0.25em; border-radius: 4px; text-align: center; font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--warm) 16%, transparent); box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--warm) 30%, transparent); background-image: linear-gradient(transparent calc(50% - 0.5px), color-mix(in srgb, var(--warm) 30%, transparent) 50%, transparent calc(50% + 0.5px)); }
@@ -1463,7 +1420,6 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 .earlier-list .when { color: var(--faint); font-size: var(--t-s); padding-top: 0.1rem; }
 .earlier-list strong { color: var(--text); font-weight: 600; margin-right: 0.35rem; }
 @media (max-width: 600px) { .earlier-list li { grid-template-columns: 3.4rem 1fr; } }
-
 
 /* Profile, Earlier research (sketches.js): a supernova flares, particle tracks spray out */
 .spark { display: inline-block; width: 1.15em; height: 1.15em; margin-left: 0.4rem; vertical-align: -0.2em; overflow: visible; }
@@ -1737,14 +1693,6 @@ img.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 .bci-demo input[type="range"] { flex: 1 1 8rem; accent-color: #7aa2ff; }
 .bd-note { flex: 1 1 100%; font-size: var(--t-xs); color: #9aa6b8; }
 
-/* Case studies, How it works (steps.js): the numbered steps light up in turn, each joined to the next by a short line */
-.flow.steps-ready li { transition: border-color 0.4s var(--settle), box-shadow 0.4s var(--settle); }
-.flow.steps-ready li::before { transition: background-color 0.4s var(--settle), color 0.4s var(--settle); }
-.flow li.step-on { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow: 0 6px 18px -14px var(--accent); }
-.flow li.step-on::before { background: var(--accent); color: var(--surface); }
-.flow.steps-ready li:not(.row-end)::after { content: ""; position: absolute; top: 50%; right: calc(-0.6rem - 1px); width: calc(0.6rem + 2px); height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left center; transition: transform 0.3s var(--settle); }
-.flow li.link-on:not(.row-end)::after { transform: scaleX(1); }
-
 /* Case studies, Related work (related.js): a line of years, a dot per cited paper, and this work last */
 .rw-line { display: block; width: 100%; height: auto; margin: 0 0 1rem; overflow: visible; }
 .rw-axis { stroke: var(--line); stroke-width: 1.5; }
@@ -1773,7 +1721,6 @@ img.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 .change-day ul { margin: 0; padding: 0 0 0 1.1rem; border-left: 1px solid var(--line); list-style: none; }
 .change-day li { position: relative; margin: 0 0 0.55rem; max-width: 70ch; line-height: 1.55; }
 .change-day li::before { content: ""; position: absolute; left: calc(-1.1rem - 3.5px); top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-
 
 /* What changed (activity.js): the last eight weeks, a dot per day sized by how much changed */
 .activity { margin: 0 0 2rem; }
@@ -1882,7 +1829,6 @@ body { line-height: 1.7; }
 #research .role p:not(.where):not(.links):not(.tags), #writeups .role p:not(.where):not(.links):not(.tags), .outside p { max-width: 54ch; }
 .role, .project { margin-bottom: 3.8rem; }
 .chip { background: color-mix(in srgb, var(--accent-soft) 70%, transparent); color: color-mix(in srgb, var(--accent) 80%, var(--muted)); }
-
 
 /* Evening paper (nav.js): after sunset by the visitor's clock, the paper warms and dims a shade, like lamplight */
 @media (prefers-color-scheme: light) {
@@ -2077,18 +2023,12 @@ main .page-jump + section[class] { margin-top: 0; }
 @keyframes hack-row { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 @keyframes hack-strike { to { background-size: 100% 1px; } }
 
-/* Trip posts (trip.js): the way there across the top drawing, and the lap chart, each drawing itself once */
+/* Trip posts: the way there across the top drawing, and the lap chart */
 .trip-post .trip-hero { position: relative; }
 .trip-route { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .trip-route-line { fill: none; stroke: #fbf3e2; stroke-width: 3.5; stroke-linecap: round; opacity: 0.85; }
 .trip-route-stop circle { fill: #fbf3e2; }
 .trip-route-stop text { font: 600 28px/1 var(--sans); fill: #fbf3e2; letter-spacing: 0.02em; }
-.trip-route.will-draw .trip-route-stop { opacity: 0; }
-.trip-route.will-draw.drawn .trip-route-line { stroke-dashoffset: 0 !important; transition: stroke-dashoffset var(--dur) ease-in-out; }
-.trip-route.will-draw.drawn .trip-route-stop { opacity: 1; transition: opacity 0.5s var(--settle) var(--delay, 0s); }
-.laps.will-draw .laps-dot, .laps.will-draw .laps-best, .laps.will-draw .laps-label { opacity: 0; }
-.laps.will-draw.drawn .laps-run { stroke-dashoffset: 0 !important; transition: stroke-dashoffset var(--dur) linear; }
-.laps.will-draw.drawn .laps-dot, .laps.will-draw.drawn .laps-best, .laps.will-draw.drawn .laps-label { opacity: 1; transition: opacity 0.5s var(--settle) var(--delay, 0s); }  /* over 0.4 s, so nav.js slows it with the line */
 
 /* Writings list (writings.js): a preview of how a piece goes on, and a tick on pieces you've read */
 .writing-peek { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.45s var(--settle), opacity 0.45s var(--settle); }
@@ -2160,11 +2100,6 @@ html.theme-spread::view-transition-old(root), html.theme-spread::view-transition
 .footer-theme svg { width: 0.9rem; height: 0.9rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 640px) { .nav-theme { display: none; } .footer-theme { display: block; } }
 
-/* Interests, Little joys (joys.js): each drawing sweeps in as a pale sketch, corner to corner, then colours in */
-.joy-sketch img { -webkit-mask: linear-gradient(120deg, #000 42%, transparent 58%) 100% 0 / 300% 100% no-repeat; mask: linear-gradient(120deg, #000 42%, transparent 58%) 100% 0 / 300% 100% no-repeat; filter: grayscale(1) sepia(0.25) contrast(0.6) brightness(1.12); opacity: 0.7; }
-.joy-sketch.joy-drawn img { -webkit-mask-position: 0 0; mask-position: 0 0; transition: -webkit-mask-position 1.3s ease-in-out, mask-position 1.3s ease-in-out; }
-.joy-sketch.joy-coloured img { filter: none; opacity: 1; transition: -webkit-mask-position 1.3s ease-in-out, mask-position 1.3s ease-in-out, filter 1.6s ease-out, opacity 1.2s ease-out; }
-
 /* Every page (ago.js): point at a date and how long ago it was shows above it */
 time.has-ago { position: relative; cursor: default; }
 time.has-ago::after { content: attr(data-ago); position: absolute; left: 50%; bottom: calc(100% + 0.35rem); translate: -50% 0.2rem; padding: 0.25rem 0.5rem; border-radius: 6px; background: var(--text); color: var(--bg); font: 500 var(--t-xs)/1.2 var(--sans); font-style: normal; letter-spacing: 0; text-transform: none; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity calc(0.2s * var(--pace)) var(--settle), translate calc(0.2s * var(--pace)) var(--settle); z-index: 30; }
@@ -2172,7 +2107,7 @@ time.has-ago::after { content: attr(data-ago); position: absolute; left: 50%; bo
 time.has-ago.ago-shown::after { opacity: 1; translate: -50% 0; }
 @media print { time.has-ago::after { display: none; } }
 
-/* Every page (fadein.js): pictures that load as you scroll fade in when they arrive */
+/* Every page (gentle.js): a picture still loading stays hidden until it arrives */
 img.img-wait { opacity: 0; }
 img.img-in { transition: opacity 0.6s var(--settle); }
 
@@ -2189,7 +2124,6 @@ img.img-in { transition: opacity 0.6s var(--settle); }
 .open-for .new-since::before { content: "·"; margin-right: 0.45rem; color: var(--faint); }
 
 .photos-page figure.photo[id^="place-"] img { transition: filter 0.2s var(--settle); }
-.photos-page figure.photo[id^="place-"].develop img { transition: transform 0.25s ease-out, filter 1.8s ease-out, opacity 1.2s ease-out; }  /* develop.js keeps its slow colour */
 @media (prefers-reduced-motion: reduce) { .photos-page figure.photo[id^="place-"] img { transform: none; } }
 
 /* Page not found (lost.js): the page it guesses you meant, with an ink trail drawing itself toward it */
@@ -2209,7 +2143,6 @@ img.img-in { transition: opacity 0.6s var(--settle); }
 .picked-up { animation: picked-up 2.4s ease-out; border-radius: 6px; }
 @keyframes picked-up { 0%, 30% { background: color-mix(in srgb, var(--warm) 18%, transparent); } 100% { background: transparent; } }
 @media (prefers-reduced-motion: reduce) { .pick-up { transition: none; } .picked-up { animation: none; } }
-
 
 /* Someday (care.js): a horizon draws across, then the lines rise above it, once */
 #someday .inspo.to-rise { position: relative; overflow: hidden; padding-bottom: 0.6rem; }
@@ -2696,7 +2629,6 @@ html:where([data-theme="dark"])[data-contrast="more"], html:where([data-theme="d
 :where(main) :where(p:not(.links, .tags), li, dd, figcaption, td, blockquote) a:where(:not(:has(img, svg, picture, canvas), .quiet-link, .trip-read, .inspo-link, .deep, .download, .links a, .tags a)) { text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 32%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 :where(main) :where(p:not(.links, .tags), li, dd, figcaption, td, blockquote) a:where(:not(:has(img, svg, picture, canvas), .quiet-link, .trip-read, .inspo-link, .deep, .download, .links a, .tags a)):hover { text-decoration-color: currentColor; }
 
-
 /* Deep dives (kind.js): "On this page", a small list of the page's parts under the title, closed until opened */
 
 /* help.js: a picture that didn't load shows its description; keyboard users can skip big widgets */
@@ -2800,7 +2732,6 @@ html[data-os-text][data-text="large"] body { font-size: max(19px, calc(17px * va
 
 /* Books (tools/make-books.py): a quiet way to borrow it instead */
 
-
 /* gentle.js: stars come out over the footer's ridge after sunset, one by one, then hold still */
 .ridge-star { position: absolute; pointer-events: none; overflow: visible; fill: color-mix(in srgb, var(--warm) 60%, var(--muted)); opacity: 0; transition: opacity 2.2s ease-in-out; }
 .ridge-star.out { opacity: calc(var(--glow, 0.6) * 0.8); }
@@ -2866,7 +2797,6 @@ img.img-in { animation: img-in 0.8s ease-out; }
   .cost-table tbody th { margin-bottom: 0.2rem; }
   .cost-table td::before { content: attr(data-label) ": "; color: var(--faint); }
 }
-
 
 /* A hard day: the paper follows the ride's weather as you scroll (ride.js sets --storm and --sun, 0 to 1). The header
    and footer share the paper; small text is a shade darker on this page so it stays readable on the grey. */
@@ -3195,7 +3125,6 @@ details.pub-group + details.pub-group { margin-top: 0; }
 .race-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; padding: 0.25rem 0; border-top: 1px solid var(--line); line-height: 1.4; }
 .race-list li:first-child { border-top: 0; padding-top: 0; }
 .race-list b { flex: none; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
-
 
 /* What I live by, My predictions: the long-range one */
 .belief-far { margin: 2rem 0 0.35rem; font: 600 var(--t-l)/1.4 var(--serif); }

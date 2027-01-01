@@ -115,7 +115,7 @@ def laps_chart(runs, extra=""):
 
 def route_overlay(route):
     """A thin line from the first place to the last, across the sky of the 1200 × 800 drawing: east on the right,
-    north up. trip.js draws it once when the page opens; without JavaScript it's simply there."""
+    north up. It's simply there, with no script."""
     lats, lons = [p[1] for p in route], [p[2] for p in route]
     x0, x1, y0, y1 = 200, 1000, 70, 160  # the sky band, clear of the ridgeline
     sx = lambda lon: x0 + (x1 - x0) * (lon - min(lons)) / ((max(lons) - min(lons)) or 1)
@@ -163,7 +163,7 @@ def page(post):
         if heading:
             body.append(f"      <h2>{heading}</h2>")
         body += ["      " + block(b) for b in blocks]
-    body += [f'      <p class="more"><a href="photos.html#trip-posts">← All trip posts</a> · <a href="photos.html#place-{post["place"]}">See it on Travel →</a></p>',
+    body += [f'      <p class="more"><a href="photos.html#place-{post["place"]}">See it on Travel →</a></p>',
              f'      <p class="reply"><span class="thanks">Thanks for reading.</span></p>',
              "    </article>"]
     main = f'<main id="top" class="wrap page">\n    <header class="page-head">\n      <h1>{post["title"]}</h1>\n    </header>\n\n' + "\n".join(body) + "\n  </main>"
@@ -179,7 +179,7 @@ def page(post):
     for key in ('property="og:image:alt"', 'name="twitter:image:alt"'):
         out = re.sub(rf'(<meta {key} content=")[^"]*(">)', lambda m: m.group(1) + html.escape(og_alt, quote=True) + m.group(2), out)
     # Only the scripts a post uses
-    scripts = "".join(f'  <script src="{s}" defer></script>\n' for s in ("email.js", "nav.js", "develop.js", "reading.js", "trip.js", "line-link.js", "zoom.js"))
+    scripts = "".join(f'  <script src="{s}" defer></script>\n' for s in ("email.js", "nav.js", "reading.js", "line-link.js", "zoom.js"))
     out = re.sub(r'(  <script src="email\.js" defer></script>\n)(  <script src="[^"]+" defer></script>\n)*', scripts, out, count=1)
     return re.sub(r'<main id="top" class="wrap page photos-page">[\s\S]*?</main>', lambda m: main, out)
 
