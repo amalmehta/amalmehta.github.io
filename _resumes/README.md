@@ -31,7 +31,7 @@ Copy `general/` to `companies/<company>/`, tailor it to the posting, add a `cove
 |---|---|---|---|---|
 | Allen Institute | [AI Research Scientist II, Office of the CTO](https://alleninstitute.org/careers/jobs?jobId=c5384555-6c90-88b9-de96-432737779cba), Seattle | [`companies/allen-institute/`](companies/allen-institute/) | 2026-12-24 | Not sent |
 | Anthropic | Research Engineer, RL and post-training | [`companies/anthropic/`](companies/anthropic/) | 2026-11-14 | Not sent |
-| Anthropic | [Research Scientist, Discovery (Engineering & Applied Sciences)](https://job-boards.greenhouse.io/anthropic/jobs/5468937008), ML researcher track | [`companies/anthropic-discovery/`](companies/anthropic-discovery/) | 2026-11-14 | Not sent |
+| Anthropic | [Research Scientist, Discovery (Engineering & Applied Sciences)](https://job-boards.greenhouse.io/anthropic/jobs/5468937008), ML researcher track | [`companies/anthropic-discovery/`](companies/anthropic-discovery/) | 2026-11-14, rebuilt 2026-12-02 | Not sent |
 | Apple | Applied Research Engineer | [`companies/apple/`](companies/apple/) | 2026-11-14 | Not sent |
 | Apple | [Machine Learning/Operations Research Engineer](https://jobs.apple.com/en-ca/details/200674885-0836/machine-learning-operations-research-engineer?team=MLAI), Cupertino | [`companies/apple-ml-or/`](companies/apple-ml-or/) | 2026-11-24 | Not sent |
 | Apple | [AI Measurement Scientist, AI Evaluation Platform](https://jobs.apple.com/en-us/details/200695284-3337/ai-measurement-scientist-ai-evaluation-platform?team=SFTWR), Seattle | [`companies/apple-ai-measurement/`](companies/apple-ai-measurement/) | 2026-11-24 | Not sent |
