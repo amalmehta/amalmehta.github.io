@@ -9,13 +9,11 @@ The coastlines are Natural Earth's public-domain 1:110m countries, as packaged b
 (tools/data/, see its README), in the Equal Earth projection. Colours come from styles.css, so the
 map follows the light and dark themes. A "going" or "want" pin links to its card (id="place-…").
 Under it, the West Coast again, close up, since its pins sit on top of each other at world scale.
-Also writes globe.json, the same coastlines as places on the Earth, for the globe the map folds into (globe.js).
 """
 import html, json, math, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGE = ROOT / "photos.html"
-GLOBE = ROOT / "globe.json"
 DATA = ROOT / "tools/data/world-atlas-countries-110m.json"
 COAST = ROOT / "tools/data/west-coast-50m.json"
 START, END = "<!-- map:start (built by tools/make-map.py; don't edit by hand) -->", "<!-- map:end -->"
@@ -359,8 +357,7 @@ def build():
             x, y = project(lon, lat)
             tip = html.escape(f"{label}: {'expedition' if k == 'expedition' else KINDS[k].lower()}")
             r = {"expedition": 11, "going": 11, "want": 9, "been": 7}[k]  # big enough to see and tap at phone width
-            ll = f' data-ll="{lat},{lon}"' if card else ""  # where it is, for map.js and globe.js
-            pin = (f'<g class="pin pin-{k}"{ll}><title>{tip}</title><circle class="pin-halo" cx="{x:.1f}" cy="{y:.1f}" r="{r * 1.9:.0f}"/>'
+            pin = (f'<g class="pin pin-{k}"><title>{tip}</title><circle class="pin-halo" cx="{x:.1f}" cy="{y:.1f}" r="{r * 1.9:.0f}"/>'
                    + (f'<circle class="pin-pulse" cx="{x:.1f}" cy="{y:.1f}" r="{r}"/>' if k in ("going", "expedition") else "")
                    + f'<circle class="pin-dot" cx="{x:.1f}" cy="{y:.1f}" r="{r}"/></g>')
             lines.append(f'    <a href="#{card}">{pin}</a>' if card else f"    {pin}")
@@ -380,33 +377,6 @@ def build():
     return "\n".join(I + line for line in lines)
 
 
-def globe():
-    """Each country's rings in the map's order, then Antarctica, which only the globe shows. A ring is longitude, latitude,
-    then the steps to each next point, in tenths of a degree."""
-    topo = json.loads(DATA.read_text(encoding="utf-8"))
-    arcs, lands, last = decode(topo), [], None
-    for g in topo["objects"]["countries"]["geometries"]:
-        name = g.get("properties", {}).get("name", "")
-        if name == "Fr. S. Antarctic Lands" or not g.get("arcs"):
-            continue
-        rings = []
-        for poly in (g["arcs"] if g["type"] == "MultiPolygon" else [g["arcs"]]):
-            for r in poly:
-                x = y = 0
-                steps = []
-                for lon, lat in ring(arcs, r):
-                    dx, dy = round(lon * 10) - x, round(lat * 10) - y
-                    if dx or dy or not steps:
-                        steps += [dx, dy]
-                    x, y = x + dx, y + dy
-                rings.append(steps)
-        if name == "Antarctica":
-            last = rings
-        else:
-            lands.append(rings)
-    return json.dumps(lands + [last], separators=(",", ":")) + "\n"
-
-
 def update(page_text, section):
     start = page_text.index(START)
     end = page_text.index(END) + len(END)
@@ -416,5 +386,4 @@ def update(page_text, section):
 
 if __name__ == "__main__":
     PAGE.write_text(update(PAGE.read_text(encoding="utf-8"), build()), encoding="utf-8")
-    GLOBE.write_text(globe(), encoding="utf-8")
-    print("updated the map in photos.html, and globe.json")
+    print("updated the map in photos.html")

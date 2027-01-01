@@ -488,17 +488,7 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .map-road .map-route-line { stroke-dasharray: 0.1 5.5; stroke-width: 3.5; }  /* dotted, so it reads apart from the bike */
 .map-route-reveal { fill: none; stroke: #fff; stroke-width: 12; }
 .map-route-end { fill: var(--warm); stroke: var(--surface); stroke-width: 2; }
-/* globe.js: the map folds into a globe */
 .travel-map { position: relative; }
-.travel-map svg { cursor: pointer; }
-.globe-btn { position: absolute; top: 0.7rem; right: 0.7rem; z-index: 2; padding: 0.45rem 0.75rem; border: 1px solid var(--line); border-radius: 8px; background: color-mix(in srgb, var(--surface) 90%, transparent); color: var(--text); font: 600 var(--t-s)/1.2 var(--sans); cursor: pointer; }
-.globe-btn:hover { border-color: var(--accent); }
-.travel-map.is-globe > svg { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.travel-map.is-spinning > svg, .travel-map.is-spinning > svg a { cursor: grabbing; }
-.is-spinning .pin-preview, .is-spinning .country-tag { visibility: hidden; }
-.travel-map .is-behind { opacity: 0; pointer-events: none; }
-@media (max-width: 640px) { .globe-btn { position: static; margin-top: 0.6rem; } }
-@media print { .globe-btn { display: none; } }
 /* map.js: pins drop in west to east the first time the map is seen, and the routes wait for them */
 .travel-map.pins-wait .pin { opacity: 0; }
 .travel-map.pins-in .pin { animation: pin-drop 0.55s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
@@ -1193,13 +1183,6 @@ body:has(#grateful-for) .footer .credits dd { color: #f6ecd4; }
   #grateful-for .inspo-item:nth-child(even) { transform: translateY(1.6rem); }
 }
 @media print { #grateful-for { margin: 1rem 0; padding: 0; background: none; } #grateful-for .section-title, #grateful-for .inspo-item strong { color: #000; text-shadow: none; } #grateful-for .inspo-item::before, #grateful-for .inspo-item::after { display: none; } }
-
-/* Ink (ink.js): a pen line down the margin */
-.featured .project-text { position: relative; }
-.ink-thread path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.ink-thread { position: absolute; left: 0; width: 100%; pointer-events: none; z-index: 0; overflow: visible; }
-.ink-thread path { stroke: var(--warm); stroke-width: 1.6; opacity: 0.38; }
-@media print { .ink-thread { display: none; } }
 
 /* bets.js: a pen underline under each "Where I'd bet right now", drawn in as it scrolls into view */
 .bet.inked { position: relative; padding-bottom: 0.55rem; }
@@ -2181,7 +2164,7 @@ html.ink-focus .search input:focus-visible, html.ink-focus input:focus-visible, 
 .qmap-figure { margin: 1.6rem 0 2.6rem; }
 .qmap-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .qmap { display: block; width: 100%; height: auto; font-family: var(--sans); }
-@media (max-width: 700px) { .qmap { min-width: 680px; } }
+@media screen and (max-width: 700px) { .qmap-figure, .skip-widget:has(+ .qmap-figure) { display: none; } }  /* too wide for a phone, and the list under it has every link */
 .qmap .qh { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; fill: var(--faint); }
 .qmap .qe { fill: none; stroke: var(--line); stroke-width: 1.4; transition: stroke 0.25s var(--settle), opacity 0.25s var(--settle); }
 .qmap .qn text { font-size: 13px; fill: var(--muted); transition: fill calc(0.25s * var(--pace)) var(--settle), opacity calc(0.25s * var(--pace)) var(--settle); }
