@@ -369,6 +369,8 @@ class CalmArrivalTest(unittest.TestCase):
     def test_every_page_decides_about_arrivals_before_its_scripts_run(self):
         self.assertRegex((ROOT / "paper.js").read_text(encoding="utf-8"), r"(?m)^window\.arrivals = (true|false);")
         for page in sorted(ROOT.glob("*.html")):
+            if 'http-equiv="refresh"' in page.read_text(encoding="utf-8"):  # only forwards
+                continue
             with self.subTest(page=page.name):
                 scripts = re.findall(r'<script src="(?:https://amalmehta\.com/)?([^"]+)"( defer)?>', page.read_text(encoding="utf-8"))
                 at = [name for name, _ in scripts].index("paper.js")
@@ -383,6 +385,21 @@ class CalmArrivalTest(unittest.TestCase):
         for g in groups:
             n = g.count('<li class="inspo-item"')
             self.assertIn(f'<span class="fold-line">{n} paper{"" if n == 1 else "s"}</span>', g)
+
+    def test_math_groups_hold_every_idea(self):
+        # Math I love: each group button opens one group, only the first starts open, and each tab has its no-JS line.
+        page = (ROOT / "interests.html").read_text(encoding="utf-8")
+        opens = re.findall(r'aria-expanded="(true|false)" aria-controls="(math-group-[a-z]+)"', page)
+        groups = re.findall(r'<div class="math3d-group" id="([^"]+)" role="tablist" aria-label="[^"]+"( hidden)?>(.*?)</div>', page, re.S)
+        self.assertEqual([i for _, i in opens], [i for i, _, _ in groups])
+        self.assertEqual([o for o, _ in opens], ["true"] + ["false"] * (len(groups) - 1))
+        self.assertEqual([bool(h) for _, h, _ in groups], [False] + [True] * (len(groups) - 1))
+        tabs = [s for _, _, body in groups for s in re.findall(r'role="tab" data-scene="([^"]+)"', body)]
+        self.assertEqual(sorted(tabs), sorted(re.findall(r'<li id="math-([^"]+)" data-scene', page)))
+
+    def test_uses_forwards_to_the_colophon(self):
+        self.assertIn('content="0; url=colophon.html#uses"', (ROOT / "uses.html").read_text(encoding="utf-8"))
+        self.assertIn('id="uses"', (ROOT / "colophon.html").read_text(encoding="utf-8"))
 
     def test_publications_are_grouped_newest_first(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -1425,6 +1442,8 @@ class LinkingTest(unittest.TestCase):
         for page in sorted(ROOT.glob("*.html")):
             with self.subTest(page=page.name):
                 html = page.read_text(encoding="utf-8")
+                if 'http-equiv="refresh"' in html:  # only forwards
+                    continue
                 self.assertNotIn("nav-status", html)
                 if page.name == "changes.html":
                     continue

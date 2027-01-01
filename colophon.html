@@ -35,6 +35,7 @@
   <script src="nav.js" defer></script>
   <script src="anchors.js" defer></script>
   <script src="colophon.js" defer></script>
+  <script src="uses.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#top">Skip to content</a>
@@ -55,7 +56,7 @@
   <main id="top" class="wrap page colophon">
     <header class="page-head">
       <h1>Colophon</h1>
-      <p>How this site is made.</p>
+      <p>How this site is made, and what I work with.</p>
       <p class="page-updated">Updated <time datetime="2026-12">December 2026</time></p>
     </header>
 
@@ -107,9 +108,52 @@
       </ul>
     </section>
 
+    <!-- Add a group by copying one; keep each line to the thing and a few words on it. -->
+    <section class="col-part uses" aria-labelledby="uses">
+      <h2 class="section-title" id="uses">Uses</h2>
+      <h3 class="paper-group" id="machine">Machine</h3>
+      <ul class="inspo">
+        <li class="inspo-item"><strong>16-inch MacBook Pro</strong> Intel Core i9, 32 GB.</li>
+      </ul>
+      <h3 class="paper-group" id="cost">What each project cost</h3>
+      <!-- One row per deep dive whose cost is known; numbers only from the deep dive or its repo. -->
+      <div class="cost-scroll">
+        <table class="cost-table">
+          <thead><tr><th scope="col">Project</th><th scope="col">Ran on</th><th scope="col">Time</th><th scope="col">Paid</th></tr></thead>
+          <tbody>
+          <tr><th scope="row"><a href="project-alphago.html">AlphaGo Lite</a></th><td data-label="Ran on">My laptop, no GPU</td><td data-label="Time">About 23 hours: 107 generations, 17,120 self-play games</td><td data-label="Paid">Nothing</td></tr>
+          <tr><th scope="row"><a href="project-post-training.html">Post-Training Lab</a></th><td data-label="Ran on">My laptop</td><td data-label="Time">A few hours for 3 seeds</td><td data-label="Paid">Nothing</td></tr>
+          <tr><th scope="row"><a href="project-neuro-falcon.html">Neuro Falcon</a></th><td data-label="Ran on">My laptop</td><td data-label="Time">About 5 minutes to train, 3 hours to compare recalibration</td><td data-label="Paid">Nothing</td></tr>
+          <tr><th scope="row"><a href="project-distributed-training.html">Distributed Training</a></th><td data-label="Ran on">My laptop</td><td data-label="Time">About 5 minutes to check the four match, 10 to benchmark</td><td data-label="Paid">Nothing</td></tr>
+          <tr><th scope="row"><a href="project-rewarding.html">Rewarding What You Can’t Verify</a></th><td data-label="Ran on">My laptop</td><td data-label="Time">A few minutes to rerun its 42 runs</td><td data-label="Paid">Nothing</td></tr>
+          <tr><th scope="row"><a href="project-path-finder.html">Path Finder</a></th><td data-label="Ran on">A hosted model</td><td data-label="Time">About 6 minutes a trip</td><td data-label="Paid">$0.75 a trip</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="paper-group" id="code">Code</h3>
+      <ul class="inspo">
+        <li class="inspo-item"><strong>Cursor</strong></li>
+        <li class="inspo-item"><strong>Claude Code</strong> Coding agent.</li>
+        <li class="inspo-item"><strong>iTerm</strong></li>
+        <li class="inspo-item"><strong>Docker</strong></li>
+        <li class="inspo-item"><strong>Xcode</strong> The Swift apps.</li>
+      </ul>
+      <h3 class="paper-group" id="research">Research</h3>
+      <ul class="inspo">
+        <li class="inspo-item"><strong>PyTorch</strong> Training models.</li>
+        <li class="inspo-item"><strong>IsaacGym</strong> Robots in simulation.</li>
+        <li class="inspo-item"><strong>Tectonic</strong> LaTeX, for the resume and paper drafts.</li>
+      </ul>
+      <h3 class="paper-group" id="notes">Notes</h3>
+      <ul class="inspo">
+        <li class="inspo-item"><strong>Obsidian</strong></li>
+        <li class="inspo-item"><strong>Notion</strong></li>
+      </ul>
+    </section>
+
     <section class="col-part" aria-labelledby="more">
       <h2 class="section-title" id="more">More</h2>
-      <p class="col-more"><a href="uses.html">Uses</a> · <a href="feed.xml">RSS</a> · <a href="changes.html">What changed</a></p>
+      <p class="col-more"><a href="feed.xml">RSS</a> · <a href="changes.html">What changed</a></p>
     </section>
   </main>
 

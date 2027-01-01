@@ -111,7 +111,7 @@
   {
    "id": "pose-graph-2023",
    "title": "Gauss-Newton and Non-Gauss-Newton Pose Graph Optimization",
-   "kind": "Class reports",
+   "kind": "Reports",
    "year": 2023,
    "about": "AA273 State Estimation and Filtering, Stanford · with Joon Jung and Puchiss Panitpotjaman",
    "links": [
@@ -125,7 +125,7 @@
   {
    "id": "few-shot-imitation",
    "title": "Few-Shot Imitation Learning for Robotic Manipulation",
-   "kind": "Class reports",
+   "kind": "Reports",
    "year": 2021,
    "about": "CS330 Meta-Learning, Stanford · with Sebastian Kochman and Soham Sinha",
    "links": [
@@ -139,7 +139,7 @@
   {
    "id": "defensive-retraining",
    "title": "Defensive Iterative Retraining",
-   "kind": "Class reports",
+   "kind": "Reports",
    "year": 2020,
    "about": "CS285 Deep Reinforcement Learning, UC Berkeley · with Aman Shah and Srikar Boinapally",
    "links": [

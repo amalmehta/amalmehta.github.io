@@ -1203,6 +1203,13 @@
   const built = {};
   const sceneFor = n => built[n] ??= scenes[n]();
   const tabs = [...root.querySelectorAll('[role="tab"]')];
+  // The ideas come in groups; only the group of the idea on show is open
+  const openers = [...root.querySelectorAll(".math3d-groups button")];
+  const groupOf = b => document.getElementById(b.getAttribute("aria-controls"));
+  const openGroup = tab => openers.forEach(b => {
+    const on = groupOf(b).contains(tab);
+    b.setAttribute("aria-expanded", on); groupOf(b).hidden = !on;
+  });
   const caption = root.querySelector(".math3d-caption");
   const hint = root.querySelector(".math3d-hint");
   const bar = document.createElement("div");
@@ -1238,6 +1245,7 @@
   };
   const choose = (tab, focus, rest) => {
     tabs.forEach(t => { const on = t === tab; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
+    openGroup(tab);
     name = tab.dataset.scene; scene = sceneFor(name); restart(rest);
     zTop = scene.zTop || LIFT + 0.1;
     const v = scene.view || [-0.75, 0.55];
@@ -1266,6 +1274,10 @@
       if (k) { e.preventDefault(); choose(tabs[(i + k + tabs.length) % tabs.length], true); }
     });
   });
+
+  openers.forEach(b => b.addEventListener("click", () => {
+    if (b.getAttribute("aria-expanded") === "false") groupOf(b).querySelector('[role="tab"]').click();  // its first idea
+  }));
 
   // A click (not a drag) on the scene hands the nearest point of the surface to the scene, if it wants one
   const pick = (sx, sy) => {

@@ -7,7 +7,7 @@ has the drone flown for real? :: drone :: (simulation|real|flew|flown)
 why do brain decoders get worse over time? :: bci|falcon|index :: (day|drift|electrode)
 what is his favourite book? :: interests|index|values|colophon :: .
 where has he travelled? :: photos|trip|interests|index :: .
-is he open to a job? :: index|uses :: (Research engineer|role|Open|London|relocat)
+is he open to a job? :: index|colophon :: (Research engineer|role|Open|London|relocat)
 would he move to London? :: index|photos :: London
 where did he go to university? :: index :: (Berkeley|B\.|M\.|degree|Universit)
 did he teach? :: index :: (TA|teach|Teach|assistant|Instructor)
@@ -28,9 +28,9 @@ what does he predict for 2050? :: values|interests :: 2050
 which physicists does he admire? :: interests|values :: .
 favourite films :: interests|values :: .
 music he likes :: interests|values :: .
-how was this website built? :: colophon|uses :: .
+how was this website built? :: colophon :: .
 what fonts does the site use? :: colophon :: (Newsreader|Inter|type)
-what computer does he use? :: uses|colophon|index :: .
+what computer does he use? :: colophon|index :: .
 should AI be unsure about what it wants? :: thinking :: (goal|unsure|want|value)
 how can we trust AI that is smarter than us? :: thinking|lab|rewarding|index|values :: .
 did he work on medical images? :: index :: (imag|Imag|histo|patholog|CT|cancer)
@@ -53,15 +53,15 @@ what did he study in college? :: index :: (B\.A\.|Computer Science)
 who supervised his thesis? :: index :: (Sreenath|Zakhor)
 has he worked on cancer detection? :: index|thinking :: (elanoma|cancer)
 what was his job at IBM? :: index :: (Watson|IBM|contract)
-does he know PyTorch? :: index|uses :: (PyTorch)
-what laptop does he have? :: uses :: MacBook
+does he know PyTorch? :: index|colophon :: (PyTorch)
+what laptop does he have? :: colophon :: MacBook
 can I collaborate with him? :: index :: (ollaborat|Mentoring|Open)
 how can I email him? :: index :: gmail
 does the robot dog fall over? :: robot-soccer|index :: (fall|balance|stay)
 did it work on a second animal? :: bci :: (onkey|Loco|Indy)
 how accurate is the simulator compared to real flights? :: drone :: (real|flights|Swiss)
 what happens when the drone goes outside what it trained on? :: drone :: .
-how much did it cost to train the Go engine? :: alphago|uses|index :: (laptop|hours|23)
+how much did it cost to train the Go engine? :: alphago|colophon|index :: (laptop|hours|23)
 is the Go program better than a human? :: alphago :: (GNU|human|level|weak)
 what is a KL penalty? :: rewarding|post-training|index|interests :: (KL|close)
 do agents still cheat after long training? :: rewarding :: (5,000|crept|delay|1,500)
