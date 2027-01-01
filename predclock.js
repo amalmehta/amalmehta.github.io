@@ -1,7 +1,6 @@
 // What I live by, My predictions: under "I'll mark each one right or wrong in October 2027", a thin line
-// shows how far through that year it is ("2 of 12 months"). It fills once, the first time it's seen, then rests;
-// coming back later finds it a little further along. Worked out from today's date in the visitor's browser.
-// Without JavaScript the sentence says it all; with reduced motion the line is simply at its place.
+// shows how far through that year it is ("2 of 12 months"). Worked out from today's date in the visitor's browser.
+// Without JavaScript the sentence says it all.
 (() => {
   const note = document.querySelector(".belief-note[data-from][data-check]");
   if (!note) return;
@@ -23,13 +22,5 @@
   label.textContent = frac >= 1 ? "Time to check" : `${months} of 12 months`;
   clock.append(track, label);
   note.after(clock);
-  const set = () => fill.style.setProperty("--frac", frac.toFixed(3));
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.arrivals) { set(); return; }
-  // The predictions sit in a tab, so this waits until that tab is open and the line is on screen
-  const io = new IntersectionObserver(es => {
-    if (!es.some(e => e.isIntersecting)) return;
-    io.disconnect();
-    requestAnimationFrame(() => requestAnimationFrame(set));
-  }, { threshold: 1 });
-  io.observe(track);
+  fill.style.setProperty("--frac", frac.toFixed(3));
 })();
