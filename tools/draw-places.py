@@ -2846,6 +2846,190 @@ def namibia():
     return svg("namibia", "".join(b), ("#2f6fae", "#bfdcea"), defs=grad("namibia-clay", "#f6e6d0", "#e9d3b6"))
 
 
+# ---------------------------------------------------------------- Svalbard: a polar bear and her cub crossing the sea ice, pointed mountains behind
+def svalbard():
+    rng = random.Random(78)
+    b = []
+    # A low sun that never gets far off the horizon
+    b.append('<circle cx="250" cy="392" r="230" fill="url(#svalbard-glow)"/><circle cx="250" cy="392" r="36" fill="#fffaf0"/>')
+    b.append(clouds(rng, 4, 90, 250, "#ffffff", 0.5))
+    # Spitsbergen's pointed mountains, snow down to the water
+    far = ridge(0, W, 440, rng, [(0.12, 0.07, 0.6), (0.3, 0.05, 0.85), (0.47, 0.06, 0.55), (0.62, 0.05, 1.0), (0.8, 0.07, 0.7), (0.95, 0.05, 0.9)], 150, jag=7)
+    b.append(poly(far, "#c9d6e6"))
+    near = ridge(0, W, 440, rng, [(0.04, 0.06, 0.9), (0.22, 0.05, 0.5), (0.4, 0.06, 0.8), (0.56, 0.04, 0.45), (0.72, 0.06, 0.95), (0.9, 0.06, 0.6)], 110, jag=6)
+    b.append(poly(near, "#f4f7fb"))
+    for (x0, y0), (x1, y1) in zip(near[1:-1], near[2:-1]):  # rock showing through on the steep sides
+        if y1 > y0 + 5:
+            b.append(poly([(x0, y0), (x1, y1), (x1 - 6, min(440, y1 + 34)), (x0 - 10, min(440, y0 + 46))], "#5d6b80", opacity=0.55))
+    # The sea, dark and cold, with the sun laid across it
+    b.append('<rect x="0" y="440" width="1200" height="200" fill="url(#svalbard-sea)"/>')
+    for k in range(16):
+        y = 446 + k * 9
+        w = 40 + k * 14 + rng.uniform(-10, 10)
+        b.append(f'<rect x="{250 - w / 2 + rng.uniform(-14, 14):.0f}" y="{y}" width="{w:.0f}" height="3" rx="1.5" fill="#fff3d6" opacity="{0.55 - k * 0.025:.2f}"/>')
+    # Floes drifting in the open water, small far off and wide close up
+    for _ in range(26):
+        y = rng.uniform(450, 580)
+        k = (y - 440) / 140
+        w, x = 30 + 150 * k * rng.uniform(0.5, 1.2), rng.uniform(-40, 1220)
+        top = [(x, y), (x + w * 0.3, y - 5 * k - 2), (x + w * 0.75, y - 4 * k - 1), (x + w, y + 2), (x + w * 0.7, y + 7 * k + 2), (x + w * 0.2, y + 6 * k + 2)]
+        b.append(poly([(px, py + 5 * k + 2) for px, py in top], "#7fb3cf"))
+        b.append(poly(top, "#f7fafc"))
+    # The floe they're walking on: a broken edge, blue where it drops into the water
+    edge = [(0, 596)]
+    x = 0
+    while x < W:
+        x += rng.uniform(50, 130)
+        edge.append((min(x, W), 590 + rng.uniform(-12, 12)))
+    b.append(poly([(px, py + 16) for px, py in edge] + [(W, 800), (0, 800)], "#6fa8c8"))
+    b.append(poly(edge + [(W, 800), (0, 800)], "url(#svalbard-ice)"))
+    for _ in range(9):  # drifted snow and a few pressure cracks
+        x, y = rng.uniform(0, W), rng.uniform(630, 780)
+        b.append(f'<path d="M{x:.0f},{y:.0f} q{rng.uniform(60, 140):.0f},{rng.uniform(-10, 10):.0f} {rng.uniform(160, 300):.0f},{rng.uniform(-6, 6):.0f}" fill="none" stroke="#c4dcea" stroke-width="3" stroke-linecap="round" opacity="0.7"/>')
+
+    def bear(x, y, s):
+        """A polar bear in profile, walking left, feet on the line y."""
+        fur, far_fur, shade = "#f8f1dd", "#dccfb2", "#e6dbc0"
+        p = lambda u, v: f"{x + u * s:.1f},{y + v * s:.1f}"
+        leg = lambda u0, v0, u1, v1, w, c: f'<path d="M{p(u0, v0)} L{p(u1, v1)}" stroke="{c}" stroke-width="{w * s:.1f}" stroke-linecap="round"/>'
+        el = lambda u, v, rx, ry, c, rot=0: f'<ellipse cx="{x + u * s:.1f}" cy="{y + v * s:.1f}" rx="{rx * s:.1f}" ry="{ry * s:.1f}" fill="{c}"' + (f' transform="rotate({rot} {p(u, v)})"' if rot else "") + "/>"
+        out = [el(10, 3, 170, 9, "#c9dfec"),  # its shadow on the ice
+               leg(88, -70, 66, -14, 36, far_fur), el(54, -8, 24, 9, far_fur), leg(-44, -76, -70, -14, 32, far_fur), el(-82, -8, 24, 9, far_fur),
+               el(40, -94, 106, 52, fur), el(108, -90, 58, 56, fur), el(-30, -94, 52, 48, fur), el(164, -104, 10, 9, fur),
+               f'<polygon points="{p(-48, -134)} {p(-122, -112)} {p(-130, -70)} {p(-52, -54)}" fill="{fur}"/>',
+               el(-112, -116, 8, 8, fur), el(-112, -115, 4, 4, shade),
+               el(-130, -93, 34, 24, fur, -12), el(-161, -85, 22, 13, fur, -6),
+               leg(118, -70, 134, -14, 42, fur), el(122, -8, 27, 10, fur), leg(-16, -70, -6, -14, 38, fur), el(-18, -8, 27, 10, fur),
+               f'<circle cx="{x - 181 * s:.1f}" cy="{y - 87 * s:.1f}" r="{5 * s:.1f}" fill="{INK}"/><circle cx="{x - 141 * s:.1f}" cy="{y - 99 * s:.1f}" r="{2.6 * s:.1f}" fill="{INK}"/>',
+               f'<path d="M{p(-176, -79)} q{10 * s:.1f},{5 * s:.1f} {22 * s:.1f},{2 * s:.1f}" fill="none" stroke="{INK}" stroke-width="{1.6 * s:.1f}" stroke-linecap="round"/>']
+        return "".join(out)
+    for k in range(7):  # the tracks they've left
+        b.append(f'<ellipse cx="{1010 + k * 34}" cy="{668 + (k % 2) * 16 + k * 2}" rx="13" ry="5" fill="#b9d3e3"/>')
+    b.append(bear(930, 640, 0.62))
+    b.append(bear(520, 700, 1.45))
+    return svg("svalbard", "".join(b), ("#7fa9d6", "#fbe3cf"),
+               defs=grad("svalbard-sea", "#2c5876", "#173a55") + grad("svalbard-ice", "#ffffff", "#dcebf4")
+               + '<radialGradient id="svalbard-glow"><stop offset="0" stop-color="#fff3d6" stop-opacity="0.9"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient>')
+
+
+# ---------------------------------------------------------------- Tromsø: the northern lights over the fjord, the bridge and the Arctic Cathedral below
+def tromso():
+    rng = random.Random(69)
+    b = []
+    for _ in range(150):
+        b.append(f'<circle cx="{rng.uniform(0, W):.0f}" cy="{rng.uniform(0, 430):.0f}" r="{rng.uniform(0.6, 1.9):.1f}" fill="#ffffff" opacity="{rng.uniform(0.35, 0.95):.2f}"/>')
+
+    def curtain(x0, x1, base, sway, height, phase, step=6):
+        """One band of aurora: rays rising off a wavy lower edge."""
+        out, x = [], x0
+        while x < x1:
+            t = (x - x0) / (x1 - x0)
+            y = base + sway * math.sin(t * 7 + phase) + 10 * math.sin(t * 17 + phase * 2)
+            h = height * (0.65 + 0.35 * math.sin(t * 11 + phase * 3)) * (0.35 + 0.65 * math.sin(t * math.pi) ** 0.6)
+            out.append(f'<rect x="{x}" y="{y - h:.0f}" width="{step + 1}" height="{h:.0f}" fill="url(#tromso-ray)" opacity="{0.55 + 0.4 * rng.random():.1f}"/>')
+            x += step
+        return '<g class="shafts">' + "".join(out) + "</g>"
+    b.append(curtain(40, 1010, 250, 46, 230, 0.4))
+    b.append(curtain(330, 1200, 372, 34, 200, 2.1))
+    # Mountains across the sound, snow holding the green light
+    far = ridge(0, W, 560, rng, [(0.1, 0.09, 0.8), (0.33, 0.07, 0.55), (0.55, 0.08, 1.0), (0.78, 0.07, 0.7), (0.96, 0.06, 0.9)], 170, jag=6)
+    b.append(poly(far, "#27496b"))
+    b.append(poly([(x, y + (560 - y) * 0.45) for x, y in far], "#16304d"))
+    near = ridge(0, W, 560, rng, [(0.0, 0.1, 0.8), (0.24, 0.06, 0.45), (0.7, 0.1, 0.5), (1.0, 0.1, 0.95)], 96, jag=4)
+    b.append(poly(near, "#0f2238"))
+    # The fjord, with the lights in it
+    b.append('<rect x="0" y="560" width="1200" height="240" fill="url(#tromso-fjord)"/>')
+    for _ in range(90):
+        y = rng.uniform(566, 790)
+        x = rng.uniform(120, 1100)
+        w = rng.uniform(30, 130) * (0.5 + (y - 560) / 300)
+        b.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{2 + (y - 560) / 90:.1f}" rx="2" fill="#6df0a4" opacity="{rng.uniform(0.08, 0.3):.2f}"/>')
+    # The bridge, one long rise over the sound
+    deck = lambda x: 556 - 46 * math.exp(-((x - 560) / 230) ** 2)
+    b.append('<path d="M' + " L".join(f"{x},{deck(x):.1f}" for x in range(120, 1010, 10)) + '" fill="none" stroke="#dfe7ee" stroke-width="5" stroke-linecap="round"/>')
+    for x in range(160, 1000, 52):
+        b.append(f'<path d="M{x},{deck(x) + 2:.1f} V566" stroke="#b7c3cf" stroke-width="4"/>')
+        b.append(f'<circle cx="{x}" cy="{deck(x) - 6:.1f}" r="2.6" fill="#ffd98a"/>')
+    # The far shore, its windows lit, and the Arctic Cathedral: a stack of white gables with one tall lit window
+    b.append('<path d="M0,566 C200,548 380,560 600,556 S1000,548 1200,562 L1200,574 L0,574 Z" fill="#0b1a2b"/>')
+    for _ in range(70):
+        x = rng.uniform(0, W)
+        b.append(f'<rect x="{x:.0f}" y="{rng.uniform(550, 566):.0f}" width="3" height="3" fill="#ffd98a" opacity="{rng.uniform(0.5, 1):.2f}"/>')
+        b.append(f'<rect x="{x:.0f}" y="{rng.uniform(576, 600):.0f}" width="2.5" height="{rng.uniform(6, 16):.0f}" fill="#ffd98a" opacity="0.22"/>')
+    cx, base = 1060, 566
+    for k in range(6):
+        h, w, x = 92 - k * 11, 58 - k * 6, cx - k * 15
+        b.append(poly([(x - w / 2, base), (x, base - h), (x + w / 2, base)], "#f3f6fa" if k % 2 == 0 else "#cfd9e4"))
+    b.append(poly([(cx - 12, base), (cx, base - 70), (cx + 12, base)], "#ffe7a8"))
+    b.append(f'<path d="M{cx},{base - 64} V{base}" stroke="#c89a3e" stroke-width="2"/>')
+    # The near shore, under snow
+    b.append('<path d="M0,742 C180,712 360,736 560,756 S980,770 1200,730 L1200,800 L0,800 Z" fill="#dfe9f2"/>')
+    b.append('<path d="M0,760 C200,738 420,762 640,774 S1020,784 1200,752 L1200,800 L0,800 Z" fill="#f6f9fc"/>')
+    ray = ('<linearGradient id="tromso-ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a63ff" stop-opacity="0"/>'
+           '<stop offset="0.45" stop-color="#3fd98a" stop-opacity="0.38"/><stop offset="1" stop-color="#c3ffb8" stop-opacity="0.95"/></linearGradient>')
+    return svg("tromso", "".join(b), ("#050b1c", "#14365a"), defs=ray + grad("tromso-fjord", "#123a4c", "#07121f"))
+
+
+# ---------------------------------------------------------------- Antarctica: penguins on the shore, the ice shelf's cliff across the water
+def antarctica():
+    rng = random.Random(90)
+    b = []
+    b.append(clouds(rng, 5, 60, 200, "#ffffff", 0.6))
+    # The ice sheet rising inland, behind the shelf
+    b.append('<path d="M0,300 C220,250 420,236 640,246 S1020,222 1200,240 L1200,340 L0,340 Z" fill="#eef5fa"/>')
+    # The shelf: flat on top, a blue cliff where it meets the sea
+    top = [(0, 318)]
+    x = 0
+    while x < W:
+        x += rng.uniform(40, 110)
+        top.append((min(x, W), 316 + rng.uniform(-9, 9)))
+    b.append(poly(top + [(W, 486), (0, 486)], "url(#antarctica-cliff)"))
+    for (x0, y0), (x1, y1) in zip(top, top[1:]):  # every other face turned a little from the light
+        if rng.random() < 0.5:
+            b.append(poly([(x0, y0), (x1, y1), (x1, 486), (x0, 486)], "#5d9cc4", opacity=0.22))
+        b.append(f'<path d="M{x1:.0f},{y1:.0f} L{x1 + rng.uniform(-6, 6):.0f},{rng.uniform(400, 486):.0f}" stroke="#3f7fa8" stroke-width="2" opacity="0.5"/>')
+    b.append('<path d="M' + " L".join(f"{px:.0f},{py:.0f}" for px, py in top) + '" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>')
+    # The sea, with the cliff in it, and brash ice
+    b.append('<rect x="0" y="486" width="1200" height="150" fill="url(#antarctica-sea)"/>')
+    for k in range(14):
+        y = 492 + k * 8
+        for _ in range(5):
+            x = rng.uniform(0, W)
+            b.append(f'<rect x="{x:.0f}" y="{y}" width="{rng.uniform(60, 200):.0f}" height="3" rx="1.5" fill="#cfe6f3" opacity="{0.42 - k * 0.025:.2f}"/>')
+    for _ in range(18):
+        y = rng.uniform(510, 600)
+        k = (y - 486) / 120
+        w, x = 20 + 90 * k * rng.uniform(0.5, 1.2), rng.uniform(-20, 1200)
+        chunk = [(x, y), (x + w * 0.35, y - 9 * k - 3), (x + w * 0.8, y - 5 * k - 2), (x + w, y + 2), (x + w * 0.5, y + 6 * k + 2)]
+        b.append(poly([(px, py + 4 * k + 2) for px, py in chunk], "#6fa8c8"))
+        b.append(poly(chunk, "#f7fbfd"))
+    # The shore they stand on
+    b.append('<path d="M0,628 C160,596 340,612 520,604 S900,586 1200,616 L1200,800 L0,800 Z" fill="#c9deec"/>')
+    b.append('<path d="M0,640 C180,610 360,626 540,616 S920,600 1200,628 L1200,800 L0,800 Z" fill="url(#antarctica-snow)"/>')
+
+    def penguin(x, y, s, look=1, flap=0):
+        """An Adélie, feet on the line y; look is 1 facing right, -1 left; flap lifts the flippers."""
+        p = lambda u, v: f"{x + look * u * s:.1f},{y + v * s:.1f}"
+        el = lambda u, v, rx, ry, c, rot=0: f'<ellipse cx="{x + look * u * s:.1f}" cy="{y + v * s:.1f}" rx="{rx * s:.1f}" ry="{ry * s:.1f}" fill="{c}"' + (f' transform="rotate({look * rot} {p(u, v)})"' if rot else "") + "/>"
+        black, white, pink = "#1b2330", "#fbfaf4", "#e79a84"
+        return "".join([
+            el(4, 2, 46, 7, "#a9c6da"),
+            el(-9, -2, 13, 5, pink), el(11, -2, 13, 5, pink),
+            f'<polygon points="{p(-22, -16)} {p(-36, 2)} {p(-12, -6)}" fill="{black}"/>',  # tail
+            el(0, -52, 27, 52, black), el(5, -46, 19, 43, white),
+            el(-24, -58, 7, 30, black, 14 + flap), el(25, -58, 6, 28, black, -(10 + flap)),
+            el(2, -106, 19, 18, black),
+            f'<polygon points="{p(16, -110)} {p(34, -104)} {p(16, -99)}" fill="{black}"/><polygon points="{p(24, -107)} {p(34, -104)} {p(24, -101.5)}" fill="#c9573a"/>',
+            f'<circle cx="{x + look * 9 * s:.1f}" cy="{y - 109 * s:.1f}" r="{3.6 * s:.1f}" fill="{white}"/><circle cx="{x + look * 9.6 * s:.1f}" cy="{y - 109 * s:.1f}" r="{1.7 * s:.1f}" fill="{black}"/>'])
+    crowd = [(rng.uniform(40, 1160), rng.uniform(636, 660), rng.uniform(0.3, 0.42)) for _ in range(16)]
+    for x, y, s in sorted(crowd, key=lambda c: c[1]):  # the colony, farther along the shore
+        b.append(penguin(x, y, s, rng.choice((1, -1)), rng.choice((0, 0, 30))))
+    for x, y, s, look, flap in ((210, 716, 1.0, 1, 0), (330, 726, 1.1, -1, 0), (840, 712, 0.95, -1, 34), (960, 730, 1.15, 1, 0), (610, 768, 1.5, 1, 0)):
+        b.append(penguin(x, y, s, look, flap))
+    return svg("antarctica", "".join(b), ("#5e9bd1", "#e4f1f8"),
+               defs=grad("antarctica-cliff", "#f4fafd", "#6fb0d6") + grad("antarctica-sea", "#215f8a", "#123d5e") + grad("antarctica-snow", "#ffffff", "#e3eef6"))
+
+
 # ---------------------------------------------------------------- Southern California: the coast highway at sunset, Santa Monica Pier across the bay
 def southern_california():
     rng = random.Random(405)
@@ -3171,7 +3355,7 @@ PLACES = (("cerro-torre", cerro_torre),("hokkaido", hokkaido), ("lofoten", lofot
           ("mexico-city", mexico_city), ("azores", azores), ("tonga", tonga),
           ("machu-picchu", machu_picchu), ("seattle-to-dc", seattle_to_dc), ("hunza", hunza),
           ("yosemite", yosemite), ("japan", japan), ("florence", florence),
-          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("morocco", morocco), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines), ("shasta", shasta), ("rainier", rainier), ("bagan", bagan), ("san-jose-to-seattle", san_jose_to_seattle), ("cotopaxi", cotopaxi), ("aconcagua", aconcagua), ("namibia", namibia), ("southern-california", southern_california), ("zion", zion), ("galapagos", galapagos))
+          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("morocco", morocco), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines), ("shasta", shasta), ("rainier", rainier), ("bagan", bagan), ("san-jose-to-seattle", san_jose_to_seattle), ("cotopaxi", cotopaxi), ("aconcagua", aconcagua), ("namibia", namibia), ("svalbard", svalbard), ("tromso", tromso), ("antarctica", antarctica), ("southern-california", southern_california), ("zion", zion), ("galapagos", galapagos))
 os.makedirs(OUT, exist_ok=True)
 for name, fn in PLACES:
     with open(os.path.join(OUT, f"{name}.svg"), "w") as f:
