@@ -1,10 +1,8 @@
 // Ink thread, on the profile: one pen line runs down the page's left margin, looping past each section title. Wide
-// screens only, and added only with JavaScript so the plain page stays as written. With arrivals on (paper.js) and no
-// reduced motion it draws itself as you scroll; otherwise it's simply there. (Until 2026-12-30 this file also circled
+// screens only, and added only with JavaScript so the plain page stays as written. (Until 2026-12-30 this file also circled
 // a number on the Featured cards and drew a small second chart under each; those are in _archive/saved-for-later.)
 (() => {
   const NS = "http://www.w3.org/2000/svg";
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const svg = (name, attrs = {}, parent) => {
     const e = document.createElementNS(NS, name);
     for (const k in attrs) e.setAttribute(k, attrs[k]);
@@ -25,6 +23,7 @@
   if (!main) return;
   const layer = svg("svg", { class: "ink-thread", "aria-hidden": "true" });
   const path = svg("path", { pathLength: "1" }, layer);
+  path.style.strokeDashoffset = "0";
   document.body.appendChild(layer);
   let top = 0, height = 1;
   const build = () => {
@@ -50,15 +49,7 @@
     layer.setAttribute("width", innerWidth);
     layer.setAttribute("height", height);
     path.setAttribute("d", smooth(pts));
-    draw();
   };
-  const draw = () => {
-    if (reduce || !window.arrivals) { path.style.strokeDashoffset = "0"; return; }
-    const k = Math.min(1, Math.max(0, (scrollY + innerHeight * 0.7 - top) / height));
-    path.style.strokeDashoffset = String(1 - k);
-  };
-  let pending = 0;
-  addEventListener("scroll", () => { if (!pending) pending = requestAnimationFrame(() => { pending = 0; draw(); }); }, { passive: true });
   let builtAt = innerWidth;  // only a new width reshapes the thread (iPhone Safari fires resize as its address bar shrinks)
   addEventListener("resize", () => { if (innerWidth === builtAt) return; builtAt = innerWidth; clearTimeout(build.t); build.t = setTimeout(build, 150); });
   addEventListener("load", build);

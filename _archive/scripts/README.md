@@ -66,7 +66,7 @@ class ArtSectionTest(unittest.TestCase):
 Also moved 2026-12-31:
 - `rewind.js`, `rewind.json`, `make-rewind.py`: Rewind, the slider over past beliefs, predictions and projects (changes.html)
 - `sidebets.js`: Agree and Disagree beside each of My predictions (values.html; listen.js skipped `.side-bet`)
-- `countup.js`, `develop.js`, `fadein.js`, `joys.js`, `rail.js`, `sketch.js`, `spine.js`, `steps.js`, `thread.js`, `timeline.js`, `trip.js`: arrival animations, off since 2026-12-24 (`window.arrivals` in paper.js). Their styles are in `_archive/saved-for-later/styles.css.md`. To bring one back, load it again and set `window.arrivals` to true.
+- `countup.js`, `develop.js`, `fadein.js`, `joys.js`, `rail.js`, `sketch.js`, `spine.js`, `steps.js`, `thread.js`, `timeline.js`, `trip.js`: arrival animations, off since 2026-12-24 (`window.arrivals` in paper.js). Their styles are in `_archive/saved-for-later/styles.css.md`. To bring one back, load it again; `window.arrivals` left paper.js on 2027-01-01, so also take out its check.
 
 Also moved 2027-01-01:
 - `readlater.js`: Read later, saving a page to a list in the footer. Saved pages were also kept whole for offline reading by `kindly.js` and `sw.js`; that part is in the git history before this date.
@@ -75,3 +75,6 @@ Also moved 2027-01-01:
 - `somewhere.js`: Somewhere new, a link on the Colophon to a deep dive or piece picked at random (nav.js loaded it where `.col-more` exists)
 - `redline.js`: Redline, a page's own layout marked up in red (craft.js loaded it on the R key)
 - `localtime-full.js`: the Colophon clock with its sun, moon phase, cloud, rain, sunset, solstice and New Year notes, bell and firework. `localtime.js` is now the plain line.
+- `related.js`: the line of years above Related work in the deep dives, a dot for each cited paper
+- `fork.js`, `someday.js`, `care.js`: small drawings beside one line each: the forking path in How I decide (its `<li>` had `data-fork`), the peak after "Climbing it, someday." on Travel, and the heart after "Lead with love." on What I live by
+- `arrivals-2027-01-01.patch`: everything else the arrival animations left in 24 scripts and styles.css, off since 2026-12-24, with the styles for the four scripts above and for class names no page used. Read the lines starting with `-`.

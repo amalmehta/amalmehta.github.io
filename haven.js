@@ -1,8 +1,7 @@
 // Grateful for's lantern garden at dusk.
 //   Dusk falls as you scroll toward it: the page's own background warms toward sunset (--dusk), so the page
 //     and the garden's sky are one sky, and a moon rises over the garden (--rise).
-//   A festoon string runs between the trees, and each lantern hangs from it; a row's string draws itself in
-//     as its lanterns light, one by one, as they scroll into view (never two at once: they light in turn).
+//   A festoon string runs between the trees, and each lantern hangs from it, lit.
 //   Stars above and fireflies low in the garden, all still (until 2026-12-30 they moved while you pointed at it).
 // Without JS the lanterns are simply lit, with no moon, string or fireflies; with reduced motion everything is
 // there but still.
@@ -61,9 +60,8 @@
   svg.setAttribute("class", "festoon");
   svg.setAttribute("aria-hidden", "true");
   section.insertBefore(svg, sky.nextSibling);
-  const rowOf = new Map();  // lantern → its row's string
   const string = () => {
-    svg.replaceChildren(); rowOf.clear();
+    svg.replaceChildren();
     if (innerWidth < 720) return;  // one column: each lantern just hangs on its cord
     const box = section.getBoundingClientRect(), W = box.width;
     const rem = parseFloat(getComputedStyle(root).fontSize) || 16;
@@ -80,9 +78,8 @@
       const path = document.createElementNS(NS, "path");
       path.setAttribute("d", d);
       path.setAttribute("pathLength", "1");
-      if (reduce || row.some(it => it.classList.contains("lit") || !it.classList.contains("unlit"))) path.classList.add("strung");
+      path.classList.add("strung");
       svg.appendChild(path);
-      row.forEach(it => rowOf.set(it, path));
     }
   };
   string();
@@ -90,27 +87,4 @@
   addEventListener("resize", () => { if (innerWidth !== strungAt) { strungAt = innerWidth; string(); } });
   if (document.fonts) document.fonts.ready.then(string);
 
-  // ------------------------------------------------ each lantern lights in turn as it scrolls into view
-  if (!window.arrivals || reduce) return;
-  // Lanterns that come into view together still light one after another, in page order, about 0.7 s apart
-  const waiting = [];
-  let lightingNow = false;
-  const next = () => {
-    const lantern = waiting.shift();
-    if (!lantern) { lightingNow = false; return; }
-    lightingNow = true;
-    lantern.classList.add("lit");
-    rowOf.get(lantern)?.classList.add("strung");
-    setTimeout(next, 700);
-  };
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { waiting.push(e.target); io.unobserve(e.target); }
-    waiting.sort((x, y) => items.indexOf(x) - items.indexOf(y));
-    if (!lightingNow) next();
-  }, { rootMargin: "0px 0px -12% 0px" });
-  for (const lantern of items) {
-    lantern.classList.add("unlit");
-    io.observe(lantern);
-  }
-  string();  // again, now the strings know which lanterns are still dark
 })();

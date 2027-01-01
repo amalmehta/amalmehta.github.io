@@ -1,26 +1,8 @@
-// Interests, A path into RL and BCI, two touches:
-//  1. The first time each list scrolls into view, a thin line runs down beside it and each step lights up in turn.
-//     Without JS, or with reduced motion, the steps are simply shown.
-//  2. A small tick after each paper marks it read. This browser remembers the ticks (localStorage "path-read",
-//     nothing sent anywhere), and a line at the top of the fold counts them: "3 of 8 read".
+// Interests, A path into RL and BCI: a small tick after each paper marks it read. This browser remembers the ticks
+// (localStorage "path-read", nothing sent anywhere), and a line at the top of the fold counts them: "3 of 8 read".
 (() => {
   const section = document.getElementById("path");
   if (!section) return;
-  const lists = section.querySelectorAll(".path-steps");
-
-  if (window.arrivals && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const io = new IntersectionObserver(es => {
-      for (const e of es) if (e.isIntersecting) { e.target.classList.add("play"); io.unobserve(e.target); }
-    }, { rootMargin: "0px 0px -15% 0px" });
-    for (const ol of lists) {
-      const items = ol.querySelectorAll(":scope > li");
-      items.forEach((li, i) => li.style.setProperty("--i", i));
-      ol.style.setProperty("--n", items.length);
-      ol.classList.add("animated");
-      io.observe(ol);
-    }
-  }
-
   let read = new Set();
   try { read = new Set(JSON.parse(localStorage.getItem("path-read") || "[]")); } catch (e) { return; }  // nowhere to remember: no ticks
   const papers = [...section.querySelectorAll('.path-steps > li > a[href^="#paper-"]:first-child')];
