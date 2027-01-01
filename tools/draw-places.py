@@ -2924,13 +2924,99 @@ def southern_california():
                '<linearGradient id="socal-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a08c"/><stop offset="0.18" stop-color="#8f8496"/><stop offset="0.5" stop-color="#3f6f8f"/><stop offset="1" stop-color="#34617f"/></linearGradient>')
 
 
+# ---------------------------------------------------------------- Morocco: a blue-washed street, steps and painted doors, flower pots on the walls
+def morocco():
+    rng = random.Random(2019)
+    b = []
+    b.append(poly(ridge(300, 900, 270, rng, [(0.35, 0.3, 1.0), (0.75, 0.25, 0.7)], 110, jag=3), "#93a98a"))
+
+    def wy(x, f):  # a point on a side wall: x from the near edge (0) to the far end (500), f from the wall's top (0) to its foot (1)
+        t = x / 500
+        top, bot = 150 * t, 800 - 260 * t
+        return top + f * (bot - top)
+
+    def quad(side, x1, x2, f1, f2, fill, **kw):
+        p = [(x1, wy(x1, f1)), (x2, wy(x2, f1)), (x2, wy(x2, f2)), (x1, wy(x1, f2))]
+        if side == "r":
+            p = [(W - x, y) for x, y in p]
+        return poly(p, fill, **kw)
+
+    def pot(cx, cy, s):
+        out = [poly([(cx - 15 * s, cy), (cx + 15 * s, cy), (cx + 10 * s, cy + 24 * s), (cx - 10 * s, cy + 24 * s)], "#c8643a"),
+               f'<rect x="{cx - 17 * s:.1f}" y="{cy - 4 * s:.1f}" width="{34 * s:.1f}" height="{6 * s:.1f}" fill="#b35730"/>']
+        for k in range(7):
+            a = math.radians(200 + k * 23 + rng.uniform(-8, 8))
+            lx, ly = cx + math.cos(a) * 22 * s, cy - 6 * s + math.sin(a) * 26 * s
+            out.append(f'<path d="M{cx:.1f} {cy - 3 * s:.1f} Q{(cx + lx) / 2:.1f} {ly - 8 * s:.1f} {lx:.1f} {ly:.1f}" fill="none" stroke="{rng.choice(("#4c8a4a", "#3f7a44", "#5d9a52"))}" stroke-width="{5 * s:.1f}" stroke-linecap="round"/>')
+            if k % 2 == 0:
+                out.append(f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="{4.5 * s:.1f}" fill="{rng.choice(("#e8577a", "#f2804f", "#f4c04e"))}"/>')
+        return "".join(out)
+
+    # The house at the top of the street
+    b.append('<rect x="500" y="215" width="200" height="330" fill="#6fa8e2"/><rect x="500" y="215" width="200" height="70" fill="#e4eef8"/>')
+    b.append('<rect x="500" y="283" width="200" height="5" fill="#3f7fc9"/>')
+    b.append('<path d="M562 545 V440 A38 38 0 0 1 638 440 V545 Z" fill="#1f4f99"/><path d="M554 545 V440 A46 46 0 0 1 646 440 V545" fill="none" stroke="#e4eef8" stroke-width="5"/>')
+    b.append('<rect x="588" y="236" width="24" height="32" rx="12" fill="#2a4f7d"/>')
+    # The two walls: whitewash above, blue below; the left in shade, the right in the sun
+    for side, blue, white, band in (("l", "#3b74bd", "#cfdff0", "#2f64ab"), ("r", "#5596dc", "#eef4fb", "#3f7fc9")):
+        b.append(quad(side, 0, 500, 0, 1, blue))
+        b.append(quad(side, 0, 500, 0, 0.36, white))
+        b.append(quad(side, 0, 500, 0.36, 0.375, band))
+        for _ in range(16):
+            x1, f1 = rng.uniform(0, 430), rng.uniform(0.4, 0.9)
+            b.append(quad(side, x1, x1 + rng.uniform(30, 70), f1, f1 + rng.uniform(0.03, 0.07), rng.choice(("#ffffff", "#1f4f99")), opacity="0.07"))
+    # Windows in the whitewash, painted doors below
+    for side, x1, x2 in (("l", 215, 275), ("r", 40, 90), ("r", 255, 310)):
+        b.append(quad(side, x1 - 6, x2 + 6, 0.15, 0.30, "#3f7fc9"))
+        b.append(quad(side, x1, x2, 0.165, 0.285, "#24466f"))
+        b.append(quad(side, (x1 + x2) / 2 - 1.5, (x1 + x2) / 2 + 1.5, 0.165, 0.285, "#3f7fc9"))
+    for side, x1, x2 in (("l", 60, 190), ("l", 310, 372), ("r", 120, 235), ("r", 345, 398)):
+        b.append(quad(side, x1 - 9, x2 + 9, 0.49, 1, "#e4eef8"))
+        b.append(quad(side, x1, x2, 0.52, 1, "#1d4c96"))
+        for k in range(1, 4):
+            xk = x1 + (x2 - x1) * k / 4
+            b.append(quad(side, xk - 1, xk + 1, 0.52, 1, "#163c7a"))
+        xm = (x1 + x2) / 2
+        sx = xm if side == "l" else W - xm
+        b.append(f'<circle cx="{sx:.1f}" cy="{wy(xm, 0.77):.1f}" r="{5 - xm / 160:.1f}" fill="#d9b25a"/>')
+    # A striped rug over the right wall
+    for k, c in enumerate(("#c8412f", "#f2b34c", "#c8412f", "#2f5d8a", "#f4ead6", "#c8412f", "#f2b34c", "#c8412f")):
+        b.append(quad("r", 250, 320, 0.40 + k * 0.034, 0.434 + k * 0.034, c))
+    # The steps, blue risers and pale treads
+    n = 9
+    ys = [545 + 255 * (k / n) ** 1.5 for k in range(n + 1)]
+    xl = lambda y: 500 - (y - 540) / 260 * 500
+    for k in range(n):
+        y0, y1 = ys[k], ys[k + 1]
+        ym = y0 + (y1 - y0) * 0.42
+        b.append(poly([(xl(y0), y0), (W - xl(y0), y0), (W - xl(ym), ym), (xl(ym), ym)], "#a9cbee"))
+        b.append(poly([(xl(ym), ym), (W - xl(ym), ym), (W - xl(y1), y1), (xl(y1), y1)], "#4a86cf"))
+    # Sun down the right wall and across the steps
+    b.append(poly([(W, 0), (W - 330, 99), (W - 440, wy(440, 0.86)), (W, 560)], "#ffffff", opacity="0.13"))
+    b.append(poly([(705, 550), (1130, 770), (760, 800), (585, 640)], "#ffffff", opacity="0.14"))
+    # Pots of flowers on the walls and the steps
+    for side, x, f in (("l", 28, 0.44), ("l", 230, 0.45), ("l", 280, 0.62), ("l", 415, 0.46), ("r", 70, 0.47), ("r", 185, 0.43), ("r", 430, 0.46), ("l", 455, 0.47)):
+        b.append(pot(x if side == "l" else W - x, wy(x, f), 1.55 - x / 420))
+    for k, side in ((2, "l"), (4, "r"), (5, "l"), (7, "r"), (8, "l")):
+        ym = ys[k] + (ys[k + 1] - ys[k]) * 0.42
+        s = 0.55 + (ym - 545) / 210
+        x = xl(ym) + 34 * s + 12
+        b.append(pot(x if side == "l" else W - x, ym - 24 * s, s))
+    # A ginger cat on the steps
+    cx, cy = 660, ys[5] + (ys[6] - ys[5]) * 0.42
+    b.append(f'<path d="M{cx + 22} {cy - 6} q26 -4 22 -30" fill="none" stroke="#d98a3e" stroke-width="7" stroke-linecap="round"/>')
+    b.append(f'<ellipse cx="{cx}" cy="{cy - 20:.1f}" rx="24" ry="21" fill="#e9a15b"/><circle cx="{cx - 8}" cy="{cy - 48:.1f}" r="14" fill="#e9a15b"/>')
+    b.append(poly([(cx - 20, cy - 54), (cx - 17, cy - 70), (cx - 8, cy - 60)], "#e9a15b") + poly([(cx - 6, cy - 60), (cx + 3, cy - 70), (cx + 5, cy - 53)], "#e9a15b"))
+    return svg("morocco", "".join(b), ("#7fb6e6", "#e6f2fb"))
+
+
 PLACES = (("cerro-torre", cerro_torre),("hokkaido", hokkaido), ("lofoten", lofoten), ("patagonia", patagonia),
           ("bhutan", bhutan), ("samarkand", samarkand), ("pamir-highway", pamir_highway), ("faroe-islands", faroe),
           ("chamonix", chamonix), ("garibaldi", garibaldi), ("glacier-national-park", glacier), ("moorea", moorea),
           ("mexico-city", mexico_city), ("azores", azores), ("tonga", tonga),
           ("machu-picchu", machu_picchu), ("seattle-to-dc", seattle_to_dc), ("hunza", hunza),
           ("yosemite", yosemite), ("japan", japan), ("florence", florence),
-          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines), ("shasta", shasta), ("rainier", rainier), ("bagan", bagan), ("san-jose-to-seattle", san_jose_to_seattle), ("cotopaxi", cotopaxi), ("aconcagua", aconcagua), ("namibia", namibia), ("southern-california", southern_california))
+          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("morocco", morocco), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines), ("shasta", shasta), ("rainier", rainier), ("bagan", bagan), ("san-jose-to-seattle", san_jose_to_seattle), ("cotopaxi", cotopaxi), ("aconcagua", aconcagua), ("namibia", namibia), ("southern-california", southern_california))
 os.makedirs(OUT, exist_ok=True)
 for name, fn in PLACES:
     with open(os.path.join(OUT, f"{name}.svg"), "w") as f:
