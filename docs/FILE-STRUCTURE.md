@@ -20,7 +20,6 @@ books.json                    Books: reading now, read (stars and reviews) and w
 feed.xml                      RSS feed of Things I'm thinking about (built by tools/make-feed.py)
 search.json                   What the site search (search.js, ⌘K or /) looks through: every public page and its sections, projects, papers, math, books and notes (built by tools/make-search.py; the tests check it's current)
 ask.json                      The passages Ask the site answers from (built by tools/make-ask.py)
-globe.js, globe.json          Travel: the map folds into a globe you can spin; coastlines from tools/make-map.py
 llms.txt, data/*.json         For AI agents: the guide, and papers, results and predictions as data (built by tools/make-data.py)
 duel.js                       Rewarding, The cheater and the checker: two networks learning against each other, trained by train.js
 lab-tabs.js                   Rewarding, The checking lab: the tabs over its six experiments

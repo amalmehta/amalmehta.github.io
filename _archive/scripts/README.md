@@ -82,3 +82,6 @@ Also moved 2027-01-01:
 - `papers.js`: the line of years above Papers that shaped me on Interests, a dot for each paper
 - `gentle-full.js`: `gentle.js` with the season's branch beside each page's title and the constellation over the footer's ridge after sunset. `gentle.js` now only covers pictures still loading.
 - `year-charts-2027-01-01.patch`: the styles those three used. Read the lines starting with `-`.
+- `globe.js`, `globe.json`: "Fold into a globe" on Travel, which bent the map round a sphere you could spin. `make-globe.py` is the part of tools/make-map.py that wrote `globe.json`.
+- `ink.js`: the pen line down the profile's left margin on wide screens, looping past each section title
+- `globe-and-pen-line-2027-01-01.patch`: the styles and the test those used. Read the lines starting with `-`.

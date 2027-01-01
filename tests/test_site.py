@@ -1200,16 +1200,6 @@ class TravelMapTest(unittest.TestCase):
         self.assertEqual(make_map.update(html, make_map.build()), html,
                          "the map is out of date: run python3 tools/make-map.py")
 
-    def test_globe_has_every_country_on_the_map(self):
-        import importlib.util, json
-        spec = importlib.util.spec_from_file_location("make_map", ROOT / "tools/make-map.py")
-        tool = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(tool)
-        made = (ROOT / "globe.json").read_text(encoding="utf-8")
-        self.assertEqual(made, tool.globe(), "the globe is out of date: run python3 tools/make-map.py")
-        page = (ROOT / "photos.html").read_text(encoding="utf-8")
-        self.assertEqual(len(json.loads(made)), page.count('<path class="map-land') + 1, "one per country, and Antarctica")
-
     def test_been_list_script_finds_the_list_and_not_a_country(self):
         # The tinted countries share the class, so a bare ".map-been" finds one of them first
         self.assertNotIn('querySelector(".map-been")', (ROOT / "map.js").read_text(encoding="utf-8"))
@@ -1219,7 +1209,7 @@ class TravelMapTest(unittest.TestCase):
         html = re.sub(r"<!--.*?-->", "", (ROOT / "photos.html").read_text(encoding="utf-8"), flags=re.S)
         cards = re.findall(r'<figure class="photo" id="(place-[a-z-]+)">', html)
         self.assertEqual(len(cards), html.count('src="images/places/') - html.count('<img class="trip-draw"'), "a place card without an id")  # Trip posts show a drawing too
-        linked = re.findall(r'<a href="#(place-[a-z-]+)"><g class="pin pin-(?:expedition|going|want|been)"(?: data-ll="-?[\d.]+,-?[\d.]+")?>', html)
+        linked = re.findall(r'<a href="#(place-[a-z-]+)"><g class="pin pin-(?:expedition|going|want|been)">', html)
         self.assertEqual(len(cards), len(set(cards)), "two place cards share an id")
         self.assertEqual(sorted(set(linked)), sorted(cards))  # a trip card can have several pins, one per city
 
