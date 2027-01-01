@@ -10,7 +10,7 @@ Discovery's work runs on environments, rewards and verifiers that hold up under 
 
 I've also built simulation-based environments and checked them against the real world: a quadrotor simulator modelled on PX4 hardware, a quadruped kicking policy trained in IsaacGym and run on a Unitree Go1, and, at PhysicsAI, an RL loop whose reward was a detector's accuracy on real drone imagery.
 
-My experiments are small. I want to work on the same questions where the tasks are real engineering and the results feed production training.
+My experiments are built so the true answer is known. I want to work on the same questions where the tasks are real engineering and the results feed production training.
 
 Thanks,
 Amal

@@ -10,7 +10,7 @@ At Berkeley's Hybrid Robotics Lab I trained one multi-stage PPO policy in IsaacG
 
 Before that, at PhysicsAI, I closed a different sim-to-real gap: RL tuned a synthetic image generator against a detector's accuracy on real drone footage, with domain adaptation from scratch when real labels ran short.
 
-My hardware work so far is locomotion, not dexterous manipulation. RAI co-designs the hands, the controls and the learning together, and that's where I'd learn contact-rich manipulation fastest.
+My hardware work is in locomotion, and manipulation is where I want to take it. RAI co-designs the hands, the controls and the learning together, and that's where I'd learn contact-rich manipulation fastest.
 
 Thanks,
 Amal

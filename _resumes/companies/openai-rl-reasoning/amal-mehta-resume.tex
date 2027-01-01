@@ -27,7 +27,7 @@ Research engineer in reinforcement learning, with four years in industry. I run 
 
 \role{Independent ML \& Robotics Research}{Sep 2025 -- Present}{Self-directed projects; details at \href{https://amalmehta.com/}{amalmehta.com}}{San Francisco Bay Area}
 \begin{itemize}
-\item \href{https://amalmehta.com/long_term_horizon_planning/}{\textbf{Reward hacking in RL:}} built a toy code-repair environment and trained a small network with GRPO on visible tests. Pass rate rose 35\%\,$\to$\,58\% while true correctness fell 31\%\,$\to$\,2\%: it learned to delete untested code.
+\item \href{https://amalmehta.com/long_term_horizon_planning/}{\textbf{Reward hacking in RL:}} built a code-repair environment and trained a small network with GRPO on visible tests. Pass rate rose 35\%\,$\to$\,58\% while true correctness fell 31\%\,$\to$\,2\%: it learned to delete untested code.
 \item \textbf{Follow-ups:} ran 50, each predicted first (21 supported, 15 refuted), varying KL penalty, group size and reward. On a real language model (Qwen2.5 1.5B), hidden tests marked 24 of 101 passing answers wrong.
 % Saved for later, before 2026-12-26: item Ran 50 follow-ups with predictions written first (21 supported, 15 refuted), varying KL penalty, group size, learning rate and reward. Choosing which episodes to audit held false success to 4\% vs.\ 24\% at random.
 \item \href{https://github.com/amalmehta/PostTrainingLab}{\textbf{Post-training:}} trained a 59k-parameter transformer on a key-and-door gridworld. SFT then GRPO lifted held-out success 70\%\,$\to$\,80\% over 3 seeds (DPO: 81\%), where RL from scratch failed.
