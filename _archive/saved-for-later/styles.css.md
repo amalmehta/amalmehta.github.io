@@ -147,3 +147,63 @@ Dropped from shared rules:
 .links a.buy, .links a.download {}
 .links a, .page-link a, .nav-links a {}
 ```
+
+## Cut 2026-12-31: styles for the email invitations, the hidden sections and Fiction meets my work
+
+```css
+@keyframes plane-fly {
+  0% { opacity: 0; translate: 0 0; rotate: 0deg; }
+  15% { opacity: 1; translate: 0 0; rotate: 0deg; }
+  40% { opacity: 1; translate: 0 0; rotate: 0deg; }
+  100% { opacity: 0; translate: 3.2rem -1.6rem; rotate: -8deg; }
+}
+@keyframes plane-fold { to { stroke-dashoffset: 0; } }
+.north-star { padding-top: 2.5rem; padding-bottom: 0; }
+.ns-lines { display: grid; gap: 1rem; }
+.ns-lines { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.ns-line:nth-child(3) { grid-column: 1 / -1; }
+.ns-text.rotating { transition: opacity 0.4s var(--settle); }
+.ns-text.rotating.fading { opacity: 0; }
+.ns-text.rotating:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.ns-line { padding: 1.2rem 1.4rem 1.3rem; border: 1px solid var(--line); border-left: 3px solid var(--warm); border-radius: 10px; background: var(--surface); }
+.ns-line + .ns-line { border-left-color: var(--accent); }
+.ns-kind { margin: 0 0 0.35rem; font-size: var(--t-s); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.ns-text { margin: 0; font-family: var(--serif); font-size: var(--t-xl); line-height: 1.4; color: var(--text); }
+.writing.piece .reply a { color: var(--accent); }
+.watching {}  /* dropped from a shared rule */
+.work-stages { display: grid; gap: 0.9rem; }
+.work-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.work-stage { padding: 1.1rem 1.2rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid color-mix(in srgb, var(--warm) 55%, var(--surface)); border-radius: 12px; }
+.work-stage h3 { margin: 0 0 0.7rem; font-family: var(--sans); font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--warm); }
+.work-stage ol { list-style: none; margin: 0; padding: 0; }
+.work-stage li { padding: 0.55rem 0; border-top: 1px solid var(--line); font-weight: 500; line-height: 1.4; color: var(--text); }
+.work-stage li:first-child { border-top: 0; padding-top: 0; }
+.tile-drawing { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); margin-bottom: 0.8rem; }
+.tile .tile-moment { margin-top: 0.4rem; font-size: var(--t-s); color: var(--faint); }
+.art + .section-title { margin-top: 3rem; }
+.inspo + .art { margin-top: 3rem; }
+.nova-egg { width: 0.95rem; height: 0.95rem; padding: 0; border: 0; cursor: pointer; background: var(--warm);
+  -webkit-mask: url("images/icons/north-star.svg") center / contain no-repeat; mask: url("images/icons/north-star.svg") center / contain no-repeat; transition: transform 0.4s var(--settle); }
+.nova { width: min(800px, calc(100vw - 32px)); }
+.pong.nova canvas { cursor: default; aspect-ratio: 760 / 500; background: #04050c; }
+.nova-egg { transition: none; }
+.reply.has-plane { position: relative; }
+.reply-plane { position: absolute; width: 1.15rem; height: 1.15rem; margin: 0.15rem 0 0 0.4rem; overflow: visible; opacity: 0; pointer-events: none; }
+.reply-plane path { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.reply-plane.fly { animation: plane-fly 1.9s ease-in-out both; }
+.reply-plane.fly path { animation: plane-fold 0.6s ease-out both; }
+.reply .thanks.ink-ready { clip-path: inset(0 100% 0 0); }
+.reply .thanks.inked { animation: brush 1.1s cubic-bezier(0.55, 0.1, 0.35, 1) forwards; }
+main.case .reply a { color: var(--accent); }
+.thought-reply { margin: 0.5rem 0 0; font-size: var(--t-s); }
+.thought-reply a { color: var(--muted); }
+.thought-reply { display: none; }
+.fiction-list { list-style: none; margin: 0; padding: 0; }
+.fiction-list li { display: grid; gap: 0.35rem 2rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.fiction-list li:first-child { border-top: 0; padding-top: 0.25rem; }
+.fiction-list p { margin: 0; color: var(--text); font-size: var(--t-m); line-height: 1.55; }
+.fiction-list strong { display: block; color: var(--text); font: 600 var(--t-l)/1.4 var(--serif); }
+.fiction-list p:first-child strong { font-style: italic; }
+.fiction-list li { grid-template-columns: 1fr 1fr; }
+.books + .fiction, .fiction + .papers { margin-top: 3rem; }
+```

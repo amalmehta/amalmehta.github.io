@@ -19,3 +19,22 @@
     }
   }
 ```
+
+## Cut 2026-12-31: Reply under each question on Thinking
+
+```js
+//  7. Reply to a question: on Thinking, each question ends with a quiet "Reply →" that opens an email with the
+//     subject filled in ("Re: How do we revamp the education system?"), as the pieces and deep dives end.
+  // 7. Reply to a question
+  const mail = document.querySelector(".footer a.email[data-u][data-d]");
+  if (mail) for (const q of document.querySelectorAll("ol.thoughts > li.thought")) {
+    const h = q.querySelector("h2")?.cloneNode(true);
+    h?.querySelectorAll(".anchor, [aria-hidden='true']").forEach(n => n.remove());  // not the heading's # link
+    const question = h && h.textContent.replace(/\s+/g, " ").trim();
+    if (!question || q.querySelector(".thought-reply")) continue;
+    const p = Object.assign(document.createElement("p"), { className: "thought-reply" });
+    p.append(Object.assign(document.createElement("a"), { className: "quiet-link",
+      href: `mailto:${mail.dataset.u}@${mail.dataset.d}?subject=${encodeURIComponent("Re: " + question)}`, textContent: "Reply →" }));
+    q.append(p);
+  }
+```

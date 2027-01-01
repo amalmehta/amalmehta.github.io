@@ -21,3 +21,44 @@ Everything that used to draw, write or count itself in on arrival is still on th
 `math.js` (moved the same day): the first Math I love animations, replaced by `math3d.js`; no page loaded it anymore.
 
 `media.js` (moved 2026-12-31): looping clips that loaded only near the screen; no page had loaded it for weeks.
+
+Moved 2026-12-31:
+- `rotate.js`: the Belief card in North star turning through current beliefs (index.html)
+- `nova.js`: the supernova behind the star by North star (index.html, listed in eggs.js as `[".nova-egg", "nova"]`)
+- `reply.js`: the paper plane beside "Reply by email →", and "Thanks for reading." writing itself in (pieces and trip posts)
+
+Their tests, and My art's:
+
+```python
+    def test_supernova_is_wired(self):
+        # The star by North star is a hidden button until eggs.js shows it; nova.js loads on the first click.
+        html = INDEX.read_text(encoding="utf-8")
+        self.assertRegex(html, r'<h2 class="section-title"><button type="button" class="nova-egg" data-script="nova.js" aria-label="[^"]+" hidden></button>North star</h2>')
+        self.assertNotIn('<script src="nova.js"', html)
+        self.assertIn('[".nova-egg", "nova"]', (ROOT / "eggs.js").read_text(encoding="utf-8"))
+        self.assertIn("openEgg ||= {}).nova =", (ROOT / "nova.js").read_text(encoding="utf-8"))
+
+class ArtSectionTest(unittest.TestCase):
+    def test_hidden_until_first_piece(self):
+        # Live interests' "My art" shows only once it has a piece.
+        html = re.sub(r"<!--.*?-->", "", (ROOT / "interests.html").read_text(encoding="utf-8"), flags=re.S)
+        section = html[html.index('<section class="art"'):]
+        section = section[:section.index("</section>")]
+        has_pieces = 'class="photo"' in section
+        hidden = re.match(r'<section class="art"[^>]*\bhidden\b', section) is not None
+        self.assertEqual(hidden, not has_pieces)
+
+    def test_rotating_belief_lines_are_current_beliefs(self):
+        from html import unescape
+        import json
+        # The North star's Belief card (rotate.js) only says what Values says I believe now.
+        html = INDEX.read_text(encoding="utf-8")
+        self.assertIn('<script src="rotate.js" defer></script>', html)
+        lines = json.loads(unescape(re.search(r'<p class="ns-text" data-lines="([^"]+)">', html).group(1)))
+        self.assertGreater(len(lines), 1)
+        values = re.sub(r"<!--.*?-->", "", (ROOT / "values.html").read_text(encoding="utf-8"), flags=re.S)
+        values = values[values.index("What I believe currently"):]
+        values = values[:values.index("</ul>")]
+        for line in lines:
+            self.assertIn(line, unescape(values))
+```
