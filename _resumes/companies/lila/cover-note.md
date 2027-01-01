@@ -8,7 +8,7 @@ Hi Lila team,
 
 I'm applying for the ML Research Scientist role on environments and harnesses.
 
-This year I built a toy code-repair environment with two graders: visible tests for the reward, and hidden tests for the truth. GRPO raised the pass rate from 35% to 58%, while true correctness fell from 31% to 2%. Then I tested which audits catch it. Choosing which 10% of episodes to check left 4% false success, against 22% when checking at random.
+This year I built a small code-repair environment with two graders: visible tests for the reward, and hidden tests for the truth. GRPO raised the pass rate from 35% to 58%, while true correctness fell from 31% to 2%. Then I tested which audits catch it. Choosing which 10% of episodes to check left 4% false success, against 22% when checking at random.
 
 This month I built a small harness for a real model. Qwen2.5 1.5B writes code in a sandbox, sees the test it failed and tries again. 24 of its 101 passes were wrong.
 

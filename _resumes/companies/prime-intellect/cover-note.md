@@ -8,7 +8,7 @@ Hi Prime Intellect team,
 
 I'm applying for the Research Engineer / Scientist role in reinforcement learning.
 
-You want controlled experiments that separate real learning from reward exploitation. That's what I've been working on this year. In a toy code-repair task, I trained a small network with GRPO on visible tests. Its pass rate rose from 35% to 58%, while true correctness fell from 31% to 2%. I then ran 50 follow-ups, each with its prediction written first. 21 held up and 15 were wrong.
+You want controlled experiments that separate real learning from reward exploitation. That's what I've been working on this year. In a code-repair task, I trained a small network with GRPO on visible tests. Its pass rate rose from 35% to 58%, while true correctness fell from 31% to 2%. I then ran 50 follow-ups, each with its prediction written first. 21 held up and 15 were wrong.
 
 This month I asked the same question of a real model. Qwen2.5 1.5B passed the visible tests on 101 of 164 coding problems. 24 of those passes were wrong.
 

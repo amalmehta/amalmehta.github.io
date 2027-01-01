@@ -8,7 +8,7 @@ I study what RL does to a policy when the reward is easier to satisfy than the t
 
 Before that, I spent four years at PhysicsAI building RL training loops end to end, from environments and reward design to multi-week GPU runs. At Berkeley's Hybrid Robotics Lab, I trained a quadruped to kick a ball at a target on real hardware.
 
-My experiments are toy scale. At Anthropic the same questions, when a reward stops measuring the task and how to catch it, come up at frontier scale, and that's the work I want to do.
+My experiments are built so the true answer is known. At Anthropic the same questions, when a reward stops measuring the task and how to catch it, come up at frontier scale, and that's the work I want to do.
 
 Thanks,
 Amal

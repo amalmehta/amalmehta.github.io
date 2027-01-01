@@ -15,6 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 FACTS = json.loads((HERE / "facts.json").read_text(encoding="utf-8"))
+BELITTLING = ["toy", "tiny"]  # name the scale instead: "small network", "59k-parameter" (RULES.md, 2026-12-31)
 BANNED = ["passionate", "What I'd bring", "What I’d bring", "a score that lied", "Dear "]
 
 
@@ -85,6 +86,10 @@ def check_resume(folder):
             tall = [sum(-(-len(re.sub(r"\\href\{[^}]*\}|\\[a-zA-Z]+|[{}$\\]", "", b)) // 125) for b in re.findall(r"^\\item\b(.*)", r, re.M)) for r in roles]
             if tall[pa] < max(t for i, t in enumerate(tall) if i != pa):
                 problems.append(f"PhysicsAI takes fewer lines ({tall[pa]}) than another role ({max(t for i, t in enumerate(tall) if i != pa)})")
+
+    for w in BELITTLING:
+        if re.search(rf"\b{w}\b", body, re.I):
+            problems.append(f'resume says "{w}"; name the scale plainly instead')
 
     # A calm headline of one or two sentences
     head = re.search(r"\\end\{center\}\s*(.*?)\s*\\section\*\{Experience\}", body, re.S)
@@ -173,6 +178,9 @@ def check_note(path):
     for b in BANNED:
         if b.lower() in body.lower():
             problems.append(f'cover note uses "{b.strip()}"')
+    for w in BELITTLING:
+        if re.search(rf"\b{w}\b", body, re.I):
+            problems.append(f'cover note says "{w}"; name the scale plainly instead')
     words = len(re.sub(r"^Hi [^\n]*\n|Thanks,\s*\n\s*Amal\s*$", "", body).split())
     if not reply and not 120 <= words <= 180:
         problems.append(f"cover note is {words} words (aim for 120–180)")
