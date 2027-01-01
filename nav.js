@@ -5,7 +5,7 @@ const navScriptAt = f => new URL(f, document.currentScript.src).href;  // beside
 { const s = document.createElement("script"); s.src = navScriptAt("theme.js"); s.defer = true; document.head.append(s); }  // the light and dark switch beside it
 { const s = document.createElement("script"); s.src = navScriptAt("ago.js"); s.defer = true; document.head.append(s); }  // dates say how long ago, when you point at them
 { const s = document.createElement("script"); s.src = navScriptAt("morph.js"); s.defer = true; document.head.append(s); }  // a card's title carries across into the page it opens
-{ const s = document.createElement("script"); s.src = navScriptAt("craft.js"); s.defer = true; document.head.append(s); }  // ink focus rings, shortcuts, redline
+{ const s = document.createElement("script"); s.src = navScriptAt("craft.js"); s.defer = true; document.head.append(s); }  // ink focus rings, shortcuts
 if (!document.documentElement.hasAttribute("data-saver")) { const s = document.createElement("script"); s.src = navScriptAt("labnew.js"); s.defer = true; document.head.append(s); }  // a dot on The lab when it has an update since your last visit
 { const s = document.createElement("script"); s.src = navScriptAt("oasis.js"); s.defer = true; document.head.append(s); }  // "Take care." in the footer, and a note when the connection drops
 { const s = document.createElement("script"); s.src = navScriptAt("ease.js"); s.defer = true; document.head.append(s); }  // the footer's "Still the page", "Larger text" and "Easier reading" switches

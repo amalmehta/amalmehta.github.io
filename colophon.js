@@ -65,7 +65,7 @@
   });
   for (const cap of keycaps) cap.addEventListener("animationend", () => cap.classList.remove("kbd-press"));
 
-  const INKS = new Set(["text", "muted", "faint", "accent", "warm", "been", "redline"]);
+  const INKS = new Set(["text", "muted", "faint", "accent", "warm", "been"]);
   const rgb = c => (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
   const hex = c => "#" + rgb(c).map(v => Math.round(v).toString(16).padStart(2, "0")).join("");
   const lum = c => rgb(c).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
@@ -172,7 +172,7 @@
   if (!dd) return;
   const says = {
     "Open-Meteo": () => {
-      const w = document.querySelector(".footer-time")?.textContent.match(/(\d+°F and [a-z ]+?)(?=[.,]|\s*$|\s+sunset)/);
+      const w = document.querySelector(".footer-time")?.textContent.match(/(\d+°F and [a-z ]+?)(?=\s*(?:·|$))/);
       return w ? `Right now: ${w[1]} in the Bay Area, for the clock above.` : "Brings the Bay Area weather to the clock above.";
     },
     "OpenAlex": () => "Counts how often the papers on this site are cited, fresh each visit.",

@@ -1,10 +1,9 @@
-// Every page with the menu, three touches for people who look closely. Loaded by nav.js.
+// Every page with the menu, two touches for people who look closely. Loaded by nav.js.
 //  1. Ink focus rings: moving through the page with the keyboard, the focused link or button gets a loop drawn
 //     round it in ink, a little uneven and overshooting where it started, like circling a word with a pen.
 //     It replaces the plain outline only while this script runs; without it the outline stays.
 //  2. Shortcuts: ? shows them all; g then a letter goes to a page (g w Writings, g i Interests…); d switches light
-//     and dark; r turns on the redline. Never while you're typing or with a modifier held.
-//  3. Redline (redline.js, fetched the first time): the page marks up its own layout like a designer's spec.
+//     and dark. Never while you're typing or with a modifier held.
 // Reduced motion: the ring appears without drawing itself.
 (() => {
   const root = document.documentElement;
@@ -131,7 +130,7 @@
       x.addEventListener("click", () => sheet.close());
       head.append(x);
       sheet.append(head,
-        group("Anywhere", [[[mac ? "⌘K" : "Ctrl K", "or", "/"], "Search"], [["?"], "These shortcuts"], [["d"], "Light or dark"], [["r"], "Redline"], [["Esc"], "Close what’s open"]]),
+        group("Anywhere", [[[mac ? "⌘K" : "Ctrl K", "or", "/"], "Search"], [["?"], "These shortcuts"], [["d"], "Light or dark"], [["Esc"], "Close what’s open"]]),
         group("Go to", GO.map(([k, , label]) => [["g", k], label])),
         group("Deep dives and pieces", [[["←"], "Previous"], [["→"], "Next"]]));
       // One-key shortcuts can be turned off, for voice control and screen readers that send keys by accident.
@@ -170,17 +169,7 @@
     }
     chip.classList.toggle("on", on);
   };
-  let redline = null;
-  const toggleRedline = () => {
-    if (window.redline) return window.redline.toggle();
-    if (redline) return;
-    redline = document.createElement("script");
-    redline.src = "redline.js";
-    redline.onload = () => window.redline && window.redline.toggle();
-    document.head.append(redline);
-  };
   // the Colophon page's button
-  for (const b of document.querySelectorAll("[data-redline]")) { b.hidden = false; b.addEventListener("click", toggleRedline); }
   for (const b of document.querySelectorAll("[data-shortcuts]")) { b.hidden = false; b.addEventListener("click", openSheet); }
 
   addEventListener("keydown", e => {
@@ -197,7 +186,6 @@
       return;
     }
     if (key === "?" || (e.shiftKey && e.code === "Slash")) { e.preventDefault(); sheet && sheet.open ? sheet.close() : openSheet(); return; }
-    if (key === "r" || key === "R") { e.preventDefault(); if (sheet && sheet.open) sheet.close(); toggleRedline(); return; }
     if (e.shiftKey) return;
     if (key === "g") { if (sheet && sheet.open) sheet.close(); waiting = setTimeout(() => { waiting = 0; hint(false); }, 1500); hint(true); return; }
     if (key === "d") { const t = document.querySelector(".nav-theme"); if (t) { e.preventDefault(); t.click(); } }

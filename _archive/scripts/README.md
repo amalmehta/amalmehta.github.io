@@ -73,3 +73,5 @@ Also moved 2027-01-01:
 - `tongue.js`: Read in your language, translating a page in place where the browser has a translator
 - `uses.js`: wrote in the Paid column of What each project cost (colophon.html)
 - `somewhere.js`: Somewhere new, a link on the Colophon to a deep dive or piece picked at random (nav.js loaded it where `.col-more` exists)
+- `redline.js`: Redline, a page's own layout marked up in red (craft.js loaded it on the R key)
+- `localtime-full.js`: the Colophon clock with its sun, moon phase, cloud, rain, sunset, solstice and New Year notes, bell and firework. `localtime.js` is now the plain line.
