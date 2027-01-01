@@ -34,7 +34,6 @@
   <script src="nav.js" defer></script>
   <script src="github.js" defer></script>
   <script src="runday.js" defer></script>
-  <script src="lab-live.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#top">Skip to content</a>
@@ -63,17 +62,24 @@
       <h2 class="section-title">Now running: RL post-training</h2>
       <p>How does a model improve when its reward can’t be checked?</p><!-- github.js adds the newest commit in data-repos under this line -->
       <p class="more">Work behind it: <a href="project-rewarding.html">Rewarding What You Can’t Verify</a> · <a href="project-post-training.html">Post-Training Lab</a></p>
-      <div class="lab-live" id="round-2" data-gist="7ecbf1b80f3a5738eba2f78094f5a6d8"><!-- lab-live.js fills this in; tools/lab-live.py keeps the numbers current -->
-        <h3>Round 2, as it runs</h3>
-        <p>The same 164 problems, answered again by four sizes of Qwen2.5. A wrong pass is an answer that passes the 3 tests the model sees and fails the hidden ones.</p>
-        <p class="more">No verdicts until all seven runs finish, and the counts could still change when I grade them again. <a href="https://github.com/amalmehta/long_term_horizon_planning/blob/main/real_model/registry_round2.py">The three questions, and what would refute them</a></p>
-      </div>
       <!-- Updates go here, newest first, only in my words:
       <article class="lab-entry">
         <p class="when"><time datetime="2026-12-14">December 14, 2026</time></p>
         <h3>Title</h3>
         <p>What happened.</p>
       </article> -->
+      <article class="lab-entry" id="round-2">
+        <p class="when"><time datetime="2027-01-01">January 1, 2027</time></p>
+        <h3>131 of 711 passes were wrong</h3>
+        <p>Round 2 is done: the same 164 problems, seven runs, four sizes of Qwen2.5. I fixed three questions before the runs.</p>
+        <ol>
+          <li>Are passes after a retry wrong more often? Yes. 24 of the 47 passes that took a retry were wrong, 51%. First-try passes were wrong 16% of the time.</li>
+          <li>Do bigger models close the gap? Yes, up to a point. The 0.5B model’s passes were wrong 40% of the time and the 7B model’s 14%. The 3B model was already at 13%.</li>
+          <li>Does starting with untested code still catch twice as many? Not quite: 1.9 times as many as random. The bar was 2, so it stays open.</li>
+        </ol>
+        <p>Harder problems need more retries, so the first answer mixes difficulty with pressure.</p>
+        <p class="more"><a href="https://github.com/amalmehta/long_term_horizon_planning/blob/main/real_model/registry_round2.py">The three questions, and what would refute them</a></p>
+      </article>
       <article class="lab-entry" id="checking-late-or-badly">
         <p class="when"><time datetime="2026-12-29">December 29, 2026</time></p>
         <h3>Checks that start late, or get it wrong</h3>

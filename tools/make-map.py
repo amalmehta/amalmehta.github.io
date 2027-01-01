@@ -60,6 +60,7 @@ PINS = [
     ("been", "Death Valley, California", 36.61, -117.11, "place-death-valley"),  # Mesquite Flat dunes, November 2026
     ("been", "Philadelphia, Pennsylvania", 39.97, -75.19, "place-philadelphia"),  # Boathouse Row, Thanksgiving 2026
     ("been", "Yosemite", 37.75, -119.53, "place-yosemite"),
+    ("been", "Zion, Utah", 37.27, -112.95, "place-zion"),  # Angels Landing and the Narrows, 2023, added 2027-01-01
     ("been", "Mount Shasta, California", 41.41, -122.19, "place-shasta"),  # summited June 2022, added 2026-12-28
     ("been", "Mount Rainier, Washington", 46.85, -121.76, "place-rainier"),  # summited May 2017, added 2026-12-28
     ("been", "Seattle, Washington", 47.61, -122.33, "place-san-jose-to-seattle"),  # the drive up from San Jose, December 2026
@@ -78,6 +79,10 @@ PINS = [
     ("been", "Baghdad, Iraq", 33.31, 44.37, "place-iraq"),
     ("been", "Basra, Iraq", 30.51, 47.78, None),
     ("been", "Erbil, Iraq", 36.19, 44.01, None),
+    ("been", "Casablanca, Morocco", 33.57, -7.59, "place-morocco"),  # these four: one road trip, 2019
+    ("been", "Fes, Morocco", 34.03, -5.00, "place-morocco"),
+    ("been", "Sahara, Morocco", 31.10, -4.01, "place-morocco"),  # pinned at Merzouga, on the edge of the dunes
+    ("been", "Marrakech, Morocco", 31.63, -7.98, "place-morocco"),
     ("been", "Machu Picchu, Peru", -13.16, -72.55, "place-machu-picchu"),
     ("been", "Patagonia, Chile", -50.94, -73.41, "place-patagonia"),  # moved from want 2026-12-28
     ("been", "Kilimanjaro, Tanzania", -3.08, 37.35, "place-kilimanjaro"),
@@ -89,10 +94,12 @@ PINS = [
     ("been", "Jaipur, India", 26.92, 75.79, None),
     ("been", "Bagan, Burma", 21.17, 94.86, "place-bagan"),  # the temples by motorbike at sunset; drawing added 2026-12-28
     ("been", "Costa Rica", 9.9, -84.1, None),  # added 2026-12-24
+    ("been", "Galápagos, Ecuador", -0.74, -90.31, "place-galapagos"),  # Santa Cruz, 2008; added 2027-01-01
+    ("been", "The equator, Ecuador", 0.0, -78.45, None),  # Mitad del Mundo, north of Quito; added 2027-01-01
 ]
 # Countries tinted as visited (names as in the data)
 SHORT = {"United States of America": "United States", "Myanmar": "Burma"}  # how a country's name shows on the map
-BEEN_COUNTRIES = {"United Kingdom", "Italy", "United States of America", "India", "Japan", "Thailand", "Pakistan", "Peru", "Chile", "Tanzania", "Kenya", "Malaysia", "Canada", "Iraq", "Myanmar", "Costa Rica", "Hungary", "Philippines"}
+BEEN_COUNTRIES = {"United Kingdom", "Italy", "United States of America", "India", "Japan", "Thailand", "Pakistan", "Peru", "Chile", "Tanzania", "Kenya", "Malaysia", "Canada", "Iraq", "Myanmar", "Costa Rica", "Hungary", "Philippines", "Morocco", "Ecuador"}
 def region(lat, lon):
     """Which part of the world a place is in, for grouping the Been list."""
     if lon < -30:
@@ -123,6 +130,8 @@ ROUTES = [
      [(24.86, 67.01), (31.55, 74.34), (33.68, 73.05), (36.32, 74.66)]),
     ("road", "Road trip across Iraq, Baghdad to Basra to Erbil", "Road trip across Iraq",
      [(33.31, 44.37), (30.51, 47.78), (36.19, 44.01)]),
+    ("road", "Road trip across Morocco, Casablanca to Fes to the Sahara to Marrakech", "Road trip across Morocco",
+     [(33.57, -7.59), (34.03, -5.00), (31.10, -4.01), (31.63, -7.98)]),
     ("road", "Road trip up the coast, San Jose to Seattle", "Road trip from San Jose to Seattle",  # Eureka, Grants Pass, Portland
      [(37.32, -121.93), (40.80, -124.16), (42.44, -123.33), (45.52, -122.68), (47.61, -122.33)]),
 ]
@@ -263,6 +272,7 @@ COAST_NAMES = {
     "Seattle, Washington": ("Seattle", "left", 0), "Mount Rainier, Washington": ("Mount Rainier", "right", 2),
     "Mount Shasta, California": ("Mount Shasta", "right", 0), "Lake Tahoe": ("Lake Tahoe", "right", 0),
     "Yosemite": ("Yosemite", "right", 0), "Death Valley, California": ("Death Valley", "right", 0),
+    "Zion, Utah": ("Zion", "left", -3),
     "Santa Barbara, California": ("Santa Barbara", "left", -4), "Channel Islands": ("Channel Islands", "left", 7),
     "Los Angeles, California": ("Los Angeles", "right", 0), "San Diego, California": ("San Diego", "left", 0),
 }
