@@ -135,6 +135,10 @@ def check_resume(folder):
     if any("robotic control and autonomy" in line.lower() for line in lines):
         problems.append("lists the master's: that's for the website only")
 
+    # Education ends with Eagle Scout, Silver Palm, 2015 (2027-01-01); a resume already sent stays as it was sent
+    if folder.name not in SENT and not any("Eagle Scout" in line and "Silver Palm" in line and "2015" in line for line in lines):
+        problems.append("Education is missing “Eagle Scout, Silver Palm, 2015”")
+
     # The Berkeley entry names the graduate TA role (2026-12-31); a resume already sent stays as it was sent
     if folder.name not in SENT:
         for line in lines:
