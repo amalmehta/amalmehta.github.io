@@ -77,6 +77,13 @@
       <description>My legs burned.</description>
     </item>
     <item>
+      <title>New project: Neuroscience Updates</title>
+      <link>https://amalmehta.com/#neuroscience-updates</link>
+      <guid>https://amalmehta.com/#neuroscience-updates</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A pipeline that reads each day’s new neuroscience papers from PubMed, bioRxiv and arXiv, ranks them and writes three things learned, with trends and a page that runs brain-image registration in your browser.</description>
+    </item>
+    <item>
       <title>New project: Distributed Training</title>
       <link>https://amalmehta.com/#distributed-training</link>
       <guid>https://amalmehta.com/#distributed-training</guid>

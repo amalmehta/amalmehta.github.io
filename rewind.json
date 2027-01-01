@@ -40,6 +40,7 @@
   {"kind": "project", "text": "BCI Projects", "on": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27], "link": "index.html#bci-projects"},
   {"kind": "project", "text": "Drone Autonomy", "on": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27], "link": "index.html#drone-autonomy"},
   {"kind": "project", "text": "Neuro Falcon", "on": [19, 20, 21, 22, 23, 24, 25, 26, 27], "link": "index.html#neuro-falcon"},
+  {"kind": "project", "text": "Neuroscience Updates", "on": [27], "link": "index.html#neuroscience-updates"},
   {"kind": "project", "text": "AlphaGo Lite", "on": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27], "link": "index.html#alphago-lite"},
   {"kind": "project", "text": "Path Finder", "on": [4, 20, 21, 22, 23, 24, 25, 26, 27], "link": "index.html#path-finder"},
   {"kind": "project", "text": "Distributed Training", "on": [22, 23, 24, 25, 26, 27], "link": "index.html#distributed-training"},
