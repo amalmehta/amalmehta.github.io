@@ -78,3 +78,7 @@ Also moved 2027-01-01:
 - `related.js`: the line of years above Related work in the deep dives, a dot for each cited paper
 - `fork.js`, `someday.js`, `care.js`: small drawings beside one line each: the forking path in How I decide (its `<li>` had `data-fork`), the peak after "Climbing it, someday." on Travel, and the heart after "Lead with love." on What I live by
 - `arrivals-2027-01-01.patch`: everything else the arrival animations left in 24 scripts and styles.css, off since 2026-12-24, with the styles for the four scripts above and for class names no page used. Read the lines starting with `-`.
+- `years.js`: the years strip above Research & work on the profile, a bar for each role and a dot for each paper or report
+- `papers.js`: the line of years above Papers that shaped me on Interests, a dot for each paper
+- `gentle-full.js`: `gentle.js` with the season's branch beside each page's title and the constellation over the footer's ridge after sunset. `gentle.js` now only covers pictures still loading.
+- `year-charts-2027-01-01.patch`: the styles those three used. Read the lines starting with `-`.
