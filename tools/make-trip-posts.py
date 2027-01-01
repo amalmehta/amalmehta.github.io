@@ -164,7 +164,7 @@ def page(post):
             body.append(f"      <h2>{heading}</h2>")
         body += ["      " + block(b) for b in blocks]
     body += [f'      <p class="more"><a href="photos.html#trip-posts">← All trip posts</a> · <a href="photos.html#place-{post["place"]}">See it on Travel →</a></p>',
-             f'      <p class="reply"><span class="thanks">Thanks for reading.</span><br><a class="email" href="https://reachouts.me/?u=amal" data-u="amal.mehta" data-d="gmail.com" data-subject="Re: {html.escape(post["title"], quote=True)}">Reply by email →</a></p>',
+             f'      <p class="reply"><span class="thanks">Thanks for reading.</span></p>',
              "    </article>"]
     main = f'<main id="top" class="wrap page">\n    <header class="page-head">\n      <h1>{post["title"]}</h1>\n    </header>\n\n' + "\n".join(body) + "\n  </main>"
     out = re.sub(r"<title>[\s\S]*?</title>", f"<title>{html.escape(title)}</title>", shell)
@@ -179,7 +179,7 @@ def page(post):
     for key in ('property="og:image:alt"', 'name="twitter:image:alt"'):
         out = re.sub(rf'(<meta {key} content=")[^"]*(">)', lambda m: m.group(1) + html.escape(og_alt, quote=True) + m.group(2), out)
     # Only the scripts a post uses
-    scripts = "".join(f'  <script src="{s}" defer></script>\n' for s in ("email.js", "nav.js", "develop.js", "reading.js", "trip.js", "reply.js", "line-link.js", "zoom.js"))
+    scripts = "".join(f'  <script src="{s}" defer></script>\n' for s in ("email.js", "nav.js", "develop.js", "reading.js", "trip.js", "line-link.js", "zoom.js"))
     out = re.sub(r'(  <script src="email\.js" defer></script>\n)(  <script src="[^"]+" defer></script>\n)*', scripts, out, count=1)
     return re.sub(r'<main id="top" class="wrap page photos-page">[\s\S]*?</main>', lambda m: main, out)
 

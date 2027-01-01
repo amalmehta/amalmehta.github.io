@@ -1003,14 +1003,6 @@ class SubpagesTest(unittest.TestCase):
         self.assertNotIn('<script src="tree.js"', html)
         self.assertIn("openEgg ||= {}).tree =", (ROOT / "tree.js").read_text(encoding="utf-8"))
 
-    def test_supernova_is_wired(self):
-        # The star by North star is a hidden button until eggs.js shows it; nova.js loads on the first click.
-        html = INDEX.read_text(encoding="utf-8")
-        self.assertRegex(html, r'<h2 class="section-title"><button type="button" class="nova-egg" data-script="nova.js" aria-label="[^"]+" hidden></button>North star</h2>')
-        self.assertNotIn('<script src="nova.js"', html)
-        self.assertIn('[".nova-egg", "nova"]', (ROOT / "eggs.js").read_text(encoding="utf-8"))
-        self.assertIn("openEgg ||= {}).nova =", (ROOT / "nova.js").read_text(encoding="utf-8"))
-
     def test_dragon_is_wired(self):
         # The ring on The Lord of the Rings tile becomes a button once eggs.js shows it; dragon.js loads on the first click.
         html = (ROOT / "interests.html").read_text(encoding="utf-8")
@@ -1040,7 +1032,7 @@ class SubpagesTest(unittest.TestCase):
         # The footer keeps a count of the hidden extras, one per entry in eggs.js, in a comment
         # (the visible hint was taken out to keep the footer quiet).
         count = len(re.findall(r'\["\.[a-z-]+", "[a-z]+"', (ROOT / "eggs.js").read_text(encoding="utf-8")))
-        words = {8: "eight"}
+        words = {7: "seven", 8: "eight"}
         self.assertIn(count, words, "add the new count's word here")
         for page in ("index.html", "interests.html", "photos.html", "thinking.html", "values.html", "writings.html", "404.html"):
             with self.subTest(page):
@@ -1249,17 +1241,6 @@ class TravelMapTest(unittest.TestCase):
         self.assertEqual(sorted(set(linked)), sorted(cards))  # a trip card can have several pins, one per city
 
 
-class ArtSectionTest(unittest.TestCase):
-    def test_hidden_until_first_piece(self):
-        # Live interests' "My art" shows only once it has a piece.
-        html = re.sub(r"<!--.*?-->", "", (ROOT / "interests.html").read_text(encoding="utf-8"), flags=re.S)
-        section = html[html.index('<section class="art"'):]
-        section = section[:section.index("</section>")]
-        has_pieces = 'class="photo"' in section
-        hidden = re.match(r'<section class="art"[^>]*\bhidden\b', section) is not None
-        self.assertEqual(hidden, not has_pieces)
-
-
 class ContactTest(unittest.TestCase):
     def test_private_projects_invite_a_question(self):
         html = INDEX.read_text(encoding="utf-8")
@@ -1363,13 +1344,13 @@ class WritingPiecesTest(unittest.TestCase):
                 self.assertTrue(same, "rebuilding it with write/pieces.js changes it: edit write/pieces.js and the page together")
                 self.assertTrue(listed, "its entry on writings.html isn't what write/pieces.js builds")
 
-    def test_pieces_end_with_a_reply_link(self):
-        for page in sorted(ROOT.glob("writing-*.html")):
+    def test_pieces_end_with_thanks(self):
+        # The email address is in every footer; nothing above it asks for a reply (2026-12-31).
+        for page in sorted([*ROOT.glob("writing-*.html"), *ROOT.glob("trip-*.html")]):
             with self.subTest(page=page.name):
                 html = page.read_text(encoding="utf-8")
-                title = re.search(r"<h1>(.*?)</h1>", html).group(1)
-                self.assertIn(f'data-subject="Re: {title}">Reply by email →</a></p>', html)
-                self.assertIn('<p class="reply"><span class="thanks">Thanks for reading.</span><br><a class="email"', html)
+                self.assertIn('<p class="reply"><span class="thanks">Thanks for reading.</span></p>', html)
+                self.assertNotIn("Reply by email", html)
                 missing = [v for _, _, v in parse(page).links if local_target(v) is not None and not local_target(v).is_file()]
                 self.assertEqual(missing, [])
 
@@ -1408,20 +1389,6 @@ class LinkingTest(unittest.TestCase):
         shown = re.search(r'class="page-updated">Newest question <time datetime="(\d{4}-\d{2})">', html).group(1)
         newest = max(re.findall(r'<p class="when" hidden>Added <time datetime="(\d{4}-\d{2})-\d{2}">', html))
         self.assertEqual(shown, newest)
-
-    def test_rotating_belief_lines_are_current_beliefs(self):
-        from html import unescape
-        import json
-        # The North star's Belief card (rotate.js) only says what Values says I believe now.
-        html = INDEX.read_text(encoding="utf-8")
-        self.assertIn('<script src="rotate.js" defer></script>', html)
-        lines = json.loads(unescape(re.search(r'<p class="ns-text" data-lines="([^"]+)">', html).group(1)))
-        self.assertGreater(len(lines), 1)
-        values = re.sub(r"<!--.*?-->", "", (ROOT / "values.html").read_text(encoding="utf-8"), flags=re.S)
-        values = values[values.index("What I believe currently"):]
-        values = values[:values.index("</ul>")]
-        for line in lines:
-            self.assertIn(line, unescape(values))
 
     def test_what_changed_folds_all_but_the_newest_day(self):
         # Each folded day says how many changes it holds, and changes.js opens the one a link points to.

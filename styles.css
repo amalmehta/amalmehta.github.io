@@ -167,17 +167,6 @@ h3 { font-family: var(--serif); font-weight: 600; font-size: var(--t-xxl); line-
 @media (min-width: 820px) {
   .project { grid-template-columns: 0.85fr 1fr; gap: 2rem; align-items: center; }
 }
-/* North star: two guiding lines under the intro, human and technical, side by side on wide screens */
-.north-star { padding-top: 2.5rem; padding-bottom: 0; }
-.ns-lines { display: grid; gap: 1rem; }
-@media (min-width: 820px) { .ns-lines { grid-template-columns: 1fr 1fr; gap: 1.5rem; } .ns-line:nth-child(3) { grid-column: 1 / -1; } }
-.ns-text.rotating { transition: opacity 0.4s var(--settle); }
-.ns-text.rotating.fading { opacity: 0; }
-.ns-text.rotating:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-.ns-line { padding: 1.2rem 1.4rem 1.3rem; border: 1px solid var(--line); border-left: 3px solid var(--warm); border-radius: 10px; background: var(--surface); }
-.ns-line + .ns-line { border-left-color: var(--accent); }
-.ns-kind { margin: 0 0 0.35rem; font-size: var(--t-s); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.ns-text { margin: 0; font-family: var(--serif); font-size: var(--t-xl); line-height: 1.4; color: var(--text); }
 /* Featured: the top four projects, two by two on wide screens, each a large image above
    a one-sentence hook, its stack and links to the live demo and the source. */
 .featured { display: grid; gap: 2.75rem 2rem; }
@@ -602,7 +591,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 /* A piece on its own page (writing-<id>.html): no rule under it, and a quiet reply link at the end */
 .writing.piece { padding-top: 0; border-bottom: 0; }
 .writing.piece .reply { margin: 1.6rem 0 0; font-size: var(--t-m); }
-.writing.piece .reply a { color: var(--accent); }
 .next-piece { margin: 2.4rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: var(--t-m); }
 .next-piece a { color: var(--accent); }
 .key-nudge-r, .key-nudge-l { position: relative; animation: key-nudge-r 0.2s ease-out forwards; }
@@ -635,7 +623,7 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .inspo:has(.inspo-card) { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 /* Collaborators share a row on the same columns as the other cards, a small handshake over the gap between their drawings */
 .inspo-link { display: block; margin-top: 0.3rem; font-weight: 500; }
-.media, .watching, .tools { margin-top: 3rem; }
+.media, .tools { margin-top: 3rem; }
 .media-kind { display: inline-block; margin-right: 0.4rem; padding: 0 0.5rem; font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.03em; border-radius: 8px; background: var(--warm-soft); color: var(--warm); vertical-align: 0.1em; }
 /* Beliefs: tabs (beliefs.js), What I believe currently, My predictions and Outdated */
 .beliefs { margin-top: 3rem; }
@@ -671,14 +659,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 #beliefs-current .inspo-item strong { font-size: var(--t-xxl); line-height: 1.35; margin-bottom: 0.25rem; }
 .beliefs .inspo-item strong, #how-i-lead .inspo-item strong { display: block; }  /* the belief on its own line, the reason under it */
 /* Ways I want to lead my life: short upright cards, two to a row, so the list reads at a glance */
-/* How I work: Before, During and After side by side, the motto centred under them */
-.work-stages { display: grid; gap: 0.9rem; }
-@media (min-width: 720px) { .work-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.work-stage { padding: 1.1rem 1.2rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid color-mix(in srgb, var(--warm) 55%, var(--surface)); border-radius: 12px; }
-.work-stage h3 { margin: 0 0 0.7rem; font-family: var(--sans); font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--warm); }
-.work-stage ol { list-style: none; margin: 0; padding: 0; }
-.work-stage li { padding: 0.55rem 0; border-top: 1px solid var(--line); font-weight: 500; line-height: 1.4; color: var(--text); }
-.work-stage li:first-child { border-top: 0; padding-top: 0; }
 /* The dragon and the butterfly, between Beliefs and Ways I want to lead my life (tools/draw-dragon.py). Both still. */
 .dragonfly{display:block;width:100%;height:auto;margin:3.5rem 0 1rem;overflow:visible}
 .dragonfly .paper{fill:var(--page-bg,var(--bg))}
@@ -797,8 +777,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 /* Three across on desktop, two on tablets, one on phones; a pair sits two across */
 .tiles.pair { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 /* A drawing in place of the icon, for People I’m watching */
-.tile-drawing { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); margin-bottom: 0.8rem; }
-.tile .tile-moment { margin-top: 0.4rem; font-size: var(--t-s); color: var(--faint); }
 @media (min-width: 640px) {
   .tiles:not(.pair) { grid-template-columns: repeat(6, 1fr); }
   .tiles:not(.pair) > li { grid-column: span 2; }
@@ -842,8 +820,6 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 .tile:has(.tile-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 .tile p { margin: 0; font-size: var(--t-m); line-height: 1.55; color: var(--text); }
 
-.art + .section-title { margin-top: 3rem; }
-.inspo + .art { margin-top: 3rem; }
 
 /* Hidden game: a skier on the Hokkaido drawing opens Pong (pong.js) */
 .slope { position: relative; }
@@ -1116,13 +1092,6 @@ html:has(.case-figure.wide), body:has(.case-figure.wide) { overflow-x: clip; }
 .links a.deep { font-weight: 600; }
 @media (min-width: 640px) { .flow { grid-template-columns: repeat(6, 1fr); } }  /* six tracks, two per step (see .flow above) */
 
-/* Hidden supernova: the star by North star is a button once eggs.js shows it (nova.js) */
-.nova-egg { width: 0.95rem; height: 0.95rem; padding: 0; border: 0; cursor: pointer; background: var(--warm);
-  -webkit-mask: url("images/icons/north-star.svg") center / contain no-repeat; mask: url("images/icons/north-star.svg") center / contain no-repeat; transition: transform 0.4s var(--settle); }
-/* Saved for later, with the title dot: #north-star .section-title:has(.nova-egg:not([hidden]))::before { display: none; } */
-.nova { width: min(800px, calc(100vw - 32px)); }
-.pong.nova canvas { cursor: default; aspect-ratio: 760 / 500; background: #04050c; }
-@media (prefers-reduced-motion: reduce) { .nova-egg { transition: none; } }
 
 /* Hidden dragon: the ring on The Lord of the Rings tile is a button once eggs.js shows it (dragon.js) */
 .dragon-egg { display: block; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 10px; }
@@ -2171,20 +2140,6 @@ main .page-jump + section[class] { margin-top: 0; }
 .since-note { margin: 0 0 1rem; font-size: var(--t-m); color: var(--warm); }
 @media (prefers-reduced-motion: reduce) { .change-day li.is-new::before { transition: none; } }
 
-/* Pieces and trip posts (reply.js): a paper plane folds in beside "Reply by email →" and glides off */
-.reply.has-plane { position: relative; }
-.reply-plane { position: absolute; width: 1.15rem; height: 1.15rem; margin: 0.15rem 0 0 0.4rem; overflow: visible; opacity: 0; pointer-events: none; }
-.reply-plane path { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.reply-plane.fly { animation: plane-fly 1.9s ease-in-out both; }
-.reply-plane.fly path { animation: plane-fold 0.6s ease-out both; }
-@keyframes plane-fold { to { stroke-dashoffset: 0; } }
-@keyframes plane-fly {
-  0% { opacity: 0; translate: 0 0; rotate: 0deg; }
-  15% { opacity: 1; translate: 0 0; rotate: 0deg; }
-  40% { opacity: 1; translate: 0 0; rotate: 0deg; }
-  100% { opacity: 0; translate: 3.2rem -1.6rem; rotate: -8deg; }
-}
-
 /* Travel, Trip posts (tools/make-trip-posts.py): each trip's drawing, beside its words */
 .trip-entry { display: grid; grid-template-columns: 13rem 1fr; gap: 0.2rem 1.5rem; align-items: start; }
 .trip-draw { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
@@ -2503,10 +2458,8 @@ html.redline .rl-badge { display: flex; }
 .cost-table tbody th a { color: var(--text); }
 .cost-table td.none { color: var(--faint); }
 
-/* Pieces and trip posts, "Thanks for reading.": writes itself in once you reach it (reply.js) */
+/* Pieces and trip posts, "Thanks for reading." at the end */
 .reply .thanks { display: inline-block; margin-bottom: 0.35rem; font-family: var(--serif); font-style: italic; color: var(--muted); }
-.reply .thanks.ink-ready { clip-path: inset(0 100% 0 0); }
-.reply .thanks.inked { animation: brush 1.1s cubic-bezier(0.55, 0.1, 0.35, 1) forwards; }
 
 /* Footer: a quiet "Take care." above the credits, on every page; a line under it for the time of day (oasis.js) */
 .footer .take-care { margin: 1.3rem 0 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: var(--t-l); color: var(--muted); }
@@ -2714,7 +2667,6 @@ html[data-reading="easy"] p, html[data-reading="easy"] li { text-align: left; hy
 
 /* Deep dives (kind.js): where to start if the field is new, and an ending like a piece's */
 main.case .reply { margin: 2.2rem 0 1.6rem; font-size: var(--t-m); }
-main.case .reply a { color: var(--accent); }
 
 /* Phones: more room around small links and buttons, so they're easier to tap */
 @media (max-width: 640px) and (pointer: coarse) {
@@ -2929,10 +2881,6 @@ img.img-in { animation: img-in 0.8s ease-out; }
   .cost-table td::before { content: attr(data-label) ": "; color: var(--faint); }
 }
 
-/* kindly.js: a quiet reply at the end of each question on Thinking */
-.thought-reply { margin: 0.5rem 0 0; font-size: var(--t-s); }
-.thought-reply a { color: var(--muted); }
-@media print { .thought-reply { display: none; } }
 
 /* A hard day: the paper follows the ride's weather as you scroll (ride.js sets --storm and --sun, 0 to 1). The header
    and footer share the paper; small text is a shade darker on this page so it stays readable on the grey. */
@@ -3264,15 +3212,6 @@ details.pub-group + details.pub-group { margin-top: 0; }
 .race-list li:first-child { border-top: 0; padding-top: 0; }
 .race-list b { flex: none; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
 
-/* Interests, Fiction meets my work: a story on the left, the project beside it on the right */
-.fiction-list { list-style: none; margin: 0; padding: 0; }
-.fiction-list li { display: grid; gap: 0.35rem 2rem; padding: 1rem 0; border-top: 1px solid var(--line); }
-.fiction-list li:first-child { border-top: 0; padding-top: 0.25rem; }
-.fiction-list p { margin: 0; color: var(--text); font-size: var(--t-m); line-height: 1.55; }
-.fiction-list strong { display: block; color: var(--text); font: 600 var(--t-l)/1.4 var(--serif); }
-.fiction-list p:first-child strong { font-style: italic; }
-@media (min-width: 640px) { .fiction-list li { grid-template-columns: 1fr 1fr; } }
-.books + .fiction, .fiction + .papers { margin-top: 3rem; }
 
 /* What I live by, My predictions: the long-range one */
 .belief-far { margin: 2rem 0 0.35rem; font: 600 var(--t-l)/1.4 var(--serif); }
@@ -3338,3 +3277,4 @@ main section:has(> .sub-title:first-child), main .page-jump ~ section[class]:has
 .change-day .fold > summary h2 { margin: 0; }
 .change-day:last-child .fold { border-bottom: 1px solid var(--line); }
 .change-day:not(:last-child) .fold { border-bottom: 0; }
+.books + .papers { margin-top: 3rem; }  /* Interests: room above Papers that shaped me */

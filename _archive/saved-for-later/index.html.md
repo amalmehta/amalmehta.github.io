@@ -1871,3 +1871,58 @@ class MusingsTest(unittest.TestCase):
       <p class="more"><a href="thinking.html">Things I’m thinking about →</a> · <a href="photos.html">Travel →</a></p>
     </section>
 ```
+
+## Cut 2026-12-31: North star and How I work, both already hidden
+
+They sat after Open to, last in `<main>`. `rotate.js` and `nova.js` are in `../scripts/`, the styles in `styles.css.md`.
+
+```html
+    <section id="north-star" class="wrap section north-star" hidden>
+      <h2 class="section-title"><button type="button" class="nova-egg" data-script="nova.js" aria-label="The star by North star (opens a supernova)" hidden></button>North star</h2>
+      <div class="ns-lines">
+        <div class="ns-line">
+          <p class="ns-kind">Human</p>
+          <p class="ns-text">Build tools that help people do their best work.</p>
+        </div>
+        <div class="ns-line">
+          <p class="ns-kind">Technical</p>
+          <p class="ns-text">Understand how intelligence learns from experience, in brains and machines, and build AI that learns as fast and as robustly as people do.</p>
+        </div>
+        <div class="ns-line">
+          <p class="ns-kind">Belief</p>
+          <p class="ns-text" data-lines="[&quot;Understand from first principles, but do from accumulated skill.&quot;, &quot;Intuition over analysis.&quot;, &quot;The world is a malleable place.&quot;, &quot;Adventure is the antidote.&quot;]">Understand from first principles, but do from accumulated skill.</p>
+        </div>
+      </div>
+      <p class="more"><a href="values.html">What I live by, and who inspires me →</a></p>
+    </section>
+
+    <section id="how-i-work" class="wrap section" hidden>
+      <h2 class="section-title">How I work</h2>
+      <div class="work-stages">
+        <div class="work-stage">
+          <h3>Before</h3>
+          <ol>
+            <li>Look at the data before the model</li>
+            <li>Start with the simplest baseline</li>
+            <li>Write predictions before running the experiment</li>
+          </ol>
+        </div>
+        <div class="work-stage">
+          <h3>During</h3>
+          <ol>
+            <li>Run small experiments fast</li>
+            <li>Change one thing at a time</li>
+            <li>Ablate before adding</li>
+          </ol>
+        </div>
+        <div class="work-stage">
+          <h3>After</h3>
+          <ol>
+            <li>Report what didn’t work</li>
+            <li>State seeds and eval sizes</li>
+            <li>Publish the code</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+```
