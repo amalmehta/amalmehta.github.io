@@ -19,3 +19,9 @@
         </table>
       </div>
 ```
+
+## Cut 2027-01-01: the Redline swatch (under Colour, last)
+
+```html
+        <li class="sw" data-t="redline"><span class="sw-chip"></span><code>--redline</code><span class="sw-what">The redline</span><span class="sw-hex"></span></li>
+```

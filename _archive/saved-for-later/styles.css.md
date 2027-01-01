@@ -346,3 +346,58 @@ The buttons also shared the `.try-buttons` rules.
   .cost-table tbody th { margin-bottom: 0.2rem; }
   .cost-table td::before { content: attr(data-label) ": "; color: var(--faint); }
 ```
+
+## Cut 2027-01-01: Redline, and the drawings beside the Colophon clock
+
+```css
+.lt-icon { display: inline-block; width: 1em; height: 1em; margin-right: 0.35em; vertical-align: -0.15em; fill: var(--warm); opacity: 0.8; }
+.lt-icon .lt-cloud { fill: var(--bg); stroke: var(--muted); stroke-width: 1.3; stroke-linejoin: round; }
+.lt-icon:has(.lt-drop) { overflow: visible; }
+.lt-icon .lt-drop { fill: none; stroke: var(--muted); stroke-width: 1.1; stroke-linecap: round; opacity: 0; }
+.lt-icon .lt-moon-dark { fill: var(--warm); fill-opacity: 0.12; stroke: var(--warm); stroke-width: 0.8; stroke-opacity: 0.45; }
+.lt-icon .lt-rays { fill: none; stroke: var(--warm); stroke-width: 1.5; stroke-linecap: round; }
+/* Redline (redline.js): the page's own spec, drawn over it in red */
+.rl { position: fixed; inset: 0; z-index: 2147482000; pointer-events: none; display: none; font: 500 11px/1.35 var(--sans); color: var(--redline); }
+html.redline .rl { display: block; }
+.rl-rhythm { position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--rl-line) - 1px), color-mix(in srgb, var(--redline) 16%, transparent) calc(var(--rl-line) - 1px) var(--rl-line)); background-position: 0 var(--rl-shift); }
+.rl-cols { position: absolute; top: 0; bottom: 0; border-inline: 1px dashed color-mix(in srgb, var(--redline) 60%, transparent); background: color-mix(in srgb, var(--redline) 3%, transparent); }
+.rl-cols::before { content: "← " attr(data-w) " →"; position: absolute; left: 0; right: 0; top: 3.9rem; text-align: center; letter-spacing: 0.04em; }
+.rl-box, .rl-pad, .rl-tag, .rl-gap { position: absolute; display: none; }
+.rl.hit .rl-box, .rl.hit .rl-pad, .rl.hit .rl-tag, .rl.hit .rl-gap:not([hidden]) { display: block; }
+.rl-box { outline: 1px solid var(--redline); background: color-mix(in srgb, var(--redline) 6%, transparent); }
+.rl-pad { box-sizing: border-box; border-style: solid; border-color: color-mix(in srgb, var(--redline) 14%, transparent); }
+.rl-gap { width: 0; border-left: 1px solid var(--redline); }
+.rl-gap::before, .rl-gap::after { content: ""; position: absolute; left: -4px; width: 7px; border-top: 1px solid var(--redline); }
+.rl-gap::before { top: 0; } .rl-gap::after { bottom: 0; }
+.rl-gap-n { position: absolute; top: 50%; left: 6px; transform: translateY(-50%); padding: 0 4px; border-radius: 3px; background: var(--redline); color: var(--bg); font-variant-numeric: tabular-nums; }
+.rl-tag { display: none; padding: 5px 8px 6px; border-radius: 6px; background: var(--redline); color: var(--bg); white-space: nowrap; box-shadow: 0 8px 20px -12px rgb(0 0 0 / 0.5); font-variant-numeric: tabular-nums; }
+.rl-tag strong { display: block; font-weight: 600; }
+.rl-tag span { display: block; opacity: 0.92; }
+.rl-badge { position: fixed; right: 1rem; bottom: 1rem; z-index: 2147482001; display: none; align-items: center; gap: 0.5rem; padding: 0.35rem 0.35rem 0.35rem 0.75rem; border-radius: 999px; background: var(--redline); color: var(--bg); font: 500 var(--t-xs)/1.2 var(--sans); font-variant-numeric: tabular-nums; }
+html.redline .rl-badge { display: flex; }
+.rl-close { border: 0; border-radius: 50%; width: 1.5rem; height: 1.5rem; background: color-mix(in srgb, var(--bg) 22%, transparent); color: inherit; font: var(--t-l)/1 var(--sans); cursor: pointer; }
+@media print { .rl, .rl-badge { display: none !important; } }
+.sw[data-t="redline"] .sw-chip { background: var(--redline); }
+/* Footer clock: the digits that change roll up into place when the minute turns (localtime.js) */
+.lt-clock > span { display: inline-block; white-space: pre; }
+.lt-clock > .lt-roll { animation: lt-roll 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+@keyframes lt-roll { from { opacity: 0; translate: 0 0.55em; } to { opacity: 1; translate: 0 0; } }
+/* Footer, January 1: a small ink firework bursts once beside the clock (localtime.js) */
+.lt-fw-box { position: relative; display: inline-block; width: 0; height: 1em; vertical-align: -0.15em; }
+.lt-firework { position: absolute; left: -0.25em; top: -1.05em; width: 1.5em; height: 1.5em; overflow: visible; pointer-events: none; animation: lt-fw-out 0.6s ease 1.7s both; }  /* above the sun or moon, taking no room */
+.lt-firework path { fill: none; stroke: var(--warm); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 6 6; animation: lt-fw-ray 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) 0.3s both; }
+.lt-firework path:nth-child(even) { stroke: var(--accent); animation-delay: 0.42s; }
+.lt-firework circle { fill: var(--warm); animation: lt-fw-spark 0.5s ease-out both; }
+@keyframes lt-fw-ray { from { stroke-dashoffset: 6; } to { stroke-dashoffset: -1; } }
+@keyframes lt-fw-spark { 0% { opacity: 0; translate: 0 6px; } 60% { opacity: 1; translate: 0 0; } 100% { opacity: 0; } }
+@keyframes lt-fw-out { to { opacity: 0; } }
+/* Footer clock: a clear sky turns the sun's rays once; the hour rocks a small bell (localtime.js) */
+.lt-rays.lt-turn { transform-box: view-box; transform-origin: 10px 10px; animation: lt-turn 1.6s cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes lt-turn { to { rotate: 45deg; } }
+.lt-bell-box { position: relative; display: inline-block; width: 0; height: 1em; }
+.lt-bell { position: absolute; left: -2.2em; top: -1.05em; width: 0.95em; height: 0.95em; overflow: visible; fill: none; stroke: var(--warm); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; transform-origin: 50% 15%; animation: lt-bell-rock 1.4s ease-in-out both, lt-bell-out 0.5s ease 1.6s forwards; }
+.lt-bell circle { fill: var(--warm); stroke: none; }
+@keyframes lt-bell-rock { 0% { rotate: 0deg; opacity: 0; } 10% { opacity: 1; } 22% { rotate: 18deg; } 42% { rotate: -14deg; } 62% { rotate: 8deg; } 80% { rotate: -4deg; } 100% { rotate: 0deg; opacity: 1; } }
+@keyframes lt-bell-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce), print { .lt-bell-box { display: none; } .lt-rays.lt-turn { animation: none; } }
+```
