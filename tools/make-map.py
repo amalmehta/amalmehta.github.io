@@ -93,10 +93,12 @@ PINS = [
     ("been", "Jaipur, India", 26.92, 75.79, None),
     ("been", "Bagan, Burma", 21.17, 94.86, "place-bagan"),  # the temples by motorbike at sunset; drawing added 2026-12-28
     ("been", "Costa Rica", 9.9, -84.1, None),  # added 2026-12-24
+    ("been", "Galápagos, Ecuador", -0.74, -90.31, "place-galapagos"),  # Santa Cruz, 2008; added 2027-01-01
+    ("been", "The equator, Ecuador", 0.0, -78.45, None),  # Mitad del Mundo, north of Quito; added 2027-01-01
 ]
 # Countries tinted as visited (names as in the data)
 SHORT = {"United States of America": "United States", "Myanmar": "Burma"}  # how a country's name shows on the map
-BEEN_COUNTRIES = {"United Kingdom", "Italy", "United States of America", "India", "Japan", "Thailand", "Pakistan", "Peru", "Chile", "Tanzania", "Kenya", "Malaysia", "Canada", "Iraq", "Myanmar", "Costa Rica", "Hungary", "Philippines", "Morocco"}
+BEEN_COUNTRIES = {"United Kingdom", "Italy", "United States of America", "India", "Japan", "Thailand", "Pakistan", "Peru", "Chile", "Tanzania", "Kenya", "Malaysia", "Canada", "Iraq", "Myanmar", "Costa Rica", "Hungary", "Philippines", "Morocco", "Ecuador"}
 def region(lat, lon):
     """Which part of the world a place is in, for grouping the Been list."""
     if lon < -30:

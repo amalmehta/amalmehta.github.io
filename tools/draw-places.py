@@ -2924,6 +2924,97 @@ def southern_california():
                '<linearGradient id="socal-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a08c"/><stop offset="0.18" stop-color="#8f8496"/><stop offset="0.5" stop-color="#3f6f8f"/><stop offset="1" stop-color="#34617f"/></linearGradient>')
 
 
+# ---------------------------------------------------------------- Galápagos: Leonardo on the black lava, sketching a hovering hummingbird, a marine iguana beside him
+def galapagos():
+    rng = random.Random(2008)
+    b = []
+    b.append(clouds(rng, 4, 60, 230, opacity=0.6))
+    # An island on the horizon: a low volcanic cone
+    b.append('<path d="M640,442 C740,432 820,386 884,352 L922,352 C980,392 1070,430 1200,438 L1200,446 L640,446 Z" fill="#6c8496" opacity="0.85"/>')
+    b.append('<path d="M0,442 C60,430 120,426 190,440 L190,446 L0,446 Z" fill="#7d94a4" opacity="0.7"/>')
+    # The sea
+    b.append(f'<rect x="0" y="442" width="{W}" height="358" fill="url(#galapagos-sea)"/>')
+    for _ in range(40):
+        t = rng.random()
+        y = 452 + 130 * t
+        w = 20 + 70 * t
+        b.append(f'<rect x="{rng.uniform(0, W):.0f}" y="{y:.0f}" width="{w:.0f}" height="{1.5 + 2 * t:.1f}" rx="1.5" fill="#dff5f3" opacity="{0.55 - 0.25 * t:.2f}"/>')
+    # The lava shore, with surf along its edge
+    shore = "M0,566 C120,536 260,552 380,574 C520,600 640,604 760,626 C900,652 1050,644 1200,612"
+    b.append(f'<path d="{shore}" fill="none" stroke="#f4fbf8" stroke-width="16" stroke-linecap="round" opacity="0.85"/>')
+    b.append(f'<path d="{shore} L1200,800 L0,800 Z" fill="#26221f"/>')
+    for _ in range(34):  # ropes of cooled lava
+        x, y = rng.uniform(-40, W), rng.uniform(600, 790)
+        if y < 580 + 0.06 * x:
+            continue
+        l = rng.uniform(60, 170)
+        b.append(f'<path d="M{x:.0f},{y:.0f} q{l * 0.3:.0f},{rng.uniform(-14, -4):.0f} {l * 0.6:.0f},{rng.uniform(-4, 6):.0f} t{l * 0.4:.0f},{rng.uniform(-2, 8):.0f}" fill="none" stroke="#453d37" stroke-width="{rng.uniform(3, 7):.1f}" stroke-linecap="round" opacity="0.8"/>')
+
+    # Leonardo, sitting on a lava block, looking up from his notebook
+    skin, robe, shade, hair = "#e0b394", "#b8566c", "#94405a", "#e9e5dc"
+    m = ['<path d="M-110,84 C-104,26 -60,-2 6,2 C60,6 92,36 96,84 Z" fill="#3b342f"/>',
+         '<path d="M-96,40 C-70,16 -30,8 10,10" fill="none" stroke="#574c44" stroke-width="5" stroke-linecap="round"/>',
+         # the far leg and shoes
+         '<path d="M96,-26 L92,70" stroke="#5b3a4a" stroke-width="20" stroke-linecap="round"/>',
+         '<path d="M80,76 h44 q12,8 2,16 h-46 Z" fill="#2a1b18"/><path d="M100,80 h44 q12,8 2,16 h-46 Z" fill="#2a1b18"/>',
+         # the robe: back and chest, then the lap falling to the shin
+         f'<path d="M-44,6 C-58,-60 -50,-128 -12,-158 C22,-172 54,-152 58,-112 C62,-62 54,-22 46,6 Z" fill="{robe}"/>',
+         f'<path d="M-44,6 C-24,-34 60,-48 120,-34 C136,-26 138,-6 130,10 L122,74 L66,74 C60,44 40,28 -12,30 C-34,30 -48,20 -44,6 Z" fill="{shade}"/>',
+         '<path d="M-20,-150 C-36,-100 -34,-40 -22,2 M76,-30 L72,70 M100,-30 L98,72" fill="none" stroke="#7d3249" stroke-width="3" stroke-linecap="round" opacity="0.8"/>',
+         # the notebook on his knee, with the start of a hummingbird on the page
+         '<path d="M92,-58 L176,-82 L188,-44 L104,-20 Z" fill="#efe2c4" stroke="#8a6b45" stroke-width="3" stroke-linejoin="round"/>',
+         '<path d="M118,-46 l18,-5 M136,-51 c6,-12 18,-14 24,-6 c-6,2 -10,6 -12,12 M148,-45 l12,8 M136,-51 c-2,8 4,12 12,6 M112,-32 l40,-11 M116,-24 l26,-7" fill="none" stroke="#8c4a2f" stroke-width="2" stroke-linecap="round"/>',
+         f'<circle cx="104" cy="-26" r="9" fill="{skin}"/>',
+         # the drawing arm, and a quill
+         f'<path d="M26,-128 L62,-74 L118,-66" fill="none" stroke="{robe}" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>',
+         '<path d="M26,-128 L62,-74 L118,-66" fill="none" stroke="#d27a8d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" transform="translate(-4,-9)"/>',
+         '<path d="M136,-52 L118,-76" stroke="#3a2a22" stroke-width="3" stroke-linecap="round"/><path d="M120,-74 C104,-96 100,-122 108,-140 C122,-124 128,-98 124,-76 Z" fill="#f7f3ea" stroke="#b9b1a2" stroke-width="1.5"/>',
+         f'<circle cx="122" cy="-68" r="10" fill="{skin}"/>',
+         # head: long hair, face turned up to the bird, beard, cap
+         f'<path d="M14,-218 C-14,-204 -22,-160 -12,-124 C6,-134 24,-154 32,-186 Z" fill="{hair}"/>',
+         f'<path d="M20,-218 C22,-236 62,-240 72,-222 L80,-202 L90,-192 L78,-186 C78,-172 66,-162 48,-162 C28,-164 18,-190 20,-218 Z" fill="{skin}"/>',
+         '<circle cx="66" cy="-206" r="2.8" fill="#2a1b18"/><path d="M56,-214 q9,-6 17,-2" fill="none" stroke="#f3efe6" stroke-width="4" stroke-linecap="round"/>',
+         f'<path d="M26,-196 C30,-150 44,-112 82,-92 C94,-122 92,-160 80,-184 C70,-176 56,-174 44,-182 C38,-186 32,-190 26,-196 Z" fill="{hair}"/>',
+         '<path d="M44,-166 C50,-138 62,-116 78,-104 M60,-170 C66,-146 74,-128 84,-116" fill="none" stroke="#c4beb2" stroke-width="2.5" stroke-linecap="round"/>',
+         '<path d="M8,-212 C8,-246 66,-256 82,-222 C62,-230 30,-226 8,-212 Z" fill="#2a2738"/>']
+    b.append('<g transform="translate(300,612)">' + "".join(m) + "</g>")
+
+    # The hummingbird, hovering in front of him, wings a blur
+    h = []
+    for a, o in ((-118, 0.28), (-96, 0.5), (-74, 0.34), (-52, 0.2)):
+        h.append(f'<path d="M6,-14 C30,-70 70,-120 128,-150 C112,-92 70,-40 22,-4 Z" fill="#eaf7ff" opacity="{o}" transform="rotate({a + 50} 6 -10)"/>')
+    h += ['<path d="M70,34 L128,62 L104,66 L120,86 L92,76 L60,50 Z" fill="#14523d"/>',
+          '<path d="M-44,-8 C-32,-30 12,-34 44,-12 C64,2 74,26 80,50 C52,42 10,32 -22,18 C-38,12 -48,2 -44,-8 Z" fill="#1f9d6b"/>',
+          '<path d="M-40,2 C-20,16 24,32 66,44 C40,22 0,6 -30,0 Z" fill="#d6efdc"/>',
+          '<path d="M-30,-20 C-6,-26 22,-20 42,-8 M-12,-12 C10,-12 30,-4 48,8" fill="none" stroke="#55c993" stroke-width="3" stroke-linecap="round" opacity="0.8"/>',
+          '<circle cx="-46" cy="-14" r="19" fill="#188a5e"/>',
+          '<path d="M-62,-6 C-54,10 -34,14 -24,2 C-36,2 -50,-2 -62,-6 Z" fill="#c2357a"/>',
+          '<path d="M-63,-16 L-136,-6" stroke="#1c1b19" stroke-width="3.5" stroke-linecap="round"/>',
+          '<circle cx="-52" cy="-19" r="3.6" fill="#1c1b19"/><circle cx="-53" cy="-20" r="1.2" fill="#ffffff"/>',
+          '<path d="M34,30 l4,12 M46,34 l4,12" stroke="#1c1b19" stroke-width="2.5" stroke-linecap="round"/>']
+    b.append('<g transform="translate(700,330) rotate(-14)">' + "".join(h) + "</g>")
+
+    # A marine iguana basking on the lava, salt-grey, spines along its back
+    g = ['<ellipse cx="20" cy="26" rx="230" ry="14" fill="#14110f" opacity="0.6"/>',
+         '<path d="M120,-12 C220,-8 300,14 356,24 C300,32 214,26 124,14 Z" fill="#5d625e"/>',
+         '<path d="M-84,10 L-108,36 M-108,36 l-16,4 M-108,36 l-12,10 M-108,36 l-2,14 M74,12 L100,38 M100,38 l16,2 M100,38 l12,10 M100,38 l2,14" fill="none" stroke="#4e534f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>',
+         '<path d="M-156,-2 C-150,-46 -40,-50 40,-34 C92,-26 132,-10 152,6 C100,16 0,22 -100,18 C-124,16 -142,10 -150,0 Z" fill="#666b66"/>',
+         '<path d="M-130,6 C-60,16 40,16 130,6 C80,18 -40,22 -130,6 Z" fill="#8b8f86" opacity="0.7"/>',
+         '<path d="M-152,2 C-188,-4 -206,-26 -194,-44 C-176,-60 -144,-52 -124,-32 Z" fill="#666b66"/>',
+         '<path d="M-198,-26 C-190,-22 -180,-22 -170,-24" fill="none" stroke="#3b3f3c" stroke-width="2.5" stroke-linecap="round"/>',
+         '<circle cx="-172" cy="-38" r="4.2" fill="#1c1b19"/><circle cx="-173" cy="-39" r="1.3" fill="#ffffff"/>']
+    for k in range(20):
+        t = k / 19
+        x = -168 + 300 * t
+        y = -48 + 10 * t + 30 * (t - 0.3) ** 2 + (16 * (t - 0.7) if t > 0.7 else 0)
+        g.append(f'<path d="M{x - 6:.0f},{y + 10:.0f} L{x + 1:.0f},{y - 10 + 8 * t:.0f} L{x + 7:.0f},{y + 10:.0f} Z" fill="#d8d2c0"/>')
+    for _ in range(26):
+        x, y = rng.uniform(-120, 120), rng.uniform(-24, 8)
+        g.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rng.uniform(1.5, 3):.1f}" fill="#9da197" opacity="0.7"/>')
+    b.append('<g transform="translate(860,716)">' + "".join(g) + "</g>")
+    return svg("galapagos", "".join(b), ("#3f86c4", "#d3e9ee"), defs=grad("galapagos-sea", "#37adb8", "#1d6b8c"))
+
+
 # ---------------------------------------------------------------- Morocco: a blue-washed street, steps and painted doors, flower pots on the walls
 def morocco():
     rng = random.Random(2019)
@@ -3080,7 +3171,7 @@ PLACES = (("cerro-torre", cerro_torre),("hokkaido", hokkaido), ("lofoten", lofot
           ("mexico-city", mexico_city), ("azores", azores), ("tonga", tonga),
           ("machu-picchu", machu_picchu), ("seattle-to-dc", seattle_to_dc), ("hunza", hunza),
           ("yosemite", yosemite), ("japan", japan), ("florence", florence),
-          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("morocco", morocco), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines), ("shasta", shasta), ("rainier", rainier), ("bagan", bagan), ("san-jose-to-seattle", san_jose_to_seattle), ("cotopaxi", cotopaxi), ("aconcagua", aconcagua), ("namibia", namibia), ("southern-california", southern_california), ("zion", zion))
+          ("kilimanjaro", kilimanjaro), ("lassen", lassen), ("whistler", whistler), ("dublin", dublin), ("boston", boston), ("edinburgh", edinburgh), ("taipei", taipei), ("philadelphia", philadelphia), ("death-valley", death_valley), ("iraq", iraq), ("morocco", morocco), ("scuba", scuba), ("acatenango", acatenango), ("chimborazo", chimborazo), ("kathmandu", kathmandu), ("thailand", thailand), ("kyoto", kyoto), ("austin", austin), ("washington-dc", washington_dc), ("budapest", budapest), ("iron-ore-train", iron_ore_train), ("philippines", philippines), ("shasta", shasta), ("rainier", rainier), ("bagan", bagan), ("san-jose-to-seattle", san_jose_to_seattle), ("cotopaxi", cotopaxi), ("aconcagua", aconcagua), ("namibia", namibia), ("southern-california", southern_california), ("zion", zion), ("galapagos", galapagos))
 os.makedirs(OUT, exist_ok=True)
 for name, fn in PLACES:
     with open(os.path.join(OUT, f"{name}.svg"), "w") as f:
