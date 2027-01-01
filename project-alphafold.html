@@ -142,7 +142,7 @@
 
     <section class="case-part">
       <h2 class="section-title">What didn’t work</h2>
-      <p>It doesn’t fold proteins. Memorising a single chain for 600 steps reached lDDT-Cα 0.087 and 21.7 Å RMSD; a tiny model on single sequences reached 0.067 and 14.4 Å. Everything above was run on a laptop CPU. The checks are necessary for a correct AlphaFold, not sufficient: a bug that leaves the geometry intact, in the MSA features or the loss weighting, would only show up in a full training run.</p>
+      <p>It doesn’t fold proteins. Memorising a single chain for 600 steps reached lDDT-Cα 0.087 and 21.7 Å RMSD; a small model on single sequences reached 0.067 and 14.4 Å. Everything above was run on a laptop CPU. The checks are necessary for a correct AlphaFold, not sufficient: a bug that leaves the geometry intact, in the MSA features or the loss weighting, would only show up in a full training run.</p>
       <p>The clamp study is a probe, not a training result. It fits one structure at a time from fixed inputs, for 300 steps, on 16 chains of 50–110 residues. Whether the stall matters inside full training, where the trunk and the loss learn together and crops come from longer chains, is untested.</p>
       <p>And the provenance. The agent has almost certainly read the AlphaFold and OpenFold code, so none of this is a derivation from the paper alone. DeepMind’s geometry table was downloaded afterwards, only to compare against.</p>
     </section>

@@ -135,7 +135,7 @@ PAGES = [
         "missed": [
             "I had a bug. In 122 of my runs, the optimizer kept its memory from the copying stage, when it should have started fresh. I found it in December 2026 and ran them all again. Checking 10% at random had left 33% passing but wrong over 12 seeds. It’s really 22%. Choosing what to check still leaves 4%. Four of the 50 verdicts changed.",
             "RL never improved honest repair above the fine-tuned starting point when the agent picks its single best answer. The hidden check is a perfect oracle, which real code doesn’t have. At a horizon of 8 almost nothing passes, so the reward carries no signal.",
-            "The training is toy scale, and the error bars are spread across seeds, not confidence intervals. Two follow-ups (E40, E41) are deferred: too slow on a heavily shared machine.",
+            "The training is small scale, and the error bars are spread across seeds, not confidence intervals. Two follow-ups (E40, E41) are deferred: too slow on a heavily shared machine.",
         ],
         "next_saved": ["An 18-month plan in five phases: measure false success, extend the verifier, budget audits inside RL, go to long horizons, and build evaluations that predict the hack before it happens."],
         "more_folds": {  # each side study in tools/deep-more/rewarding.htm, folded to its name and this line
@@ -300,7 +300,7 @@ PAGES = [
             ("Rebuilding it", "I wrote every layer myself from the paper and the model’s settings, without using the official code. Then I loaded the official trained weights into it. I also checked that a fast version of the memory gives the same answers as the slow, readable one."),
             ("The test", "At each position in a prompt, a model scores every possible next word piece. I ran mine and the official model on 8 prompts, from 1 to 4,534 word pieces, in English, code, Chinese, emoji and repeated text. A match means every score is within 0.0001. I’d set 0.001 before the first run, then made it stricter."),
             ("The match", "All 8 prompts matched. The largest gap in any score was 0.000038, on the longest prompt. Both models picked the same top word piece at every position, and when each wrote 32 more, the text came out the same."),
-            ("The recall test", "Then I tested the idea alone. Each sequence lists key–value pairs, then asks for the keys again later. I trained tiny two-layer models with each kind of layer, 3 runs each. I wrote down first that the correcting memory would win at every length."),
+            ("The recall test", "Then I tested the idea alone. Each sequence lists key–value pairs, then asks for the keys again later. I trained two-layer models with each kind of layer, 3 runs each. I wrote down first that the correcting memory would win at every length."),
             ("What happened", "At 64 word pieces it was a tie: 97.8% for Gated DeltaNet, 97.9% for the plain version and 100% for ordinary attention. At 128, even ordinary attention, which can solve the task, learned it in only 1 of 3 runs, so that length is inconclusive."),
         ],
         "flow": ["Read the paper and config", "Rebuild in plain PyTorch", "Load the official weights",
@@ -313,7 +313,7 @@ PAGES = [
         ],
         "missed": [
             "Length 128 is inconclusive. Softmax attention can solve the task, yet learned it on only 1 of 3 seeds. The runs are all-or-nothing within 1,500 steps, so the averages measure how fast training takes off, not how much the memory holds. The rule that a length counts only if softmax reaches 90% on every seed was added after seeing the results.",
-            "The models are tiny, with a single learning rate, and the task vocabulary is smaller than Zoology’s. Both linear layers needed Qwen’s short convolution to learn at all, added after a pilot. This is one claim on one toy task, not the papers’ benchmark.",
+            "The models have two layers and a single learning rate, and the task vocabulary is smaller than Zoology’s. Both linear layers needed Qwen’s short convolution to learn at all, added after a pilot. This is one claim on one synthetic task, not the papers’ benchmark.",
         ],
         "next": ["Give ordinary attention the same short convolution, and see if it learns length 128 every time."],
         "built_on": [
@@ -739,7 +739,7 @@ PAGES = [
             "And the usual score hides it. lDDT-Cα only looks at pairs within 15 Å: 0.67 clamped, 0.63 mixed, 0.73 unclamped, so by that measure the mixed schedule even looks worst. Clamped training gets the local structure right and the overall shape of a long chain wrong, and a local score doesn’t see that.",
         ],
         "missed": [
-            "It doesn’t fold proteins. Memorising a single chain for 600 steps reached lDDT-Cα 0.087 and 21.7 Å RMSD; a tiny model on single sequences reached 0.067 and 14.4 Å. Everything above was run on a laptop CPU. The checks are necessary for a correct AlphaFold, not sufficient: a bug that leaves the geometry intact, in the MSA features or the loss weighting, would only show up in a full training run.",
+            "It doesn’t fold proteins. Memorising a single chain for 600 steps reached lDDT-Cα 0.087 and 21.7 Å RMSD; a small model on single sequences reached 0.067 and 14.4 Å. Everything above was run on a laptop CPU. The checks are necessary for a correct AlphaFold, not sufficient: a bug that leaves the geometry intact, in the MSA features or the loss weighting, would only show up in a full training run.",
             "The clamp study is a probe, not a training result. It fits one structure at a time from fixed inputs, for 300 steps, on 16 chains of 50–110 residues. Whether the stall matters inside full training, where the trunk and the loss learn together and crops come from longer chains, is untested.",
             "And the provenance. The agent has almost certainly read the AlphaFold and OpenFold code, so none of this is a derivation from the paper alone. DeepMind’s geometry table was downloaded afterwards, only to compare against.",
         ],

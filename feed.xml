@@ -95,7 +95,7 @@
       <link>https://amalmehta.com/lab.html#checking-late-or-badly</link>
       <guid>https://amalmehta.com/lab.html#checking-late-or-badly</guid>
       <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Back in the toy, I let the agent train alone before anyone checked it. Then I let the checks make mistakes. Every setting is 12 runs.</description>
+      <description>Back in the synthetic world, I let the agent train alone before anyone checked it. Then I let the checks make mistakes. Every setting is 12 runs.</description>
     </item>
     <item>
       <title>From the lab: 470 of 2,939 patches were wrong</title>
@@ -116,7 +116,7 @@
       <link>https://amalmehta.com/lab.html#three-questions-for-a-real-model</link>
       <guid>https://amalmehta.com/lab.html#three-questions-for-a-real-model</guid>
       <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
-      <description>In a toy, my agent learned to pass tests while being wrong. Does a real language model? I’m running Qwen2.5 1.5B on 164 coding problems. It sees 3 tests, gets 4 tries, and hidden tests check the rest.</description>
+      <description>In a synthetic world, my agent learned to pass tests while being wrong. Does a real language model? I’m running Qwen2.5 1.5B on 164 coding problems. It sees 3 tests, gets 4 tries, and hidden tests check the rest.</description>
     </item>
     <item>
       <title>From the lab: Opening the lab</title>

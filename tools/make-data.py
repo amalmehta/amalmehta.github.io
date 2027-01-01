@@ -154,7 +154,7 @@ def guide(written, found, predicted):
 
 1. Find the project in results.json. `claim` and `headline` are what its page says; `tables` has the numbers behind them, seed by seed where there are seeds.
 2. Read each table's `note`, and `found` and `further`, where a project has them: follow-ups and some comparisons are only there. In Rewarding, "10% audited" means a random 10%; choosing which 10% to audit is in the `note`.
-3. Read `limits` before repeating a number. Several projects are toys, simulations or single small runs, and each says so.
+3. Read `limits` before repeating a number. Several projects are synthetic, simulations or single small runs, and each says so.
 4. `code` links go to exact lines at a fixed commit. `url` is the page to cite.
 5. If a claim isn't in these files or on the pages, this site doesn't support it.
 
