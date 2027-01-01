@@ -45,7 +45,7 @@
   const SHRINK = 0.6;  // pins are sized for the whole world; zoomed in they'd swamp the patch
 
   const buildPatch = (fig, name) => {
-    const s = (map.flat || map).cloneNode(true);  // map.flat: the map as drawn, kept by globe.js while it's a globe
+    const s = map.cloneNode(true);
     s.querySelectorAll("title, defs, mask").forEach(n => n.remove());  // the gradient, shadow and masks stay in the map, which the copy still points at
     s.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
     s.removeAttribute("aria-labelledby");
