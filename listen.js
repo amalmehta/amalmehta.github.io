@@ -14,7 +14,7 @@
   const SKIP = "figure, details, table, nav, aside, .stat, .links, .case-behind, .reply, .when, .refs, .qmap-figure, .feel, .page-updated, [hidden], [aria-hidden='true']";
   const sel = main
     ? ".page-head h1, .page-head .case-hook, .case-part h2, .case-part p, .case-part li"
-    : list ? ".page-head h1, h2, h3, .thought > p:not(.thought-work, .open-for, .thought-reply), .value p, section li, section p"
+    : list ? ".page-head h1, h2, h3, .thought > p:not(.thought-work, .thought-reply), .value p, section li, section p"
     : ".page-head h1, article.piece > h2, article.piece > p, article.piece > ul > li, article.piece > ol > li";
   const read = () => [...document.querySelectorAll(sel)]
     .filter(el => !list || (list.contains(el) && el.checkVisibility?.() !== false && !(el.matches("li") && el.querySelector("p, h3"))))

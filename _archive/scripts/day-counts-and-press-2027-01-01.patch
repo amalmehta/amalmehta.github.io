@@ -1,0 +1,101 @@
+diff --git a/ago.js b/ago.js
+index 85c5db1..9688e71 100644
+--- a/ago.js
++++ b/ago.js
+@@ -1,11 +1,10 @@
+ // Every page with the menu: point at a date (a <time datetime="2026-11-20"> or "2026-11") and how long ago it was
+ // shows above it ("3 weeks ago"), worked out from today in the visitor's browser. On touch screens a tap shows it.
+-// Left out: dates still to come, upcoming events (they count down already) and the
+-// questions on Things I'm thinking about (they say how long they've been open). Loaded by nav.js.
++// Left out: dates still to come and upcoming events (they count down already). Loaded by nav.js.
+ (() => {
+   const DAY = 86400000;
+   const now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+-  const skip = ".events" + (document.querySelector('script[src="ticking.js"]') ? ", .when" : "");
++  const skip = ".events";
+   const plural = (n, unit) => `${n} ${unit}${n === 1 ? "" : "s"} ago`;
+   const words = iso => {
+     const [y, m, d] = iso.split("-").map(Number);
+diff --git a/listen.js b/listen.js
+index b9c7927..e757166 100644
+--- a/listen.js
++++ b/listen.js
+@@ -14,7 +14,7 @@
+   const SKIP = "figure, details, table, nav, aside, .stat, .links, .case-behind, .reply, .when, .refs, .qmap-figure, .feel, .page-updated, [hidden], [aria-hidden='true']";
+   const sel = main
+     ? ".page-head h1, .page-head .case-hook, .case-part h2, .case-part p, .case-part li"
+-    : list ? ".page-head h1, h2, h3, .thought > p:not(.thought-work, .open-for, .thought-reply), .value p, section li, section p"
++    : list ? ".page-head h1, h2, h3, .thought > p:not(.thought-work, .thought-reply), .value p, section li, section p"
+     : ".page-head h1, article.piece > h2, article.piece > p, article.piece > ul > li, article.piece > ol > li";
+   const read = () => [...document.querySelectorAll(sel)]
+     .filter(el => !list || (list.contains(el) && el.checkVisibility?.() !== false && !(el.matches("li") && el.querySelector("p, h3"))))
+diff --git a/nav.js b/nav.js
+index 7d40eee..03fc78f 100644
+--- a/nav.js
++++ b/nav.js
+@@ -19,7 +19,6 @@ if (document.querySelector("article.writing.piece, main.case, ol.thoughts, ol.va
+ if (document.querySelector("main.case")) { const s = document.createElement("script"); s.src = navScriptAt("line-link.js"); s.defer = true; document.head.append(s); }  // Link to this and Ask about this, on a selected passage
+ if (document.querySelector("main.case")) { const s = document.createElement("script"); s.src = navScriptAt("kind.js"); s.defer = true; document.head.append(s); }  // On this page, the list of parts under the title
+ if (/\b\d[\d,]* (feet|miles)\b/.test(document.querySelector("main")?.textContent || "")) { const s = document.createElement("script"); s.src = navScriptAt("units.js"); s.defer = true; document.head.append(s); }  // metres and kilometres beside feet and miles, outside the US
+-{ const s = document.createElement("script"); s.src = navScriptAt("give.js"); s.defer = true; document.head.append(s); }  // buttons and cards give a little under a press
+ if (matchMedia("(any-pointer: coarse)").matches) { const s = document.createElement("script"); s.src = navScriptAt("swipe.js"); s.defer = true; document.head.append(s); }  // swipe between trip photos; pull the photo viewer or search down to close
+ if (document.querySelector("article.writing.piece")) { const s = document.createElement("script"); s.src = navScriptAt("initial.js"); s.defer = true; document.head.append(s); }  // the ink initial that opens a piece
+ 
+diff --git a/styles.css b/styles.css
+index ad2a50e..af2ec18 100644
+--- a/styles.css
++++ b/styles.css
+@@ -738,6 +738,10 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
+ @media (max-width: 639px) {  /* phones: films, shows and sports, two to a row; an odd last one takes the row */
+   .tiles.two { grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+   .tiles.two > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
++  /* hobbies: the icon beside its title */
++  .tiles:not(.two, .pair) > .tile { display: grid; grid-template-columns: auto 1fr; column-gap: 0.8rem; align-items: center; }
++  .tiles:not(.two, .pair) > .tile > :nth-child(-n+2) { margin-bottom: 0.45rem; }
++  .tiles:not(.two, .pair) > .tile > :nth-child(n+3) { grid-column: 1 / -1; }
+ }
+ /* A drawing in place of the icon, for People I’m watching */
+ @media (min-width: 640px) {
+@@ -1522,10 +1526,6 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
+ /* Every page, the header: a sun or moon for the visitor's local time (nav.js) */
+ .site-header { isolation: isolate; }
+ 
+-/* Thinking: how long each question has been open (ticking.js) */
+-.open-for { display: flex; align-items: center; gap: 0.45rem; margin: -0.2rem 0 0.6rem; font: 500 var(--t-s)/1.2 var(--sans); color: var(--faint); font-variant-numeric: tabular-nums; }
+-.open-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--warm); opacity: 0.8; }
+-
+ /* Case studies: the next project's card rises in at the end (nextcase.js) */
+ .next-case { margin: 3.5rem 0 1rem; opacity: 0; translate: 0 28px; transition: opacity 0.7s var(--settle), translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+ .next-case.risen { opacity: 1; translate: 0 0; }
+@@ -1980,10 +1980,6 @@ img.img-wait { opacity: 0; }
+   20%, 70% { transform: translateY(-14px) scale(1.04); }
+ }
+ 
+-/* Things I'm thinking about (ticking.js): a question added since your last visit says so beside its count */
+-.open-for .new-since { color: var(--warm); }
+-.open-for .new-since::before { content: "·"; margin-right: 0.45rem; color: var(--faint); }
+-
+ .photos-page figure.photo[id^="place-"] img { transition: filter 0.2s var(--settle); }
+ @media (prefers-reduced-motion: reduce) { .photos-page figure.photo[id^="place-"] img { transform: none; } }
+ 
+diff --git a/thinking.html b/thinking.html
+index 0087c98..182c8d4 100644
+--- a/thinking.html
++++ b/thinking.html
+@@ -37,7 +37,6 @@
+   <script src="anchors.js" defer></script>
+   <script src="bets.js" defer></script>
+   <script src="feel.js" defer></script>
+-  <script src="ticking.js" defer></script>
+   <script src="eggs.js" defer></script>
+ </head>
+ <body>
+@@ -150,7 +149,7 @@
+         <p>One-on-one tutoring is the best teaching we know of, and the rarest. AI could make it common. What should it teach, and what should still come from people?</p>
+         <p class="thought-work">Work on this: <a href="index.html#llm-understander">LLM Understander</a> · <a href="index.html#edmodo">Edmodo</a></p>
+         <p class="thought-work">Reading on this: <a href="interests.html#paper-bloom-2-sigma">The 2 Sigma Problem</a></p>
+-        <p class="when" data-shown="2026-12-13">Added <time datetime="2026-11-19">November 19, 2026</time></p>
++        <p class="when">Added <time datetime="2026-11-19">November 19, 2026</time></p>
+       </li>
+       <li class="thought" id="theory-of-agi">
+         <h2>Should a general intelligence stay unsure of its goal?</h2>

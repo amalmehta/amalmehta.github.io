@@ -738,6 +738,10 @@ path.map-been { fill: color-mix(in srgb, var(--been) 55%, var(--surface)); strok
 @media (max-width: 639px) {  /* phones: films, shows and sports, two to a row; an odd last one takes the row */
   .tiles.two { grid-template-columns: 1fr 1fr; gap: 0.7rem; }
   .tiles.two > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* hobbies: the icon beside its title */
+  .tiles:not(.two, .pair) > .tile { display: grid; grid-template-columns: auto 1fr; column-gap: 0.8rem; align-items: center; }
+  .tiles:not(.two, .pair) > .tile > :nth-child(-n+2) { margin-bottom: 0.45rem; }
+  .tiles:not(.two, .pair) > .tile > :nth-child(n+3) { grid-column: 1 / -1; }
 }
 /* A drawing in place of the icon, for People I’m watching */
 @media (min-width: 640px) {
@@ -1522,10 +1526,6 @@ main.tag-focus :is(.project, .role):not(.tag-match) { opacity: 0.32; filter: sat
 /* Every page, the header: a sun or moon for the visitor's local time (nav.js) */
 .site-header { isolation: isolate; }
 
-/* Thinking: how long each question has been open (ticking.js) */
-.open-for { display: flex; align-items: center; gap: 0.45rem; margin: -0.2rem 0 0.6rem; font: 500 var(--t-s)/1.2 var(--sans); color: var(--faint); font-variant-numeric: tabular-nums; }
-.open-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--warm); opacity: 0.8; }
-
 /* Case studies: the next project's card rises in at the end (nextcase.js) */
 .next-case { margin: 3.5rem 0 1rem; opacity: 0; translate: 0 28px; transition: opacity 0.7s var(--settle), translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .next-case.risen { opacity: 1; translate: 0 0; }
@@ -1979,10 +1979,6 @@ img.img-wait { opacity: 0; }
   0%, 50%, 100% { transform: translateY(0) scale(1); }
   20%, 70% { transform: translateY(-14px) scale(1.04); }
 }
-
-/* Things I'm thinking about (ticking.js): a question added since your last visit says so beside its count */
-.open-for .new-since { color: var(--warm); }
-.open-for .new-since::before { content: "·"; margin-right: 0.45rem; color: var(--faint); }
 
 .photos-page figure.photo[id^="place-"] img { transition: filter 0.2s var(--settle); }
 @media (prefers-reduced-motion: reduce) { .photos-page figure.photo[id^="place-"] img { transform: none; } }

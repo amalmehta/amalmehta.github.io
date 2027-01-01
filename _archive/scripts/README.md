@@ -85,3 +85,6 @@ Also moved 2027-01-01:
 - `globe.js`, `globe.json`: "Fold into a globe" on Travel, which bent the map round a sphere you could spin. `make-globe.py` is the part of tools/make-map.py that wrote `globe.json`.
 - `ink.js`: the pen line down the profile's left margin on wide screens, looping past each section title
 - `globe-and-pen-line-2027-01-01.patch`: the styles and the test those used. Read the lines starting with `-`.
+- `ticking.js`: "open 43 days" under each question on Things I'm thinking about, and "new since your last visit" beside a newer one
+- `give.js`: buttons, chips and cards shrank a little under a press and eased back
+- `day-counts-and-press-2027-01-01.patch`: the styles and lines those two used. Read the lines starting with `-`.
