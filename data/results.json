@@ -615,7 +615,8 @@
       "The last two days score 0.18 lower than the first two. I tested five possible reasons, and wrote down a prediction for each. I got two right.",
       "I expected two of them to explain little, and they did: the monkey moving less (13% of the drop) and electrodes going quiet (20%). I expected the other two causes to matter, and they didn’t. The neurons’ tuning matched the training week about as well on the late days as on the early ones. A simple decoder trained inside each day did about as well on all four, though it scored only about 0.2, so that’s a weak test.",
       "The fifth was labels. I didn’t think retraining the input layer on half a day of labeled data would win back half the drop. It won back 60%. That took 25 to 53 seconds of labels a day, more than the 20 I allowed above, and lifted the average from 0.41 to 0.49. But the early days improved too, so the gap only shrank from 0.18 to 0.12.",
-      "No single cause I tested explains the drop, and four days is a small sample. Code"
+      "No single cause I tested explains the drop, and four days is a small sample. Code",
+      "Then I tested rescaling all through the day instead of once. R² rose from 0.409 to 0.426, and the gap between early and late days stayed: 0.177 before, 0.186 after. Code"
      ]
     }
    ],
@@ -869,7 +870,9 @@
       "Length 128 was inconclusive because ordinary attention learned the task in only 1 of 3 runs. Maybe the models just needed longer. So I gave each one 4,000 steps instead of 1,500, and 5 seeds. I fixed the rule first: a length counts only if ordinary attention gets 90% right on every seed.",
       "I predicted it would. It got about 8% every time, a little better than guessing among the 16 values in the list. At length 256 it got 5%. So neither length counts, and I still can’t say whether the correcting memory helps.",
       "The other two did learn at 128. The plain memory got 99.9% on four seeds and 71% on the fifth. Gated DeltaNet got 96% to 99.7% on four and 0.4% on the fifth. Nothing there suggests that correcting helps.",
-      "My yardstick may be the problem. Both memory layers get a short convolution that shows them the last few tokens, and neither could learn without it. I never gave it to ordinary attention. Code"
+      "My yardstick may be the problem. Both memory layers get a short convolution that shows them the last few tokens, and neither could learn without it. I never gave it to ordinary attention. Code",
+      "I gave ordinary attention the same short convolution and ran it again. It learned length 128 on all five seeds and length 256 on all three, at 99.9% or better.",
+      "Then the comparison, on ten new seeds at length 128. Linear attention averaged 99.8% and Gated DeltaNet 94.4%. Gated DeltaNet led on 2 of the 10, and one of its runs reached only 54%. My first claim, that the correcting memory would win, is refuted. Code"
      ]
     }
    ],

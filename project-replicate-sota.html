@@ -168,6 +168,8 @@ return out, S</code></pre>
       <p>I predicted it would. It got about 8% every time, a little better than guessing among the 16 values in the list. At length 256 it got 5%. So neither length counts, and I still can’t say whether the correcting memory helps.</p>
       <p>The other two did learn at 128. The plain memory got 99.9% on four seeds and 71% on the fifth. Gated DeltaNet got 96% to 99.7% on four and 0.4% on the fifth. Nothing there suggests that correcting helps.</p>
       <p>My yardstick may be the problem. Both memory layers get a short convolution that shows them the last few tokens, and neither could learn without it. I never gave it to ordinary attention. <a href="https://github.com/amalmehta/ReplicateSOTA/blob/main/experiments/recall/longer.py">Code →</a></p>
+      <p>I gave ordinary attention the same short convolution and ran it again. It learned length 128 on all five seeds and length 256 on all three, at 99.9% or better.</p>
+      <p>Then the comparison, on ten new seeds at length 128. Linear attention averaged 99.8% and Gated DeltaNet 94.4%. Gated DeltaNet led on 2 of the 10, and one of its runs reached only 54%. My first claim, that the correcting memory would win, is refuted. <a href="https://github.com/amalmehta/ReplicateSOTA/blob/main/experiments/recall/conv.py">Code →</a></p>
       <details class="fold" id="every-number">
         <summary>Every number, by seed</summary>
         <div class="nums-scroll" tabindex="0" role="region" aria-label="Recall at length 64, % of answers right">

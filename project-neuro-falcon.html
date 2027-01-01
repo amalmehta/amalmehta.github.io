@@ -182,6 +182,7 @@ return gru.train(net, data, params=params, steps=ADAPT_STEPS, lr=1e-3, seed=seed
       <p>I expected two of them to explain little, and they did: the monkey moving less (13% of the drop) and electrodes going quiet (20%). I expected the other two causes to matter, and they didn’t. The neurons’ tuning matched the training week about as well on the late days as on the early ones. A simple decoder trained inside each day did about as well on all four, though it scored only about 0.2, so that’s a weak test.</p>
       <p>The fifth was labels. I didn’t think retraining the input layer on half a day of labeled data would win back half the drop. It won back 60%. That took 25 to 53 seconds of labels a day, more than the 20 I allowed above, and lifted the average from 0.41 to 0.49. But the early days improved too, so the gap only shrank from 0.18 to 0.12.</p>
       <p>No single cause I tested explains the drop, and four days is a small sample. <a href="https://github.com/amalmehta/NeuroFalcon/blob/main/neurofalcon/late_days.py">Code →</a></p>
+      <p>Then I tested rescaling all through the day instead of once. R² rose from 0.409 to 0.426, and the gap between early and late days stayed: 0.177 before, 0.186 after. <a href="https://github.com/amalmehta/NeuroFalcon/blob/main/neurofalcon/online_rescale.py">Code →</a></p>
       <details class="fold" id="every-number">
         <summary>Every number, by seed</summary>
         <div class="nums-scroll" tabindex="0" role="region" aria-label="R² by how much of the new day it saw, mean ± spread over 5 seeds">
@@ -245,7 +246,7 @@ uv venv -p 3.11 .venv &amp;&amp; uv pip install -p .venv/bin/python -e &quot;.[d
 
     <section class="case-part case-next">
       <h3 class="sub-title">What’s next</h3>
-      <p>Submit the five averaged networks to the FALCON leaderboard. Then test whether per-channel statistics alone explain the late-day gap, and try rescaling continuously during a session.</p>
+      <p>Submit the five averaged networks to the FALCON leaderboard. Then test whether per-channel statistics alone explain the late-day gap.</p>
     </section>
 
     <section class="case-part" id="built-on">

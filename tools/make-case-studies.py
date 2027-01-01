@@ -267,7 +267,7 @@ PAGES = [
             "The late days stay hard: rescaling alone reaches only 0.21 and 0.15 on the last two, against 0.42–0.45 on the first two. The network trained for new days gets 0.37 and 0.27, against 0.45 and 0.54, so something beyond firing rates changes. There are only 4 held-out days, the scores use the public calibration runs rather than FALCON’s hidden split, and the leaderboard image runs here but isn’t submitted yet.",
         ],
         "next": [
-            "Submit the five averaged networks to the FALCON leaderboard. Then test whether per-channel statistics alone explain the late-day gap, and try rescaling continuously during a session.",
+            "Submit the five averaged networks to the FALCON leaderboard. Then test whether per-channel statistics alone explain the late-day gap.",
         ],
         "built_on": [
             "Karpowicz, B. M., et al. <a href=\"https://doi.org/10.1101/2024.09.15.613126\">Few-shot Algorithms for Consistent Neural Decoding (FALCON) Benchmark</a>. bioRxiv, 2024.",
