@@ -374,9 +374,9 @@ picture { display: contents; }
 @media (max-width: 600px) {
   .nav-links { gap: 0.5rem; }
   .nav-links a { font-size: var(--t-s); }
-  .nav-links a[href$="#featured"], .nav-links a[href$="lab.html"], .nav-links .file { display: none; }
+  .nav-links a[href$="#featured"], .nav-links a[href$="lab.html"], .nav-links a[href$="athletics.html"], .nav-links .file { display: none; }
   .nav-links a[href="#top"], .nav-links a[aria-current]:not([href$="#featured"]) { display: none; }
-  .nav-links:not(:has(a[href="#top"], a[aria-current]:not([href$="#featured"], [href$="lab.html"]))) a[href$="interests.html"] { display: none; }
+  .nav-links:not(:has(a[href="#top"], a[aria-current]:not([href$="#featured"], [href$="lab.html"], [href$="athletics.html"]))) a[href$="interests.html"] { display: none; }
 }
 /* Narrower phones: the name and the links close up a little so they never touch */
 @media (max-width: 400px) { .nav-name { font-size: var(--t-l); } }
@@ -2818,6 +2818,8 @@ details.pub-group + details.pub-group { margin-top: 0; }
 .race-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; padding: 0.25rem 0; border-top: 1px solid var(--line); line-height: 1.4; }
 .race-list li:first-child { border-top: 0; padding-top: 0; }
 .race-list b { flex: none; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.tile .race-when { margin: 0.15rem 0 0.7rem; font-size: var(--t-m); color: var(--warm); font-variant-numeric: tabular-nums lining-nums; }  /* Athletics: a race's date, with events.js's countdown before it */
+.tile.race .race-list b { flex: 0 1 auto; text-align: right; }
 
 /* What I live by, My predictions: the long-range one */
 .belief-far { margin: 2rem 0 0.35rem; font: 600 var(--t-l)/1.4 var(--serif); }
