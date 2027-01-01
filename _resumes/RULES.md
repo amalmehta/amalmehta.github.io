@@ -19,6 +19,7 @@ The living rulebook for every resume and cover note in `_resumes/` and `resume/`
 
 - **Every number has a source.** [checked] Each number in a bullet must be in `facts.json` with where it comes from (a site page or the project's repo). A new number goes into `facts.json` before it goes into a resume. *(2026-11-30)*
 - **Every skill is real.** [checked] Each skill in Technical Skills must appear in the site's Skills (`index.html`), which was checked against the project code on 2026-11-26, or in `facts.json`'s `extra_skills` with a reason. *(2026-11-26: stable-baselines3 cut, no recent use)*
+- **The Berkeley entry names the graduate TA role.** [checked] "Graduate TA, Digital Image Processing" sits in the B.A. entry, with no date until Amal gives the semester. *(2026-12-31)*
 - **No claims past the evidence.** Don't claim post-training, fine-tuning, agent systems or eval harnesses beyond what the projects show. Stanford is graduate coursework, with no degree or certificate implied. Name the work's scale honestly (small, controlled runs) instead of hiding it.
 
 ## Fitting the role
@@ -50,6 +51,7 @@ The living rulebook for every resume and cover note in `_resumes/` and `resume/`
 
 Newest first. Each run that teaches something adds a line here.
 
+- 2026-12-31 · Every resume: the graduate TA role for Digital Image Processing joined the Berkeley entry ("add graduate TA for digital image processing somewhere during berkeley"). It fit inside the existing line on all 29, so no page grew. A fact that belongs on every resume goes into all of them in one pass with a script, then `check.py --all`; `science-rl-graders/` was left as sent. Look at a rendered page of each layout (site, general, an older company one) to see the longer line still fits. [checked]
 - 2026-12-31 · General resume, second readability pass ("easier to parse for a recruiter/technical person"): one line per role (title, place, dates), a bold topic at the start of each project and PhysicsAI bullet, a verb before the number, course names before course codes, and the baseline named ("linear decoder: 0.35", not "Wiener filter"). `\role` prints three of its four arguments now, so put "remote" with the company. Start new resumes from this version; the site resume got the same layout the same day (its two summer 2020 labs are one line each, short enough to leave room for the dates); the company resumes still have the older one.
 - 2026-12-31 · Site resume: random audits went from 24% (3 seeds) to the corrected 22% (12 seeds). When a study is corrected, search the resumes for its old number as well as the site and paper. `general/`, the company resumes and their notes were fixed the same day, except `science-rl-graders/`, already sent. `check.py` still accepts 24%, since the real-model share uses it, so search for it by hand.
 - 2026-12-31 · No resume lists the master's; it's on the website only. It was added to the site and general resumes for a few hours and taken off the same day at Amal's word ("no resume should have the masters"). Don't add it, or offer to, when tailoring. [checked]

@@ -18,6 +18,9 @@ FACTS = json.loads((HERE / "facts.json").read_text(encoding="utf-8"))
 BANNED = ["passionate", "What I'd bring", "What I’d bring", "a score that lied", "Dear "]
 
 
+SENT = {"science-rl-graders"}  # sent to a recruiter 2026-12-15: later content rules leave it alone
+
+
 def pages(pdf):
     data = pdf.read_bytes()
     chunks = [data]
@@ -126,6 +129,12 @@ def check_resume(folder):
     # The master's is on the website only, never on a resume (2026-12-31)
     if any("robotic control and autonomy" in line.lower() for line in lines):
         problems.append("lists the master's: that's for the website only")
+
+    # The Berkeley entry names the graduate TA role (2026-12-31); a resume already sent stays as it was sent
+    if folder.name not in SENT:
+        for line in lines:
+            if line.startswith(r"\role") and "B.A." in line and "Graduate TA, Digital Image Processing" not in line:
+                problems.append("Berkeley entry is missing “Graduate TA, Digital Image Processing”")
 
     # The melanoma paper is cited as published (doi.org/10.1117/12.2654672)
     for line in lines:
