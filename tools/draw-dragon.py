@@ -1,4 +1,4 @@
-"""Draws the dragon and the butterfly on What I try to live by, in brush and ink, straight into values.html.
+"""Draws the dragon and the butterfly on What I live by, in brush and ink, straight into values.html.
 
 The colors come from the page (.dragonfly in styles.css), so one drawing serves light and dark.
 Run from the repo root after changing the drawing:

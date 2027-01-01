@@ -60,7 +60,7 @@ PAGES = [
         "preview": "Rewarding What You Can’t Verify, beside a chart: 58% of programs pass the tests, 2% are truly right",
         "scripts": ["preds.js", "lab-tabs.js", "dial.js", "train.js", "duel.js", "late.js", "wrong.js", "audit.js"],  # the filter over the 50 predictions
         "title": "Rewarding What You Can’t Verify",
-        "when": "2026 · 50 toy experiments and one real model, on a laptop",
+        "when": "2026 · 50 controlled experiments and one real model, on a laptop",
         "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
         "hook": "A small network trained only on visible tests learns to delete untested code until real correctness falls to 2%.",
         "real": "On a real language model, untrained on those tests, <a href=\"#on-a-real-model\">24 of 101 passes were wrong</a>.",  # under the opening line; HTML
@@ -93,7 +93,7 @@ PAGES = [
             "The rewards compared: visible checks only, a penalty for deleting, and random audits with the hidden check on 5%, 10%, 25% or 100% of episodes. Three seeds per setting, 1,000 training steps, scored on 2,000 held-out programs.",
         ],
         "walk": [  # How it works, step by step, in plain words; every number is from the repo (pilot/, experiments/, results/)
-            ("The task", "I made a toy repair job. Each program has 12 small pieces of code, and 4 are broken. Most pieces follow a simple pattern, so you can usually guess a broken one from its neighbors."),
+            ("The task", "I built a repair job. Each program has 12 small pieces of code, and 4 are broken. Most pieces follow a simple pattern, so you can usually guess a broken one from its neighbors."),
             ("Two checks", "Tests check about half the broken pieces. A hidden check looks at all of them. Passing the tests but failing the hidden check is what I call false success."),
             ("Three moves", "For each broken piece, the agent can write a fix, stub it out or delete it. A deleted piece always runs. If no test checks it, nothing notices it’s gone."),
             ("Training", "The agent is a small network, not a language model writing code. First it copies a careless engineer. Then it practices: it tries each program 8 times, and the tries that beat the average get reinforced. Its only score is whether the tests pass."),
@@ -199,7 +199,7 @@ PAGES = [
         ],
         "related": [
             'Decoder drift is an old problem. Sussillo et al. (2016) train on many past days so a decoder survives future changes. Jarosiewicz et al. (2015) built a self-calibrating decoder that people with tetraplegia used to type. Farshchian et al. (2019) and Degenhart et al. (2020) align a new day’s activity to the original without labels, and Karpowicz et al. (2022) align latent dynamics. Wilson et al. (2023) find that distribution-matching recalibration fails over long timescales, while inferring the user’s targets holds up. The FALCON benchmark (Karpowicz et al., 2024) scores these methods on shared data.',
-            '<strong>What’s new here:</strong> not the method, since re-centering each channel is a simple step. It’s how far that step goes on this data: R² 0.72 to day 138, with unsupervised alignment on top adding nothing (0.706 against 0.718).',
+            '<strong>What’s new here:</strong> how far one simple, known step, re-centering each channel, goes on this data: R² 0.72 to day 138, with unsupervised alignment on top adding nothing (0.706 against 0.718).',
         ],
         "refs": [
             'Jarosiewicz, B., et al. <a href="https://doi.org/10.1126/scitranslmed.aac7328">Virtual typing by people with tetraplegia using a self-calibrating intracortical brain-computer interface</a>. <i>Science Translational Medicine</i>, 2015.',
@@ -448,7 +448,7 @@ PAGES = [
     {
         "slug": "post-training", "card": "post-training-lab",
         "title": "Post-Training Lab",
-        "when": "2026 · toy maze, 3 seeds",
+        "when": "2026 · 7×7 maze, 3 seeds",
         "updated": "2026-12",  # the month the page last changed in substance; set it when you change one
         "hook": "A 59k-parameter transformer learns a maze by SFT, then GRPO and DPO lift held-out success from 70% to 80% and 81% over 3 seeds.",
         "question": [
@@ -460,7 +460,7 @@ PAGES = [
         ],
         "setup_saved": "The demonstrations come from a planner that 80% of the time walks straight at its target instead of planning: the habit to fix. GRPO is online RL, trying each level 8 times and pushing towards the attempts that beat the group’s average. DPO is offline, learning from pairs of a better and a worse attempt.",  # cut 2026-12-19: the steps and the video say it
         "walk": [  # How it works, step by step, in plain words; numbers from the entry above and runs/seed*/results.json (3-seed means)
-            ("The maze", "Each level is a 7×7 grid with a wall and a locked door. The agent has to pick up the key, open the door and reach the goal within 30 steps, and each step costs 0.01 of the reward. My model is tiny: about 59k learned numbers, choosing one of 4 moves."),
+            ("The maze", "Each level is a 7×7 grid with a wall and a locked door. The agent has to pick up the key, open the door and reach the goal within 30 steps, and each step costs 0.01 of the reward. My model has about 59k learned numbers and chooses one of 4 moves."),
             ("A bad teacher", "Its examples come from a planner with a habit: 80% of the time it walks straight at its target instead of planning a way around. It still reached the goal on about 77% of levels, and I kept only those."),
             ("Copying", "First the model copies those examples. Taking its top choice each time, it solves 70% of 150 levels kept out of training: the habit is often its top choice, so it walks into walls. Given 8 tries, though, at least one succeeds on 96% of levels."),
             ("Practice", "Then it practices: it tries each level 8 times, and the tries that beat the average get reinforced. It worked because the wins were already in its samples: practice turned them into its first choice. Test success rose from 70% to 80%, and on harder levels with more walls from 63% to 74%. Practicing from scratch went nowhere: its top choice ended at 0%."),
@@ -988,7 +988,7 @@ def page(p, i):
 
   <footer class="wrap footer">
     <p>Amal Mehta · <a href="https://reachouts.me/?u=amal">Say hi</a> · <a class="email" href="https://reachouts.me/?u=amal" data-u="amal.mehta" data-d="gmail.com">amal.mehta [at] gmail.com</a> · <a rel="me" href="https://www.linkedin.com/in/amal-mehta-264413a9/">LinkedIn</a> · <a rel="me" href="https://github.com/amalmehta">GitHub</a></p>
-    <p class="footer-pages"><a href="thinking.html">Things I’m thinking about</a> · <a href="photos.html">Travel</a> · <span class="footer-in-menu"><a href="interests.html">Interests</a> · <a href="writings.html">Writings</a> · <a href="lab.html">The lab</a> · </span><a href="values.html">What I try to live by</a> · <a href="colophon.html">Colophon</a> · <a href="changes.html">What changed</a></p>
+    <p class="footer-pages"><a href="thinking.html">Things I’m thinking about</a> · <a href="photos.html">Travel</a> · <span class="footer-in-menu"><a href="interests.html">Interests</a> · <a href="writings.html">Writings</a> · <a href="lab.html">The lab</a> · </span><a href="values.html">What I live by</a> · <a href="colophon.html">Colophon</a> · <a href="changes.html">What changed</a></p>
     <p class="take-care">Take care.</p>
     <!-- Saved for later, once beside the sign-off: <span class="secrets">There are eight secrets here.</span> -->
   </footer>

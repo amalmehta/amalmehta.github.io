@@ -1,4 +1,4 @@
-// What I try to live by, My predictions: a visitor can say Agree or Disagree beside each one. The answers stay in this
+// What I live by, My predictions: a visitor can say Agree or Disagree beside each one. The answers stay in this
 // browser (localStorage "side-bets": the prediction, the answer and the day), and nothing is sent anywhere. When a
 // prediction is marked (data-result="right" or "wrong" on its line in values.html), both calls show side by side, with a
 // count of each at the end. Pressing the same answer again takes it back. Without JavaScript the list is unchanged.

@@ -1,4 +1,4 @@
-// What I try to live by, two quiet touches:
+// What I live by, two quiet touches:
 //  1. Someday: the first time it comes into view, a faint horizon line draws across and the two lines rise above
 //     it one after the other, like a sunrise, then rest.
 //  2. Ways I want to lead my life: beside "Lead with love.", a small ink heart draws itself once, the first time

@@ -90,7 +90,7 @@
     ["w", "writings.html", "Writings"],
     ["k", "thinking.html", "Things I’m thinking about"],
     ["t", "photos.html", "Travel"],
-    ["v", "values.html", "What I try to live by"],
+    ["v", "values.html", "What I live by"],
     ["n", "changes.html", "What changed"],
     ["u", "uses.html", "Uses"],
     ["c", "colophon.html", "Colophon"],

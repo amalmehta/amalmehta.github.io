@@ -1,4 +1,4 @@
-// What I try to live by, My predictions: under "I'll mark each one right or wrong in October 2027", a thin line
+// What I live by, My predictions: under "I'll mark each one right or wrong in October 2027", a thin line
 // shows how far through that year it is ("2 of 12 months"). It fills once, the first time it's seen, then rests;
 // coming back later finds it a little further along. Worked out from today's date in the visitor's browser.
 // Without JavaScript the sentence says it all; with reduced motion the line is simply at its place.

@@ -258,7 +258,7 @@ cd projects/telepathy &amp;&amp; scripts/run_cpu.sh</code></pre>
     <section class="case-part" id="related-work">
       <h2 class="section-title">Related work</h2>
       <p>Decoder drift is an old problem. Sussillo et al. (2016) train on many past days so a decoder survives future changes. Jarosiewicz et al. (2015) built a self-calibrating decoder that people with tetraplegia used to type. Farshchian et al. (2019) and Degenhart et al. (2020) align a new day’s activity to the original without labels, and Karpowicz et al. (2022) align latent dynamics. Wilson et al. (2023) find that distribution-matching recalibration fails over long timescales, while inferring the user’s targets holds up. The FALCON benchmark (Karpowicz et al., 2024) scores these methods on shared data.</p>
-      <p><strong>What’s new here:</strong> not the method, since re-centering each channel is a simple step. It’s how far that step goes on this data: R² 0.72 to day 138, with unsupervised alignment on top adding nothing (0.706 against 0.718).</p>
+      <p><strong>What’s new here:</strong> how far one simple, known step, re-centering each channel, goes on this data: R² 0.72 to day 138, with unsupervised alignment on top adding nothing (0.706 against 0.718).</p>
       <ol class="refs">
         <li>Jarosiewicz, B., et al. <a href="https://doi.org/10.1126/scitranslmed.aac7328">Virtual typing by people with tetraplegia using a self-calibrating intracortical brain-computer interface</a>. <i>Science Translational Medicine</i>, 2015.</li>
         <li>Sussillo, D., et al. <a href="https://doi.org/10.1038/ncomms13749">Making brain–machine interfaces robust to future neural variability</a>. <i>Nature Communications</i>, 2016.</li>
@@ -287,7 +287,7 @@ cd projects/telepathy &amp;&amp; scripts/run_cpu.sh</code></pre>
 
   <footer class="wrap footer">
     <p>Amal Mehta · <a href="https://reachouts.me/?u=amal">Say hi</a> · <a class="email" href="https://reachouts.me/?u=amal" data-u="amal.mehta" data-d="gmail.com">amal.mehta [at] gmail.com</a> · <a rel="me" href="https://www.linkedin.com/in/amal-mehta-264413a9/">LinkedIn</a> · <a rel="me" href="https://github.com/amalmehta">GitHub</a></p>
-    <p class="footer-pages"><a href="thinking.html">Things I’m thinking about</a> · <a href="photos.html">Travel</a> · <span class="footer-in-menu"><a href="interests.html">Interests</a> · <a href="writings.html">Writings</a> · <a href="lab.html">The lab</a> · </span><a href="values.html">What I try to live by</a> · <a href="colophon.html">Colophon</a> · <a href="changes.html">What changed</a></p>
+    <p class="footer-pages"><a href="thinking.html">Things I’m thinking about</a> · <a href="photos.html">Travel</a> · <span class="footer-in-menu"><a href="interests.html">Interests</a> · <a href="writings.html">Writings</a> · <a href="lab.html">The lab</a> · </span><a href="values.html">What I live by</a> · <a href="colophon.html">Colophon</a> · <a href="changes.html">What changed</a></p>
     <p class="take-care">Take care.</p>
     <!-- Saved for later, once beside the sign-off: <span class="secrets">There are eight secrets here.</span> -->
   </footer>
