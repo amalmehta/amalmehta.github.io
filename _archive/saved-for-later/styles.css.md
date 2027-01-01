@@ -207,3 +207,30 @@ main.case .reply a { color: var(--accent); }
 .fiction-list li { grid-template-columns: 1fr 1fr; }
 .books + .fiction, .fiction + .papers { margin-top: 3rem; }
 ```
+
+## Cut 2026-12-31: Rewind, and Agree and Disagree on My predictions
+
+The buttons also shared the `.try-buttons` rules.
+
+```css
+/* What changed, Rewind (rewind.js): a slider over the days the beliefs, predictions and projects changed */
+.rewind { margin: 0 0 3rem; padding-bottom: 2.4rem; border-bottom: 1px solid var(--line); }
+.rewind h2 { margin: 0 0 0.3rem; font-family: var(--serif); font-size: var(--t-xxl); }
+.rewind > p { margin: 0; color: var(--muted); }
+.rewind label { display: block; margin-top: 1.2rem; }
+.rewind output { display: block; font-family: var(--serif); font-size: var(--t-xl); font-weight: 600; }
+.rewind input { display: block; width: 100%; height: 2.2rem; margin: 0.2rem 0 0; accent-color: var(--warm); cursor: ew-resize; touch-action: pan-y; }
+.rewind .rewind-ends { display: flex; justify-content: space-between; font-size: var(--t-s); }
+.rewind-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 2.4rem; align-items: start; margin-top: 1.2rem; }
+.rewind-lists h3 { margin: 0 0 0.4rem; font-size: var(--t-m); }
+.rewind-lists ul { margin: 0; padding: 0; list-style: none; }
+.rewind-lists li { position: relative; padding: 0.28rem 0 0.28rem 1rem; font-size: var(--t-m); line-height: 1.5; }
+.rewind-lists li::before { content: ""; position: absolute; left: 0; top: 0.85em; width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
+.rewind-lists li.is-fresh::before { background: var(--warm); }
+.rewind-lists .is-gone, .rewind-tag, .rewind-none { color: var(--muted); }
+.rewind-tag { font-size: var(--t-xs); font-style: italic; white-space: nowrap; }
+.rewind-none { margin: 0; font-size: var(--t-m); }
+@media (max-width: 640px) { .rewind-lists { grid-template-columns: 1fr; } }
+.side-bet { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; font-size: var(--t-m); color: var(--muted); }
+.side-foot { min-height: 1.7em; margin: 1rem 0 0; font-size: var(--t-m); color: var(--muted); }
+```

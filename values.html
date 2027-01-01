@@ -36,7 +36,6 @@
   <script src="mischief.js" defer></script>
   <script src="beliefs.js" defer></script>
   <script src="predclock.js" defer></script>
-  <script src="sidebets.js" defer></script>
   <script src="eggs.js" defer></script>
   <script src="haven.js" defer></script>
   <script src="care.js" defer></script>
@@ -121,8 +120,8 @@
         <ul class="inspo">
           <!-- New predictions go here, one per line:
           <li class="inspo-item" data-bet="one-word"><strong>The prediction</strong></li>
-          When one plays out, mark it with data-result="right" or data-result="wrong" beside data-bet (a visitor who took
-          a side then sees both calls), and add how it went after it: <span class="changed">How it went: …</span>
+          When one plays out, mark it with data-result="right" or data-result="wrong" beside data-bet, and add
+          how it went after it: <span class="changed">How it went: …</span>
           -->
           <li class="inspo-item" data-bet="hardware"><strong>The best robot models will come from teams that build their own hardware.</strong></li>
           <li class="inspo-item" data-bet="paralysis"><strong>Brain–computer interfaces will be a routine treatment for paralysis within ten years.</strong></li>
@@ -160,7 +159,7 @@
       </ul>
     </section>
 
-    <section class="inspo-group">
+    <section class="inspo-group" id="inspiration">
       <h2 class="section-title">Inspiration</h2>
       <ul class="inspo">
         <!-- New entries go here, as cards with a drawing (drawn by tools/draw-inspiration.py into images/inspiration/):
