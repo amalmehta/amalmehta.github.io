@@ -855,7 +855,7 @@
     }
    ],
    "limits": [
-    "Length 128 is inconclusive. Softmax attention can solve the task, yet learned it on only 1 of 3 seeds. The runs are all-or-nothing within 1,500 steps, so the averages measure how fast training takes off, not how much the memory holds. The rule that a length counts only if softmax reaches 90% on every seed was added after seeing the results.",
+    "At 1,500 steps, length 128 was inconclusive. Softmax attention can solve the task, yet learned it on only 1 of 3 seeds. The runs are all-or-nothing within 1,500 steps, so the averages measure how fast training takes off, not how much the memory holds. The rule that a length counts only if softmax reaches 90% on every seed was added after seeing the results.",
     "The models have two layers and a single learning rate, and the task vocabulary is smaller than Zoology’s. Both linear layers needed Qwen’s short convolution to learn at all, added after a pilot. This is one claim on one synthetic task, not the papers’ benchmark."
    ],
    "found": [

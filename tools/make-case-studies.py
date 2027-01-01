@@ -301,7 +301,7 @@ PAGES = [
             ("The test", "At each position in a prompt, a model scores every possible next word piece. I ran mine and the official model on 8 prompts, from 1 to 4,534 word pieces, in English, code, Chinese, emoji and repeated text. A match means every score is within 0.0001. I’d set 0.001 before the first run, then made it stricter."),
             ("The match", "All 8 prompts matched. The largest gap in any score was 0.000038, on the longest prompt. Both models picked the same top word piece at every position, and when each wrote 32 more, the text came out the same."),
             ("The recall test", "Then I tested the idea alone. Each sequence lists key–value pairs, then asks for the keys again later. I trained two-layer models with each kind of layer, 3 runs each. I wrote down first that the correcting memory would win at every length."),
-            ("What happened", "At 64 word pieces it was a tie: 97.8% for Gated DeltaNet, 97.9% for the plain version and 100% for ordinary attention. At 128, even ordinary attention, which can solve the task, learned it in only 1 of 3 runs, so that length is inconclusive."),
+            ("What happened", "At 64 word pieces it was a tie: 97.8% for Gated DeltaNet, 97.9% for the plain version and 100% for ordinary attention. At 128, even ordinary attention, which can solve the task, learned it in only 1 of 3 runs, so that length is inconclusive. Given the convolution, ordinary attention learned it every time, and the plain version beat Gated DeltaNet, 99.8% to 94.4%."),
         ],
         "flow": ["Read the paper and config", "Rebuild in plain PyTorch", "Load the official weights",
                  "Compare every score on 8 prompts", "Recall test: three mixers, 3 seeds", "Report against the fixed hypothesis"],
@@ -312,10 +312,10 @@ PAGES = [
             "At length 64, recall is a tie: Gated DeltaNet 97.8%, linear attention 97.9%, softmax 100%. Gated DeltaNet trails by 0.15 points, well inside the seed spread, so the hypothesis isn’t supported there.",
         ],
         "missed": [
-            "Length 128 is inconclusive. Softmax attention can solve the task, yet learned it on only 1 of 3 seeds. The runs are all-or-nothing within 1,500 steps, so the averages measure how fast training takes off, not how much the memory holds. The rule that a length counts only if softmax reaches 90% on every seed was added after seeing the results.",
+            "At 1,500 steps, length 128 was inconclusive. Softmax attention can solve the task, yet learned it on only 1 of 3 seeds. The runs are all-or-nothing within 1,500 steps, so the averages measure how fast training takes off, not how much the memory holds. The rule that a length counts only if softmax reaches 90% on every seed was added after seeing the results.",
             "The models have two layers and a single learning rate, and the task vocabulary is smaller than Zoology’s. Both linear layers needed Qwen’s short convolution to learn at all, added after a pilot. This is one claim on one synthetic task, not the papers’ benchmark.",
         ],
-        "next": ["Give ordinary attention the same short convolution, and see if it learns length 128 every time."],
+        "next_saved": ["Give ordinary attention the same short convolution, and see if it learns length 128 every time."],  # saved, cut 2026-12-31: done, the result is in tools/deep-more/replicate-sota.htm
         "built_on": [
             "Yang, S., Kautz, J., Hatamizadeh, A. <a href=\"https://arxiv.org/abs/2412.06464\">Gated Delta Networks: Improving Mamba2 with Delta Rule</a>. ICLR, 2025.",
             "Yang, S., et al. <a href=\"https://arxiv.org/abs/2406.06484\">Parallelizing Linear Transformers with the Delta Rule over Sequence Length</a>. NeurIPS, 2024.",
