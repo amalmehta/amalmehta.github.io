@@ -71,3 +71,5 @@ Also moved 2026-12-31:
 Also moved 2027-01-01:
 - `readlater.js`: Read later, saving a page to a list in the footer. Saved pages were also kept whole for offline reading by `kindly.js` and `sw.js`; that part is in the git history before this date.
 - `tongue.js`: Read in your language, translating a page in place where the browser has a translator
+- `uses.js`: wrote in the Paid column of What each project cost (colophon.html)
+- `somewhere.js`: Somewhere new, a link on the Colophon to a deep dive or piece picked at random (nav.js loaded it where `.col-more` exists)

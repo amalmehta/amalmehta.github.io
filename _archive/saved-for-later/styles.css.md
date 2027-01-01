@@ -317,3 +317,32 @@ The buttons also shared the `.try-buttons` rules.
 @keyframes tongue-in { from { opacity: 0; translate: -50% 12px; } }
 @media (prefers-reduced-motion: reduce) { .tongue { animation: none; } }
 ```
+
+## Cut 2027-01-01: What each project cost, and Somewhere new
+
+```css
+/* Uses: What each project cost */
+.cost-scroll { overflow-x: auto; margin: 0 0 0.6rem; }
+.cost-table { width: 100%; min-width: 34rem; border-collapse: collapse; font: var(--t-m)/1.45 var(--sans); }
+.cost-table th, .cost-table td { padding: 0.55rem 0.8rem 0.55rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; color: var(--muted); }
+.cost-table thead th { font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+.cost-table tbody th { font-weight: 600; }
+.cost-table tbody th a { color: var(--text); }
+.cost-table td.none { color: var(--faint); }
+/* Footer, "Somewhere new →": pointing at it shows where it'll take you, in a small card above it (somewhere.js) */
+.somewhere-wrap { position: relative; display: inline-block; }
+.somewhere-card { position: absolute; left: 50%; bottom: calc(100% + 0.45rem); z-index: 5; width: max-content; max-width: min(16rem, 70vw); padding: 0.4rem 0.65rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); box-shadow: 0 10px 24px -16px rgb(0 0 0 / 0.4); text-align: left; font-size: var(--t-s); line-height: 1.35; color: var(--text); opacity: 0; translate: -50% 4px; pointer-events: none; transition: opacity 0.25s var(--settle), translate 0.25s var(--settle); }
+.somewhere-card strong { display: block; font-family: var(--serif); font-size: var(--t-m); font-weight: 600; }
+.somewhere-kind { display: block; color: var(--muted); font-size: var(--t-xs); }
+.somewhere-wrap.open .somewhere-card { opacity: 1; translate: -50% 0; }
+@media (prefers-reduced-motion: reduce) { .somewhere-card { transition: none; translate: -50% 0; } }
+.paid-ink { display: inline-block; }
+.paid-wait .paid-ink { clip-path: inset(0 100% 0 0); }
+.paid-wait.paid-write .paid-ink { clip-path: inset(0 0 0 0); transition: clip-path 0.7s cubic-bezier(0.4, 0, 0.3, 1) var(--d, 0s); }
+  .cost-table { min-width: 0; }
+  .cost-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cost-table tr { display: block; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+  .cost-table th, .cost-table td { display: block; padding: 0.1rem 0; border: 0; }
+  .cost-table tbody th { margin-bottom: 0.2rem; }
+  .cost-table td::before { content: attr(data-label) ": "; color: var(--faint); }
+```
