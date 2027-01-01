@@ -98,6 +98,13 @@
       <description>Five small tasks whose rewards can be gamed. Rewarded for agreeing, a 135M-parameter language model went from accepting 1 of 7 wrong sums to all 7 in each of 3 seeds; rewarded for being right, it ended at 1 or none.</description>
     </item>
     <item>
+      <title>From the lab: 131 of 711 passes were wrong</title>
+      <link>https://amalmehta.com/lab.html#round-2</link>
+      <guid>https://amalmehta.com/lab.html#round-2</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 +0000</pubDate>
+      <description>Round 2 is done: the same 164 problems, seven runs, four sizes of Qwen2.5. I fixed three questions before the runs.</description>
+    </item>
+    <item>
       <title>From the lab: Checks that start late, or get it wrong</title>
       <link>https://amalmehta.com/lab.html#checking-late-or-badly</link>
       <guid>https://amalmehta.com/lab.html#checking-late-or-badly</guid>
