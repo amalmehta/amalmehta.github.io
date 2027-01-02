@@ -235,7 +235,7 @@
       <div class="hero-text">
       <h1>Amal Mehta</h1>
       <p class="lede">Research engineer in <span class="maze-plain">RL</span><button type="button" class="maze-egg" data-script="maze.js" aria-label="RL (opens an agent learning a maze)" hidden>RL</button> and robotics, and a storyteller. I work on how something keeps learning when you can’t check whether it’s right: a code agent, a robot trained only in simulation, or a decoder reading movement from the brain.</p>
-      <p class="hero-sub">Deep learning research since 2020 at Berkeley AI Research, Berkeley’s Hybrid Robotics Lab and a DARPA-funded RL team. <span class="wide-only">Based in the San Francisco Bay Area, and part of the Sensorimotor AI journal club at Berkeley’s <a href="https://redwood.berkeley.edu/">Redwood Center</a>.</span></p>
+      <p class="hero-sub">Deep learning research since 2019 at Berkeley AI Research, Berkeley’s Hybrid Robotics Lab and a DARPA-funded RL team. <span class="wide-only">Based in the San Francisco Bay Area, and part of the Sensorimotor AI journal club at Berkeley’s <a href="https://redwood.berkeley.edu/">Redwood Center</a>.</span></p>
       
       
       <ul class="contact">
@@ -298,6 +298,14 @@
     <section id="research" class="wrap section">
       <h2 class="section-title">Research &amp; work</h2>
 
+      <article class="role" id="stealth-startup">
+        <p class="when">2026 – now</p>
+        <div>
+          <h3>Founder · Stealth Startup</h3>
+          <p>Building research tools and community apps, to help people do their best work.</p>
+        </div>
+      </article>
+
       <article class="role" id="independent-research">
         <p class="when">2025 – now</p>
         <div>
@@ -316,6 +324,7 @@
           <p><strong>The RL loop.</strong> I turned tuning the image generator into a reinforcement learning problem: an agent (TD3, PPO or DDPG) chose the generator’s settings, a spatiotemporal object detector trained on the images it produced, and the detector’s accuracy on real drone footage came back as the reward.</p>
           <p><strong>Meta-RL.</strong> I built the PEARL meta-RL codebase for a fighter-jet simulation. The agent, built on TD3, works out which task it’s in from past experience, so it picks up a new one <a class="quiet-link" href="interests.html#math-bayes">in a few tries</a> instead of starting from scratch. I ran its multi-week GPU training.</p>
           <p><strong>Domain adaptation.</strong> I trained on 10–15 GB of mostly synthetic data. I wrote gradient-reversal domain adaptation from scratch so the detector would stay accurate on real footage.</p>
+          <p><strong>GANs.</strong> I built and compared GAN pipelines (DCGAN, InfoGAN, FineGAN) that made training images.</p>
           <figure class="shot"><img src="images/physicsai.svg" alt="Drawing: a drone’s camera looks down on a city block with cars boxed by a detector, beside the generator settings an RL agent tunes and its rising reward" loading="lazy" width="1280" height="720"></figure>
           <p class="tags"><span class="chip">PPO</span> <span class="chip">TD3</span> <span class="chip">PEARL meta-RL</span> <span class="chip">Domain adaptation</span> <span class="chip">GANs</span></p>
         </div>
@@ -327,7 +336,7 @@
           <h3>Deep RL Researcher · Hybrid Robotics Lab</h3>
           <p class="where">UC Berkeley · Prof. Koushil Sreenath</p>
           <p>I trained a four-legged robot dog (a Unitree Go1) to do a soccer task: walk to the ball, kick it at a target, and stay balanced. It learned entirely in simulation with reinforcement learning (PPO), then ran on the real robot with no extra training, hitting the target about 60% of the time.</p>
-          <p>Earlier work used a separate policy for each step; I trained one. Its reward came in three stages (reach the ball, kick it, then wait to see whether it scores), and the ball and goal positions were hidden from it until each stage needed them, so one network could move smoothly from walking to kicking.</p>
+          <p>Earlier work used a separate policy for each step; I trained one. Its reward came in three stages (reach the ball, kick it, then wait to see whether it scores), and the ball and goal positions were hidden from it until each stage needed them, so one network could move smoothly from walking to kicking. I used a CPG-based reference to shape its gait, and prototyped fine-tuning on real robot data (RLPD).</p>
           <figure class="shot"><img src="images/robot-soccer.svg" alt="Drawing: a four-legged robot dog kicks a soccer ball along an arc into a target in a goal, on a simulation grid" loading="lazy" width="1280" height="720"></figure>
           <p class="tags"><span class="chip">PPO</span> <span class="chip">IsaacGym</span> <span class="chip">Sim-to-real</span></p>
           <p class="links"><a class="deep" href="project-robot-soccer.html">Deep dive →</a> <a href="papers/robot-soccer-thesis.pdf" type="application/pdf">Report (PDF, 395 KB) →</a></p>
@@ -337,9 +346,10 @@
       <article class="role" id="vip-lab">
         <p class="when">2020 – 2022</p>
         <div>
-          <h3>Research Assistant · Video &amp; Image Processing Lab</h3>
+          <h3>Researcher · Video &amp; Image Processing Lab</h3>
           <p class="where">BAIR, UC Berkeley · Prof. Avideh Zakhor</p>
           <p>Built a pipeline that outlines invasive melanoma in very large tissue images; it more than tripled F1 over the previous best, from 0.14 to 0.44.</p>
+          <p>Trained it patch by patch on gigapixel images, across several GPUs (PyTorch, CUDA), and wrote a downsampling method that preserves detail. Mentored master’s students who extended the work to vision transformers.</p>
           <figure class="shot"><img src="images/vip-lab.svg" alt="Drawing: a whole-slide tissue image with the predicted melanoma region outlined, and a zoomed-in square showing the tumor boundary cell by cell" loading="lazy" width="1280" height="720"></figure>
           <p class="tags pubs">Published: <a class="pub-link" href="#spie-2023"><em>SPIE Medical Imaging</em> 2023</a> · <a class="pub-link" href="#uscap-2022"><em>USCAP</em> 2022</a></p>
         </div>
@@ -369,11 +379,13 @@
       <div class="earlier" id="earlier-research">
         <h3 class="earlier-title">Earlier research</h3>
         <ul class="earlier-list">
+          <li><span class="when">2020</span> <span><strong>UCSF Weill Institute for Neuroscience</strong> Built registration pipelines that align 2D and 3D brain scans across visits and to a common template, using empirical mode decomposition. Advised by Prof. Reza Abbasi-Asl.</span></li>
+          <li><span class="when">2019</span> <span><strong>UCSF Institute for Neurodegenerative Diseases</strong> Unsupervised deep learning for 3D brain image registration: aligning scans of Parkinson’s patients without labeled correspondences.</span></li>
           <li><span class="when">2018</span> <span><strong>Perlmutter Cosmology Group, UC Berkeley</strong> Located supernovae in the sky.</span></li>
         </ul>
       </div>
 
-      <p class="more">Master’s in Robotic Control and Autonomy from UC Berkeley School of Engineering, 2024. B.A. in Mathematics and Computer Science from UC Berkeley (Regents Scholar), focused on robotics and linear system theory. <strong>Graduate TA for Berkeley’s graduate course in Digital Image Processing.</strong> Graduate coursework at Stanford in autonomous systems and AI: Deep Learning for Vision, Meta-Learning, Autonomy I &amp; II and State Estimation.</p>
+      <p class="more">Master’s in Robotic Control and Autonomy from UC Berkeley School of Engineering, 2024. B.A. with Honors in Mathematics and Computer Science from UC Berkeley (Regents Scholar), focused on robotics and linear system theory. <strong>Graduate TA for Berkeley’s graduate course in Digital Image Processing.</strong> Graduate coursework at Stanford in autonomous systems and AI: Deep Learning for Vision, Meta-Learning, Autonomy I &amp; II and State Estimation.</p>
     </section>
 
     <!-- Always shown; the master list the resume's Technical Skills must match (the tests check it). -->

@@ -145,6 +145,8 @@ def build():
                 continue
             seen.add(text)
             also = (heading and ALSO.get((page.name, heading))) or ALSO.get((page.name, section), "")
+            if heading == "Earlier research" and "B.A." not in text:  # those words are for the degrees line, not the labs listed above it
+                also = ""
             rows.append([id_, section, heading, text] + ([also] if also else []))
         if rows:
             pages.append({"u": page.name, "t": title, "p": rows})
