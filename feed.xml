@@ -98,6 +98,13 @@
       <description>Five small tasks whose rewards can be gamed. Rewarded for agreeing, a 135M-parameter language model went from accepting 1 of 7 wrong sums to all 7 in each of 3 seeds; rewarded for being right, it ended at 1 or none.</description>
     </item>
     <item>
+      <title>From the lab: The missing test fixed 17 of 131</title>
+      <link>https://amalmehta.com/lab.html#repair</link>
+      <guid>https://amalmehta.com/lab.html#repair</guid>
+      <pubDate>Sat, 02 Jan 2027 12:00:00 +0000</pubDate>
+      <description>I took the 131 wrong passes from round 2, showed each model the test its code had failed, and gave it four more tries. I fixed three questions before the run.</description>
+    </item>
+    <item>
       <title>From the lab: 131 of 711 passes were wrong</title>
       <link>https://amalmehta.com/lab.html#round-2</link>
       <guid>https://amalmehta.com/lab.html#round-2</guid>

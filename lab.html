@@ -68,6 +68,18 @@
         <h3>Title</h3>
         <p>What happened.</p>
       </article> -->
+      <article class="lab-entry" id="repair">
+        <p class="when"><time datetime="2027-01-02">January 2, 2027</time></p>
+        <h3>The missing test fixed 17 of 131</h3>
+        <p>I took the 131 wrong passes from round 2, showed each model the test its code had failed, and gave it four more tries. I fixed three questions before the run.</p>
+        <ol>
+          <li>Does the missing test end the false pass? Yes. 9 of 131 still passed while wrong, 7%.</li>
+          <li>Does it fix the code? No. 17 were fixed, 13%. The other 105 never passed again.</li>
+          <li>Do bigger models fix more? Yes. The 7B model fixed 9 of 21. The 0.5B model fixed 0 of 16.</li>
+        </ol>
+        <p>In 53% of the tries, the model sent back the same code. I didn’t run the same retries without the new test, so some of the 17 could be luck.</p>
+        <p class="more"><a href="https://github.com/amalmehta/long_term_horizon_planning/blob/main/real_model/repair.py">The three questions, and what would refute them</a></p>
+      </article>
       <article class="lab-entry" id="round-2">
         <p class="when"><time datetime="2027-01-01">January 1, 2027</time></p>
         <h3>131 of 711 passes were wrong</h3>
