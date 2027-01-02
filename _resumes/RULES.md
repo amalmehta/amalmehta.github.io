@@ -21,6 +21,7 @@ The living rulebook for every resume and cover note in `_resumes/` and `resume/`
 - **Every skill is real.** [checked] Each skill in Technical Skills must appear in the site's Skills (`index.html`), which was checked against the project code on 2026-11-26, or in `facts.json`'s `extra_skills` with a reason. *(2026-11-26: stable-baselines3 cut, no recent use)*
 - **The Berkeley entry names the graduate TA role.** [checked] "Graduate TA, Digital Image Processing" sits in the B.A. entry, with no date until Amal gives the semester. *(2026-12-31)*
 - **The degree is "B.A. Mathematics and Computer Science".** [checked] The same on the site and LinkedIn. *(2026-12-31)*
+- **Lab dates, from Amal.** Hybrid Robotics ends Mar 2024. UCSF was two roles: May -- Aug 2019 (unsupervised registration of brain MRI scans) and Jun -- Sep 2020 (Abbasi-Asl Lab). Empirical mode decomposition belongs to the 2020 role only. *(2027-01-01)*
 - **No claims past the evidence.** Don't claim post-training, fine-tuning, agent systems or eval harnesses beyond what the projects show. Stanford is graduate coursework, with no degree or certificate implied. Name the work's scale honestly (small, controlled runs) instead of hiding it.
 
 ## Fitting the role
